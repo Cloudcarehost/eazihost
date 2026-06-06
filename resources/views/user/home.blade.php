@@ -3,181 +3,237 @@
     @section('meta_description', 'Fast and secure hosting from CloudCareHost. Get shared, VPS, and dedicated servers, domain registration, SSL certificates, and 24/7 support.')
     @section('meta_keywords', 'web hosting, cloud hosting, vps hosting, high availability vps, dedicated server hosting, reseller hosting, wordpress hosting, buy domain name, secure ssl certificates, best hosting provider')
     @section('meta_author', 'Cloud Care Host')
-    <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-gray-50 to-indigo-50 py-18 relative overflow-hidden">
-        <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row items-center">
-            <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown">
-                <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-gray-900 mb-6 leading-tight">
-                      <span class="text-2xl md:text-3xl font-normal leading-tight">
-                        <span class="font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Powerful</span>
-                    +
-                    <span class="font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Secure</span>
-                    +
-                    <span class="font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Scalable</span>
-  </span>
-                <br />
-                    Fastest Web Hosting
-                </h1>
-                <p class="text-lg text-gray-600 mb-8 animate__animated animate__fadeInDown animate__delay-1s">We provide
-                    reliable web hosting solutions tailored for developers, startups, and
-                    businesses of all sizes. Whether you're launching a personal blog, a WordPress site, or a
-                    high-traffic web application, our infrastructure delivers speed, uptime, and performance without
-                    compromise.</p>
 
-                <div
-                    class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s">
-                    <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">SSD-Powered
-                        Servers</span>
-                    <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span>
-                    <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">One-Click App
-                        Installer</span>
-                    <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">24/7 Technical
-                        Support</span>
+    <!-- Hero Section (UltaHost-Inspired Main Banner Card) -->
+    <section class="relative overflow-hidden py-12 md:py-16 bg-black">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="relative bg-[#0d0d0d] border border-white/5 rounded-[2.5rem] p-8 md:p-16 overflow-hidden">
+                <!-- Background subtle glow -->
+                <div class="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-                    <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">Transparent
-                        pricing</span>
-                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                    <!-- Left Column: Content -->
+                    <div class="lg:col-span-7 space-y-6 text-left">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                            <span class="w-1.5 h-1.5 bg-blue-400 rounded-full animate-ping"></span>
+                            Next-Generation NVMe SSD Hosting
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight font-montserrat">
+                            Reliable hosting <br>
+                            built for your <br>
+                            <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                                success
+                            </span>
+                        </h1>
+                        <p class="text-lg text-neutral-400 max-w-xl leading-relaxed">
+                            CloudCareHost delivers web hosting, cloud infrastructure, and development services from Nashik, India. We keep your sites fast and your data secure.
+                        </p>
 
-                <a href="#plansData"
-                    class="block w-47 bg-indigo-500 hover:bg-indigo-600 text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
-                    View Hosting Plans
-                </a>
-            </div>
-
-            <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s">
-                <img src="{{ asset('images/hero01.webp') }}" alt="Cloud Hosting Illustration"
-                    class="max-w-full animate-float">
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="bg-gray-50 py-20">
-        <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">Everything You Need to Succeed
-                Online</h2>
-            <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-16">From domains to hosting, we've got you
-                covered</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div
-                    class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow animate__animated animate__fadeInUp">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
-                        <i class="fas fa-server"></i>
+                        <div class="flex flex-wrap gap-4 pt-4">
+                            <a href="#plansData" class="btn-accent px-8 py-4 rounded-xl font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:shadow-blue-500/30">
+                                Get started
+                            </a>
+                            <a href="#what-we-offer" class="px-8 py-4 rounded-xl font-bold text-gray-300 hover:text-white transition-all border border-neutral-800 hover:bg-neutral-900 bg-black/40">
+                                Learn more
+                            </a>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-bold text-center mb-3">Lightning Fast Servers</h3>
-                    <p class="text-gray-500 text-center">Our SSD-powered servers ensure your website loads in
-                        milliseconds.</p>
-                </div>
 
-                <div
-                    class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow animate__animated animate__fadeInUp animate__delay-1s">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
-                        <i class="fas fa-shield-alt"></i>
+                    <!-- Right Column: Video/Image Graphic -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative rounded-2xl overflow-hidden border border-white/5 w-full aspect-[4/3] bg-neutral-900 flex items-center justify-center group">
+                            <img src="{{ asset('images/shared_hero.png') }}" alt="CloudCareHost Success illustration" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700">
+                            <!-- Play button overlay -->
+                            <div class="relative z-10 w-16 h-16 bg-white text-black rounded-full flex items-center justify-center shadow-2xl cursor-pointer transform group-hover:scale-110 transition-transform">
+                                <i class="fas fa-play text-lg ml-1"></i>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-bold text-center mb-3">Top-notch Security</h3>
-                    <p class="text-gray-500 text-center">Free SSL certificates and daily backups to keep your data safe.
-                    </p>
-                </div>
-
-                <div
-                    class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow animate__animated animate__fadeInUp animate__delay-2s">
-                    <div
-                        class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-center mb-3">24/7 Expert Support</h3>
-                    <p class="text-gray-500 text-center">Our hosting experts are available round the clock to assist
-                        you.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Hosting Plans Section -->
-    <section class="bg-white py-20">
-        <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">The Right Hosting for Every
-                Stage of
-                Your Journey</h2>
-            <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-8">
-                Choose a plan that fits your budget, focus on building your website, and watch it grow.
-                Our hosting is built to expand with you, every step of the way.
+    <!-- Domain Registration TLD Section -->
+    <section class="py-12 bg-black border-t border-white/5">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="bg-[#0d0d0d] border border-white/5 rounded-3xl p-8 max-w-4xl mx-auto">
+                <h3 class="text-xl font-extrabold text-white text-center mb-6 font-montserrat">Find Your Perfect Domain Name</h3>
+                <form action="{{ route('domain-name') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" name="domain" required class="flex-grow bg-black border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-blue-500/80 text-sm" placeholder="Enter your ideal domain name (e.g. mybrand.com)...">
+                    <button type="submit" class="btn-accent px-8 py-4 rounded-xl font-bold text-sm">Search Domain</button>
+                </form>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 text-center">
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
+                        <div class="text-sm font-bold text-white">.com</div>
+                        <div class="text-xs text-blue-400 mt-0.5">$9.50/yr</div>
+                    </div>
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
+                        <div class="text-sm font-bold text-white">.net</div>
+                        <div class="text-xs text-blue-400 mt-0.5">$11.00/yr</div>
+                    </div>
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
+                        <div class="text-sm font-bold text-white">.org</div>
+                        <div class="text-xs text-blue-400 mt-0.5">$12.00/yr</div>
+                    </div>
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
+                        <div class="text-sm font-bold text-white">.in</div>
+                        <div class="text-xs text-blue-400 mt-0.5">$6.99/yr</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core: What We Offer Section (4 styled columns with images at bottom) -->
+    <section id="what-we-offer" class="py-20 bg-black">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Core</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat">What we offer</h2>
+                <p class="text-neutral-400 text-lg">Everything you need to build and run your online presence.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Hosting -->
+                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
+                    <div class="p-6 flex-grow space-y-4">
+                        <span class="text-xs font-semibold text-neutral-500">Hosting</span>
+                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Web hosting that stays online</h3>
+                        <p class="text-neutral-400 text-sm">Shared, WordPress, and WooCommerce hosting with daily backups.</p>
+                        <a href="{{ route('hosting.shared') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
+                            Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
+                        <img src="{{ asset('images/shared_hero.png') }}" alt="Shared Hosting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+
+                <!-- Card 2: Cloud -->
+                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
+                    <div class="p-6 flex-grow space-y-4">
+                        <span class="text-xs font-semibold text-neutral-500">Cloud</span>
+                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">VPS and cloud infrastructure</h3>
+                        <p class="text-neutral-400 text-sm">Full root access, SSD storage, and DDoS protection included.</p>
+                        <a href="{{ route('hosting.vps') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
+                            Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
+                        <img src="{{ asset('images/vps_hero.png') }}" alt="VPS Hosting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+
+                <!-- Card 3: Development (Highlighted with purple border and dots) -->
+                <div class="flex flex-col bg-[#0d0d0d] border border-blue-600/50 rounded-2xl overflow-hidden hover:border-blue-500 transition-all relative group duration-300 shadow-[0_0_30px_rgba(37,99,235,0.15)]">
+                    <!-- Left and Right border center dots -->
+                    <div class="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-500"></div>
+                    <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-500"></div>
+
+                    <div class="p-6 flex-grow space-y-4">
+                        <span class="text-xs font-semibold text-blue-400">Development</span>
+                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Custom web and mobile apps</h3>
+                        <p class="text-neutral-400 text-sm">WordPress, Laravel, React, and more built to your specifications.</p>
+                        <a href="{{ route('development') }}" class="inline-flex items-center text-xs font-bold text-blue-400 pt-2 hover:underline">
+                            Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
+                        <img src="{{ asset('images/home_hero.png') }}" alt="Custom Development" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+
+                <!-- Card 4: Support -->
+                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
+                    <div class="p-6 flex-grow space-y-4">
+                        <span class="text-xs font-semibold text-neutral-500">Support</span>
+                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Help when you need it</h3>
+                        <p class="text-neutral-400 text-sm">24/7 support, free migrations, and security monitoring.</p>
+                        <a href="{{ route('contact') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
+                            Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
+                        <img src="{{ asset('images/shared_hero.png') }}" alt="Help Support" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans Section -->
+    <section id="plansData" class="py-20 bg-black border-t border-white/5">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">The Right Hosting for Every Stage of Your Journey</h2>
+            <p class="text-neutral-400 text-lg text-center max-w-2xl mx-auto mb-10">
+                Choose a plan that fits your budget. Our hosting is built to expand with you, every step of the way.
             </p>
 
-            <div id="plansData1" class="flex justify-center mb-8">
-                <div class="inline-flex items-center bg-gray-100 rounded-lg p-1 billing-toggle">
-                    <button data-period="monthly"
-                        class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
-                    <button data-period="annually"
-                        class="px-4 py-2 rounded-md font-medium billing-btn bg-gray-200 text-gray-700">
-                        Yearly (Save {{ $data[0]->usd_discounted_annually }}%)
-                    </button>
+            <div id="plansData1" class="flex justify-center mb-12">
+                <div class="billing-toggle-dark flex flex-wrap justify-center gap-2 p-1.5 bg-[#0d0d0d] border border-white/5 rounded-full max-w-3xl mx-auto">
+                    <button data-period="monthly" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-white bg-blue-600 border border-blue-500/30">Monthly</button>
+                    <button data-period="annually" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Annually -{{ $data[0]->usd_discounted_annually }}%</button>
+                    <button data-period="biennially" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Biennially -{{ $data[0]->usd_discounted_biennially }}%</button>
+                    <button data-period="triennially" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Triennial -{{ $data[0]->usd_discounted_triennially }}%</button>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach($data as $plan)
                     <div class="plan-card" data-plan="{{ $plan->slug2 }}">
-                        <div
-                            class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden transition-all hover:shadow-lg hover:border-indigo-300">
+                        <div class="plan-card-dark bg-[#0d0d0d] border border-white/5">
                             <div class="p-6">
                                 <div class="flex justify-between items-start mb-4">
-                                    <h3 class="text-xl font-bold">{{ $plan->name }}</h3>
+                                    <h3 class="text-xl font-bold text-white font-montserrat">{{ $plan->name }}</h3>
                                     @if($loop->first)
-                                        <span
-                                            class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
+                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Popular</span>
                                     @elseif($loop->index == 1)
-                                        <span
-                                            class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
-                                            VALUE</span>
+                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">BEST VALUE</span>
                                     @endif
                                 </div>
 
-                                <!-- Discount Badge - Only show for non-monthly periods -->
-                                <div
-                                    class="bg-red-500 text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-3 discount-badge hidden">
+                                <!-- Discount Badge -->
+                                <div class="text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-3 discount-badge hidden" style="background: linear-gradient(135deg, #1d4ed8, #2563eb);">
                                     Save <span class="discount-percent">{{ $plan->usd_discounted_annually }}</span>%
                                 </div>
 
                                 <div class="mb-6">
-                                    <div class="text-3xl font-bold mb-1">
-                                        <span class="plan-price" data-monthly="{{ $plan->usd_monthly }}"
+                                    <div class="text-3xl font-bold text-white mb-1">
+                                        <span class="plan-price font-montserrat" data-monthly="{{ $plan->usd_monthly }}"
                                             data-annually="{{ $plan->usd_annually }}"
                                             data-biennially="{{ $plan->usd_biennially }}"
                                             data-triennially="{{ $plan->usd_triennially }}"
                                             data-curr="{{ $plan->usd_prefix }}">{{ $plan->usd_prefix }}{{ $plan->usd_monthly }}</span>
-                                        <span class="text-sm font-normal text-gray-500">/mo</span>
+                                        <span class="text-sm font-normal text-neutral-500">/mo</span>
                                     </div>
-                                    <p class="text-sm text-gray-500 plan-total" data-monthly="Billed monthly"
-                                        data-annually="${{ $plan->usd_annually }} billed yearly"
-                                        data-biennially="${{ $plan->usd_biennially }} billed every 2 years"
-                                        data-triennially="${{ $plan->usd_triennially }} billed every 3 years">
+                                    <p class="text-sm text-neutral-400 plan-total" data-monthly="Billed monthly"
+                                        data-annually="{{ $plan->usd_prefix }}{{ $plan->usd_annually }} billed yearly"
+                                        data-biennially="{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} billed every 2 years"
+                                        data-triennially="{{ $plan->usd_prefix }}{{ $plan->usd_triennially }} billed every 3 years">
                                         Billed monthly
                                     </p>
-                                    <div class="text-xs text-gray-400 line-through mt-1 original-price" data-monthly=""
-                                        data-annually="Originally ${{ number_format($plan->usd_monthly * 12, 2) }}"
-                                        data-biennially="Originally ${{ number_format($plan->usd_monthly * 24, 2) }}"
-                                        data-triennially="Originally ${{ number_format($plan->usd_monthly * 36, 2) }}">
+                                    <div class="text-xs text-neutral-500 line-through mt-1 original-price" data-monthly=""
+                                        data-annually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 12, 2) }}"
+                                        data-biennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 24, 2) }}"
+                                        data-triennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 36, 2) }}">
                                     </div>
                                 </div>
 
-                                <ul class="space-y-2 mb-6">
+                                <ul class="space-y-2.5 mb-6 border-t border-white/5 pt-4">
                                     @php
-    $features = json_decode($plan->features_json);
+                                        $features = json_decode($plan->features_json);
                                     @endphp
                                     @foreach(array_slice($features, 0, 9) as $feature)
-                                        <li class="flex items-start">
-                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2 text-sm"></i>
+                                        <li class="flex items-start text-neutral-400 text-sm">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2 text-sm"></i>
                                             <span>{{ $feature }}</span>
                                         </li>
                                     @endforeach
                                 </ul>
 
                                 <a href="{{ $plan->product_url }}{{ $plan->url_curr_id }}"
-                                    class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
+                                    class="btn-accent block w-full py-3 rounded-xl font-bold text-center">
                                     Get Started
                                 </a>
                             </div>
@@ -188,958 +244,223 @@
         </div>
     </section>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const billingButtons = document.querySelectorAll('.billing-btn');
-            const defaultPeriod = 'monthly';
-
-            // Function to safely get element or return null
-            function safeQuerySelector(selector, parent = document) {
-                try {
-                    return parent.querySelector(selector);
-                } catch (e) {
-                    console.error('Error selecting element:', e);
-                    return null;
-                }
-            }
-
-            // Function to update all plan prices
-            function updatePrices(period) {
-                // Update button styles
-                billingButtons.forEach(btn => {
-                    if (btn && btn.dataset.period === period) {
-                        btn.classList.remove('bg-gray-200', 'text-gray-700');
-                        btn.classList.add('bg-indigo-600', 'text-white');
-                    } else if (btn) {
-                        btn.classList.remove('bg-indigo-600', 'text-white');
-                        btn.classList.add('bg-gray-200', 'text-gray-700');
-                    }
-                });
-
-                // Update plan prices - safely handle cases where elements might not exist
-                const planCards = document.querySelectorAll('.plan-card');
-
-                planCards.forEach(card => {
-                    if (!card) return;
-
-                    const priceElement = safeQuerySelector('.plan-price', card);
-                    const totalElement = safeQuerySelector('.plan-total', card);
-                    const originalPriceElement = safeQuerySelector('.original-price', card);
-                    const discountBadge = safeQuerySelector('.discount-badge', card);
-
-                    // Check if all required elements exist
-                    if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) {
-                        console.warn('Missing pricing elements in plan card');
-                        return;
-                    }
-
-                    // Get the price data from data attributes
-                    
-                    const curr = priceElement.dataset.curr;
-                    const monthlyPrice = parseFloat(priceElement.dataset.monthly);
-                    const periodPrice = parseFloat(priceElement.dataset[period]);
-                    console.log("Hitesh",curr);
-                    // Validate prices
-                    if (isNaN(monthlyPrice) || isNaN(periodPrice)) {
-                        console.error('Invalid price data for period:', period);
-                        return;
-                    }
-
-                    // Calculate the equivalent monthly price for display
-                    let months = 1;
-                    if (period === 'annually') months = 12;
-                    if (period === 'biennially') months = 24;
-                    if (period === 'triennially') months = 36;
-
-                    const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
-
-                    // Update the displayed price
-                    priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
-
-                    // Update the billing description
-                    if (totalElement.dataset[period]) {
-                        totalElement.textContent = totalElement.dataset[period];
-                    }
-
-                    // Update the original price if applicable
-                    if (originalPriceElement.dataset[period]) {
-                        originalPriceElement.textContent = originalPriceElement.dataset[period];
-                    } else {
-                        originalPriceElement.textContent = '';
-                    }
-
-                    // Show/hide discount badge for non-monthly periods
-                    if (period === 'monthly') {
-                        discountBadge.classList.add('hidden');
-                    } else {
-                        // Calculate the actual discount percentage
-                        const fullPrice = monthlyPrice * months;
-                        const discountPercent = Math.round((1 - (periodPrice / fullPrice)) * 100);
-
-                        const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge);
-                        if (discountPercentElement) {
-                            discountPercentElement.textContent = discountPercent;
-                        }
-
-                        discountBadge.classList.remove('hidden');
-                    }
-                });
-            }
-
-            // Set up click events for billing period buttons
-            billingButtons.forEach(button => {
-                if (button) {
-                    button.addEventListener('click', function () {
-                        const period = this.dataset.period;
-                        updatePrices(period);
-                    });
-                }
-            });
-
-            // Initialize with default period only if we have billing buttons
-            if (billingButtons.length > 0) {
-                updatePrices(defaultPeriod);
-            }
-        });
-
-        // Handle currency API errors gracefully
-        if (typeof loadCurrencies === 'function') {
-            // Wrap the currency loading in a try-catch
-            try {
-                loadCurrencies();
-            } catch (e) {
-                console.error('Error loading currencies:', e);
-                // You might want to hide currency switcher or show a message
-                const currencySwitcher = document.querySelector('.currency-switcher');
-                if (currencySwitcher) {
-                    currencySwitcher.style.display = 'none';
-                }
-            }
-        }
-    </script>
-    <style>
-        .discount-badge.hidden {
-            display: none !important;
-        }
-    </style>
-
-    <!-- Section -->
-    <section class="bg-white py-16">
-        <div class="bg-gradient-to-r from-indigo-500 to-blue-600 text-white py-6">
-            <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
-                <div class="flex items-center justify-center space-x-2">
-                    <i class="fas fa-server text-2xl"></i>
-                    <span class="font-semibold">99.99% UPTIME</span>
-                </div>
-                <div class="flex items-center justify-center space-x-2">
-                    <i class="fas fa-undo text-2xl"></i>
-                    <span class="font-semibold">MONEY-BACK GUARANTEE</span>
-                </div>
-                <div class="flex items-center justify-center space-x-2">
-                    <i class="fas fa-bolt text-2xl"></i>
-                    <span class="font-semibold">ULTRA-FAST PLATFORM</span>
-                </div>
+    <!-- Why Choose CloudCareHost (Core technological advantages) -->
+    <section class="py-20 bg-black border-t border-white/5">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Speed & Power</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat">Why Choose Us?</h2>
+                <p class="text-neutral-400 text-lg">We deliver performance, security, and scalability with zero compromises.</p>
             </div>
-        </div>
 
-        <div class="container max-w-screen-xl mx-auto px-4 mt-12 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4">
-                We provide Shared Hosting with unbeatable features and benefits
-            </h2>
-            <p class="text-gray-500 text-lg max-w-3xl mx-auto mb-12">
-                Experience performance that can only be described as extraordinary and shared web hosting that
-                is unprecedented, with these exclusive free features.
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Feature 1 -->
-                <div class="bg-white p-8 rounded-2xl border hover:shadow-lg transition">
-                    <div class="text-indigo-500 text-5xl mb-4">
-                        <i class="fas fa-infinity"></i>
+                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fas fa-bolt text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Unlimited Bandwidth</h3>
-                    <p class="text-gray-500">
-                        There are no limits on the amount of traffic your hosting site or app can receive. Unlimited
-                        traffic applies to both incoming and outgoing data.
-                    </p>
+                    <h3 class="text-xl font-bold text-white mb-3">20x Faster NVMe Storage</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Your databases and page assets load instantly with cutting-edge NVMe SSD storage arrays configured for extreme speed.</p>
                 </div>
 
                 <!-- Feature 2 -->
-                <div class="bg-white p-8 rounded-2xl border hover:shadow-lg transition">
-                    <div class="text-indigo-500 text-5xl mb-4">
-                        <i class="fas fa-cogs"></i>
+                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fas fa-shipping-fast text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Powered by cPanel</h3>
-                    <p class="text-gray-500">
-                        The most popular and powerful web hosting control panel for easy point-and-click management of
-                        your hosting account.
-                    </p>
+                    <h3 class="text-xl font-bold text-white mb-3">Free Website Migrations</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">No complex configurations needed. Our experts move your databases, files, and emails securely with zero downtime.</p>
                 </div>
 
                 <!-- Feature 3 -->
-                <div class="bg-white p-8 rounded-2xl border hover:shadow-lg transition">
-                    <div class="text-indigo-500 text-5xl mb-4">
-                        <i class="fas fa-database"></i>
+                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fas fa-shield-virus text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Shared Server 99.99% Uptime</h3>
-                    <p class="text-gray-500">
-                        Our business-class track record means some of the industry’s best uptime performance. We’re so
-                        confident in our infrastructure, we guarantee 99.99% uptime.
-                    </p>
+                    <h3 class="text-xl font-bold text-white mb-3">Advanced WAF & Malware Scanner</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Keep threats away. We scan your account files 24/7/365 to block code injections and trojans immediately.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fas fa-globe-americas text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">12+ Global Server Locations</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Choose server zones close to your visitors for lightning-fast network pathways and decreased load latency.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fas fa-server text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">99.99% Uptime Guarantee</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Sleep soundly knowing our clustered physical architectures are monitored around the clock to avoid hardware failures.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fas fa-headset text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">24/7/365 Expert Support</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Get friendly, direct assistance from certified sysadmins via live chat and support tickets in under 2 minutes.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Section -->
-    <section class="bg-gray-50 py-20">
+    <!-- Services Section (Everything a Business Needs Online) -->
+    <section class="py-20 bg-black border-t border-white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left text content -->
+                <div class="lg:col-span-7 space-y-8 text-left">
+                    <div class="space-y-3">
+                        <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Services</span>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat leading-tight">Everything a business <br>needs online</h2>
+                        <div class="p-4 border border-blue-600/30 bg-[#0d0d0d] rounded-xl max-w-xl">
+                            <p class="text-neutral-300 text-sm">
+                                From domain registration to enterprise software, CloudCareHost handles the technical side so you can focus on growing.
+                            </p>
+                        </div>
+                    </div>
 
-            <!-- Top Features -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center mb-16">
-                <div>
-                    <div class="text-indigo-600 text-3xl mb-4">
-                        <i class="fas fa-bolt"></i>
+                    <div class="flex gap-4">
+                        <a href="{{ route('development') }}" class="px-5 py-2.5 rounded-lg text-sm font-bold bg-[#1a1a1a] text-white hover:bg-neutral-800 transition-colors border border-white/5">
+                            View all
+                        </a>
+                        <a href="{{ route('contact') }}" class="inline-flex items-center text-sm font-bold text-neutral-400 hover:text-white transition-colors">
+                            Contact us <i class="fas fa-chevron-right ml-1.5 text-xs"></i>
+                        </a>
                     </div>
-                    <h3 class="text-lg font-bold mb-2">Affordable Power</h3>
-                    <p class="text-gray-500">Blazing fast premium cloud web hosting that's easily scalable and
-                        affordable.</p>
+
+                    <div class="pt-6 border-t border-white/5 max-w-xl">
+                        <h3 class="text-lg font-bold text-white mb-2">04 Enterprise software</h3>
+                        <p class="text-neutral-400 text-sm">ERP and CRM systems, mobile apps, and backend development for complex business needs.</p>
+                    </div>
                 </div>
-                <div>
-                    <div class="text-indigo-600 text-3xl mb-4">
-                        <i class="fas fa-cogs"></i>
+
+                <!-- Right Side: Collaboration image -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/5 bg-neutral-900">
+                        <img src="{{ asset('images/vps_hero.png') }}" alt="Everything a business needs online" class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-lg font-bold mb-2">Complete Control</h3>
-                    <p class="text-gray-500">Easily build and manage your website to fit your specific needs in a "guru
-                        free" control panel.</p>
-                </div>
-                <div>
-                    <div class="text-indigo-600 text-3xl mb-4">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">Unmatched Security</h3>
-                    <p class="text-gray-500">Protect your reputation, business, and brand with our unique Security
-                        Shield included free.</p>
-                </div>
-                <div>
-                    <div class="text-indigo-600 text-3xl mb-4">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">Supreme Reliability</h3>
-                    <p class="text-gray-500">Sleep sound knowing your website is online around the clock with real
-                        SuperHeroes monitoring 24x7x365.</p>
                 </div>
             </div>
-
-            <!-- Quick Setup Section -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
-                <div>
-                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Quick And Easy To Setup</h2>
-                    <p class="text-gray-600 mb-6">
-                        No gurus needed here! Easily setup your website on our high-speed private cloud without any
-                        previous or technical knowledge required.
-                        Manage all of your content, emails, and domains right inside of our platform. Build dynamic
-                        online stores secured by free and automatic SSL that rank higher in search engines!
-                    </p>
-                    <a href="#" class="text-indigo-600 font-semibold">Learn More</a>
-                </div>
-                <div class="flex justify-center">
-                    <img src="{{ asset('images/home-001.webp') }}" alt="Setup Illustration" class="max-w-full">
-                </div>
-            </div>
-
-            <!-- Faster Website Section -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
-                <div class="flex justify-center order-1 md:order-none">
-                    <img src="{{ asset('images/home-001.webp') }}" alt="Speed Illustration" class="max-w-full">
-                </div>
-                <div>
-                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Your Website 20x Faster</h2>
-                    <p class="text-gray-600 mb-6">
-                        People don’t visit slow websites. Recall the last slow website you visited. How would you
-                        describe that experience?
-                        A slow website is not only annoying but damaging to your search engine results and reputation.
-                        We’re committed to delivering blazing fast load times for websites of all sizes!
-                    </p>
-                    <a href="#" class="text-indigo-600 font-semibold">Learn More</a>
-                </div>
-            </div>
-
-            <!-- Quick Setup Section -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Supreme Reliability</h2>
-                    <p class="text-gray-600 mb-6">
-                        If people can't reach your website it's worthless. Downtime not only costs you lost revenue but
-                        can also diminish your reputation and hurt your brand. We believe every website, regardless of
-                        size, is entitled to 99.9% uptime and we've been providing it since 2015 for a simple and
-                        affordable rate.
-                    </p>
-                    <a href="#" class="text-indigo-600 font-semibold">Learn More</a>
-                </div>
-                <div class="flex justify-center">
-                    <img src="{{ asset('images/home-001.webp') }}" alt="Setup Illustration" class="max-w-full">
-                </div>
-            </div>
-
         </div>
     </section>
 
-    <!-- Development Solutions Section -->
-    <section class="py-20 bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-        <div class="container max-w-6xl mx-auto px-6">
-
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                    Full-Stack <span class="text-indigo-600">Development Solutions</span>
-                </h2>
-                <p class="text-gray-600 max-w-3xl mx-auto text-lg">
-                    From stunning websites to powerful enterprise software, our development team builds digital solutions
-                    that drive growth, efficiency, and customer engagement. Whether you’re a startup or an enterprise,
-                    we turn your ideas into scalable reality.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-transform duration-300 hover:-translate-y-1">
-                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 flex items-center justify-center rounded-lg mb-4">
-                        <i class="fas fa-globe text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Web Development</h3>
-                    <p class="text-gray-600 mb-4">Custom websites, WordPress, and e-commerce platforms designed for speed, SEO, and scalability.</p>
-                    <a href="{{ route('development') }}" class="text-indigo-600 font-semibold hover:underline">
-                        Learn More →
-                    </a>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-transform duration-300 hover:-translate-y-1">
-                    <div class="w-12 h-12 bg-purple-100 text-purple-600 flex items-center justify-center rounded-lg mb-4">
-                        <i class="fas fa-mobile-alt text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Mobile App Development</h3>
-                    <p class="text-gray-600 mb-4">Native Android, iOS, and cross-platform apps that offer seamless user experiences and performance.</p>
-                    <a href="{{ route('development') }}" class="text-indigo-600 font-semibold hover:underline">
-                        Learn More →
-                    </a>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-transform duration-300 hover:-translate-y-1">
-                    <div class="w-12 h-12 bg-pink-100 text-pink-600 flex items-center justify-center rounded-lg mb-4">
-                        <i class="fas fa-building text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Enterprise Solutions</h3>
-                    <p class="text-gray-600 mb-4">ERP, CRM, and custom business applications tailored to streamline your operations and data flow.</p>
-                    <a href="{{ route('development') }}" class="text-indigo-600 font-semibold hover:underline">
-                        Learn More →
-                    </a>
-                </div>
-            </div>
-
-            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-8 md:p-12 mb-12 mt-10">
-                <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">Our Development Process</h3>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    <div class="text-center">
-                        <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-lg mx-auto mb-3">
-                            1
-                        </div>
-                        <h4 class="font-semibold text-gray-800 mb-2">Discovery & Planning</h4>
-                        <p class="text-gray-600 text-sm">Understanding your requirements and creating a detailed project roadmap</p>
-                    </div>
-                    <div class="text-center">
-                        <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg mx-auto mb-3">
-                            2
-                        </div>
-                        <h4 class="font-semibold text-gray-800 mb-2">Design & Prototyping</h4>
-                        <p class="text-gray-600 text-sm">Creating wireframes, mockups, and interactive prototypes</p>
-                    </div>
-                    <div class="text-center">
-                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg mx-auto mb-3">
-                            3
-                        </div>
-                        <h4 class="font-semibold text-gray-800 mb-2">Development & Testing</h4>
-                        <p class="text-gray-600 text-sm">Building with clean code and rigorous quality assurance</p>
-                    </div>
-                    <div class="text-center">
-                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg mx-auto mb-3">
-                            4
-                        </div>
-                        <h4 class="font-semibold text-gray-800 mb-2">Deployment & Support</h4>
-                        <p class="text-gray-600 text-sm">Launching on our optimized hosting with ongoing maintenance</p>
-                    </div>
-                </div>
-            </div>
-
-
-        <div class="mb-16">
-            <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">Our Technology Stack</h3>
-
-            <div class="tech-scroll-container">
-                <div class="tech-scroll">
-                    <!-- Laravel -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-laravel text-red-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Laravel</span>
-                    </div>
-                    <!-- React -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-react text-blue-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">React</span>
-                    </div>
-                    <!-- Vue.js -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-vuejs text-green-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Vue.js</span>
-                    </div>
-                    <!-- Node.js -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-node-js text-green-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Node.js</span>
-                    </div>
-                    <!-- Python -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-python text-yellow-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Python</span>
-                    </div>
-                    <!-- WordPress -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-wordpress text-blue-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">WordPress</span>
-                    </div>
-                    <!-- Angular -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-angular text-red-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Angular</span>
-                    </div>
-                    <!-- Flutter -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-mobile text-blue-400 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Flutter</span>
-                    </div>
-                    <!-- Swift -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-swift text-orange-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Swift</span>
-                    </div>
-                    <!-- Kotlin -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-code text-purple-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Kotlin</span>
-                    </div>
-                    <!-- Docker -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-docker text-blue-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Docker</span>
-                    </div>
-                    <!-- AWS -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-aws text-orange-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">AWS</span>
-                    </div>
-                    <!-- MongoDB -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-database text-green-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">MongoDB</span>
-                    </div>
-                    <!-- MySQL -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-database text-blue-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">MySQL</span>
-                    </div>
-                    <!-- TypeScript -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-code text-blue-700 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">TypeScript</span>
-                    </div>
-                    <!-- GraphQL -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-project-diagram text-pink-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">GraphQL</span>
-                    </div>
-                    <!-- Redis -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-bolt text-red-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Redis</span>
-                    </div>
-                    <!-- Git -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-git-alt text-orange-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Git</span>
-                    </div>
-                    <!-- JavaScript -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-js-square text-yellow-400 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">JavaScript</span>
-                    </div>
-                    <!-- PHP -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-php text-purple-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">PHP</span>
-                    </div>
-                    <!-- HTML5 -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-html5 text-orange-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">HTML5</span>
-                    </div>
-                    <!-- CSS3 -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-css3-alt text-blue-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">CSS3</span>
-                    </div>
-                    <!-- Tailwind CSS -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-wind text-teal-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Tailwind</span>
-                    </div>
-                    <!-- Bootstrap -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-bootstrap text-purple-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Bootstrap</span>
-                    </div>
-                    <!-- Google Cloud -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-google text-blue-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">GCP</span>
-                    </div>
-                    <!-- Azure -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-microsoft text-blue-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Azure</span>
-                    </div>
-                    
-                    <!-- Duplicate set for seamless looping -->
-                    <!-- Laravel -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-laravel text-red-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Laravel</span>
-                    </div>
-                    <!-- React -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-react text-blue-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">React</span>
-                    </div>
-                    <!-- Vue.js -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-vuejs text-green-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Vue.js</span>
-                    </div>
-                    <!-- Node.js -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-node-js text-green-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Node.js</span>
-                    </div>
-                    <!-- Python -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-python text-yellow-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Python</span>
-                    </div>
-                    <!-- WordPress -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-wordpress text-blue-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">WordPress</span>
-                    </div>
-                    <!-- Angular -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-angular text-red-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Angular</span>
-                    </div>
-                    <!-- Flutter -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-mobile text-blue-400 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Flutter</span>
-                    </div>
-                    <!-- Swift -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-swift text-orange-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Swift</span>
-                    </div>
-                    <!-- Kotlin -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-code text-purple-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Kotlin</span>
-                    </div>
-                    <!-- Docker -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-docker text-blue-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Docker</span>
-                    </div>
-                    <!-- AWS -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-aws text-orange-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">AWS</span>
-                    </div>
-                    <!-- MongoDB -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-database text-green-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">MongoDB</span>
-                    </div>
-                    <!-- MySQL -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-database text-blue-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">MySQL</span>
-                    </div>
-                    <!-- TypeScript -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-code text-blue-700 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">TypeScript</span>
-                    </div>
-                    <!-- GraphQL -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-project-diagram text-pink-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">GraphQL</span>
-                    </div>
-                    <!-- Redis -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-bolt text-red-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Redis</span>
-                    </div>
-                    <!-- Git -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-git-alt text-orange-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Git</span>
-                    </div>
-                    <!-- JavaScript -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-js-square text-yellow-400 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">JavaScript</span>
-                    </div>
-                    <!-- PHP -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-php text-purple-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">PHP</span>
-                    </div>
-                    <!-- HTML5 -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-html5 text-orange-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">HTML5</span>
-                    </div>
-                    <!-- CSS3 -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-css3-alt text-blue-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">CSS3</span>
-                    </div>
-                    <!-- Tailwind CSS -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fas fa-wind text-teal-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Tailwind</span>
-                    </div>
-                    <!-- Bootstrap -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-bootstrap text-purple-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Bootstrap</span>
-                    </div>
-                    <!-- Google Cloud -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-google text-blue-500 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">GCP</span>
-                    </div>
-                    <!-- Azure -->
-                    <div class="tech-item">
-                        <div class="tech-icon">
-                            <i class="fab fa-microsoft text-blue-600 text-2xl"></i>
-                        </div>
-                        <span class="tech-name">Azure</span>
-                    </div>
-                </div>
-            </div>
+    <!-- High-Performance Technology Stack Carousel -->
+    <section class="py-16 bg-black border-t border-white/5 overflow-hidden">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center mb-8">
+            <h3 class="text-xl font-extrabold text-white font-montserrat">Optimized for Your Favorite Frameworks</h3>
         </div>
-
-            <div class="text-center mt-16">
-                <a href="{{ route('development') }}"
-                class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition-colors">
-                    Explore All Development Solutions
-                </a>
+        <div class="tech-scroll-container">
+            <div class="tech-scroll flex gap-8">
+                @foreach(['Laravel' => 'fab fa-laravel text-red-500', 'React' => 'fab fa-react text-blue-400', 'Vue.js' => 'fab fa-vuejs text-green-400', 'Node.js' => 'fab fa-node-js text-green-500', 'Python' => 'fab fa-python text-yellow-400', 'WordPress' => 'fab fa-wordpress text-blue-400', 'Angular' => 'fab fa-angular text-red-500', 'Docker' => 'fab fa-docker text-blue-400', 'AWS' => 'fab fa-aws text-orange-400', 'PHP' => 'fab fa-php text-purple-400', 'JavaScript' => 'fab fa-js-square text-yellow-400'] as $name => $icon)
+                <div class="tech-item flex flex-col items-center">
+                    <div class="tech-icon w-14 h-14 bg-[#0d0d0d] border border-white/5 rounded-xl flex items-center justify-center mb-2">
+                        <i class="{{ $icon }} text-2xl"></i>
+                    </div>
+                    <span class="text-xs text-neutral-400">{{ $name }}</span>
+                </div>
+                @endforeach
             </div>
         </div>
     </section>
-    <style>
-        .tech-scroll-container {
-            overflow: hidden;
-            position: relative;
-            width: 100%;
-            margin: 2rem 0;
-        }
 
-        .tech-scroll {
-            display: flex;
-            width: max-content;
-            animation: scroll 40s linear infinite;
-        }
-
-        .tech-scroll:hover {
-            animation-play-state: paused;
-        }
-
-        @keyframes scroll {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        .tech-item {
-            text-align: center;
-            flex-shrink: 0;
-            width: 100px;
-            margin: 0 1.5rem;
-        }
-
-        .tech-icon {
-            width: 70px;
-            height: 70px;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .tech-item:hover .tech-icon {
-            transform: scale(1.1);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-
-        .tech-name {
-            font-size: 0.875rem;
-            color: #6b7280;
-            font-weight: 500;
-        }
-    </style>
-    <!-- Section -->
-    <section class="bg-gray-50 py-20">
-        <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-
-            <!-- Left Content -->
-            <div>
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-6">
-                    Here to help 24/7
-                </h2>
-                <ul class="space-y-4 text-gray-600 text-lg">
+    <!-- Support Section -->
+    <section class="py-20 bg-black border-t border-white/5">
+        <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 text-left">
+                <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Support</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold font-montserrat text-white">Here to help 24/7</h2>
+                <ul class="space-y-4 text-neutral-400 text-lg">
                     <li class="flex items-start">
-                        <span class="text-green-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
+                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
                         Access expert support whenever you need it via live chat and email
                     </li>
                     <li class="flex items-start">
-                        <span class="text-green-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
+                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
                         Our specialists are fluent in 8+ languages so you can be sure communication will be smooth
                     </li>
                     <li class="flex items-start">
-                        <span class="text-green-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
+                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
                         Spend less time waiting, our speedy support team typically responds in under 2 minutes
                     </li>
                 </ul>
             </div>
 
-            <!-- Right Content (Chat Box) -->
-            <div class="relative bg-white rounded-2xl shadow-lg p-6">
-                <!-- Active bar -->
-                <div class="bg-purple-800 text-white text-sm px-4 py-2 rounded-t-xl flex justify-between items-center">
+            <div class="bg-[#0d0d0d] border border-white/5 p-6 rounded-2xl relative shadow-2xl">
+                <div class="text-white text-sm px-4 py-2.5 rounded-xl flex justify-between items-center bg-blue-600 font-bold">
                     <span class="flex items-center">
-                        <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span> Active
+                        <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full mr-2 animate-pulse"></span> Active
                     </span>
                     <button><i class="fas fa-times"></i></button>
                 </div>
-
-                <!-- Chat bubbles -->
                 <div class="p-4 space-y-4">
-                    <!-- User message -->
                     <div class="flex items-start space-x-3">
-                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="user"
-                            class="w-10 h-10 rounded-full">
-                        <div class="bg-purple-500 text-white p-3 rounded-xl max-w-xs">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="user" class="w-10 h-10 rounded-full border border-white/10">
+                        <div class="p-3 rounded-xl max-w-xs text-white bg-blue-600/30 text-sm">
                             Hello, I would like to migrate my website to CloudCareHost.
                         </div>
                     </div>
-
-                    <!-- Support reply -->
                     <div class="flex items-start space-x-3 justify-end">
-                        <div class="bg-purple-900 text-white p-3 rounded-xl max-w-xs text-sm">
-                            Hi, I’ll be glad to help you out. It's just three simple steps.
-                            Let me show you how.
+                        <div class="p-3 rounded-xl max-w-xs text-sm text-neutral-300 bg-neutral-900 border border-white/5">
+                            Hi, I'll be glad to help you out. It's just three simple steps. Let me show you how.
                         </div>
-                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="support"
-                            class="w-10 h-10 rounded-full">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="support" class="w-10 h-10 rounded-full border border-white/10">
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
     <!-- Testimonials Section -->
-    <section class="bg-white py-20">
-        <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">What Our Customers Say</h2>
-            <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-16">Join 50,000+ happy customers worldwide
-            </p>
+    <section class="py-20 bg-black border-t border-white/5">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">What Our Customers Say</h2>
+            <p class="text-neutral-400 text-lg text-center max-w-2xl mx-auto mb-16">Join 50,000+ happy customers worldwide</p>
 
             <div class="flex overflow-x-auto gap-8 py-4 px-2 -mx-2" id="testimonialSlider">
-                <div class="flex-shrink-0 w-full sm:w-96 bg-white p-8 rounded-xl shadow-md">
+                <div class="flex-shrink-0 w-full sm:w-96 bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
                     <div class="mb-6">
                         <div class="text-yellow-400 mb-4">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
-                        <p class="text-gray-700 italic">"Cloud Care Host made migrating my website effortless. Their
-                            support team was incredibly helpful and the performance is outstanding."</p>
+                        <p class="text-neutral-300 italic text-sm">"Cloud Care Host made migrating my website effortless. Their support team was incredibly helpful and the performance is outstanding."</p>
                     </div>
-                    <div class="flex items-center">
-                        <!-- <img src="https://via.placeholder.com/50" alt="Sarah J." class="rounded-full mr-4"> -->
-                        <div>
-                            <h4 class="font-bold">Sarah J.</h4>
-                            <p class="text-gray-500 text-sm">Small Business Owner</p>
-                        </div>
+                    <div>
+                        <h4 class="font-bold text-white">Sarah J.</h4>
+                        <p class="text-neutral-500 text-xs mt-1">Small Business Owner</p>
                     </div>
                 </div>
 
-                <div class="flex-shrink-0 w-full sm:w-96 bg-white p-8 rounded-xl shadow-md">
+                <div class="flex-shrink-0 w-full sm:w-96 bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
                     <div class="mb-6">
                         <div class="text-yellow-400 mb-4">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
-                        <p class="text-gray-700 italic">"I've been using Cloud Care Host for all my client projects. The
-                            uptime is reliable and the pricing is very competitive."</p>
+                        <p class="text-neutral-300 italic text-sm">"I've been using Cloud Care Host for all my client projects. The uptime is reliable and the pricing is very competitive."</p>
                     </div>
-                    <div class="flex items-center">
-                        <!-- <img src="https://via.placeholder.com/50" alt="Michael T." class="rounded-full mr-4"> -->
-                        <div>
-                            <h4 class="font-bold">Michael T.</h4>
-                            <p class="text-gray-500 text-sm">Web Developer</p>
-                        </div>
+                    <div>
+                        <h4 class="font-bold text-white">Michael T.</h4>
+                        <p class="text-neutral-500 text-xs mt-1">Web Developer</p>
                     </div>
                 </div>
 
-                <div class="flex-shrink-0 w-full sm:w-96 bg-white p-8 rounded-xl shadow-md">
+                <div class="flex-shrink-0 w-full sm:w-96 bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
                     <div class="mb-6">
                         <div class="text-yellow-400 mb-4">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
                         </div>
-                        <p class="text-gray-700 italic">"The one-click WordPress installation saved me so much time. My
-                            blog has never loaded faster!"</p>
+                        <p class="text-neutral-300 italic text-sm">"The one-click WordPress installation saved me so much time. My blog has never loaded faster!"</p>
                     </div>
-                    <div class="flex items-center">
-                        <!-- <img src="https://via.placeholder.com/50" alt="Emily R." class="rounded-full mr-4"> -->
-                        <div>
-                            <h4 class="font-bold">Emily R.</h4>
-                            <p class="text-gray-500 text-sm">Blogger</p>
-                        </div>
+                    <div>
+                        <h4 class="font-bold text-white">Emily R.</h4>
+                        <p class="text-neutral-500 text-xs mt-1">Blogger</p>
                     </div>
                 </div>
             </div>
@@ -1147,253 +468,201 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class=" bg-white p-20 py-20">
-        <div class="bg-white rounded-xl shadow-md p-8 py-12">
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center">Frequently Asked Questions</h2>
+    <section class="py-20 bg-black border-t border-white/5">
+        <div class="bg-[#0d0d0d] border border-white/5 p-8 py-12 max-w-4xl mx-auto rounded-3xl">
+            <h2 class="text-3xl font-bold font-montserrat text-white mb-8 text-center">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
-                <div class="border-b border-gray-200 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
+                <div class="pb-4 border-b border-white/5">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
                         <span>What is shared hosting?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
+                        <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
                     </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>Shared hosting is a type of web hosting where multiple websites share the same server
-                            resources.
-                            It's the most affordable hosting option and is perfect for small websites, blogs, and
-                            personal
-                            projects that don't require dedicated resources.</p>
+                    <div class="mt-2 text-neutral-400 text-sm hidden faq-content">
+                        <p>Shared hosting is a type of web hosting where multiple websites share the same server resources. It's the most affordable hosting option and is perfect for small websites, blogs, and personal projects.</p>
                     </div>
                 </div>
 
-                <div class="border-b border-gray-200 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
+                <div class="pb-4 border-b border-white/5">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
                         <span>Can I upgrade my plan later?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
+                        <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
                     </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>Yes, you can upgrade your shared hosting plan at any time without any downtime. Our support
-                            team
-                            can help you migrate to a higher plan or even to a VPS or dedicated server when your website
-                            grows.</p>
+                    <div class="mt-2 text-neutral-400 text-sm hidden faq-content">
+                        <p>Yes, you can upgrade your shared hosting plan at any time without any downtime. Our support team can help you migrate to a higher plan when your website grows.</p>
                     </div>
                 </div>
 
-                <div class="border-b border-gray-200 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
+                <div class="pb-4 border-b border-white/5">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
                         <span>Do you offer a money-back guarantee?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
+                        <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
                     </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>Yes, we offer a 30-day money-back guarantee on all our shared hosting plans. If you're not
-                            satisfied with our service, you can cancel within the first 30 days for a full refund.</p>
+                    <div class="mt-2 text-neutral-400 text-sm hidden faq-content">
+                        <p>Yes, we offer a 30-day money-back guarantee on all our shared hosting plans. If you're not satisfied with our service, you can cancel within the first 30 days for a full refund.</p>
                     </div>
                 </div>
 
-                <div class="border-gray-200">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
+                <div>
+                    <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
                         <span>What control panel do you use?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
+                        <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
                     </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>We use cPanel, the industry-standard hosting control panel that makes managing your website,
-                            emails, databases, and files simple and intuitive.</p>
+                    <div class="mt-2 text-neutral-400 text-sm hidden faq-content">
+                        <p>We use cPanel, the industry-standard hosting control panel that makes managing your website, emails, databases, and files simple and intuitive.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Blog Section -->
-    <section class="bg-gray-50 py-20">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <!-- Heading + Button -->
-            <div class="flex justify-between items-center mb-10">
-                <h2 class="text-2xl md:text-3xl font-bold">Find Out About Web Hosting Tips</h2>
-                <a href="{{ url('/articles') }}"
-                    class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition">
-                    View all posts
-                </a>
-            </div>
-
-            <!-- Cards Grid -->
-            @if($blogs->isNotEmpty())
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                    @foreach($blogs as $blog)
-                        <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
-                            <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}" class="w-full h-40 object-cover">
-                            <div class="p-5">
-                                <p class="text-sm text-gray-400 font-semibold">CloudCareHost</p>
-
-                                <h3 class="text-lg font-semibold mb-2">
-                                    @php
-        $path = $blog->type === 'blog'
-            ? 'single-articles/' . $blog->slug
-            : ($blog->type === 'kb'
-                ? 'knowledge-base/' . $blog->slug
-                : '#');
-                                    @endphp
-                                    <a href="{{ url($path) }}" class="hover:text-blue-600">
-                                        {{ Str::limit($blog->title, 70) }}
-                                    </a>
-                                </h3>
-
-                                <span class="text-gray-500 text-sm">
-                                    {{-- Example: You can fetch category name if you join categories --}}
-                                    {{ $blog->type ?? 'General' }}
-                                </span>
-                            </div>
-                        </div>
-                    @endforeach
-
-                </div>
-            @endif
-        </div>
-    </section>
-
-
-    <!-- CTA Section -->
-    <section class="bg-gradient-to-r from-indigo-600 to-indigo-700 py-10 text-white">
-        <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row items-center">
-            <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-6">Ready to Launch Your Website?</h2>
-                <p class="text-lg opacity-90 mb-8">Get started with Cloud Care Host today and get your website online in
-                    minutes.</p>
-                <a href="#plansData1"
-                    class="bg-white text-indigo-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-medium transition-colors">Get
-                    Started Now</a>
-            </div>
-            <div class="lg:w-1/2">
-                <img src="{{ asset('images/hero1.webp') }}" alt="Get Started"
-                    class="rounded-lg shadow-xl max-w-full animate-float">
-            </div>
-        </div>
-    </section>
-
+    <!-- Original JavaScript Toggle Logic -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // FAQ toggle functionality
-            const faqToggles = document.querySelectorAll('.faq-toggle');
+            const billingButtons = document.querySelectorAll('.billing-btn');
+            const defaultPeriod = 'monthly';
 
-            faqToggles.forEach(toggle => {
-                toggle.addEventListener('click', function () {
-                    const content = this.parentElement.querySelector('.faq-content');
-                    const icon = this.querySelector('i');
-                    content.classList.toggle('hidden');
-                    icon.classList.toggle('rotate-180');
+            function safeQuerySelector(selector, parent = document) {
+                try { return parent.querySelector(selector); }
+                catch (e) { return null; }
+            }
+
+            function updatePrices(period) {
+                billingButtons.forEach(btn => {
+                    if (btn && btn.dataset.period === period) {
+                        btn.className = 'billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-white bg-blue-600 border border-blue-500/30';
+                        btn.style.boxShadow = '0 0 15px rgba(59, 130, 246, 0.3)';
+                    } else if (btn) {
+                        btn.className = 'billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5';
+                        btn.style.boxShadow = 'none';
+                    }
                 });
+
+                const planCards = document.querySelectorAll('.plan-card');
+                planCards.forEach(card => {
+                    if (!card) return;
+                    const priceElement = safeQuerySelector('.plan-price', card);
+                    const totalElement = safeQuerySelector('.plan-total', card);
+                    const originalPriceElement = safeQuerySelector('.original-price', card);
+                    const discountBadge = safeQuerySelector('.discount-badge', card);
+
+                    if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) return;
+
+                    const curr = priceElement.dataset.curr;
+                    const monthlyPrice = parseFloat(priceElement.dataset.monthly);
+                    const periodPrice = parseFloat(priceElement.dataset[period]);
+
+                    if (isNaN(monthlyPrice) || isNaN(periodPrice)) return;
+
+                    let months = 1;
+                    if (period === 'annually') months = 12;
+                    if (period === 'biennially') months = 24;
+                    if (period === 'triennially') months = 36;
+
+                    const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
+                    priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
+
+                    if (totalElement.dataset[period]) totalElement.textContent = totalElement.dataset[period];
+                    
+                    if (period === 'monthly') {
+                        discountBadge.classList.add('hidden');
+                        originalPriceElement.textContent = '';
+                    } else {
+                        const originalFullPrice = (monthlyPrice * months).toFixed(2);
+                        originalPriceElement.textContent = `Originally ${curr}${originalFullPrice}`;
+                        
+                        const discountPercent = Math.round((1 - (periodPrice / (monthlyPrice * months))) * 100);
+                        const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge);
+                        if (discountPercentElement) discountPercentElement.textContent = discountPercent;
+                        discountBadge.classList.remove('hidden');
+                    }
+                });
+            }
+
+            billingButtons.forEach(button => {
+                if (button) button.addEventListener('click', function () { updatePrices(this.dataset.period); });
+            });
+
+            if (billingButtons.length > 0) updatePrices(defaultPeriod);
+        });
+
+        // FAQ Toggle script
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
             });
         });
     </script>
+
     @push('schema')
     <script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "WebSite",
-  "url": "{{ url('/') }}",
-  "name": "CloudCareHost",
-  "potentialAction": {
-    "@@type": "SearchAction",
-    "target": "{{ url('/') }}/search?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "Organization",
-  "name": "CloudCareHost",
-  "url": "{{ url('/') }}",
-  "logo": "{{ asset('images/logo.png') }}",
-  "description": "CloudCareHost is a next-generation hosting provider delivering fast, secure and affordable hosting solutions worldwide.",
-  "address": {
-    "@@type": "PostalAddress",
-    "streetAddress": "Plot No H 16, MIDC Rd, Near Ambad Gaon",
-    "addressLocality": "Nashik",
-    "addressRegion": "Maharashtra",
-    "postalCode": "422010",
-    "addressCountry": "IN"
-  },
-  "contactPoint": {
-    "@@type": "ContactPoint",
-    "telephone": "+91 8788217891",
-    "contactType": "customer support",
-    "availableLanguage": ["English", "Hindi"]
-  },
-  "sameAs": [
-    "https://www.facebook.com/people/Cloudcarehost/61582345975481/?rdid=fdB1s43WYREAAgv2&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BYMmk2GUJ%2F",
-    "https://www.instagram.com/cloudcarehost/",
-    "https://www.linkedin.com/company/cloud-care-host/"
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "Product",
-  "name": "Shared Web Hosting",
-  "image": "{{ asset('images/hero01.webp') }}",
-  "description": "Fast and secure shared hosting with SSD storage, free SSL, cPanel, daily backups, and 24/7 expert support.",
-  "brand": {
-    "@@type": "Brand",
-    "name": "CloudCareHost"
-  },
-  "sku": "CCH-SHARED",
-  "category": "Web Hosting",
-  "offers": {
-    "@@type": "AggregateOffer",
-    "offerCount": "{{ count($data) }}",
-    "priceCurrency": "USD",
-    "lowPrice": "{{ $data->min('usd_monthly') }}",
-    "highPrice": "{{ $data->max('usd_monthly') }}",
-    "availability": "https://schema.org/InStock",
-    "url": "{{ url()->current() }}"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "FAQPage",
-  "mainEntity": [
     {
-      "@@type": "Question",
-      "name": "What is shared hosting?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Shared hosting is a type of web hosting where multiple websites share the same server resources. It's the most affordable hosting option and is perfect for small websites, blogs, and personal projects that don't require dedicated resources."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Can I upgrade my plan later?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes, you can upgrade your shared hosting plan at any time without downtime. Our support team can help you migrate to a higher plan or even to a VPS or dedicated server when your website grows."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Do you offer a money-back guarantee?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes, we offer a 30-day money-back guarantee on all shared hosting plans. If you're not satisfied with our service, you can cancel within the first 30 days for a full refund."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "What control panel do you use?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "We use cPanel, the industry-standard hosting control panel that makes managing your website, emails, databases, and files simple and intuitive."
+      "@@context": "https://schema.org",
+      "@@type": "WebSite",
+      "url": "{{ url('/') }}",
+      "name": "CloudCareHost",
+      "potentialAction": {
+        "@@type": "SearchAction",
+        "target": "{{ url('/') }}/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
       }
     }
-  ]
-}
-</script>
-
-@endpush
+    </script>
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "Organization",
+      "name": "CloudCareHost",
+      "url": "{{ url('/') }}",
+      "logo": "{{ asset('images/logo.png') }}",
+      "description": "CloudCareHost is a next-generation hosting provider delivering fast, secure and affordable hosting solutions worldwide.",
+      "address": {
+        "@@type": "PostalAddress",
+        "streetAddress": "Plot No H 16, MIDC Rd, Near Ambad Gaon",
+        "addressLocality": "Nashik",
+        "addressRegion": "Maharashtra",
+        "postalCode": "422010",
+        "addressCountry": "IN"
+      },
+      "contactPoint": {
+        "@@type": "ContactPoint",
+        "telephone": "+91 8788217891",
+        "contactType": "customer support",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      "sameAs": [
+        "https://www.facebook.com/people/Cloudcarehost/61582345975481/?rdid=fdB1s43WYREAAgv2&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BYMmk2GUJ%2F",
+        "https://www.instagram.com/cloudcarehost/",
+        "https://www.linkedin.com/company/cloud-care-host/"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "Product",
+      "name": "Shared Web Hosting",
+      "image": "{{ asset('images/shared_hero.png') }}",
+      "description": "Fast and secure shared hosting with SSD storage, free SSL, cPanel, daily backups, and 24/7 expert support.",
+      "brand": {
+        "@@type": "Brand",
+        "name": "CloudCareHost"
+      },
+      "sku": "CCH-SHARED",
+      "category": "Web Hosting",
+      "offers": {
+        "@@type": "AggregateOffer",
+        "offerCount": "{{ count($data) }}",
+        "priceCurrency": "USD",
+        "lowPrice": "{{ $data->min('usd_monthly') }}",
+        "highPrice": "{{ $data->max('usd_monthly') }}",
+        "availability": "https://schema.org/InStock",
+        "url": "{{ url()->current() }}"
+      }
+    }
+    </script>
+    @endpush
 </x-user-layout>

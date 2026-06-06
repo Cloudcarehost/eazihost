@@ -1,209 +1,169 @@
-<footer class="bg-gray-900 text-gray-300">
+<footer style="background: #0a0e17; border-top: 1px solid rgba(55, 65, 81, 0.3);">
     <!-- Main Footer Content -->
     <div class="container max-w-screen-xl mx-auto px-4 py-12 md:py-16">
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-16 gap-8 md:gap-8">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-8">
             <!-- Hosting Solutions Column -->
-            <div class="col-span-2 md:col-span-5">
-                <h3 class="text-lg font-bold font-montserrat text-white mb-4 pb-2 border-b border-gray-700">Hosting
-                    Solutions</h3>
-                <div class="grid grid-cols-2 gap-4">
-                    <ul class="space-y-3">
-                        <li><a href="#" onclick="hostingSharedRedirectWithCurrency()"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                Shared Hosting
-                            </a></li>
-                        <li><a href="#" onclick="hostingWordpressRedirectWithCurrency()"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                WordPress Hosting
-                            </a></li>
-                        <!-- <li><a href="{{ route('hosting.cloud') }}"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                Cloud Hosting
-                            </a></li> -->
-                        <li><a href="#" onclick="hostingVPSRedirectWithCurrency()"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                VPS Hosting
-                            </a></li>
-                        <li><a href="#" onclick="hostingNodejsRedirectWithCurrency()"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                Nodejs Hosting
-                            </a></li>
-                    </ul>
-                    <ul class="space-y-3">
-                        <li><a href="#" onclick="hostingDedicatedRedirectWithCurrency()"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                Dedicated Server
-                            </a></li>
-                        <li><a href="#" onclick="hostingResellerRedirectWithCurrency()"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                Reseller Hosting
-                            </a></li>
-                        <a href="#" onclick="hostingWoocommerceRedirectWithCurrency()"
-                            class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
+            <div class="col-span-2 lg:col-span-1">
+                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Hosting Solutions</h3>
+                <ul class="space-y-2.5">
+                    <li><a href="{{ route('hosting.shared') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            Shared Hosting
+                        </a></li>
+                    <li><a href="{{ route('hosting.wordpress') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            WordPress Hosting
+                        </a></li>
+                    <li><a href="{{ route('hosting.vps') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            VPS Hosting
+                        </a></li>
+                    <li><a href="{{ route('hosting.nodejs') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            Node.js Hosting
+                        </a></li>
+                    <li><a href="{{ route('hosting.dedicated') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            Dedicated Server
+                        </a></li>
+                    <li><a href="{{ route('hosting.reseller') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            Reseller Hosting
+                        </a></li>
+                    <li><a href="{{ route('hosting.woocommerce') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
                             WooCommerce Hosting
                         </a></li>
-                    </ul>
-                </div>
+                </ul>
             </div>
 
             <!-- Services Column -->
-            <div class="col-span-2 md:col-span-3">
-                <h3 class="text-lg font-bold font-montserrat text-white mb-4 pb-2 border-b border-gray-700">Services
-                </h3>
-                <ul class="space-y-3">
+            <div class="col-span-1">
+                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Services</h3>
+                <ul class="space-y-2.5">
                     <li><a href="{{route('domain-name')}}"
-                            class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
                             Domain Names
                         </a></li>
-                    <li><a href="{{route('ssl')}}" class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
+                    <li><a href="{{route('ssl')}}" class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
                             SSL Certificates
                         </a></li>
-                    <li><a href="{{ route('articles') }}"
-                            class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
+                    <li><a href="{{ route('website-migration') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
                             Website Migration
                         </a></li>
-                    <li><a href="{{ route('articles') }}"
-                            class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
+                    <li><a href="{{ route('backups-security') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
                             Backups & Security
+                        </a></li>
+                    <li><a href="{{ route('development') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            Development
                         </a></li>
                 </ul>
             </div>
 
             <!-- Company Column -->
-            <div class="col-span-2 md:col-span-2">
-                <h3 class="text-lg font-bold font-montserrat text-white mb-4 pb-2 border-b border-gray-700">Company</h3>
-                <ul class="space-y-3">
+            <div class="col-span-1">
+                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Company</h3>
+                <ul class="space-y-2.5">
                     <li><a href="{{route('about-us')}}"
-                            class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
                             About CloudCareHost
                         </a></li>
-                    <!-- <li><a href="#" class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                            Careers
-                        </a></li> -->
                     <li><a href="{{route('articles')}}"
-                            class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
                             Blogs
                         </a></li>
                     <li><a href="{{ route('contact') }}"
-                            class="hover:text-white transition-colors flex items-center group">
-                            <span
-                                class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
                             Contact Us
                         </a></li>
                 </ul>
             </div>
 
             <!-- Support Column -->
-            <div class="col-span-2 md:col-span-2">
-                <h3 class="text-lg font-bold font-montserrat text-white mb-4 pb-2 border-b border-gray-700">Support</h3>
-                <div class="grid grid-cols-1 gap-8">
-                    <ul class="space-y-3">
-                        <li><a href="{{ route('knowledge-base') }}"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                Knowledge Base
-                            </a></li>
-                        <li><a href="{{ route('articles') }}"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                Tutorials
-                            </a></li>
-                        <li><a href="{{ route('articles') }}"
-                                class="hover:text-white transition-colors flex items-center group">
-                                <span
-                                    class="w-1 h-1 bg-indigo-500 rounded-full mr-2 group-hover:mr-3 transition-all"></span>
-                                System Status
-                            </a></li>
-                    </ul>
-                </div>
+            <div class="col-span-1">
+                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Support</h3>
+                <ul class="space-y-2.5">
+                    <li><a href="{{ route('knowledge-base') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            Knowledge Base
+                        </a></li>
+                    <li><a href="{{ route('articles') }}"
+                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            Tutorials
+                        </a></li>
+                </ul>
             </div>
 
             <!-- Contact Column -->
-            <div class="col-span-2 md:col-span-4">
-                <h3 class="text-lg font-bold font-montserrat text-white mb-4 pb-2 border-b border-gray-700">Contact Us
-                </h3>
-                <div class="grid grid-cols-1 gap-8">
-                    <ul class="space-y-3">
-                        <li class="flex items-start">
-                            <i class="fas fa-phone-alt text-indigo-400 mt-1 mr-3 w-4"></i>
-                            <span id="phone" class="hover:underline cursor-pointer text-white">+91 8788217891</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-envelope text-indigo-400 mt-1 mr-3 w-4"></i>
-                            <span id="email"
-                                class="hover:underline cursor-pointer text-white">support@cloudcarehost.com</span>
-                        </li>
-                    </ul>
+            <div class="col-span-2 lg:col-span-1">
+                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Get in Touch</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fas fa-phone-alt text-indigo-400/70 mt-1 mr-3 w-4 text-sm"></i>
+                        <span id="phone" class="hover:text-indigo-400 cursor-pointer text-gray-300 text-sm transition-colors">+91 8788217891</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-envelope text-indigo-400/70 mt-1 mr-3 w-4 text-sm"></i>
+                        <span id="email"
+                            class="hover:text-indigo-400 cursor-pointer text-gray-300 text-sm transition-colors">support@cloudcarehost.com</span>
+                    </li>
+                </ul>
 
-                    <script>
-                        // Select elements by ID for better reliability
-                        const phoneElement = document.getElementById('phone');
-                        const emailElement = document.getElementById('email');
+                <script>
+                    // Select elements by ID for better reliability
+                    const phoneElement = document.getElementById('phone');
+                    const emailElement = document.getElementById('email');
 
-                        // Phone click → open dialer
+                    // Phone click → open dialer
+                    if (phoneElement) {
                         phoneElement.addEventListener('click', () => {
                             window.location.href = 'tel:+918788217891';
                         });
+                    }
 
-                        // Email click → open default mail client
+                    // Email click → open default mail client
+                    if (emailElement) {
                         emailElement.addEventListener('click', () => {
                             window.location.href = 'mailto:support@cloudcarehost.com';
                         });
-                    </script>
+                    }
+                </script>
 
-
-                    <div class="mt-4">
-                        <h4 class="text-md font-semibold text-white mb-2">Follow Us</h4>
-                        <div class="flex gap-3">
-                            <a href="https://www.facebook.com/share/1AztuATB6S/"
-                                class="w-9 h-9 bg-gray-800 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white transition-all transform hover:-translate-y-1">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <!-- <a href="#"
-                                class="w-9 h-9 bg-gray-800 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white transition-all transform hover:-translate-y-1">
-                                <i class="fab fa-twitter"></i>
-                            </a> -->
-                            <a href="https://www.instagram.com/cloudcarehost?igsh=bDNxdXEzaWlrMTc1&utm_source=qr"
-                                class="w-9 h-9 bg-gray-800 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white transition-all transform hover:-translate-y-1">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/company/cloud-care-host/"
-                                class="w-9 h-9 bg-gray-800 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white transition-all transform hover:-translate-y-1">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                        </div>
+                <div class="mt-5">
+                    <h4 class="text-sm font-semibold text-white mb-3">Follow Us</h4>
+                    <div class="flex gap-2.5">
+                        <a href="https://www.facebook.com/share/1AztuATB6S/"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all transform hover:-translate-y-1" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://www.instagram.com/cloudcarehost?igsh=bDNxdXEzaWlrMTc1&utm_source=qr"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all transform hover:-translate-y-1" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/cloud-care-host/"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all transform hover:-translate-y-1" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -211,7 +171,7 @@
     </div>
 
     <!-- Footer Bottom -->
-    <div class="bg-gray-950 py-6">
+    <div class="py-6" style="background: #070a12; border-top: 1px solid rgba(55, 65, 81, 0.2);">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                 <!-- Copyright -->
@@ -222,57 +182,22 @@
                 <!-- Legal Links -->
                 <div class="flex flex-wrap justify-center gap-4 md:gap-6">
                     <a href="{{ route('terms') }}"
-                        class="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+                        class="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Terms of Service</a>
                     <a href="{{ route('privacy.policy') }}"
-                        class="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
-                    <!-- <a href="{{ route('sitemap') }}"
-                        class="text-gray-400 hover:text-white text-sm transition-colors">Sitemap</a> -->
-                    <!--<a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Acceptable Use
-                        Policy</a>-->
+                        class="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Privacy Policy</a>
                     <a href="{{route('refund-policy')}}"
-                        class="text-gray-400 hover:text-white text-sm transition-colors">Refund Policy</a>
+                        class="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Refund Policy</a>
                 </div>
 
                 <!-- Payment Methods -->
-                <div class="flex gap-3 text-gray-400 text-xl">
-                    <i class="fab fa-cc-visa hover:text-white transition-colors"></i>
-                    <i class="fab fa-cc-mastercard hover:text-white transition-colors"></i>
-                    <i class="fab fa-cc-amex hover:text-white transition-colors"></i>
-                    <i class="fab fa-cc-paypal hover:text-white transition-colors"></i>
-                    <!-- <i class="fab fa-bitcoin hover:text-white transition-colors"></i> -->
+                <div class="flex gap-3 text-gray-500 text-xl">
+                    <i class="fab fa-cc-visa hover:text-gray-300 transition-colors"></i>
+                    <i class="fab fa-cc-mastercard hover:text-gray-300 transition-colors"></i>
+                    <i class="fab fa-cc-amex hover:text-gray-300 transition-colors"></i>
+                    <i class="fab fa-cc-paypal hover:text-gray-300 transition-colors"></i>
                 </div>
             </div>
         </div>
     </div>
-    <script>
-        function hostingSharedRedirectWithCurrency() {
-            const selectedCurrency = localStorage.getItem('selectedCurrency') || 'USD';
-            window.location.href = `{{ route('hosting.shared') }}?currency=${selectedCurrency}`;
-        }
-        function hostingWordpressRedirectWithCurrency() {
-            const selectedCurrency = localStorage.getItem('selectedCurrency') || 'USD';
-            window.location.href = `{{ route('hosting.wordpress') }}?currency=${selectedCurrency}`;
-        }
-        function hostingVPSRedirectWithCurrency() {
-            const selectedCurrency = localStorage.getItem('selectedCurrency') || 'USD';
-            window.location.href = `{{ route('hosting.vps') }}?currency=${selectedCurrency}`;
-        }
-        function hostingDedicatedRedirectWithCurrency() {
-            const selectedCurrency = localStorage.getItem('selectedCurrency') || 'USD';
-            window.location.href = `{{ route('hosting.dedicated') }}?currency=${selectedCurrency}`;
-        }
-        function hostingResellerRedirectWithCurrency() {
-            const selectedCurrency = localStorage.getItem('selectedCurrency') || 'USD';
-            window.location.href = `{{ route('hosting.reseller') }}?currency=${selectedCurrency}`;
-        }
-        function hostingWoocommerceRedirectWithCurrency() {
-            const selectedCurrency = localStorage.getItem('selectedCurrency') || 'USD';
-            window.location.href = `{{ route('hosting.woocommerce') }}?currency=${selectedCurrency}`;
-        }
-        function hostingNodejsRedirectWithCurrency() {
-            const selectedCurrency = localStorage.getItem('selectedCurrency') || 'USD';
-            window.location.href = `{{ route('hosting.nodejs') }}?currency=${selectedCurrency}`;
-        }
 
-    </script>
 </footer>

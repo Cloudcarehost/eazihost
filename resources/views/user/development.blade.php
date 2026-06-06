@@ -17,7 +17,7 @@
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row gap-4">
                 <a href="{{route('contact') }}"
-                    class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-4 font-medium rounded-lg shadow-lg transition-colors text-center">
+                    class="btn-accent inline-block text-white px-6 py-4 font-medium rounded-lg shadow-lg transition-colors text-center">
                     Get a Free Quote
                 </a>
                 <a href="#products"
@@ -29,19 +29,19 @@
     </section>
 
     <!-- Services Snapshot Section -->
-    <section id="services" class="py-20 bg-white">
+    <section id="services" class="section-dark py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">Our Services</h2>
-            <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-12">From quick websites to enterprise-grade applications we deliver reliable, maintainable solutions.</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Our Services</h2>
+            <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">From quick websites to enterprise-grade applications we deliver reliable, maintainable solutions.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <!-- Service 1: Web Development -->
-                <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden transition-all hover:shadow-lg hover:border-indigo-300 p-6">
-                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-laptop-code text-indigo-600 text-2xl"></i>
+                <div class="dark-card rounded-xl overflow-hidden transition-all p-6">
+                    <div class="w-16 h-16 bg-indigo-500/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-laptop-code text-indigo-400 text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Web Development</h3>
-                    <ul class="text-gray-600 space-y-2">
+                    <h3 class="text-xl font-bold mb-3 text-white">Web Development</h3>
+                    <ul class="text-gray-400 space-y-2">
                         <li class="service-item">
                             <div class="flex items-start">
                                 <div class="tooltip cursor-pointer mt-1 mr-2">
@@ -171,12 +171,12 @@
                 </div>
 
                 <!-- Service 2: Mobile Apps -->
-                <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden transition-all hover:shadow-lg hover:border-indigo-300 p-6">
-                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-mobile-alt text-purple-600 text-2xl"></i>
+                <div class="dark-card rounded-xl overflow-hidden transition-all p-6">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-purple-400 text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Mobile Apps</h3>
-                    <ul class="text-gray-600 space-y-2">
+                    <h3 class="text-xl font-bold mb-3 text-white">Mobile Apps</h3>
+                    <ul class="text-gray-400 space-y-2">
                         <li class="service-item">
                             <div class="flex items-start">
                                 <div class="tooltip cursor-pointer mt-1 mr-2">
@@ -317,12 +317,12 @@
                 </div>
 
                 <!-- Service 3: Enterprise Solutions -->
-                <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden transition-all hover:shadow-lg hover:border-indigo-300 p-6">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-building text-blue-600 text-2xl"></i>
+                <div class="dark-card rounded-xl overflow-hidden transition-all p-6">
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-building text-blue-400 text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Enterprise Solutions</h3>
-                    <ul class="text-gray-600 space-y-2">
+                    <h3 class="text-xl font-bold mb-3 text-white">Enterprise Solutions</h3>
+                    <ul class="text-gray-400 space-y-2">
                         <li class="service-item">
                             <div class="flex items-start">
                                 <div class="tooltip cursor-pointer mt-1 mr-2">
@@ -421,16 +421,16 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden transition-all hover:shadow-lg hover:border-indigo-300 p-6">
-                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-headset text-yellow-600 text-2xl"></i>
+                <div class="dark-card rounded-xl overflow-hidden transition-all p-6">
+                    <div class="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-headset text-yellow-400 text-2xl"></i>
                     </div>
-                    <h4 class="text-xl font-bold mb-3">Support & Maintenance</h4>
-                    <p class="text-gray-600">24/7 support, regular updates, performance optimization and emergency fixes.</p>
+                    <h4 class="text-xl font-bold mb-3 text-white">Support & Maintenance</h4>
+                    <p class="text-gray-400">24/7 support, regular updates, performance optimization and emergency fixes.</p>
                 </div>
                     <div class="text-center mt-16">
                         <a href="{{ route('contact') }}"
-                        class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition-colors">
+                        class="btn-accent inline-block text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition-colors">
                             Contact US
                         </a>
                     </div>
@@ -439,29 +439,29 @@
         </div>
     </section>
     <!-- Products Section -->
-    {{-- <section id="products" class="py-20 bg-gray-50">
+    {{-- <section id="products" class="section-darker py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">Our Ready-to-Use Products</h2>
-                <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Our Ready-to-Use Products</h2>
+                <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto">
                     Along with custom solutions, we also offer ready-to-use products to help businesses save time and scale faster.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
                 <!-- Product 1 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all hover:shadow-xl">
+                <div class="dark-card rounded-xl overflow-hidden transition-all hover:shadow-xl">
                     <div class="p-6">
                         <div class="flex items-start mb-4">
-                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mr-4 flex-shrink-0">
+                            <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center text-indigo-400 mr-4 flex-shrink-0">
                                 <i class="fas fa-chart-line text-lg"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-bold text-gray-800 mb-2">Business Management System (ERP/CRM)</h3>
-                                <p class="text-gray-600 mb-3">Manage sales, inventory, customers, and finances in one place</p>
+                                <h3 class="text-xl font-bold text-white mb-2">Business Management System (ERP/CRM)</h3>
+                                <p class="text-gray-400 mb-3">Manage sales, inventory, customers, and finances in one place</p>
                                 <div class="mb-4">
-                                    <h4 class="font-semibold text-gray-800 mb-2">Key Features:</h4>
-                                    <ul class="text-gray-600 space-y-1">
+                                    <h4 class="font-semibold text-white mb-2">Key Features:</h4>
+                                    <ul class="text-gray-400 space-y-1">
                                         <li class="flex items-start">
                                             <i class="fas fa-check-circle text-green-500 mt-1 mr-2 text-sm"></i>
                                             <span>Comprehensive Dashboard</span>
@@ -476,26 +476,26 @@
                                         </li>
                                     </ul>
                                 </div>
-                                <p class="text-sm text-gray-500"><strong>Target Audience:</strong> Small & medium businesses</p>
+                                <p class="text-sm text-gray-500"><strong class="text-gray-300">Target Audience:</strong> Small & medium businesses</p>
                             </div>
                         </div>
-                        <a href="#" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">Book a Demo</a>
+                        <a href="#" class="btn-accent inline-block text-white px-4 py-2 rounded-lg font-medium transition-colors">Book a Demo</a>
                     </div>
                 </div>
 
                 <!-- Product 2 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all hover:shadow-xl">
+                <div class="dark-card rounded-xl overflow-hidden transition-all hover:shadow-xl">
                     <div class="p-6">
                         <div class="flex items-start mb-4">
-                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 mr-4 flex-shrink-0">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400 mr-4 flex-shrink-0">
                                 <i class="fas fa-shopping-cart text-lg"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-bold text-gray-800 mb-2">E-Commerce Platform</h3>
-                                <p class="text-gray-600 mb-3">Ready-to-launch online store platform</p>
+                                <h3 class="text-xl font-bold text-white mb-2">E-Commerce Platform</h3>
+                                <p class="text-gray-400 mb-3">Ready-to-launch online store platform</p>
                                 <div class="mb-4">
-                                    <h4 class="font-semibold text-gray-800 mb-2">Key Features:</h4>
-                                    <ul class="text-gray-600 space-y-1">
+                                    <h4 class="font-semibold text-white mb-2">Key Features:</h4>
+                                    <ul class="text-gray-400 space-y-1">
                                         <li class="flex items-start">
                                             <i class="fas fa-check-circle text-green-500 mt-1 mr-2 text-sm"></i>
                                             <span>Complete Product Catalog Management</span>
@@ -514,26 +514,26 @@
                                         </li>
                                     </ul>
                                 </div>
-                                <p class="text-sm text-gray-500"><strong>Target Audience:</strong> Retailers & startups</p>
+                                <p class="text-sm text-gray-500"><strong class="text-gray-300">Target Audience:</strong> Retailers & startups</p>
                             </div>
                         </div>
-                        <a href="#" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">Get Started</a>
+                        <a href="#" class="btn-accent inline-block text-white px-4 py-2 rounded-lg font-medium transition-colors">Get Started</a>
                     </div>
                 </div>
 
                 <!-- Product 3 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all hover:shadow-xl">
+                <div class="dark-card rounded-xl overflow-hidden transition-all hover:shadow-xl">
                     <div class="p-6">
                         <div class="flex items-start mb-4">
-                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mr-4 flex-shrink-0">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 mr-4 flex-shrink-0">
                                 <i class="fas fa-headset text-lg"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-bold text-gray-800 mb-2">Support & Ticketing System</h3>
-                                <p class="text-gray-600 mb-3">Helpdesk/ticketing solution for businesses</p>
+                                <h3 class="text-xl font-bold text-white mb-2">Support & Ticketing System</h3>
+                                <p class="text-gray-400 mb-3">Helpdesk/ticketing solution for businesses</p>
                                 <div class="mb-4">
-                                    <h4 class="font-semibold text-gray-800 mb-2">Key Features:</h4>
-                                    <ul class="text-gray-600 space-y-1">
+                                    <h4 class="font-semibold text-white mb-2">Key Features:</h4>
+                                    <ul class="text-gray-400 space-y-1">
                                         <li class="flex items-start">
                                             <i class="fas fa-check-circle text-green-500 mt-1 mr-2 text-sm"></i>
                                             <span>Comprehensive Ticket Tracking</span>
@@ -552,26 +552,26 @@
                                         </li>
                                     </ul>
                                 </div>
-                                <p class="text-sm text-gray-500"><strong>Target Audience:</strong> Service providers, IT companies</p>
+                                <p class="text-sm text-gray-500"><strong class="text-gray-300">Target Audience:</strong> Service providers, IT companies</p>
                             </div>
                         </div>
-                        <a href="#" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">Request Demo</a>
+                        <a href="#" class="btn-accent inline-block text-white px-4 py-2 rounded-lg font-medium transition-colors">Request Demo</a>
                     </div>
                 </div>
 
                 <!-- Product 4 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all hover:shadow-xl">
+                <div class="dark-card rounded-xl overflow-hidden transition-all hover:shadow-xl">
                     <div class="p-6">
                         <div class="flex items-start mb-4">
-                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mr-4 flex-shrink-0">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center text-green-400 mr-4 flex-shrink-0">
                                 <i class="fas fa-puzzle-piece text-lg"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-bold text-gray-800 mb-2">Custom Add-Ons & Modules</h3>
-                                <p class="text-gray-600 mb-3">Extend functionality with specialized modules</p>
+                                <h3 class="text-xl font-bold text-white mb-2">Custom Add-Ons & Modules</h3>
+                                <p class="text-gray-400 mb-3">Extend functionality with specialized modules</p>
                                 <div class="mb-4">
-                                    <h4 class="font-semibold text-gray-800 mb-2">Available Modules:</h4>
-                                    <ul class="text-gray-600 space-y-1">
+                                    <h4 class="font-semibold text-white mb-2">Available Modules:</h4>
+                                    <ul class="text-gray-400 space-y-1">
                                         <li class="flex items-start">
                                             <i class="fas fa-check-circle text-green-500 mt-1 mr-2 text-sm"></i>
                                             <span>HR Management System</span>
@@ -590,10 +590,10 @@
                                         </li>
                                     </ul>
                                 </div>
-                                <p class="text-sm text-gray-500"><strong>Target Audience:</strong> Businesses needing specialized functionality</p>
+                                <p class="text-sm text-gray-500"><strong class="text-gray-300">Target Audience:</strong> Businesses needing specialized functionality</p>
                             </div>
                         </div>
-                        <a href="#" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">Explore Modules</a>
+                        <a href="#" class="btn-accent inline-block text-white px-4 py-2 rounded-lg font-medium transition-colors">Explore Modules</a>
                     </div>
                 </div>
             </div>
@@ -601,7 +601,7 @@
             <!-- Products CTA -->
             <div class="text-center mt-12">
                 <a href="#contact"
-                    class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-lg font-semibold shadow-lg transition-colors">
+                    class="btn-accent inline-block text-white px-8 py-4 rounded-lg font-semibold shadow-lg transition-colors">
                     Book a Full Product Walkthrough
                 </a>
                 <p class="text-gray-500 mt-4">Explore how our products can transform your business operations</p>
@@ -610,64 +610,64 @@
     </section> --}}
 
     <!-- Why Choose Us Section -->
-    <section class="py-20 bg-gradient-to-r from-indigo-50 to-purple-50">
+    <section class="section-darker py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">Why Choose Us</h2>
-            <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-12">We're committed to delivering exceptional value and results</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Why Choose Us</h2>
+            <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">We're committed to delivering exceptional value and results</p>
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
-                <div class="bg-white rounded-xl shadow-lg p-6 transition-all hover:shadow-xl">
-                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mx-auto mb-4">
+                <div class="dark-card rounded-xl p-6 transition-all">
+                    <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center text-indigo-400 mx-auto mb-4">
                         <i class="fas fa-layer-group text-lg"></i>
                     </div>
-                    <h5 class="font-bold mb-2 text-lg">End-to-End Solutions</h5>
-                    <p class="text-gray-600">Idea → Design → Build → Deploy → Support</p>
+                    <h5 class="font-bold mb-2 text-lg text-white">End-to-End Solutions</h5>
+                    <p class="text-gray-400">Idea → Design → Build → Deploy → Support</p>
                 </div>
-                <div class="bg-white rounded-xl shadow-lg p-6 transition-all hover:shadow-xl">
-                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 mx-auto mb-4">
+                <div class="dark-card rounded-xl p-6 transition-all">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400 mx-auto mb-4">
                         <i class="fas fa-users text-lg"></i>
                     </div>
-                    <h5 class="font-bold mb-2 text-lg">Skilled Team</h5>
-                    <p class="text-gray-600">Full-stack developers, mobile engineers & ops experts</p>
+                    <h5 class="font-bold mb-2 text-lg text-white">Skilled Team</h5>
+                    <p class="text-gray-400">Full-stack developers, mobile engineers & ops experts</p>
                 </div>
-                <div class="bg-white rounded-xl shadow-lg p-6 transition-all hover:shadow-xl">
-                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mx-auto mb-4">
+                <div class="dark-card rounded-xl p-6 transition-all">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 mx-auto mb-4">
                         <i class="fas fa-tag text-lg"></i>
                     </div>
-                    <h5 class="font-bold mb-2 text-lg">Transparent Pricing</h5>
-                    <p class="text-gray-600">No hidden fees, predictable costs and clear estimates</p>
+                    <h5 class="font-bold mb-2 text-lg text-white">Transparent Pricing</h5>
+                    <p class="text-gray-400">No hidden fees, predictable costs and clear estimates</p>
                 </div>
-                <div class="bg-white rounded-xl shadow-lg p-6 transition-all hover:shadow-xl">
-                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mx-auto mb-4">
+                <div class="dark-card rounded-xl p-6 transition-all">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center text-green-400 mx-auto mb-4">
                         <i class="fas fa-headset text-lg"></i>
                     </div>
-                    <h5 class="font-bold mb-2 text-lg">24/7 Support</h5>
-                    <p class="text-gray-600">Real people, fast response, SLA options</p>
+                    <h5 class="font-bold mb-2 text-lg text-white">24/7 Support</h5>
+                    <p class="text-gray-400">Real people, fast response, SLA options</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Portfolio / Case Studies -->
-    <section id="portfolio" class="py-20 bg-white">
+    <section id="portfolio" class="section-dark py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">Selected Work</h2>
-            <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-12">Real projects that delivered measurable results</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Selected Work</h2>
+            <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">Real projects that delivered measurable results</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Card 1 -->
-                <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col">
-                    <div class="h-64 bg-gray-100 overflow-hidden flex items-center justify-center">
+                <div class="dark-card rounded-xl overflow-hidden transition-all duration-300 h-full flex flex-col">
+                    <div class="h-64 overflow-hidden flex items-center justify-center" style="background: rgba(30, 41, 59, 0.8);">
                         <img src="{{ asset('images/portfolio-1.webp') }}" 
                             alt="E-Commerce Revamp" 
                             class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 flex-grow">
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">E-Commerce Revamp</h3>
-                        <p class="text-gray-600 mb-4 leading-relaxed">
+                        <h3 class="text-xl font-bold text-white mb-3">E-Commerce Revamp</h3>
+                        <p class="text-gray-400 mb-4 leading-relaxed">
                             Migrated a legacy store to a modern platform, improved load time by 60% and increased conversion.
                         </p>
-                        <div class="flex items-center text-sm text-green-600 font-medium">
+                        <div class="flex items-center text-sm text-green-400 font-medium">
                             <i class="fas fa-chart-line mr-2"></i>
                             <span>45% increase in sales</span>
                         </div>
@@ -675,18 +675,18 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col">
-                    <div class="h-64 bg-gray-100 overflow-hidden flex items-center justify-center">
+                <div class="dark-card rounded-xl overflow-hidden transition-all duration-300 h-full flex flex-col">
+                    <div class="h-64 overflow-hidden flex items-center justify-center" style="background: rgba(30, 41, 59, 0.8);">
                         <img src="{{ asset('images/portfolio-2.webp') }}" 
                             alt="Mobile Field App" 
                             class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 flex-grow">
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">Mobile Field App</h3>
-                        <p class="text-gray-600 mb-4 leading-relaxed">
+                        <h3 class="text-xl font-bold text-white mb-3">Mobile Field App</h3>
+                        <p class="text-gray-400 mb-4 leading-relaxed">
                             Built an Android app for field technicians that reduced reporting time by 50%.
                         </p>
-                        <div class="flex items-center text-sm text-blue-600 font-medium">
+                        <div class="flex items-center text-sm text-blue-400 font-medium">
                             <i class="fas fa-clock mr-2"></i>
                             <span>50% faster reporting</span>
                         </div>
@@ -694,18 +694,18 @@
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col">
-                    <div class="h-64 bg-gray-100 overflow-hidden flex items-center justify-center">
+                <div class="dark-card rounded-xl overflow-hidden transition-all duration-300 h-full flex flex-col">
+                    <div class="h-64 overflow-hidden flex items-center justify-center" style="background: rgba(30, 41, 59, 0.8);">
                         <img src="{{ asset('images/portfolio-3.webp') }}" 
                             alt="ERP Implementation" 
                             class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 flex-grow">
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">ERP Implementation</h3>
-                        <p class="text-gray-600 mb-4 leading-relaxed">
+                        <h3 class="text-xl font-bold text-white mb-3">ERP Implementation</h3>
+                        <p class="text-gray-400 mb-4 leading-relaxed">
                             Implemented ERP for a retailer, centralized inventory and reporting across stores.
                         </p>
-                        <div class="flex items-center text-sm text-purple-600 font-medium">
+                        <div class="flex items-center text-sm text-purple-400 font-medium">
                             <i class="fas fa-cogs mr-2"></i>
                             <span>Streamlined operations</span>
                         </div>
@@ -717,81 +717,81 @@
     
 
     <!-- Testimonials Section -->
-    {{-- <section class="py-20 bg-gray-50">
+    {{-- <section class="section-darker py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">What Our Clients Say</h2>
-            <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-12">Hear from businesses that have transformed with our solutions</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">What Our Clients Say</h2>
+            <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">Hear from businesses that have transformed with our solutions</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Testimonial 1 -->
-                <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-lg">
+                <div class="dark-card rounded-xl p-6">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 mr-4">
+                        <div class="w-12 h-12 bg-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 mr-4">
                             <i class="fas fa-user text-lg"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <h4 class="font-bold text-white">Sarah Johnson</h4>
                             <p class="text-gray-500 text-sm">CEO, TechSolutions Inc.</p>
                         </div>
                     </div>
-                    <p class="text-gray-600 italic">"Their team delivered an exceptional e-commerce platform that increased our online sales by 45% within three months."</p>
+                    <p class="text-gray-400 italic">"Their team delivered an exceptional e-commerce platform that increased our online sales by 45% within three months."</p>
                 </div>
 
                 <!-- Testimonial 2 -->
-                <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-lg">
+                <div class="dark-card rounded-xl p-6">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mr-4">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center text-purple-400 mr-4">
                             <i class="fas fa-user text-lg"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold">Michael Chen</h4>
+                            <h4 class="font-bold text-white">Michael Chen</h4>
                             <p class="text-gray-500 text-sm">Operations Manager, RetailPlus</p>
                         </div>
                     </div>
-                    <p class="text-gray-600 italic">"The custom ERP system streamlined our operations and reduced manual work by 60%. Their support team is always responsive."</p>
+                    <p class="text-gray-400 italic">"The custom ERP system streamlined our operations and reduced manual work by 60%. Their support team is always responsive."</p>
                 </div>
 
                 <!-- Testimonial 3 -->
-                <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-lg">
+                <div class="dark-card rounded-xl p-6">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mr-4">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-400 mr-4">
                             <i class="fas fa-user text-lg"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold">Emily Rodriguez</h4>
+                            <h4 class="font-bold text-white">Emily Rodriguez</h4>
                             <p class="text-gray-500 text-sm">Marketing Director, GrowthLabs</p>
                         </div>
                     </div>
-                    <p class="text-gray-600 italic">"Our new mobile app has significantly improved customer engagement. The development process was smooth and collaborative."</p>
+                    <p class="text-gray-400 italic">"Our new mobile app has significantly improved customer engagement. The development process was smooth and collaborative."</p>
                 </div>
             </div>
         </div>
     </section> --}}
 
     <!-- Pricing Snapshot -->
-    <section id="pricing" class="py-20 bg-white">
+    <section id="pricing" class="section-darker py-20">
         <div class="container max-w-6xl mx-auto px-4 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4">Pricing (Starting Ranges)</h2>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto mb-8">Transparent starting ranges to help you estimate budget, custom quotes available for every project. (Final price depends on scope & integrations.)</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-white">Pricing (Starting Ranges)</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">Transparent starting ranges to help you estimate budget, custom quotes available for every project. (Final price depends on scope & integrations.)</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
                 <!-- Website -->
-                <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-6 transition-all hover:shadow-xl">
-                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-laptop-code text-indigo-600 text-2xl"></i>
+                <div class="dark-card rounded-xl p-6 transition-all">
+                    <div class="w-16 h-16 bg-indigo-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-code text-indigo-400 text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-xl mb-2">Website</h3>
-                    <p class="text-gray-600 mb-4">Starting from <strong class="text-2xl text-indigo-600">$60</strong></p>
+                    <h3 class="font-bold text-xl mb-2 text-white">Website</h3>
+                    <p class="text-gray-400 mb-4">Starting from <strong class="text-2xl text-indigo-400">$60</strong></p>
 
-                    <ul class="text-sm text-gray-600 text-left space-y-2 mb-4">
-                        <li><strong>Single static page</strong> —> <span class="font-semibold">$60</span> (simple brochure / promo page)</li>
-                        <li><strong>Landing + up to 5 pages</strong> —> <span class="font-semibold">$150</span> (includes basic responsive design and simple contact form)</li>
-                        <li><strong>Additional pages</strong> —> <span class="font-semibold">$15</span> / page (content-ready)</li>
-                        <li><strong>Functionalities / API or backend</strong> —> depends on complexity. (Examples: user auth, payments, CMS, integrations)</li>
+                    <ul class="text-sm text-gray-400 text-left space-y-2 mb-4">
+                        <li><strong class="text-gray-300">Single static page</strong> —> <span class="font-semibold">$60</span> (simple brochure / promo page)</li>
+                        <li><strong class="text-gray-300">Landing + up to 5 pages</strong> —> <span class="font-semibold">$150</span> (includes basic responsive design and simple contact form)</li>
+                        <li><strong class="text-gray-300">Additional pages</strong> —> <span class="font-semibold">$15</span> / page (content-ready)</li>
+                        <li><strong class="text-gray-300">Functionalities / API or backend</strong> —> depends on complexity. (Examples: user auth, payments, CMS, integrations)</li>
                     </ul>
 
-                    <p class="text-xs text-gray-400 mb-4">Note: listed numbers are starting prices for straightforward projects. Complex design, integrations, eCommerce, or custom backend raise the scope and price.</p>
+                    <p class="text-xs text-gray-500 mb-4">Note: listed numbers are starting prices for straightforward projects. Complex design, integrations, eCommerce, or custom backend raise the scope and price.</p>
 
                     <div class="flex gap-3 justify-center sticky-bottom">
                         <button class="quote-btn btn-website text-white px-6 py-2 rounded-lg font-semibold" data-type="website">Get a Quote</button>
@@ -799,20 +799,20 @@
                 </div>
 
                 <!-- Mobile App -->
-                <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-6 transition-all hover:shadow-xl">
-                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-mobile-alt text-purple-600 text-2xl"></i>
+                <div class="dark-card rounded-xl p-6 transition-all">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-purple-400 text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-xl mb-2">Mobile App</h3>
-                    <p class="text-gray-600 mb-4">Example starting ranges</p>
+                    <h3 class="font-bold text-xl mb-2 text-white">Mobile App</h3>
+                    <p class="text-gray-400 mb-4">Example starting ranges</p>
 
-                    <ul class="text-sm text-gray-600 text-left space-y-2 mb-4 mt-8">
-                        <li><strong>Starter / PWA / Basic MVP</strong> —> <span class="font-semibold">$1,800 – $6,000</span><br><span class="text-xs text-gray-400">(Simple UI, static content, minimal backend or none)</span></li>
-                        <li><strong>Standard App</strong> —> <span class="font-semibold">$6,000 – $40,000</span><br><span class="text-xs text-gray-400">(Native or cross-platform, basic backend, auth, payments)</span></li>
-                        <li><strong>Complex / Feature-rich</strong> —> <span class="font-semibold">From $40,000+</span><br><span class="text-xs text-gray-400">(Integrations, real-time features, custom infrastructure)</span></li>
+                    <ul class="text-sm text-gray-400 text-left space-y-2 mb-4 mt-8">
+                        <li><strong class="text-gray-300">Starter / PWA / Basic MVP</strong> —> <span class="font-semibold">$1,800 – $6,000</span><br><span class="text-xs text-gray-500">(Simple UI, static content, minimal backend or none)</span></li>
+                        <li><strong class="text-gray-300">Standard App</strong> —> <span class="font-semibold">$6,000 – $40,000</span><br><span class="text-xs text-gray-500">(Native or cross-platform, basic backend, auth, payments)</span></li>
+                        <li><strong class="text-gray-300">Complex / Feature-rich</strong> —> <span class="font-semibold">From $40,000+</span><br><span class="text-xs text-gray-500">(Integrations, real-time features, custom infrastructure)</span></li>
                     </ul>
 
-                    <p class="text-xs text-gray-400 mt-14 mb-4">We recommend defining core features first, we can then provide a scoped quote. Maintenance and app store publishing are priced separately.</p>
+                    <p class="text-xs text-gray-500 mt-14 mb-4">We recommend defining core features first, we can then provide a scoped quote. Maintenance and app store publishing are priced separately.</p>
 
                     <div class="flex gap-3 justify-center sticky-bottom">
                         <button class="quote-btn btn-website text-white px-6 py-2 rounded-lg font-semibold" data-type="mobile-app">Get a Quote</button>
@@ -820,18 +820,18 @@
                 </div>
 
                 <!-- Enterprise -->
-                <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-6 transition-all hover:shadow-xl">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-building text-blue-600 text-2xl"></i>
+                <div class="dark-card rounded-xl p-6 transition-all">
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-building text-blue-400 text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-xl mb-2">Enterprise Software</h3>
-                    <p class="text-gray-600 mb-4">Custom pricing —> Request a tailored quote</p>
+                    <h3 class="font-bold text-xl mb-2 text-white">Enterprise Software</h3>
+                    <p class="text-gray-400 mb-4">Custom pricing —> Request a tailored quote</p>
 
-                    <ul class="text-sm text-gray-600 text-left space-y-2 mt-2 ">
-                        <li><strong>Discovery Phase</strong> —> structured pre-project consultation to define scope, architecture, and budget accurately.</li>
-                        <li><strong>Why quotes only?</strong> Enterprise projects vary widely (integrations, compliance, scale, security, etc.).</li>
-                        <li><strong>Typical range</strong> —> projects can start from tens of thousands and scale with complexity.</li>
-                        <li class="text-xs mt-16 text-gray-400">Learn more about global software pricing trends <a href="https://decode.agency/article/software-development-costs/" target="_blank" class="text-blue-600 underline">here</a>.</li>
+                    <ul class="text-sm text-gray-400 text-left space-y-2 mt-2 ">
+                        <li><strong class="text-gray-300">Discovery Phase</strong> —> structured pre-project consultation to define scope, architecture, and budget accurately.</li>
+                        <li><strong class="text-gray-300">Why quotes only?</strong> Enterprise projects vary widely (integrations, compliance, scale, security, etc.).</li>
+                        <li><strong class="text-gray-300">Typical range</strong> —> projects can start from tens of thousands and scale with complexity.</li>
+                        <li class="text-xs mt-16 text-gray-500">Learn more about global software pricing trends <a href="https://decode.agency/article/software-development-costs/" target="_blank" class="text-indigo-400 underline">here</a>.</li>
                     </ul>
 
                     <div class="flex gap-3 justify-center sticky-bottom mt-4">
@@ -841,7 +841,7 @@
             </div>
 
             <div class="mt-12">
-                 <button class="quote-btn bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-lg font-semibold shadow-lg transition-colors" data-type="custom">
+                 <button class="quote-btn btn-accent text-white px-8 py-4 rounded-lg font-semibold shadow-lg transition-colors" data-type="custom">
                 Request a Custom Estimate
             </button>
             </div>
@@ -850,26 +850,26 @@
 
     <!-- Quote Request Modal (replace existing modal markup) -->
     <div id="quoteModal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-content bg-white rounded-2xl shadow-xl max-w-md w-full mx-4 border border-gray-200">
+    <div class="modal-content rounded-2xl shadow-xl max-w-md w-full mx-4" style="background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
         <div class="p-6">
         <div class="flex justify-between items-center mb-4">
-            <h3 id="modalTitle" class="text-xl font-bold text-gray-800">Get a Quote</h3>
-            <button id="closeModal" type="button" class="text-gray-500 hover:text-gray-700 transition-colors" aria-label="Close modal">
+            <h3 id="modalTitle" class="text-xl font-bold text-white">Get a Quote</h3>
+            <button id="closeModal" type="button" class="text-gray-400 hover:text-gray-200 transition-colors" aria-label="Close modal">
             <i class="fas fa-times text-lg"></i>
             </button>
         </div>
         <div class="mb-6">
-            <p class="text-gray-600 mb-4">Click the button below to open your default email client and send us your requirements:</p>
-            <div class="bg-indigo-50 rounded-lg p-4 mb-4 border border-indigo-100">
-            <p class="text-indigo-800 font-medium text-center">info@cloudcarehost.com</p>
+            <p class="text-gray-400 mb-4">Click the button below to open your default email client and send us your requirements:</p>
+            <div class="rounded-lg p-4 mb-4" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2);">
+            <p class="text-indigo-300 font-medium text-center">info@cloudcarehost.com</p>
             </div>
             <p class="text-sm text-gray-500 mb-4">If your email client doesn't open automatically, you can copy the email address above and send us a message manually.</p>
         </div>
         <div class="flex space-x-3">
-            <button id="openEmailBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center">
+            <button id="openEmailBtn" class="flex-1 btn-accent text-white font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center">
             <i class="fas fa-envelope mr-2"></i> Open Email
             </button>
-            <button id="copyEmailBtn" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center">
+            <button id="copyEmailBtn" class="flex-1 font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4); color: #d1d5db;">
             <i class="fas fa-copy mr-2"></i> Copy
             </button>
         </div>
@@ -886,7 +886,7 @@
         align-items: center;
         justify-content: center;
         z-index: 50;
-        background-color: rgba(0,0,0,0.35); 
+        background-color: rgba(0,0,0,0.55); 
         transition: opacity 0.25s ease;
     }
 
@@ -908,17 +908,17 @@
     }
 
     /* Optional: keep your custom shadows & rounded corners */
-    .modal-content { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+    .modal-content { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
     </style>
 
      <!-- Blog Section -->
-        <section class="bg-gray-50 py-20">
+        <section class="section-dark py-20">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Heading + Button -->
                 <div class="flex justify-between items-center mb-10">
-                    <h2 class="text-2xl md:text-3xl font-bold">Articles : Insights to help you choose the right technology</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white">Articles : Insights to help you choose the right technology</h2>
                     <a href="{{ url('/articles') }}"
-                        class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition">
+                        class="btn-accent text-white px-6 py-2 rounded-lg transition">
                         View all posts
                     </a>
                 </div>
@@ -928,12 +928,12 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
                         @foreach($blogs as $blog)
-                            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                            <div class="dark-card rounded-xl overflow-hidden transition">
                                 <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}" class="w-full h-40 object-cover">
                                 <div class="p-5">
-                                    <p class="text-sm text-gray-400 font-semibold">CloudCareHost</p>
+                                    <p class="text-sm text-gray-500 font-semibold">CloudCareHost</p>
 
-                                    <h3 class="text-lg font-semibold mb-2">
+                                    <h3 class="text-lg font-semibold mb-2 text-white">
                                         @php
                                             $path = $blog->type === 'blog'
                                                 ? 'single-articles/' . $blog->slug
@@ -941,7 +941,7 @@
                                                     ? 'knowledge-base/' . $blog->slug
                                                     : '#');
                                         @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-blue-600">
+                                        <a href="{{ url($path) }}" class="hover:text-indigo-400">
                                             {{ Str::limit($blog->title, 70) }}
                                         </a>
                                     </h3>
@@ -959,20 +959,20 @@
             </div>
         </section>
     <!-- Final CTA Section -->
-    <section id="contact" class="relative flex items-center justify-center bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-20">
+    <section id="contact" class="relative flex items-center justify-center py-20" style="background: #111827;">
         
-        <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-opacity-30"></div>
+        <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.15) 0%, transparent 70%);"></div>
 
         <div class="relative z-10 text-center px-6 max-w-4xl">
             <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-snug">
                 Let's Build Something Great Together
             </h1>
-            <p class="text-xl md:text-2xl text-indigo-100 leading-relaxed mb-8">
+            <p class="text-xl md:text-2xl text-gray-400 leading-relaxed mb-8">
                 Ready to transform your business with custom digital solutions? Get in touch with our team for a free consultation and quote.
             </p>
 
             <a href="{{ route('contact') }}"
-               class="inline-block bg-white text-indigo-700 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold shadow-lg transition-colors">
+               class="btn-accent inline-block text-white px-8 py-4 rounded-lg font-semibold shadow-lg transition-colors">
                 Start Your Project Today
             </a>
         </div>
@@ -1010,7 +1010,7 @@
             transition: color 0.2s;
         }
         .service-title:hover {
-            color: #4f46e5;
+            color: #818cf8;
         }
         @keyframes scroll {
             0% {
@@ -1079,7 +1079,7 @@
             subject: 'Project Quote Request',
             body: `Hi CloudCareHost,
 
-            I’d like to get a quote for my project.
+            I'd like to get a quote for my project.
 
             Project Type: [Website / Mobile App / Enterprise / Custom]
             Brief Description: [Add a short summary here]
@@ -1136,12 +1136,14 @@
             navigator.clipboard.writeText(emailAddress).then(() => {
                 const original = copyEmailBtn.innerHTML;
                 copyEmailBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Copied!';
-                copyEmailBtn.classList.remove('bg-gray-200');
-                copyEmailBtn.classList.add('bg-green-500', 'text-white');
+                copyEmailBtn.style.background = 'rgba(34, 197, 94, 0.3)';
+                copyEmailBtn.style.borderColor = 'rgba(34, 197, 94, 0.5)';
+                copyEmailBtn.style.color = '#4ade80';
                 setTimeout(() => {
                     copyEmailBtn.innerHTML = original;
-                    copyEmailBtn.classList.add('bg-gray-200');
-                    copyEmailBtn.classList.remove('bg-green-500', 'text-white');
+                    copyEmailBtn.style.background = 'rgba(30, 41, 59, 0.6)';
+                    copyEmailBtn.style.borderColor = 'rgba(55, 65, 81, 0.4)';
+                    copyEmailBtn.style.color = '#d1d5db';
                 }, 1500);
             });
         });

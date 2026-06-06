@@ -28,22 +28,43 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
+        /* ============================================
+           CloudCareHost Dark Theme Design System
+           ============================================ */
+
+        :root {
+            --cc-bg-primary: #000000;
+            --cc-bg-secondary: #080808;
+            --cc-bg-card: #0d0d0d;
+            --cc-border: rgba(255, 255, 255, 0.08);
+            --cc-accent: #2563eb;
+            --cc-accent-light: #3b82f6;
+            --cc-accent-glow: rgba(59, 130, 246, 0.15);
+            --cc-text-primary: #ffffff;
+            --cc-text-secondary: #a3a3a3;
+            --cc-text-muted: #525252;
+        }
+
+        /* Float animation */
         .animate-float {
             animation: float 6s ease-in-out infinite;
         }
 
         @keyframes float {
-            0% {
-                transform: translateY(0px);
-            }
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
 
-            50% {
-                transform: translateY(-20px);
-            }
+        /* Subtle glow pulse */
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.2); }
+        }
 
-            100% {
-                transform: translateY(0px);
-            }
+        /* Radial hero glow */
+        .hero-glow {
+            background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
         }
 
         /* Custom container class */
@@ -60,12 +81,194 @@
         .font-montserrat {
             font-family: 'Montserrat', sans-serif;
         }
+
+        /* Dark card style */
+        .dark-card {
+            background: var(--cc-bg-card);
+            border: 1px solid var(--cc-border);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        .dark-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Faint section divider */
+        .section-dark { background: var(--cc-bg-primary); }
+        .section-darker { background: var(--cc-bg-secondary); }
+
+        /* Billing toggle dark */
+        .billing-toggle-dark {
+            background: rgba(13, 13, 13, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 9999px !important;
+            padding: 6px !important;
+            display: inline-flex !important;
+            gap: 8px !important;
+            align-items: center !important;
+        }
+        .billing-toggle-dark .billing-btn {
+            padding: 0.6rem 1.5rem !important;
+            border-radius: 9999px !important;
+            font-weight: 600 !important;
+            transition: all 0.3s ease !important;
+            color: #a3a3a3 !important;
+            background: #141414 !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            cursor: pointer !important;
+            font-size: 0.875rem !important;
+            line-height: 1.25rem !important;
+            box-shadow: none !important;
+        }
+        .billing-toggle-dark .billing-btn:hover {
+            color: white !important;
+            background: #1e1e1e !important;
+        }
+        .billing-toggle-dark .billing-btn.active,
+        .billing-toggle-dark .billing-btn.bg-indigo-600,
+        .billing-toggle-dark .billing-btn.bg-blue-600 {
+            background: var(--cc-accent, #2563eb) !important;
+            color: white !important;
+            border: 1px solid rgba(37, 99, 235, 0.3) !important;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.3) !important;
+        }
+        .billing-toggle-dark .billing-btn.bg-transparent {
+            background: #141414 !important;
+            color: #a3a3a3 !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+        .billing-toggle-dark .billing-btn.bg-transparent:hover {
+            color: white !important;
+            background: #1e1e1e !important;
+        }
+
+        /* Plan card dark */
+        .plan-card-dark {
+            background: var(--cc-bg-card);
+            border: 1px solid var(--cc-border);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .plan-card-dark:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 4px 40px rgba(59, 130, 246, 0.1);
+            transform: translateY(-4px);
+        }
+
+        /* Accent button */
+        .btn-accent {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: white;
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-accent:hover {
+            background: linear-gradient(135deg, #1e40af, #1d4ed8);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Feature icon circle */
+        .feature-icon {
+            width: 4rem;
+            height: 4rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cc-accent-light);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats banner */
+        .stats-banner {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(30, 41, 59, 0.8) 100%);
+            border: 1px solid var(--cc-border);
+        }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Tech scroll */
+        .tech-scroll-container {
+            overflow: hidden;
+            position: relative;
+        }
+        .tech-scroll {
+            display: flex;
+            gap: 2rem;
+            animation: scroll 30s linear infinite;
+        }
+        .tech-scroll:hover { animation-play-state: paused; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+        }
+        .tech-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--cc-bg-card);
+            border: 1px solid var(--cc-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .tech-icon:hover {
+            border-color: var(--cc-accent);
+            box-shadow: 0 0 15px var(--cc-accent-glow);
+        }
+        .tech-name {
+            font-size: 0.75rem;
+            color: var(--cc-text-secondary);
+        }
+
+        /* Form inputs dark */
+        .input-dark {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--cc-border);
+            color: var(--cc-text-primary);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        .input-dark:focus {
+            border-color: var(--cc-accent);
+            box-shadow: 0 0 0 3px var(--cc-accent-glow);
+            outline: none;
+        }
+        .input-dark::placeholder {
+            color: var(--cc-text-muted);
+        }
+
+        /* Discount badge */
+        .discount-badge.hidden {
+            display: none !important;
+        }
     </style>
     <!-- Scripts -->
     <!--  -->
 </head>
 
-<body class="font-sans antialiased bg-gray-50">
+<body class="font-sans antialiased" style="background-color: #000000; color: #ffffff;">
     <!-- Top Bar -->
     @include('user.partials.top-bar')
 
@@ -100,6 +303,8 @@
                 const chatInput = document.getElementById('chatbot-input');
                 const chatMessages = document.getElementById('chat-messages');
 
+                if (!openChatbot || !closeChatbot || !chatForm || !chatInput || !chatMessages) return;
+
                 // Toggle chatbot visibility
                 openChatbot.addEventListener('click', () => {
                     chatbotContainer.classList.toggle('hidden');
@@ -131,7 +336,7 @@
                     messageDiv.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
 
                     const bubbleDiv = document.createElement('div');
-                    bubbleDiv.className = `rounded-lg p-3 max-w-[80%] ${sender === 'user' ? 'bg-indigo-600 text-white' : 'bg-gray-100'
+                    bubbleDiv.className = `rounded-lg p-3 max-w-[80%] ${sender === 'user' ? 'bg-indigo-600 text-white' : 'bg-gray-800 text-gray-200'
                         }`;
                     bubbleDiv.textContent = text;
 

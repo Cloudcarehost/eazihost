@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\KBController;
+use App\Http\Controllers\KbController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HostingController;
 use App\Http\Controllers\BlogController;
@@ -73,17 +73,27 @@ Route::post('/api/currency/set', function (Illuminate\Http\Request $request) {
 })->name('api.currency.set');
 
 // Hosting Routes
+Route::get('/shared-hosting', [HostingController::class, 'shared'])->name('hosting.shared');
+Route::get('/wordpress-hosting', [HostingController::class, 'wordpress'])->name('hosting.wordpress');
+Route::get('/woocommerce-hosting', [HostingController::class, 'woocommerce'])->name('hosting.woocommerce');
+Route::get('/vps-hosting', [HostingController::class, 'vps'])->name('hosting.vps');
+Route::get('/dedicated-server', [HostingController::class, 'dedicated'])->name('hosting.dedicated');
+Route::get('/nodejs-hosting', [HostingController::class, 'nodejs'])->name('hosting.nodejs');
+Route::get('/reseller-hosting', [HostingController::class, 'reseller'])->name('hosting.reseller');
+Route::get('/compare-hosting', [HostingController::class, 'compare'])->name('hosting.compare');
+
+// Legacy Hosting Redirects
+Route::redirect('/hosting/shared', '/shared-hosting', 301);
+Route::redirect('/hosting/wordpress', '/wordpress-hosting', 301);
+Route::redirect('/hosting/woo-commerce', '/woocommerce-hosting', 301);
+Route::redirect('/hosting/vps', '/vps-hosting', 301);
+Route::redirect('/hosting/dedicated', '/dedicated-server', 301);
+Route::redirect('/hosting/nodejs', '/nodejs-hosting', 301);
+Route::redirect('/hosting/reseller', '/reseller-hosting', 301);
+Route::redirect('/hosting/compare', '/compare-hosting', 301);
+
 Route::prefix('hosting')->group(function () {
     Route::get('/', [HostingController::class, 'index'])->name('hosting.index');
-    Route::get('/shared', [HostingController::class, 'shared'])->name('hosting.shared');
-    Route::get('/wordpress', [HostingController::class, 'wordpress'])->name('hosting.wordpress');
-    Route::get('/woo-commerce', [HostingController::class, 'woocommerce'])->name('hosting.woocommerce');
-    Route::get('/cloud', [HostingController::class, 'cloud'])->name('hosting.cloud');
-    Route::get('/vps', [HostingController::class, 'vps'])->name('hosting.vps');
-    Route::get('/dedicated', [HostingController::class, 'dedicated'])->name('hosting.dedicated');
-    Route::get('/nodejs', [HostingController::class, 'nodejs'])->name('hosting.nodejs');
-    Route::get('/reseller', [HostingController::class, 'reseller'])->name('hosting.reseller');
-    Route::get('/compare', [HostingController::class, 'compare'])->name('hosting.compare');
     Route::get('/checkout/{plan}', [HostingController::class, 'checkout'])->name('hosting.checkout');
     Route::post('/process', [HostingController::class, 'process'])->name('hosting.process');
 });
@@ -142,6 +152,14 @@ Route::get('/refund-policy', function () {
 })->name('refund-policy');
 
 Route::get('/ssl', [SSLController::class, 'ssl'])->name('ssl');
+
+Route::get('/website-migration', function () {
+    return view('user.website-migration');
+})->name('website-migration');
+
+Route::get('/backups-security', function () {
+    return view('user.backups-security');
+})->name('backups-security');
 Route::get('/about-us', function () {
     return view('user.about-us');
 })->name('about-us');

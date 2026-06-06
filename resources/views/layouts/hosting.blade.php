@@ -36,7 +36,7 @@
     </div> -->
 
     <!-- Page Content -->
-    <div class="container mx-auto mx-auto mx-auto">
+    <div class="w-full">
         <!-- py-12 -->
         {{ $slot }}
     </div>
