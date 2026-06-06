@@ -6,28 +6,28 @@
     <section class="relative h-screen bg-cover bg-center flex items-center justify-center"
     style="background-image: url('{{ asset('images/domain-bg.webp') }}')">
     <!-- Overlay for readability -->
-    <div class="absolute inset-0 bg-opacity-40"></div>
+    <div class="absolute inset-0 bg-gray-900/60"></div>
 
     <!-- Centered Content (shifted 40px up) -->
     <div class="relative z-10 text-center px-6 max-w-2xl animate__animated animate__fadeInDown transform -translate-y-35">
-        <h1 class="text-4xl md:text-5xl font-bold text-black mb-4">
-            <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Find
             </span> Your
-            <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
+            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Perfect
             </span>
             Domain
         </h1>
-        <p class="text-lg md:text-xl text-gray-700 mb-8">
+        <p class="text-lg md:text-xl text-gray-300 mb-8">
             Our pricing structure is transparent from the outset, with no hidden charges.
         </p>
 
         <!-- Search box -->
-            <form id="domainSearchForm" class="flex flex-col sm:flex-row gap-0 shadow-xl rounded-lg border border-gray-300 rounded-lg overflow-hidden max-w-lg mx-auto bg-white/90 backdrop-blur overflow-hidden max-w-lg mx-auto">
+            <form id="domainSearchForm" class="flex flex-col sm:flex-row gap-0 rounded-lg overflow-hidden max-w-lg mx-auto" style="background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(55, 65, 81, 0.5); backdrop-filter: blur(12px);">
                 <input type="text" id="domainInput" placeholder="Find your new domain (e.g. example.com)"
-                    class="flex-grow px-5 py-4 focus:outline-none text-gray-700 border-none">
-                <button type="submit" id="searchButton" class="bg-indigo-700 hover:bg-indigo-800 text-white px-6 py-4 font-medium transition-colors flex items-center justify-center">
+                    class="input-dark flex-grow px-5 py-4 focus:outline-none border-none" style="background: transparent;">
+                <button type="submit" id="searchButton" class="btn-accent px-6 py-4 font-medium transition-colors flex items-center justify-center">
                     <span id="buttonText">Search</span>
                     <span id="buttonSpinner" class="hidden ml-2">
                         <i class="fas fa-circle-notch fa-spin"></i>
@@ -39,17 +39,17 @@
     </div>
 </section>
 <!-- Results Section (initially hidden) -->
-    <section id="resultsSection" class="py-12 bg-white hidden">
+    <section id="resultsSection" class="py-12 section-darker hidden">
         <div class="container mx-auto px-4 max-w-6xl">
-            <h2 class="text-2xl font-bold text-gray-800 mb-8">Domain Search Results</h2>
+            <h2 class="text-2xl font-bold text-gray-100 mb-8">Domain Search Results</h2>
 
             <!-- Results Section header (place under the H2) -->
             <div class="flex items-center justify-center gap-4 mb-6">
-            <label for="currencySelect" class="text-sm text-gray-600 sr-only">Currency</label>
+            <label for="currencySelect" class="text-sm text-gray-400 sr-only">Currency</label>
             <!-- Styled select -->
             <div class="relative">
                 <select id="currencySelect" aria-label="Choose currency"
-                    class="appearance-none w-44 pl-3 pr-10 py-2 bg-white border border-gray-200 rounded-full shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-300 transition">
+                    class="input-dark appearance-none w-44 pl-3 pr-10 py-2 rounded-full text-sm font-medium transition">
                 <!-- options filled by JS -->
                 </select>
 
@@ -70,7 +70,7 @@
 
             <!-- Suggestions Section -->
             <div id="suggestionsSection" class="mt-12">
-                <h3 class="text-xl font-semibold text-gray-700 mb-6 flex items-center">
+                <h3 class="text-xl font-semibold text-gray-300 mb-6 flex items-center">
                     <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
                     Suggested Alternatives
                 </h3>
@@ -78,8 +78,8 @@
                     <!-- Suggestions will be populated by JavaScript -->
 
                 </div>
-                <div id="suggestionsLoader" class="col-span-full text-center py-8 text-gray-500 hidden">
-                        <i class="fas fa-circle-notch fa-spin text-2xl mb-3 text-indigo-600"></i>
+                <div id="suggestionsLoader" class="col-span-full text-center py-8 text-gray-400 hidden">
+                        <i class="fas fa-circle-notch fa-spin text-2xl mb-3 text-indigo-400"></i>
                         <p>Loading suggestions...</p>
                 </div>
             </div>
@@ -87,29 +87,27 @@
     </section>
 
     <!-- Error Message (initially hidden) -->
-    <div id="errorMessage" class="fixed top-4 right-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded shadow-lg hidden z-50 transition-opacity duration-300">
+    <div id="errorMessage" class="fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg hidden z-50 transition-opacity duration-300" style="background: rgba(127, 29, 29, 0.8); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5;">
         <div class="flex items-center">
             <i class="fas fa-exclamation-circle mr-2"></i>
             <span id="errorText"></span>
-            <button id="closeError" class="ml-4 text-red-800 hover:text-red-600">
+            <button id="closeError" class="ml-4 text-red-300 hover:text-red-100">
                 <i class="fas fa-times"></i>
             </button>
         </div>
     </div>
-<section class="py-20 bg-gradient-to-b from-indigo-50 via-white to-indigo-100">
+<section class="section-dark py-20">
     <div class="container mx-auto px-6">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @foreach ($tldPricing as $tld)
             @if (in_array($tld->tld, ['com', 'in', 'org']))
-                <div
-                    class="rounded-2xl shadow-lg overflow-hidden transition-transform transform hover:-translate-y-2 hover:shadow-2xl p-8 text-center
-                           bg-gradient-to-br from-indigo-50 to-blue-100 border border-indigo-100">
+                <div class="dark-card rounded-2xl overflow-hidden transition-transform transform hover:-translate-y-2 p-8 text-center">
 
                     <div class="w-20 h-20 mx-auto mb-5 flex items-center justify-center rounded-full
                                 bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-md">
                         <span class="text-2xl font-extrabold">.{{ $tld->tld }}</span>
                     </div>
-                    <div class="text-3xl font-extrabold text-indigo-700">
+                    <div class="text-3xl font-extrabold text-indigo-400">
                         ${{ $tld->price }}
                     </div>
                 </div>
@@ -122,20 +120,20 @@
 
 
 
-    <section class="bg-white py-16">
+    <section class="section-darker py-16">
     <div class="container max-w-screen-xl mx-auto px-4 mt-12 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4">
+            <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-white">
                 Why You Need the Perfect Domain Name
             </h2>
-            <p class="text-gray-500 text-lg max-w-3xl mx-auto mb-12">
+            <p class="text-gray-400 text-lg max-w-3xl mx-auto mb-12">
                 Your domain name is more than just a web address.
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Feature 1 -->
-                <div class="bg-white p-8 rounded-2xl border hover:shadow-lg transition">
-                    <h3 class="text-xl font-bold mb-3">Build Trust & Credibility</h3>
-                    <p class="text-gray-500">
+                <div class="dark-card p-8 rounded-2xl transition hover:border-indigo-500/30">
+                    <h3 class="text-xl font-bold mb-3 text-white">Build Trust & Credibility</h3>
+                    <p class="text-gray-400">
                        It is the foundation of your online identity and the first impression people have of your brand.
                        Choosing the perfect domain name is essential because it builds trust and credibility, making your website
                         appear professional and reliable in the eyes of visitors. A clean, memorable domain not only enhances your brand
@@ -144,39 +142,40 @@
                 </div>
 
                 <!-- Feature 2 -->
-                <div class="bg-white p-8 rounded-2xl border hover:shadow-lg transition">
-                    <h3 class="text-xl font-bold mb-3">Strengthen Brand Identity</h3>
-                    <p class="text-gray-500">
+                <div class="dark-card p-8 rounded-2xl transition hover:border-indigo-500/30">
+                    <h3 class="text-xl font-bold mb-3 text-white">Strengthen Brand Identity</h3>
+                    <p class="text-gray-400">
                         A strong domain name also strengthens your brand identity by making it easy for customers to remember,
                         share, and return to your site. When your domain is simple and relevant, it improves the user experience,
                         reduces typing errors, and ensures that your audience can find you without hassle. Beyond this, your domain
-                         is a long-term digital asset that grows in value as your business expands, making it an investment in your brand’s future success.
+                         is a long-term digital asset that grows in value as your business expands, making it an investment in your brand's future success.
                     </p>
                 </div>
 
                 <!-- Feature 3 -->
-                <div class="bg-white p-8 rounded-2xl border hover:shadow-lg transition">
-                    <h3 class="text-xl font-bold mb-3">Secure Your Digital Future</h3>
-                    <p class="text-gray-500">
+                <div class="dark-card p-8 rounded-2xl transition hover:border-indigo-500/30">
+                    <h3 class="text-xl font-bold mb-3 text-white">Secure Your Digital Future</h3>
+                    <p class="text-gray-400">
                         At CloudCareHost, we understand the importance of securing the right domain before someone else does.
-                        That’s why we provide fast, affordable, and hassle-free domain registration so you can establish a powerful
+                        That's why we provide fast, affordable, and hassle-free domain registration so you can establish a powerful
                         online presence and focus on growing your business with confidence.
                     </p>
                 </div>
             </div>
         </div>
+
 </section>
 
-<section class="relative flex items-center justify-center bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-6">
+<section class="relative flex items-center justify-center py-6" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(99, 102, 241, 0.15) 100%); border-top: 1px solid rgba(99, 102, 241, 0.2); border-bottom: 1px solid rgba(99, 102, 241, 0.2);">
     <!-- Overlay for readability -->
-    <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-opacity-30"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.1) 0%, transparent 70%);"></div>
 
     <!-- Centered Content -->
     <div class="relative z-10 text-center px-6 max-w-4xl animate__animated animate__fadeInDown">
         <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-snug">
             Why Choose CloudCareHost Instant Domain Name Registration?
         </h1>
-        <p class="text-xl md:text-2xl text-indigo-100 leading-relaxed">
+        <p class="text-xl md:text-2xl text-gray-400 leading-relaxed">
             Quick, easy, and affordable domain registration with one-click setup, free DNS, privacy protection,
             and seamless hosting integration — all backed by 24/7 expert support.
         </p>
@@ -185,13 +184,13 @@
 
 </section>
 
-<section class="bg-gray-50 py-20">
+<section class="section-darker py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
      <!-- Quick Setup Section -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
                 <div>
-                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Secure Your Perfect Domain Instantly with CloudCareHost.</h2>
-                    <p class="text-gray-600 mb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Secure Your Perfect Domain Instantly with CloudCareHost.</h2>
+                    <p class="text-gray-400 mb-6">
                         Your online journey starts with the right name—and at CloudCareHost, finding it is easier than ever.
                         Simply search, choose, and register your perfect domain in seconds. With instant setup, affordable pricing,
                          and powerful management tools, you can secure your digital identity without any delays. Start today and make your
@@ -211,8 +210,8 @@
                     <img src="{{ asset('images/home-001.png') }}" alt="Speed Illustration" class="max-w-full">
                 </div>
                 <div>
-                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Easy & Secure Domain Transfer to CloudCareHost</h2>
-                    <p class="text-gray-600 mb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Easy & Secure Domain Transfer to CloudCareHost</h2>
+                    <p class="text-gray-400 mb-6">
                         Moving your domain has never been easier. At CloudCareHost, we make the transfer process simple, secure, and hassle-free.
                         With just a few clicks, you can bring your domain to us and enjoy affordable renewals, free DNS management, and 24/7 expert support.
                          Plus, every transfer comes with privacy protection and seamless integration with our hosting plans.
@@ -226,8 +225,8 @@
             <!-- Quick Setup Section -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 <div>
-                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Seamless Domain Management with CloudCareHost</h2>
-                    <p class="text-gray-600 mb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Seamless Domain Management with CloudCareHost</h2>
+                    <p class="text-gray-400 mb-6">
                        Managing your domain should be simple—and with CloudCareHost, it is. Our intuitive control panel gives you full
                        access to DNS settings, domain forwarding, renewals, and privacy tools in just a few clicks. No technical skills
                         required—everything is designed for ease, speed, and security.
@@ -245,47 +244,47 @@
 </section>
 
 
-    <section class="bg-white p-20 py-20">
-    <div class="bg-white rounded-xl shadow-md p-8 py-12">
-        <h2 class="text-3xl font-bold font-montserrat mb-8 text-center">Frequently Asked Questions</h2>
+    <section class="section-dark p-20 py-20">
+    <div class="rounded-xl p-8 py-12" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
+        <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
 
         <div class="space-y-4">
 
             <!-- Q2 -->
-            <div class="border-b border-gray-200 pb-4">
-                <button class="flex justify-between items-center w-full text-left font-medium faq-toggle" aria-expanded="false">
+            <div class="border-b border-gray-700/50 pb-4">
+                <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>How do I choose the best domain name for my website?</span>
-                    <i class="fas fa-chevron-down transition-transform"></i>
+                    <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
                 </button>
-                <div class="mt-2 text-gray-600 hidden faq-content">
+                <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
                         Pick a short, memorable name that reflects your brand and is easy to spell. Prefer a
-                        relevant keyword if possible and choose a familiar extension (like <code>.com</code>) unless a niche TLD fits your audience.
+                        relevant keyword if possible and choose a familiar extension (like <code class="text-indigo-400">.com</code>) unless a niche TLD fits your audience.
                     </p>
                 </div>
             </div>
 
             <!-- Q3 -->
-            <div class="border-b border-gray-200 pb-4">
-                <button class="flex justify-between items-center w-full text-left font-medium faq-toggle" aria-expanded="false">
+            <div class="border-b border-gray-700/50 pb-4">
+                <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>What are domain extensions, and which one should I choose?</span>
-                    <i class="fas fa-chevron-down transition-transform"></i>
+                    <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
                 </button>
-                <div class="mt-2 text-gray-600 hidden faq-content">
+                <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
-                        Extensions (TLDs) like <code>.com</code>, <code>.net</code>, or <code>.org</code> tell users what your site is about.
-                        For businesses and e-commerce, <code>.com</code> is usually best; choose niche TLDs only when they match your brand or audience.
+                        Extensions (TLDs) like <code class="text-indigo-400">.com</code>, <code class="text-indigo-400">.net</code>, or <code class="text-indigo-400">.org</code> tell users what your site is about.
+                        For businesses and e-commerce, <code class="text-indigo-400">.com</code> is usually best; choose niche TLDs only when they match your brand or audience.
                     </p>
                 </div>
             </div>
 
             <!-- Q4 -->
-            <div class="border-b border-gray-200 pb-4">
-                <button class="flex justify-between items-center w-full text-left font-medium faq-toggle" aria-expanded="false">
+            <div class="border-b border-gray-700/50 pb-4">
+                <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>How do I register a domain with you?</span>
-                    <i class="fas fa-chevron-down transition-transform"></i>
+                    <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
                 </button>
-                <div class="mt-2 text-gray-600 hidden faq-content">
+                <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
                         Search for your desired name with our tool, pick an available result, and complete checkout.
                         We handle the technical setup , your domain can be live in minutes.
@@ -294,26 +293,26 @@
             </div>
 
             <!-- Q5 -->
-            <div class="border-b border-gray-200 pb-4">
-                <button class="flex justify-between items-center w-full text-left font-medium faq-toggle" aria-expanded="false">
+            <div class="border-b border-gray-700/50 pb-4">
+                <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>Can I transfer my existing domain to your platform?</span>
-                    <i class="fas fa-chevron-down transition-transform"></i>
+                    <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
                 </button>
-                <div class="mt-2 text-gray-600 hidden faq-content">
+                <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
                         Yes. Unlock the domain at your current registrar, get the auth code, then start the transfer here.
-                        We’ll guide you through the steps and move DNS and management to our platform.
+                        We'll guide you through the steps and move DNS and management to our platform.
                     </p>
                 </div>
             </div>
 
             <!-- Q8 -->
-            <div class="border-b border-gray-200 pb-4">
-                <button class="flex justify-between items-center w-full text-left font-medium faq-toggle" aria-expanded="false">
+            <div class="border-b border-gray-700/50 pb-4">
+                <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>What is WHOIS privacy, and why should I enable it?</span>
-                    <i class="fas fa-chevron-down transition-transform"></i>
+                    <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
                 </button>
-                <div class="mt-2 text-gray-600 hidden faq-content">
+                <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
                         WHOIS privacy hides your personal contact details from the public domain lookup, reducing spam
                         and protecting your privacy , we recommend enabling it for most registrations.
@@ -322,12 +321,12 @@
             </div>
 
             <!-- Q11 -->
-            <div class="border-b border-gray-200 pb-4">
-                <button class="flex justify-between items-center w-full text-left font-medium faq-toggle" aria-expanded="false">
+            <div class="border-b border-gray-700/50 pb-4">
+                <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>What happens if my domain expires?</span>
-                    <i class="fas fa-chevron-down transition-transform"></i>
+                    <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
                 </button>
-                <div class="mt-2 text-gray-600 hidden faq-content">
+                <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
                         Your site and email go offline, but you usually keep the name during a 30-day grace period.
                         Renew before the grace period ends to avoid extra recovery fees or losing the domain.
@@ -336,12 +335,12 @@
             </div>
 
             <!-- Q12 -->
-            <div class="border-b border-gray-200 pb-4">
-                <button class="flex justify-between items-center w-full text-left font-medium faq-toggle" aria-expanded="false">
+            <div class="border-b border-gray-700/50 pb-4">
+                <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>Can I change my domain name after registration?</span>
-                    <i class="fas fa-chevron-down transition-transform"></i>
+                    <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
                 </button>
-                <div class="mt-2 text-gray-600 hidden faq-content">
+                <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
                         Technically yes, but changing domains can hurt SEO and traffic. If you must change, use redirects
                         and forwards so visitors and search engines are sent to the new address.
@@ -350,12 +349,12 @@
             </div>
 
             <!-- Q15 -->
-            <div class="border-gray-200">
-                <button class="flex justify-between items-center w-full text-left font-medium faq-toggle" aria-expanded="false">
+            <div class="border-gray-700/50">
+                <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>What payment options do you accept for domain registration?</span>
-                    <i class="fas fa-chevron-down transition-transform"></i>
+                    <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
                 </button>
-                <div class="mt-2 text-gray-600 hidden faq-content">
+                <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
                         We accept major credit cards and PayPal, and offer flexible billing cycles (monthly, annual, multi-year)
                         so you can choose what fits your budget.
@@ -674,8 +673,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const card = document.createElement('div');
         card.className = isSearched
-            ? 'domain-card bg-white rounded-xl shadow-md p-6 border-t-4 border-indigo-600'
-            : 'domain-card suggestion-card bg-white rounded-lg shadow p-5';
+            ? 'domain-card rounded-xl p-6 border-t-4 border-indigo-500'
+            : 'domain-card suggestion-card rounded-lg p-5';
+
+        // Apply dark card styles inline
+        card.style.cssText = 'background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;';
+        if (isSearched) {
+            card.style.borderTop = '4px solid #6366f1';
+        }
 
         if (basePrice !== null && isFinite(basePrice)) {
             card.setAttribute('data-base-price', String(basePrice));
@@ -688,20 +693,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
         card.innerHTML = `
             <div class="flex justify-between items-start mb-4">
-                <h3 class="text-xl font-bold text-gray-800 break-all">${domainData.domain}</h3>
+                <h3 class="text-xl font-bold text-gray-100 break-all">${domainData.domain}</h3>
                 <span class="status-badge px-3 py-1 rounded-full text-sm font-semibold ${statusClass}">
                     ${statusText}
                 </span>
             </div>
 
             <div class="mb-4">
-                <p class="text-gray-600 mb-1">Registration</p>
-                <p class="text-2xl font-bold text-gray-800 domain-price">${initialPriceText}</p>
+                <p class="text-gray-400 mb-1">Registration</p>
+                <p class="text-2xl font-bold text-white domain-price">${initialPriceText}</p>
             </div>
 
             ${isSearched ? `
-                <div class="mb-4 p-3 bg-indigo-50 rounded-lg">
-                    <p class="text-indigo-700 text-sm">
+                <div class="mb-4 p-3 rounded-lg" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2);">
+                    <p class="text-indigo-300 text-sm">
                         <i class="fas fa-info-circle mr-1"></i>
                         This domain is ${domainData.status === 'available' ? 'available for registration' : 'already registered'}.
                     </p>
@@ -711,7 +716,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="mt-4">
                 ${domainData.status === 'available'
                     ? `<a href="https://clients.cloudcarehost.com/cart.php?a=add&domain=register&query=${domainData.domain}&period=1">
-                        <button class="add-to-cart-btn w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+                        <button class="add-to-cart-btn btn-accent w-full py-2 px-4 rounded-lg font-medium transition-colors">
                             <i class="fas fa-cart-plus mr-2"></i>
                                 Buy Now
                        </button>
@@ -796,10 +801,13 @@ document.addEventListener('DOMContentLoaded', function () {
     <style>
         .domain-card {
             transition: all 0.3s ease;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(55, 65, 81, 0.5);
         }
         .domain-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            border-color: rgba(99, 102, 241, 0.3);
         }
         .available {
             color: #10b981;
@@ -808,7 +816,7 @@ document.addEventListener('DOMContentLoaded', function () {
             color: #ef4444;
         }
         .suggestion-card {
-            border-left: 4px solid #7c3aed;
+            border-left: 4px solid #6366f1;
         }
         .animate-pulse {
             animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;

@@ -62,14 +62,15 @@
 
 
         <!-- Hero Section -->
-        <section class="bg-gradient-to-br from-gray-50 to-indigo-50 py-18 relative overflow-hidden">
+        <section style="background: #0b0f19;" class="py-18 relative overflow-hidden">
+            <div style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%); position: absolute; inset: 0;"></div>
             <div
-                class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center">
+                class="relative container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center">
                 <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown">
-                    <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-gray-900 mb-6 leading-tight">
+                    <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-white mb-6 leading-tight">
                         Build Faster, Rank Higher with WordPress Hosting That Delivers</h1>
-                    <p class="text-lg text-gray-600 mb-8 animate__animated animate__fadeInDown animate__delay-1s">
-                        Don’t let slow websites hold you back. Our hosting is fine-tuned for WordPress to give you
+                    <p class="text-lg text-gray-400 mb-8 animate__animated animate__fadeInDown animate__delay-1s">
+                        Don't let slow websites hold you back. Our hosting is fine-tuned for WordPress to give you
                         blazing speed, bulletproof security, and effortless site management, all backed by real human
                         support.</p>
 
@@ -84,27 +85,74 @@
 
                     <div
                         class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s">
-                        <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">
+                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">
                             Optimized for WordPress</span>
-                        <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">
+                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">
                             Rock-Solid Security</span>
                         <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">24/7 Support</span> -->
 
-                        <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">Expert Support You
+                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">Expert Support You
                             Can Trust</span>
                         <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> -->
                         <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> -->
 
                     </div>
 
+                    @php
+                        $startingPrice = null;
+                        $maxDiscount = 0;
+                        $currencyPrefix = '$';
+                        
+                        foreach($data as $plan) {
+                            $price = null;
+                            $discount = 0;
+                            
+                            if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
+                                $price = $plan->usd_triennially / 36;
+                                $discount = $plan->usd_discounted_triennially ?? 0;
+                            } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
+                                $price = $plan->usd_biennially / 24;
+                                $discount = $plan->usd_discounted_biennially ?? 0;
+                            } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
+                                $price = $plan->usd_annually / 12;
+                                $discount = $plan->usd_discounted_annually ?? 0;
+                            } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
+                                $price = $plan->usd_monthly;
+                                $discount = 0;
+                            }
+                            
+                            if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
+                                $startingPrice = $price;
+                                $maxDiscount = $discount;
+                                $currencyPrefix = $plan->usd_prefix;
+                            }
+                        }
+                    @endphp
+
+                    @if($startingPrice !== null)
+                        <div class="mb-6 text-left">
+                            <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span>
+                            <div class="flex items-baseline gap-2 flex-wrap">
+                                <span class="text-3xl font-extrabold text-white font-montserrat">
+                                    {{ $currencyPrefix }}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span>
+                                </span>
+                                @if($maxDiscount > 0)
+                                    <span class="bg-green-500/10 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full border border-green-500/20">
+                                        Save {{ $maxDiscount }}%
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                    @endif
+
                     <a href="#plansData"
-                        class="block w-47 bg-indigo-500 hover:bg-indigo-600 text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
+                        class="btn-accent block w-47 text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
                         View Hosting Plans
                     </a>
                 </div>
 
                 <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s">
-                    <img src="{{ asset('images/wordpress.webp') }}" alt="Cloud Hosting Illustration"
+                    <img src="{{ asset('images/wordpress_hero.png') }}" alt="Cloud Hosting Illustration"
                         class="max-w-full animate-float">
                 </div>
             </div>
@@ -186,30 +234,30 @@
         @endforeach -->
 
         <!-- Billing Toggle -->
-        <section class="bg-white py-20">
+        <section class="section-darker py-20">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4">WordPress Hosting for
+                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">WordPress Hosting for
                     Creators, Businesses, and Dreamers</h2>
-                <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-6">
+                <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-6">
                     CloudCareHost delivers fast, reliable WordPress hosting for everyone from bloggers to brands. You
                     focus on content and growth, we handle the tech.
                 </p>
 
                 <div class="flex justify-center mb-8">
-                    <div class="inline-flex items-center bg-gray-100 rounded-lg p-1 billing-toggle">
+                    <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
                         <button data-period="monthly"
                             class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
                         <button data-period="annually"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-gray-200 text-gray-700">
-                            Yearly (Save {{ $data[0]->usd_discounted_annually }}%)
+                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
+                            Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
                         </button>
                         <button data-period="biennially"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-gray-200 text-gray-700">
-                            2 Years (Save {{ $data[0]->usd_discounted_biennially }}%)
+                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
+                            2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ $data[0]->usd_discounted_biennially }}%) @endif
                         </button>
                         <button data-period="triennially"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-gray-200 text-gray-700">
-                            3 Years (Save {{ $data[0]->usd_discounted_triennially }}%)
+                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
+                            3 Years @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ $data[0]->usd_discounted_triennially }}%) @endif
                         </button>
                     </div>
                 </div>
@@ -218,16 +266,16 @@
                     @foreach($data as $plan)
                         <div class="plan-card" data-plan="{{ $plan->slug2 }}">
                             <div
-                                class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden transition-all hover:shadow-lg hover:border-indigo-300">
+                                class="plan-card-dark rounded-3xl overflow-hidden transition-all duration-300">
                                 <div class="p-6">
                                     <div class="flex justify-between items-start mb-4">
-                                        <h3 class="text-xl font-bold">{{ $plan->name }}</h3>
+                                        <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
                                         @if($loop->first)
                                             <span
-                                                class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
+                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
                                         @elseif($loop->index == 1)
                                             <span
-                                                class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
+                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
                                                 VALUE</span>
                                         @endif
                                     </div>
@@ -239,7 +287,7 @@
                                     </div>
 
                                     <div class="mb-6">
-                                        <div class="text-3xl font-bold mb-1">
+                                        <div class="text-3xl font-bold mb-1 text-white">
                                             <span class="plan-price" data-monthly="{{ $plan->usd_monthly }}" 
                                                 data-annually="{{ $plan->usd_annually }}"
                                                 data-biennially="{{ $plan->usd_biennially }}" 
@@ -253,7 +301,7 @@
                                             data-triennially="{{ $plan->usd_prefix }}{{ $plan->usd_triennially }} billed every 3 years">
                                             Billed monthly
                                         </p>
-                                        <div class="text-xs text-gray-400 line-through mt-1 original-price" data-monthly=""
+                                        <div class="text-xs text-gray-500 line-through mt-1 original-price" data-monthly=""
                                             data-annually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 12, 2) }}"
                                             data-biennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 24, 2) }}"
                                             data-triennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 36, 2) }}">
@@ -266,31 +314,35 @@
                                         @endphp
                                         @foreach($features as $feature)
                                             <li class="flex items-start">
-                                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2 text-sm"></i>
-                                                <span>{{ $feature }}</span>
+                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
+                                                <span class="text-gray-400">{{ $feature }}</span>
                                             </li>
                                         @endforeach
                                     </ul>
 
                                     <a href="{{ $plan->product_url }}"
-                                        class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
+                                        class="btn-accent block w-full text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
                                         Get Started
                                     </a>
 
                                     <!-- Other Billing Options -->
                                     <div class="mt-4 text-xs text-gray-500">
-                                        <div class="flex justify-between py-1 border-b border-gray-100">
+                                        @if(($plan->usd_discounted_biennially ?? 0) > 0)
+                                        <div class="flex justify-between py-1 border-b border-gray-700/50">
                                             <span>2 Years</span>
                                             <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} <span
-                                                    class="text-red-500">({{ $plan->usd_discounted_biennially }}%
+                                                    class="text-red-400">({{ $plan->usd_discounted_biennially }}%
                                                     OFF)</span></span>
                                         </div>
+                                        @endif
+                                        @if(($plan->usd_discounted_triennially ?? 0) > 0)
                                         <div class="flex justify-between py-1">
                                             <span>3 Years</span>
                                             <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_triennially }} <span
-                                                    class="text-red-500">({{ $plan->usd_discounted_triennially }}%
+                                                    class="text-red-400">({{ $plan->usd_discounted_triennially }}%
                                                     OFF)</span></span>
                                         </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -320,11 +372,11 @@
                     // Update button styles
                     billingButtons.forEach(btn => {
                         if (btn && btn.dataset.period === period) {
-                            btn.classList.remove('bg-gray-200', 'text-gray-700');
+                            btn.classList.remove('bg-transparent', 'text-gray-400');
                             btn.classList.add('bg-indigo-600', 'text-white');
                         } else if (btn) {
                             btn.classList.remove('bg-indigo-600', 'text-white');
-                            btn.classList.add('bg-gray-200', 'text-gray-700');
+                            btn.classList.add('bg-transparent', 'text-gray-400');
                         }
                     });
 
@@ -393,7 +445,11 @@
                                 discountPercentElement.textContent = discountPercent;
                             }
 
-                            discountBadge.classList.remove('hidden');
+                            if (discountPercent > 0) {
+                                discountBadge.classList.remove('hidden');
+                            } else {
+                                discountBadge.classList.add('hidden');
+                            }
                         }
                     });
                 }
@@ -476,19 +532,19 @@
         </div> -->
 
         <!-- Section -->
-        <section class="bg-white py-16">
-            <div class="bg-gradient-to-r from-indigo-500 to-blue-600 text-white py-6">
+        <section class="section-dark py-16">
+            <div style="background: rgba(99, 102, 241, 0.08);" class="text-white py-6">
                 <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-server text-2xl"></i>
+                        <i class="fas fa-server text-2xl text-indigo-400"></i>
                         <span class="font-semibold">99.99% UPTIME</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-undo text-2xl"></i>
+                        <i class="fas fa-undo text-2xl text-indigo-400"></i>
                         <span class="font-semibold">MONEY-BACK GUARANTEE</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-bolt text-2xl"></i>
+                        <i class="fas fa-bolt text-2xl text-indigo-400"></i>
                         <span class="font-semibold">ULTRA-FAST PLATFORM</span>
                     </div>
                 </div>
@@ -498,12 +554,12 @@
 
                 <!-- Left Content -->
                 <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
                         Why Choose Our WordPress Hosting?
                     </h2>
 
                     <!-- Lead paragraph (similar style to your original) -->
-                    <p class="text-gray-500 text-lg mb-6">
+                    <p class="text-gray-400 text-lg mb-6">
                         A slow or unreliable site can cost you traffic, sales, and credibility. Our hosting is
                         purpose-built for
                         WordPress to give you everything you need to launch fast, stay secure, and scale with
@@ -515,81 +571,81 @@
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
                                 <!-- green check icon -->
-                                <svg class="w-6 h-6 text-green-500" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
                                         stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                             </span>
-                            <p class="text-gray-500">
-                                <strong class="text-gray-900">Ultra-fast performance</strong> with SSD / NVMe storage
+                            <p class="text-gray-400">
+                                <strong class="text-gray-100">Ultra-fast performance</strong> with SSD / NVMe storage
                                 for lightning page loads.
                             </p>
                         </li>
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-green-500" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
                                         stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                             </span>
-                            <p class="text-gray-500">
-                                <strong class="text-gray-900">Seamless WordPress compatibility</strong> — works with all
+                            <p class="text-gray-400">
+                                <strong class="text-gray-100">Seamless WordPress compatibility</strong> — works with all
                                 popular themes & plugins.
                             </p>
                         </li>
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-green-500" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
                                         stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                             </span>
-                            <p class="text-gray-500">
-                                <strong class="text-gray-900">Free SSL, daily backups, and advanced security</strong> to
+                            <p class="text-gray-400">
+                                <strong class="text-gray-100">Free SSL, daily backups, and advanced security</strong> to
                                 protect your site and data.
                             </p>
                         </li>
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-green-500" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
                                         stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                             </span>
-                            <p class="text-gray-500">
-                                <strong class="text-gray-900">One-click WordPress installs & effortless updates</strong>
+                            <p class="text-gray-400">
+                                <strong class="text-gray-100">One-click WordPress installs & effortless updates</strong>
                                 — get online in minutes.
                             </p>
                         </li>
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-green-500" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
                                         stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                             </span>
-                            <p class="text-gray-500">
-                                <strong class="text-gray-900">Built-in caching & CDN integration</strong> for
+                            <p class="text-gray-400">
+                                <strong class="text-gray-100">Built-in caching & CDN integration</strong> for
                                 consistently fast global delivery.
                             </p>
                         </li>
                     </ul>
 
-                    <p class="text-gray-500">
+                    <p class="text-gray-400">
                         No matter the size of your website, our platform scales to support your vision — honest pricing,
                         expert support,
                         and hassle-free migration included.
@@ -612,252 +668,252 @@
                 </div>
 
             </div>
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center">Why CloudCareHost WordPress Hosting?</h2>
+            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Why CloudCareHost WordPress Hosting?</h2>
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Top Features -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center mb-16">
                     <div>
-                        <div class="text-indigo-600 text-3xl mb-4">
+                        <div class="text-indigo-400 text-3xl mb-4">
                             <i class="fas fa-tags"></i>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Affordable Pricing</h3>
-                        <p class="text-gray-500">No hidden fees or surprise charges.</p>
+                        <h3 class="text-lg font-bold mb-2 text-white">Affordable Pricing</h3>
+                        <p class="text-gray-400">No hidden fees or surprise charges.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-600 text-3xl mb-4">
+                        <div class="text-indigo-400 text-3xl mb-4">
                             <i class="fas fa-headset"></i>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Reliable Support</h3>
-                        <p class="text-gray-500">24/7 live chat, email, and ticket support.</p>
+                        <h3 class="text-lg font-bold mb-2 text-white">Reliable Support</h3>
+                        <p class="text-gray-400">24/7 live chat, email, and ticket support.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-600 text-3xl mb-4">
+                        <div class="text-indigo-400 text-3xl mb-4">
                             <i class="fas fa-cloud"></i>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Stress-Free Hosting</h3>
-                        <p class="text-gray-500">Focus on your content or business, not server management.</p>
+                        <h3 class="text-lg font-bold mb-2 text-white">Stress-Free Hosting</h3>
+                        <p class="text-gray-400">Focus on your content or business, not server management.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-600 text-3xl mb-4">
+                        <div class="text-indigo-400 text-3xl mb-4">
                             <i class="fas fa-rocket"></i>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Fast Setup</h3>
-                        <p class="text-gray-500">Get your website online in minutes.</p>
+                        <h3 class="text-lg font-bold mb-2 text-white">Fast Setup</h3>
+                        <p class="text-gray-400">Get your website online in minutes.</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center mb-16">
                     <div>
-                        <div class="text-indigo-600 text-3xl mb-4">
+                        <div class="text-indigo-400 text-3xl mb-4">
                             <i class="fas fa-database"></i>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Automatic Backups</h3>
-                        <p class="text-gray-500">Daily backups to protect your data.</p>
+                        <h3 class="text-lg font-bold mb-2 text-white">Automatic Backups</h3>
+                        <p class="text-gray-400">Daily backups to protect your data.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-600 text-3xl mb-4">
+                        <div class="text-indigo-400 text-3xl mb-4">
                             <i class="fas fa-shield-virus"></i>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Malware Protection</h3>
-                        <p class="text-gray-500">Keep your website safe from threats.</p>
+                        <h3 class="text-lg font-bold mb-2 text-white">Malware Protection</h3>
+                        <p class="text-gray-400">Keep your website safe from threats.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-600 text-3xl mb-4">
+                        <div class="text-indigo-400 text-3xl mb-4">
                             <i class="fas fa-envelope"></i>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Email Hosting</h3>
-                        <p class="text-gray-500">Professional email accounts with your domain.</p>
+                        <h3 class="text-lg font-bold mb-2 text-white">Email Hosting</h3>
+                        <p class="text-gray-400">Professional email accounts with your domain.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-600 text-3xl mb-4">
+                        <div class="text-indigo-400 text-3xl mb-4">
                             <i class="fas fa-chart-line"></i>
                         </div>
-                        <h3 class="text-lg font-bold mb-2">Analytics & Metrics</h3>
-                        <p class="text-gray-500">Track performance and optimize your website easily.</p>
+                        <h3 class="text-lg font-bold mb-2 text-white">Analytics & Metrics</h3>
+                        <p class="text-gray-400">Track performance and optimize your website easily.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Features Section -->
-        <section class="bg-gray-50 py-14">
+        <section class="section-darker py-14">
             <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-10">Feature-Rich WordPress
+                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-10 text-white">Feature-Rich WordPress
                     Hosting
                 </h2>
-                <!-- <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-16">From domains to hosting, we've got
+                <!-- <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-16">From domains to hosting, we've got
                     you
                     covered</p> -->
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Speed that Powers Growth -->
-                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                    <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-tachometer-alt"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-center mb-3">Speed that Powers Growth</h3>
-                        <p class="text-gray-500 text-center mb-4">Speed isn't just nice to have—it's essential for SEO
+                        <h3 class="text-xl font-bold text-center mb-3 text-white">Speed that Powers Growth</h3>
+                        <p class="text-gray-400 text-center mb-4">Speed isn't just nice to have—it's essential for SEO
                             rankings and
                             conversions. Our servers are tuned for:</p>
-                        <ul class="text-gray-500 text-sm space-y-2">
+                        <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Next-gen PHP & MySQL optimization</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Built-in caching technology</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Lightweight, performance-focused stack</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Global CDN support</span>
                             </li>
                         </ul>
-                        <p class="text-gray-700 font-medium mt-4 text-center">Result: Faster sites, better rankings,
+                        <p class="text-gray-300 font-medium mt-4 text-center">Result: Faster sites, better rankings,
                             happier visitors.
                         </p>
                     </div>
 
                     <!-- Security You Can Count On -->
-                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                    <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-shield-alt"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-center mb-3">Security You Can Count On</h3>
-                        <p class="text-gray-500 text-center mb-4">Your website's safety is our top priority. From launch
+                        <h3 class="text-xl font-bold text-center mb-3 text-white">Security You Can Count On</h3>
+                        <p class="text-gray-400 text-center mb-4">Your website's safety is our top priority. From launch
                             to growth,
                             you're fully protected:</p>
-                        <ul class="text-gray-500 text-sm space-y-2">
+                        <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Free SSL certificates for all sites</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Daily backups & instant restore points</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>DDoS & brute force protection</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Real-time malware scanning and firewalls</span>
                             </li>
                         </ul>
-                        <p class="text-gray-700 font-medium mt-4 text-center">Sleep easy knowing your site is safe.</p>
+                        <p class="text-gray-300 font-medium mt-4 text-center">Sleep easy knowing your site is safe.</p>
                     </div>
 
                     <!-- Effortless Website Management -->
-                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                    <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-cogs"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-center mb-3">Effortless Website Management</h3>
-                        <p class="text-gray-500 text-center mb-4">You don't need to be a tech wizard to run a great
+                        <h3 class="text-xl font-bold text-center mb-3 text-white">Effortless Website Management</h3>
+                        <p class="text-gray-400 text-center mb-4">You don't need to be a tech wizard to run a great
                             site:</p>
-                        <ul class="text-gray-500 text-sm space-y-2">
+                        <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Simple, intuitive control panel</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>One-click WordPress install and updates</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Staging sites for testing changes before going live</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Automatic plugin & theme updates</span>
                             </li>
                         </ul>
-                        <p class="text-gray-700 font-medium mt-4 text-center">We manage the heavy lifting while you
+                        <p class="text-gray-300 font-medium mt-4 text-center">We manage the heavy lifting while you
                             focus on creating.
                         </p>
                     </div>
 
                     <!-- Support That Feels Human -->
-                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                    <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-headset"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-center mb-3">Support That Feels Human</h3>
-                        <p class="text-gray-500 text-center mb-4">Whether it's a plugin issue or a performance tweak,
+                        <h3 class="text-xl font-bold text-center mb-3 text-white">Support That Feels Human</h3>
+                        <p class="text-gray-400 text-center mb-4">Whether it's a plugin issue or a performance tweak,
                             our team is here
                             24/7:</p>
-                        <ul class="text-gray-500 text-sm space-y-2">
+                        <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Chat, email, or ticket support</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>WordPress-savvy experts</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Fast response times and step-by-step guidance</span>
                             </li>
                         </ul>
-                        <p class="text-gray-700 font-medium mt-4 text-center">We treat your website like our own.</p>
+                        <p class="text-gray-300 font-medium mt-4 text-center">We treat your website like our own.</p>
                     </div>
 
                     <!-- Perfect for Every WordPress Project -->
-                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                    <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fab fa-wordpress"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-center mb-3">Perfect for Every WordPress Project</h3>
-                        <p class="text-gray-500 text-center mb-4">Whatever you're building, CloudCareHost makes it easy:
+                        <h3 class="text-xl font-bold text-center mb-3 text-white">Perfect for Every WordPress Project</h3>
+                        <p class="text-gray-400 text-center mb-4">Whatever you're building, CloudCareHost makes it easy:
                         </p>
-                        <ul class="text-gray-500 text-sm space-y-2">
+                        <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Personal blogs & portfolios</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Business & agency websites</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Membership & community sites</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Digital product stores</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-indigo-400 mr-2">✓</span>
                                 <span>Nonprofits, events, and educational platforms</span>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Additional Card (if needed) -->
-                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                    <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-indigo-600 text-3xl mb-6 mx-auto">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-rocket"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-center mb-3">Ready to Launch?</h3>
-                        <p class="text-gray-500 text-center">Join creators, entrepreneurs, and brands who trust
+                        <h3 class="text-xl font-bold text-center mb-3 text-white">Ready to Launch?</h3>
+                        <p class="text-gray-400 text-center">Join creators, entrepreneurs, and brands who trust
                             CloudCareHost for a faster, safer, and more reliable WordPress experience.
                         </p>
                         <div class="text-center mt-6">
                             <a href="#"
-                                class="inline-block text-indigo-600 px-6 py-3 rounded-lg font-medium transition-colors">Get
+                                class="inline-block text-indigo-400 hover:text-indigo-300 px-6 py-3 rounded-lg font-medium transition-colors">Get
                                 Get started today—set up your WordPress site in minutes, risk-free!</a>
                         </div>
                     </div>
@@ -867,85 +923,87 @@
 
         <!-- FAQ Section -->
         <!-- FAQ Section -->
-        <div class="bg-white rounded-xl shadow-md p-8 px-18">
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center">Frequently Asked Questions</h2>
+        <div class="section-dark py-16">
+            <div class="container max-w-screen-xl mx-auto px-4" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem; padding: 2rem;">
+                <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
 
-            <div class="space-y-4">
-                <div class="border-b border-gray-200 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
-                        <span>Do you offer 1-click WordPress installation?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
-                    </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>Yes! WordPress is just one click away in our control panel. You'll have a site running in
-                            minutes.</p>
+                <div class="space-y-4">
+                    <div class="border-b border-gray-700/50 pb-4">
+                        <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
+                            <span>Do you offer 1-click WordPress installation?</span>
+                            <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
+                        </button>
+                        <div class="mt-2 text-gray-400 hidden faq-content">
+                            <p>Yes! WordPress is just one click away in our control panel. You'll have a site running in
+                                minutes.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="border-b border-gray-200 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
-                        <span>Is this hosting beginner-friendly?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
-                    </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>Absolutely. Our platform is designed for beginners and pros alike, with easy site management,
-                            automatic updates, and a user-friendly dashboard.</p>
+                    <div class="border-b border-gray-700/50 pb-4">
+                        <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
+                            <span>Is this hosting beginner-friendly?</span>
+                            <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
+                        </button>
+                        <div class="mt-2 text-gray-400 hidden faq-content">
+                            <p>Absolutely. Our platform is designed for beginners and pros alike, with easy site management,
+                                automatic updates, and a user-friendly dashboard.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="border-b border-gray-200 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
-                        <span>How fast is your WordPress hosting?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
-                    </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>We use SSD/NVMe storage, built-in caching, optimized PHP, and CDN support for ultra-fast load
-                            times and peak performance.</p>
+                    <div class="border-b border-gray-700/50 pb-4">
+                        <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
+                            <span>How fast is your WordPress hosting?</span>
+                            <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
+                        </button>
+                        <div class="mt-2 text-gray-400 hidden faq-content">
+                            <p>We use SSD/NVMe storage, built-in caching, optimized PHP, and CDN support for ultra-fast load
+                                times and peak performance.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="border-b border-gray-200 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
-                        <span>Can I install any plugin or theme?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
-                    </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>Yes! You can use any WordPress-compatible plugin or theme, whether free or premium.</p>
+                    <div class="border-b border-gray-700/50 pb-4">
+                        <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
+                            <span>Can I install any plugin or theme?</span>
+                            <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
+                        </button>
+                        <div class="mt-2 text-gray-400 hidden faq-content">
+                            <p>Yes! You can use any WordPress-compatible plugin or theme, whether free or premium.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="border-b border-gray-200 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
-                        <span>Is your hosting scalable?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
-                    </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>Yes. As your site grows, you can upgrade your plan without downtime. Perfect for blogs
-                            starting small and scaling big.</p>
+                    <div class="border-b border-gray-700/50 pb-4">
+                        <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
+                            <span>Is your hosting scalable?</span>
+                            <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
+                        </button>
+                        <div class="mt-2 text-gray-400 hidden faq-content">
+                            <p>Yes. As your site grows, you can upgrade your plan without downtime. Perfect for blogs
+                                starting small and scaling big.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium faq-toggle">
-                        <span>Can you migrate my existing site?</span>
-                        <i class="fas fa-chevron-down transition-transform"></i>
-                    </button>
-                    <div class="mt-2 text-gray-600 hidden faq-content">
-                        <p>Yes! We provide free website migration with zero downtime. Our team will handle everything
-                            for you.</p>
+                    <div class="pb-4">
+                        <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
+                            <span>Can you migrate my existing site?</span>
+                            <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
+                        </button>
+                        <div class="mt-2 text-gray-400 hidden faq-content">
+                            <p>Yes! We provide free website migration with zero downtime. Our team will handle everything
+                                for you.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Blog Section -->
-        <section class="bg-gray-50 py-20">
+        <section class="section-darker py-20">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Heading + Button -->
                 <div class="flex justify-between items-center mb-10">
-                    <h2 class="text-2xl md:text-3xl font-bold">Find out About WordPress Web Hosting Tips</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white">Find out About WordPress Web Hosting Tips</h2>
                     <a href="{{ url('/articles') }}"
-                        class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition">
+                        class="btn-accent text-white px-6 py-2 rounded-lg transition">
                         View all posts
                     </a>
                 </div>
@@ -955,13 +1013,13 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
                         @foreach($blogs as $blog)
-                            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                            <div class="dark-card rounded-xl overflow-hidden">
                                 <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}"
                                     class="w-full h-40 object-cover">
                                 <div class="p-5">
-                                    <p class="text-sm text-gray-400 font-semibold">CloudCareHost</p>
+                                    <p class="text-sm text-gray-500 font-semibold">CloudCareHost</p>
 
-                                    <h3 class="text-lg font-semibold mb-2">
+                                    <h3 class="text-lg font-semibold mb-2 text-gray-100">
                                         @php
         $path = $blog->type === 'blog'
             ? 'single-articles/' . $blog->slug
@@ -969,7 +1027,7 @@
                 ? 'knowledge-base/' . $blog->slug
                 : '#');
                                         @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-blue-600">
+                                        <a href="{{ url($path) }}" class="hover:text-indigo-400 transition-colors">
                                             {{ Str::limit($blog->title, 70) }}
                                         </a>
                                     </h3>

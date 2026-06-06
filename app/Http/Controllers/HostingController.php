@@ -14,7 +14,7 @@ class HostingController extends Controller
 
     public function shared(Request $request)
     {
-        $currency = $request->get('currency', 'USD');
+        $currency = session('currency', 'USD');
 
         $currencyMap = [
             'EUR' => [
@@ -107,7 +107,7 @@ class HostingController extends Controller
 
     public function wordpress(Request $request)
     {
-        $currency = $request->get('currency', 'USD');
+        $currency = session('currency', 'USD');
 
         $currencyMap = [
             'EUR' => [
@@ -199,7 +199,7 @@ class HostingController extends Controller
 
     public function woocommerce(Request $request)
     {
-        $currency = $request->get('currency', 'USD');
+        $currency = session('currency', 'USD');
 
         $currencyMap = [
             'EUR' => [
@@ -296,7 +296,7 @@ class HostingController extends Controller
 
     public function vps(Request $request)
     {
-        $currency = $request->get('currency', 'USD');
+        $currency = session('currency', 'USD');
 
         $currencyMap = [
             'EUR' => [
@@ -411,7 +411,7 @@ class HostingController extends Controller
 
     public function dedicated(Request $request)
     {
-        $currency = $request->get('currency', 'USD');
+        $currency = session('currency', 'USD');
 
         $currencyMap = [
             'EUR' => [
@@ -526,7 +526,7 @@ class HostingController extends Controller
 
     public function nodejs(Request $request)
     {
-        $currency = $request->get('currency', 'USD');
+        $currency = session('currency', 'USD');
 
         $currencyMap = [
             'EUR' => [
@@ -617,7 +617,7 @@ class HostingController extends Controller
 
     public function reseller(Request $request)
     {
-        $currency = $request->get('currency', 'USD');
+        $currency = session('currency', 'USD');
 
         $currencyMap = [
             'EUR' => [
@@ -730,7 +730,7 @@ class HostingController extends Controller
 
     public function userHome(Request $request)
     {
-        $currency = $request->get('currency', 'USD');
+        $currency = session('currency', 'USD');
         // dd("Okay", $currency);
         $currencyMap = [
             'EUR' => [
