@@ -29,7 +29,7 @@
                         <input type="text" placeholder="Find your perfect domain name..."
                             class="flex-grow px-5 py-4 focus:outline-none text-gray-700">
                         <button type="submit"
-                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
+                            class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
                     </form>
                 </div> -->
 
@@ -123,7 +123,7 @@
                 <div id="plans" class="flex justify-center mb-8">
                     <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
                         <button data-period="monthly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
+                            class="px-4 py-2 rounded-md font-medium billing-btn bg-orange-600 text-white">Monthly</button>
                         <button data-period="annually"
                             class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
                             Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
@@ -149,10 +149,10 @@
                                         <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
                                         @if($loop->first)
                                             <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
+                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
                                         @elseif($loop->index == 1)
                                             <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
+                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
                                                 VALUE</span>
                                         @endif
                                     </div>
@@ -191,7 +191,7 @@
                                         @endphp
                                         @foreach($features as $feature)
                                             <li class="flex items-start">
-                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
+                                                <i class="fas fa-check-circle text-orange-400 mt-1 mr-2 text-sm"></i>
                                                 <span class="text-gray-400">{{ $feature }}</span>
                                             </li>
                                         @endforeach
@@ -250,9 +250,9 @@
                     billingButtons.forEach(btn => {
                         if (btn && btn.dataset.period === period) {
                             btn.classList.remove('bg-transparent', 'text-gray-400');
-                            btn.classList.add('bg-indigo-600', 'text-white');
+                            btn.classList.add('bg-orange-600', 'text-white');
                         } else if (btn) {
-                            btn.classList.remove('bg-indigo-600', 'text-white');
+                            btn.classList.remove('bg-orange-600', 'text-white');
                             btn.classList.add('bg-transparent', 'text-gray-400');
                         }
                     });
@@ -413,9 +413,9 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Feature 1 -->
-                    <div class="dark-card rounded-xl p-6 hover:border-indigo-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    <div class="dark-card rounded-xl p-6 hover:border-orange-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -426,7 +426,7 @@
                     </div>
 
                     <!-- Feature 2 -->
-                    <div class="dark-card rounded-xl p-6 hover:border-indigo-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
+                    <div class="dark-card rounded-xl p-6 hover:border-orange-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
                         <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center mb-4">
                             <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -442,7 +442,7 @@
                     </div>
 
                     <!-- Feature 3 -->
-                    <div class="dark-card rounded-xl p-6 hover:border-indigo-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
+                    <div class="dark-card rounded-xl p-6 hover:border-orange-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
                         <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4">
                             <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -455,7 +455,7 @@
                     </div>
 
                     <!-- Feature 4 -->
-                    <div class="dark-card rounded-xl p-6 hover:border-indigo-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
+                    <div class="dark-card rounded-xl p-6 hover:border-orange-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
                         <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center mb-4">
                             <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -470,7 +470,7 @@
                     </div>
 
                     <!-- Feature 5 -->
-                    <div class="dark-card rounded-xl p-6 hover:border-indigo-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
+                    <div class="dark-card rounded-xl p-6 hover:border-orange-500/30 transition duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
                         <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center mb-4">
                             <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -514,8 +514,8 @@
                             </div>
 
                             <div class="flex items-start">
-                                <div class="bg-blue-500/20 rounded-full p-2 mr-4 mt-1">
-                                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor"
+                                <div class="bg-orange-500/20 rounded-full p-2 mr-4 mt-1">
+                                    <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M5 13l4 4L19 7"></path>
@@ -574,8 +574,8 @@
                             </div>
 
                             <div class="flex items-start">
-                                <div class="bg-indigo-500/20 rounded-full p-2 mr-4 mt-1">
-                                    <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor"
+                                <div class="bg-orange-500/20 rounded-full p-2 mr-4 mt-1">
+                                    <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M5 13l4 4L19 7"></path>
@@ -595,8 +595,8 @@
                             class="rounded-xl p-8 w-full max-w-md" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
                             <div class="text-center mb-6">
                                 <div
-                                    class="w-20 h-20 bg-indigo-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <svg class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor"
+                                    class="w-20 h-20 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-10 h-10 text-orange-400" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -721,7 +721,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
                         @foreach($blogs as $blog)
-                            <div class="rounded-xl overflow-hidden transition hover:border-indigo-500/30" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5);">
+                            <div class="rounded-xl overflow-hidden transition hover:border-orange-500/30" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5);">
                                 <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}"
                                     class="w-full h-40 object-cover">
                                 <div class="p-5">
@@ -735,7 +735,7 @@
                 ? 'knowledge-base/' . $blog->slug
                 : '#');
                                         @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400">
+                                        <a href="{{ url($path) }}" class="hover:text-orange-400">
                                             {{ Str::limit($blog->title, 70) }}
                                         </a>
                                     </h3>

@@ -7,7 +7,7 @@
     
     <div class="mb-12">
 
-        <!-- <section class="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white">
+        <!-- <section class="relative bg-gradient-to-br from-orange-600 via-purple-600 to-pink-500 text-white">
             <div class="absolute inset-0 bg-black/30"></div>
             <div
                 class="relative container mx-auto px-6 lg:px-20 py-20 lg:py-28 flex flex-col lg:flex-row items-center gap-12">
@@ -79,7 +79,7 @@
                         <input type="text" placeholder="Find your perfect domain name..."
                             class="flex-grow px-5 py-4 focus:outline-none text-gray-700">
                         <button type="submit"
-                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
+                            class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
                     </form>
                 </div> -->
 
@@ -165,8 +165,8 @@
                 looking for an affordable way to get online. With our easy-to-use control panel and one-click installs,
                 you can have your website up and running in minutes.</p>
 
-            <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 mb-6">
-                <h3 class="font-bold text-indigo-800 mb-2">Best For:</h3>
+            <div class="bg-orange-50 border-l-4 border-orange-600 p-4 mb-6">
+                <h3 class="font-bold text-orange-800 mb-2">Best For:</h3>
                 <ul class="list-disc list-inside text-gray-700">
                     <li>Personal websites and blogs</li>
                     <li>Small business websites</li>
@@ -213,7 +213,7 @@
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" class="sr-only peer" id="billing-toggle">
                         <div
-                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600">
+                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600">
                         </div>
                         <span class="ml-3">Yearly (Save 50%)</span>
                     </label>
@@ -246,7 +246,7 @@
                 <div class="flex justify-center mb-8">
                     <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
                         <button data-period="monthly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
+                            class="px-4 py-2 rounded-md font-medium billing-btn bg-orange-600 text-white">Monthly</button>
                         <button data-period="annually"
                             class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
                             Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
@@ -272,10 +272,10 @@
                                         <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
                                         @if($loop->first)
                                             <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
+                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
                                         @elseif($loop->index == 1)
                                             <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
+                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
                                                 VALUE</span>
                                         @endif
                                     </div>
@@ -314,7 +314,7 @@
                                         @endphp
                                         @foreach($features as $feature)
                                             <li class="flex items-start">
-                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
+                                                <i class="fas fa-check-circle text-orange-400 mt-1 mr-2 text-sm"></i>
                                                 <span class="text-gray-400">{{ $feature }}</span>
                                             </li>
                                         @endforeach
@@ -373,9 +373,9 @@
                     billingButtons.forEach(btn => {
                         if (btn && btn.dataset.period === period) {
                             btn.classList.remove('bg-transparent', 'text-gray-400');
-                            btn.classList.add('bg-indigo-600', 'text-white');
+                            btn.classList.add('bg-orange-600', 'text-white');
                         } else if (btn) {
-                            btn.classList.remove('bg-indigo-600', 'text-white');
+                            btn.classList.remove('bg-orange-600', 'text-white');
                             btn.classList.add('bg-transparent', 'text-gray-400');
                         }
                     });
@@ -500,7 +500,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                         <i class="fas fa-bolt"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">SSD Storage</h3>
@@ -510,7 +510,7 @@
                 </div>
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                         <i class="fas fa-network-wired"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">LiteSpeed Web Server</h3>
@@ -520,7 +520,7 @@
                 </div>
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                         <i class="fas fa-memory"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Advanced Caching</h3>
@@ -536,15 +536,15 @@
             <div style="background: rgba(99, 102, 241, 0.08);" class="text-white py-6">
                 <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-server text-2xl text-indigo-400"></i>
+                        <i class="fas fa-server text-2xl text-orange-400"></i>
                         <span class="font-semibold">99.99% UPTIME</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-undo text-2xl text-indigo-400"></i>
+                        <i class="fas fa-undo text-2xl text-orange-400"></i>
                         <span class="font-semibold">MONEY-BACK GUARANTEE</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-bolt text-2xl text-indigo-400"></i>
+                        <i class="fas fa-bolt text-2xl text-orange-400"></i>
                         <span class="font-semibold">ULTRA-FAST PLATFORM</span>
                     </div>
                 </div>
@@ -571,7 +571,7 @@
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
                                 <!-- green check icon -->
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -586,7 +586,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -601,7 +601,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -616,7 +616,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -631,7 +631,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -673,28 +673,28 @@
                 <!-- Top Features -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center mb-16">
                     <div>
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-tags"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white">Affordable Pricing</h3>
                         <p class="text-gray-400">No hidden fees or surprise charges.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-headset"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white">Reliable Support</h3>
                         <p class="text-gray-400">24/7 live chat, email, and ticket support.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-cloud"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white">Stress-Free Hosting</h3>
                         <p class="text-gray-400">Focus on your content or business, not server management.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-rocket"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white">Fast Setup</h3>
@@ -703,28 +703,28 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center mb-16">
                     <div>
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-database"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white">Automatic Backups</h3>
                         <p class="text-gray-400">Daily backups to protect your data.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-shield-virus"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white">Malware Protection</h3>
                         <p class="text-gray-400">Keep your website safe from threats.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-envelope"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white">Email Hosting</h3>
                         <p class="text-gray-400">Professional email accounts with your domain.</p>
                     </div>
                     <div>
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-chart-line"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white">Analytics & Metrics</h3>
@@ -748,7 +748,7 @@
                     <!-- Speed that Powers Growth -->
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-tachometer-alt"></i>
                         </div>
                         <h3 class="text-xl font-bold text-center mb-3 text-white">Speed that Powers Growth</h3>
@@ -757,19 +757,19 @@
                             conversions. Our servers are tuned for:</p>
                         <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Next-gen PHP & MySQL optimization</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Built-in caching technology</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Lightweight, performance-focused stack</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Global CDN support</span>
                             </li>
                         </ul>
@@ -781,7 +781,7 @@
                     <!-- Security You Can Count On -->
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-shield-alt"></i>
                         </div>
                         <h3 class="text-xl font-bold text-center mb-3 text-white">Security You Can Count On</h3>
@@ -790,19 +790,19 @@
                             you're fully protected:</p>
                         <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Free SSL certificates for all sites</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Daily backups & instant restore points</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>DDoS & brute force protection</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Real-time malware scanning and firewalls</span>
                             </li>
                         </ul>
@@ -812,7 +812,7 @@
                     <!-- Effortless Website Management -->
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-cogs"></i>
                         </div>
                         <h3 class="text-xl font-bold text-center mb-3 text-white">Effortless Website Management</h3>
@@ -820,19 +820,19 @@
                             site:</p>
                         <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Simple, intuitive control panel</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>One-click WordPress install and updates</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Staging sites for testing changes before going live</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Automatic plugin & theme updates</span>
                             </li>
                         </ul>
@@ -844,7 +844,7 @@
                     <!-- Support That Feels Human -->
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-headset"></i>
                         </div>
                         <h3 class="text-xl font-bold text-center mb-3 text-white">Support That Feels Human</h3>
@@ -853,15 +853,15 @@
                             24/7:</p>
                         <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Chat, email, or ticket support</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>WordPress-savvy experts</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Fast response times and step-by-step guidance</span>
                             </li>
                         </ul>
@@ -871,7 +871,7 @@
                     <!-- Perfect for Every WordPress Project -->
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fab fa-wordpress"></i>
                         </div>
                         <h3 class="text-xl font-bold text-center mb-3 text-white">Perfect for Every WordPress Project</h3>
@@ -879,23 +879,23 @@
                         </p>
                         <ul class="text-gray-400 text-sm space-y-2">
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Personal blogs & portfolios</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Business & agency websites</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Membership & community sites</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Digital product stores</span>
                             </li>
                             <li class="flex items-start">
-                                <span class="text-indigo-400 mr-2">✓</span>
+                                <span class="text-orange-400 mr-2">✓</span>
                                 <span>Nonprofits, events, and educational platforms</span>
                             </li>
                         </ul>
@@ -904,7 +904,7 @@
                     <!-- Additional Card (if needed) -->
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-rocket"></i>
                         </div>
                         <h3 class="text-xl font-bold text-center mb-3 text-white">Ready to Launch?</h3>
@@ -913,7 +913,7 @@
                         </p>
                         <div class="text-center mt-6">
                             <a href="#"
-                                class="inline-block text-indigo-400 hover:text-indigo-300 px-6 py-3 rounded-lg font-medium transition-colors">Get
+                                class="inline-block text-orange-400 hover:text-orange-300 px-6 py-3 rounded-lg font-medium transition-colors">Get
                                 Get started today—set up your WordPress site in minutes, risk-free!</a>
                         </div>
                     </div>
@@ -1027,7 +1027,7 @@
                 ? 'knowledge-base/' . $blog->slug
                 : '#');
                                         @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400 transition-colors">
+                                        <a href="{{ url($path) }}" class="hover:text-orange-400 transition-colors">
                                             {{ Str::limit($blog->title, 70) }}
                                         </a>
                                     </h3>

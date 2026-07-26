@@ -11,10 +11,10 @@
     <!-- Centered Content (shifted 40px up) -->
     <div class="relative z-10 text-center px-6 max-w-2xl animate__animated animate__fadeInDown transform -translate-y-35">
         <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
-            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span class="bg-gradient-to-r from-orange-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Find
             </span> Your
-            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span class="bg-gradient-to-r from-orange-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Perfect
             </span>
             Domain
@@ -79,7 +79,7 @@
 
                 </div>
                 <div id="suggestionsLoader" class="col-span-full text-center py-8 text-gray-400 hidden">
-                        <i class="fas fa-circle-notch fa-spin text-2xl mb-3 text-indigo-400"></i>
+                        <i class="fas fa-circle-notch fa-spin text-2xl mb-3 text-orange-400"></i>
                         <p>Loading suggestions...</p>
                 </div>
             </div>
@@ -104,10 +104,10 @@
                 <div class="dark-card rounded-2xl overflow-hidden transition-transform transform hover:-translate-y-2 p-8 text-center">
 
                     <div class="w-20 h-20 mx-auto mb-5 flex items-center justify-center rounded-full
-                                bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-md">
+                                bg-gradient-to-br from-orange-600 to-purple-600 text-white shadow-md">
                         <span class="text-2xl font-extrabold">.{{ $tld->tld }}</span>
                     </div>
-                    <div class="text-3xl font-extrabold text-indigo-400">
+                    <div class="text-3xl font-extrabold text-orange-400">
                         ${{ $tld->price }}
                     </div>
                 </div>
@@ -131,7 +131,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Feature 1 -->
-                <div class="dark-card p-8 rounded-2xl transition hover:border-indigo-500/30">
+                <div class="dark-card p-8 rounded-2xl transition hover:border-orange-500/30">
                     <h3 class="text-xl font-bold mb-3 text-white">Build Trust & Credibility</h3>
                     <p class="text-gray-400">
                        It is the foundation of your online identity and the first impression people have of your brand.
@@ -142,7 +142,7 @@
                 </div>
 
                 <!-- Feature 2 -->
-                <div class="dark-card p-8 rounded-2xl transition hover:border-indigo-500/30">
+                <div class="dark-card p-8 rounded-2xl transition hover:border-orange-500/30">
                     <h3 class="text-xl font-bold mb-3 text-white">Strengthen Brand Identity</h3>
                     <p class="text-gray-400">
                         A strong domain name also strengthens your brand identity by making it easy for customers to remember,
@@ -153,7 +153,7 @@
                 </div>
 
                 <!-- Feature 3 -->
-                <div class="dark-card p-8 rounded-2xl transition hover:border-indigo-500/30">
+                <div class="dark-card p-8 rounded-2xl transition hover:border-orange-500/30">
                     <h3 class="text-xl font-bold mb-3 text-white">Secure Your Digital Future</h3>
                     <p class="text-gray-400">
                         At CloudCareHost, we understand the importance of securing the right domain before someone else does.
@@ -259,7 +259,7 @@
                 <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
                         Pick a short, memorable name that reflects your brand and is easy to spell. Prefer a
-                        relevant keyword if possible and choose a familiar extension (like <code class="text-indigo-400">.com</code>) unless a niche TLD fits your audience.
+                        relevant keyword if possible and choose a familiar extension (like <code class="text-orange-400">.com</code>) unless a niche TLD fits your audience.
                     </p>
                 </div>
             </div>
@@ -272,8 +272,8 @@
                 </button>
                 <div class="mt-2 text-gray-400 hidden faq-content">
                     <p>
-                        Extensions (TLDs) like <code class="text-indigo-400">.com</code>, <code class="text-indigo-400">.net</code>, or <code class="text-indigo-400">.org</code> tell users what your site is about.
-                        For businesses and e-commerce, <code class="text-indigo-400">.com</code> is usually best; choose niche TLDs only when they match your brand or audience.
+                        Extensions (TLDs) like <code class="text-orange-400">.com</code>, <code class="text-orange-400">.net</code>, or <code class="text-orange-400">.org</code> tell users what your site is about.
+                        For businesses and e-commerce, <code class="text-orange-400">.com</code> is usually best; choose niche TLDs only when they match your brand or audience.
                     </p>
                 </div>
             </div>
@@ -673,7 +673,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const card = document.createElement('div');
         card.className = isSearched
-            ? 'domain-card rounded-xl p-6 border-t-4 border-indigo-500'
+            ? 'domain-card rounded-xl p-6 border-t-4 border-orange-500'
             : 'domain-card suggestion-card rounded-lg p-5';
 
         // Apply dark card styles inline
@@ -706,7 +706,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             ${isSearched ? `
                 <div class="mb-4 p-3 rounded-lg" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2);">
-                    <p class="text-indigo-300 text-sm">
+                    <p class="text-orange-300 text-sm">
                         <i class="fas fa-info-circle mr-1"></i>
                         This domain is ${domainData.status === 'available' ? 'available for registration' : 'already registered'}.
                     </p>

@@ -1,6 +1,6 @@
 <x-user-layout>
    <!-- Hero Section -->
-<section class="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-20 md:py-28 overflow-hidden">
+<section class="relative bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 py-20 md:py-28 overflow-hidden">
     <div class="absolute max-w-screen-xl mx-auto inset-0 opacity-10">
         <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
             <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" stroke-width="2"
@@ -10,15 +10,15 @@
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
         <div class="max-w-3xl mx-auto text-center">
             <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Knowledge Base</h1>
-            <p class="text-xl text-blue-100 mb-8">Find answers to frequently asked questions and helpful guides</p>
+            <p class="text-xl text-orange-100 mb-8">Find answers to frequently asked questions and helpful guides</p>
             <div class="max-w-2xl mx-auto">
                 <form action="{{ route('knowledge-base') }}" method="GET" class="relative">
                     <input type="text" name="search" placeholder="Search knowledge base..."
                         value="{{ request('search') }}"
                         class="w-full px-6 py-4 rounded-lg shadow-lg bg-white text-gray-800 placeholder-gray-400
-                               focus:outline-none focus:ring-2 focus:ring-blue-400 border border-gray-200">
+                               focus:outline-none focus:ring-2 focus:ring-orange-400 border border-gray-200">
                     <button type="submit"
-                        class="absolute right-2 top-2 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-lg transition-colors">
+                        class="absolute right-2 top-2 bg-orange-600 hover:bg-orange-700 text-white p-2 rounded-lg transition-colors">
                         <i class="fas fa-search"></i>
                     </button>
 
@@ -44,10 +44,10 @@
                         <ul class="space-y-2">
                             <li>
                                 <a href="{{ route('knowledge-base') }}"
-                                    class="flex items-center justify-between px-3 py-2 rounded-lg {{ !request('category') ? 'bg-blue-50 text-blue-700 font-medium' : 'hover:bg-gray-100' }} transition-colors">
+                                    class="flex items-center justify-between px-3 py-2 rounded-lg {{ !request('category') ? 'bg-orange-50 text-orange-700 font-medium' : 'hover:bg-gray-100' }} transition-colors">
                                     <span>All Articles</span>
                                     <span
-                                        class="{{ !request('category') ? 'bg-blue-600 text-white' : 'text-gray-500' }} text-xs px-2 py-1 rounded-full">
+                                        class="{{ !request('category') ? 'bg-orange-600 text-white' : 'text-gray-500' }} text-xs px-2 py-1 rounded-full">
                                         {{ $categories->sum('blogs_count') }}
                                     </span>
                                 </a>
@@ -55,10 +55,10 @@
                             @foreach($categories as $category)
                                 <li>
                                     <a href="{{ route('knowledge-base', ['category' => $category->id]) }}"
-                                        class="flex items-center justify-between px-3 py-2 rounded-lg {{ request('category') == $category->id ? 'bg-blue-50 text-blue-700 font-medium' : 'hover:bg-gray-100' }} transition-colors">
+                                        class="flex items-center justify-between px-3 py-2 rounded-lg {{ request('category') == $category->id ? 'bg-orange-50 text-orange-700 font-medium' : 'hover:bg-gray-100' }} transition-colors">
                                         <span>{{ $category->name }}</span>
                                         <span
-                                            class="{{ request('category') == $category->id ? 'bg-blue-600 text-white' : 'text-gray-500' }} text-xs px-2 py-1 rounded-full">
+                                            class="{{ request('category') == $category->id ? 'bg-orange-600 text-white' : 'text-gray-500' }} text-xs px-2 py-1 rounded-full">
                                             {{ $category->blogs_count }}
                                         </span>
                                     </a>
@@ -66,11 +66,11 @@
                             @endforeach
                         </ul>
 
-                        <div class="mt-8 p-4 bg-blue-50 rounded-lg">
-                            <h4 class="font-medium text-blue-800 mb-2">Need Help?</h4>
+                        <div class="mt-8 p-4 bg-orange-50 rounded-lg">
+                            <h4 class="font-medium text-orange-800 mb-2">Need Help?</h4>
                             <p class="text-sm text-gray-600 mb-3">Can't find what you're looking for?</p>
                             <a href={{route('contact')}}
-                                class="inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">
+                                class="inline-block w-full text-center bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">
                                 Contact Support
                             </a>
                         </div>
@@ -100,7 +100,7 @@
                                     <div class="p-6 {{ $kb->thumbnail ? 'md:w-2/3' : 'w-full' }}">
                                         <div class="flex items-center mb-2">
                                             <span
-                                                class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded mr-2">
+                                                class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded mr-2">
                                                 {{ $kb->category->name }}
                                             </span>
                                             <span class="text-gray-500 text-sm">
@@ -117,7 +117,7 @@
                                                 <span class="text-sm text-gray-600">{{ $kb->user->name }}</span>
                                             </div>
                                             <a href="{{ route('single-kb', $kb->slug) }}"
-                                                class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center transition-colors">
+                                                class="text-orange-600 hover:text-orange-800 font-medium inline-flex items-center transition-colors">
                                                 Read Article <i class="fas fa-chevron-right ml-1 text-sm"></i>
                                             </a>
                                         </div>
@@ -153,12 +153,12 @@
 
                     // Remove active class from all links
                     categoryLinks.forEach(l => {
-                        l.classList.remove('bg-blue-50', 'text-blue-700');
+                        l.classList.remove('bg-orange-50', 'text-orange-700');
                         l.classList.add('hover:bg-gray-100');
                     });
 
                     // Add active class to clicked link
-                    this.classList.add('bg-blue-50', 'text-blue-700');
+                    this.classList.add('bg-orange-50', 'text-orange-700');
                     this.classList.remove('hover:bg-gray-100');
 
                     // In a real implementation, this would filter the articles

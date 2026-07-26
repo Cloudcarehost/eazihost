@@ -15,7 +15,7 @@
         <div class="relative z-10 px-6 md:px-16 max-w-2xl text-left animate__animated animate__fadeInLeft">
             <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-snug">
                 Website Security Made Easy with
-                <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <span class="bg-gradient-to-r from-orange-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                     CloudCareHost SSL
                 </span>
             </h1>
@@ -50,7 +50,7 @@
                             <div class="flex justify-between items-start mb-4">
                                 <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
                                 <span
-                                    class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
+                                    class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
                             </div>
 
                             <div class="mb-6">
@@ -65,7 +65,7 @@
                                 @endphp
                                 @foreach($features as $feature)
                                     <li class="flex items-start">
-                                        <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
+                                        <i class="fas fa-check-circle text-orange-400 mt-1 mr-2 text-sm"></i>
                                         <span class="text-gray-400">{{ $feature }}</span>
                                     </li>
                                 @endforeach

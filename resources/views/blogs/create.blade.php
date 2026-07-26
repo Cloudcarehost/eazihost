@@ -18,7 +18,7 @@
                                     class="block text-sm font-medium text-gray-700 dark:text-gray-300">Title</label>
                                 <input type="text" name="title" id="title"
                                     value="{{ old('title', $blog->title ?? '') }}"
-                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
                                     required>
                                 @error('title')
                                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -28,7 +28,7 @@
                             <div>
                                 <label for="type" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Type</label>
                                 <select name="type" id="type"
-                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">
                                     <option value="blog" {{ old('type', $blog->type ?? 'blog') == 'blog' ? 'selected' : '' }}>Blog</option>
                                     <option value="kb"   {{ old('type', $blog->type ?? '') == 'kb' ? 'selected' : '' }}>Knowledge Base (KB)</option>
                                 </select>
@@ -40,7 +40,7 @@
                                 <label for="category_id"
                                     class="block text-sm font-medium text-gray-700 dark:text-gray-300">Category</label>
                                 <select name="category_id" id="category_id"
-                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
                                     required>
                                     <option value="">Select a category</option>
                                     @foreach($categories as $category)
@@ -69,8 +69,8 @@
                                   file:mr-4 file:py-2 file:px-4
                                   file:rounded-md file:border-0
                                   file:text-sm file:font-semibold
-                                  file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-900 dark:file:text-indigo-200
-                                  hover:file:bg-indigo-100 dark:hover:file:bg-indigo-800">
+                                  file:bg-orange-50 file:text-orange-700 dark:file:bg-orange-900 dark:file:text-orange-200
+                                  hover:file:bg-orange-100 dark:hover:file:bg-orange-800">
                                 @error('thumbnail')
                                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
@@ -81,7 +81,7 @@
                                 <label for="content"
                                     class="block text-sm font-medium text-gray-700 dark:text-gray-300">Content</label>
                                 <textarea name="data" id="editor" rows="10" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm
-                                    focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700
+                                    focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-700
                                     dark:border-gray-600 dark:text-gray-300">
                                     {{ old('data', $blog->content ?? '') }}
                                 </textarea>
@@ -97,7 +97,7 @@
                                     (Leave empty to save as draft)</label>
                                 <input type="datetime-local" name="published_at" id="published_at"
                                     value="{{ old('published_at', isset($blog) && $blog->published_at ? $blog->published_at->format('Y-m-d\TH:i') : '') }}"
-                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">
                                 @error('published_at')
                                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
@@ -114,7 +114,7 @@
                                         Title</label>
                                     <input type="text" name="meta_title" id="meta_title"
                                         value="{{ old('meta_title', $blog->meta_title ?? '') }}"
-                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">
                                     @error('meta_title')
                                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
@@ -126,7 +126,7 @@
                                         class="block text-sm font-medium text-gray-700 dark:text-gray-300">Meta
                                         Description</label>
                                     <textarea name="meta_description" id="meta_description" rows="2"
-                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">{{ old('meta_description', $blog->meta_description ?? '') }}</textarea>
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">{{ old('meta_description', $blog->meta_description ?? '') }}</textarea>
                                     @error('meta_description')
                                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
@@ -139,7 +139,7 @@
                                     Cancel
                                 </a>
                                 <button type="submit"
-                                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition duration-300">
+                                    class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-md transition duration-300">
                                     {{ isset($blog) ? 'Update' : 'Create' }} Blog Post
                                 </button>
                             </div>

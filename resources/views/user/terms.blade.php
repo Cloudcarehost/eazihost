@@ -7,18 +7,18 @@
                     <div class="sticky top-24 bg-white border rounded-lg p-4 shadow-sm">
                         <h3 class="text-lg font-semibold mb-3">On this page</h3>
                         <ul class="text-sm space-y-2 text-gray-600">
-                            <li><a href="#introduction" class="hover:text-indigo-600">Introduction</a></li>
-                            <li><a href="#eligibility" class="hover:text-indigo-600">Eligibility & Acceptance</a></li>
-                            <li><a href="#transfers" class="hover:text-indigo-600">Transfers & Migration</a></li>
-                            <li><a href="#acceptable-use" class="hover:text-indigo-600">Acceptable Use</a></li>
-                            <li><a href="#abuse-policy" class="hover:text-indigo-600">Abuse Policy</a></li>
-                            <li><a href="#antispam" class="hover:text-indigo-600">Anti-Spam Policy</a></li>
-                            <li><a href="#backup" class="hover:text-indigo-600">Backup Policy</a></li>
-                            <li><a href="#third-party" class="hover:text-indigo-600">Third-Party Services</a></li>
-                            <li><a href="#domain-registration" class="hover:text-indigo-600">Domain Registration</a></li>
-                            <li><a href="#uptime" class="hover:text-indigo-600">Service Uptime</a></li>
-                            <li><a href="#changes" class="hover:text-indigo-600">Changes to Terms</a></li>
-                            <li><a href="#contact" class="hover:text-indigo-600">Contact & Notices</a></li>
+                            <li><a href="#introduction" class="hover:text-orange-600">Introduction</a></li>
+                            <li><a href="#eligibility" class="hover:text-orange-600">Eligibility & Acceptance</a></li>
+                            <li><a href="#transfers" class="hover:text-orange-600">Transfers & Migration</a></li>
+                            <li><a href="#acceptable-use" class="hover:text-orange-600">Acceptable Use</a></li>
+                            <li><a href="#abuse-policy" class="hover:text-orange-600">Abuse Policy</a></li>
+                            <li><a href="#antispam" class="hover:text-orange-600">Anti-Spam Policy</a></li>
+                            <li><a href="#backup" class="hover:text-orange-600">Backup Policy</a></li>
+                            <li><a href="#third-party" class="hover:text-orange-600">Third-Party Services</a></li>
+                            <li><a href="#domain-registration" class="hover:text-orange-600">Domain Registration</a></li>
+                            <li><a href="#uptime" class="hover:text-orange-600">Service Uptime</a></li>
+                            <li><a href="#changes" class="hover:text-orange-600">Changes to Terms</a></li>
+                            <li><a href="#contact" class="hover:text-orange-600">Contact & Notices</a></li>
                         </ul>
                     </div>
                 </aside>
@@ -181,7 +181,7 @@
                                 <ul class="list-disc pl-6 space-y-2">
                                     <li>Immediate suspension for spam; cleanup fees may apply (starting at $250 USD).</li>
                                     <li>Repeat or criminal violations may lead to permanent termination and law enforcement involvement.</li>
-                                    <li>Report spam to <a href="mailto:abuse@cloudcarehost.com" class="text-indigo-600">abuse@cloudcarehost.com</a> with full headers.</li>
+                                    <li>Report spam to <a href="mailto:abuse@cloudcarehost.com" class="text-orange-600">abuse@cloudcarehost.com</a> with full headers.</li>
                                 </ul>
                             </div>
 
@@ -345,7 +345,7 @@
 
                             <address class="not-italic text-gray-600 mb-6">
                                 CloudCareHost<br>
-                                <a href="mailto:support@cloudcarehost.com" class="text-indigo-600">support@cloudcarehost.com</a><br>
+                                <a href="mailto:support@cloudcarehost.com" class="text-orange-600">support@cloudcarehost.com</a><br>
                                 +1 (800) 123-4567
                             </address>
 

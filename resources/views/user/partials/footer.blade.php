@@ -7,38 +7,38 @@
                 <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Hosting Solutions</h3>
                 <ul class="space-y-2.5">
                     <li><a href="{{ route('hosting.shared') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Shared Hosting
                         </a></li>
                     <li><a href="{{ route('hosting.wordpress') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             WordPress Hosting
                         </a></li>
                     <li><a href="{{ route('hosting.vps') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             VPS Hosting
                         </a></li>
                     <li><a href="{{ route('hosting.nodejs') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Node.js Hosting
                         </a></li>
                     <li><a href="{{ route('hosting.dedicated') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Dedicated Server
                         </a></li>
                     <li><a href="{{ route('hosting.reseller') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Reseller Hosting
                         </a></li>
                     <li><a href="{{ route('hosting.woocommerce') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             WooCommerce Hosting
                         </a></li>
                 </ul>
@@ -49,27 +49,27 @@
                 <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Services</h3>
                 <ul class="space-y-2.5">
                     <li><a href="{{route('domain-name')}}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Domain Names
                         </a></li>
-                    <li><a href="{{route('ssl')}}" class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                    <li><a href="{{route('ssl')}}" class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             SSL Certificates
                         </a></li>
                     <li><a href="{{ route('website-migration') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Website Migration
                         </a></li>
                     <li><a href="{{ route('backups-security') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Backups & Security
                         </a></li>
                     <li><a href="{{ route('development') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Development
                         </a></li>
                 </ul>
@@ -80,18 +80,18 @@
                 <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Company</h3>
                 <ul class="space-y-2.5">
                     <li><a href="{{route('about-us')}}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             About CloudCareHost
                         </a></li>
                     <li><a href="{{route('articles')}}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Blogs
                         </a></li>
                     <li><a href="{{ route('contact') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Contact Us
                         </a></li>
                 </ul>
@@ -102,13 +102,13 @@
                 <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Support</h3>
                 <ul class="space-y-2.5">
                     <li><a href="{{ route('knowledge-base') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Knowledge Base
                         </a></li>
                     <li><a href="{{ route('articles') }}"
-                            class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
-                            <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
+                            class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
+                            <span class="w-1 h-1 bg-orange-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-orange-400 transition-all"></span>
                             Tutorials
                         </a></li>
                 </ul>
@@ -119,13 +119,13 @@
                 <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Get in Touch</h3>
                 <ul class="space-y-3">
                     <li class="flex items-start">
-                        <i class="fas fa-phone-alt text-indigo-400/70 mt-1 mr-3 w-4 text-sm"></i>
-                        <span id="phone" class="hover:text-indigo-400 cursor-pointer text-gray-300 text-sm transition-colors">+91 8788217891</span>
+                        <i class="fas fa-phone-alt text-orange-400/70 mt-1 mr-3 w-4 text-sm"></i>
+                        <span id="phone" class="hover:text-orange-400 cursor-pointer text-gray-300 text-sm transition-colors">+91 8788217891</span>
                     </li>
                     <li class="flex items-start">
-                        <i class="fas fa-envelope text-indigo-400/70 mt-1 mr-3 w-4 text-sm"></i>
+                        <i class="fas fa-envelope text-orange-400/70 mt-1 mr-3 w-4 text-sm"></i>
                         <span id="email"
-                            class="hover:text-indigo-400 cursor-pointer text-gray-300 text-sm transition-colors">support@cloudcarehost.com</span>
+                            class="hover:text-orange-400 cursor-pointer text-gray-300 text-sm transition-colors">support@cloudcarehost.com</span>
                     </li>
                 </ul>
 
@@ -182,11 +182,11 @@
                 <!-- Legal Links -->
                 <div class="flex flex-wrap justify-center gap-4 md:gap-6">
                     <a href="{{ route('terms') }}"
-                        class="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Terms of Service</a>
+                        class="text-gray-500 hover:text-orange-400 text-sm transition-colors">Terms of Service</a>
                     <a href="{{ route('privacy.policy') }}"
-                        class="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Privacy Policy</a>
+                        class="text-gray-500 hover:text-orange-400 text-sm transition-colors">Privacy Policy</a>
                     <a href="{{route('refund-policy')}}"
-                        class="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Refund Policy</a>
+                        class="text-gray-500 hover:text-orange-400 text-sm transition-colors">Refund Policy</a>
                 </div>
 
                 <!-- Payment Methods -->

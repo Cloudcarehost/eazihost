@@ -1,7 +1,7 @@
 <div class="fixed bottom-6 z-50  duration-300 hover:rounded-md hover:bg-green-700 hover:-translate-y-1">
     <div id="chatbot-container"
         class="hidden w-80 h-[500px] bg-white rounded-lg shadow-xl overflow-hidden flex flex-col">
-        <div class="bg-indigo-600 text-white hover:rounded-xl p-4 flex justify-between items-center">
+        <div class="bg-orange-600 text-white hover:rounded-xl p-4 flex justify-between items-center">
             <h3 class="font-bold">Support Bot</h3>
             <button id="close-chatbot" class="text-white  hover:text-gray-200">
                 <i class="fas fa-times"></i>
@@ -19,9 +19,9 @@
         <div class="border-t p-3">
             <form id="chatbot-form" class="flex gap-2">
                 <input type="text" id="chatbot-input" placeholder="Type your message..."
-                    class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
                 <button type="submit"
-                    class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+                    class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition">
                     <i class="fas fa-paper-plane"></i>
                 </button>
             </form>

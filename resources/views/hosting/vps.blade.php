@@ -28,7 +28,7 @@
                         <input type="text" placeholder="Find your perfect domain name..."
                             class="flex-grow px-5 py-4 focus:outline-none text-gray-700">
                         <button type="submit"
-                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
+                            class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
                     </form>
                 </div> -->
 
@@ -127,7 +127,7 @@
                 <div class="flex justify-center mb-8">
                     <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
                         <button data-period="monthly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
+                            class="px-4 py-2 rounded-md font-medium billing-btn bg-orange-600 text-white">Monthly</button>
                         <button data-period="quarterly"
                             class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
                             Quarterly @if(($data[0]->usd_discounted_quaterly ?? 0) > 0) (Save {{ $data[0]->usd_discounted_quaterly }}%) @endif
@@ -157,10 +157,10 @@
                                         <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
                                         @if($loop->first)
                                             <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
+                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
                                         @elseif($loop->index == 1)
                                             <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
+                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
                                                 VALUE</span>
                                         @endif
                                     </div>
@@ -202,7 +202,7 @@
                                         @endphp
                                         @foreach($features as $feature)
                                             <li class="flex items-start">
-                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
+                                                <i class="fas fa-check-circle text-orange-400 mt-1 mr-2 text-sm"></i>
                                                 <span class="text-gray-400">{{ $feature }}</span>
                                             </li>
                                         @endforeach
@@ -269,9 +269,9 @@
                     billingButtons.forEach(btn => {
                         if (btn && btn.dataset.period === period) {
                             btn.classList.remove('bg-transparent', 'text-gray-400');
-                            btn.classList.add('bg-indigo-600', 'text-white');
+                            btn.classList.add('bg-orange-600', 'text-white');
                         } else if (btn) {
-                            btn.classList.remove('bg-indigo-600', 'text-white');
+                            btn.classList.remove('bg-orange-600', 'text-white');
                             btn.classList.add('bg-transparent', 'text-gray-400');
                         }
                     });
@@ -394,15 +394,15 @@
             <div style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(59, 130, 246, 0.1) 100%); border-top: 1px solid rgba(99, 102, 241, 0.2); border-bottom: 1px solid rgba(99, 102, 241, 0.2);" class="text-white py-6">
                 <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-server text-2xl text-indigo-400"></i>
+                        <i class="fas fa-server text-2xl text-orange-400"></i>
                         <span class="font-semibold">99.99% UPTIME</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-undo text-2xl text-indigo-400"></i>
+                        <i class="fas fa-undo text-2xl text-orange-400"></i>
                         <span class="font-semibold">MONEY-BACK GUARANTEE</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-bolt text-2xl text-indigo-400"></i>
+                        <i class="fas fa-bolt text-2xl text-orange-400"></i>
                         <span class="font-semibold">ULTRA-FAST PLATFORM</span>
                     </div>
                 </div>
@@ -427,7 +427,7 @@
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
                                 <!-- green check icon -->
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -443,7 +443,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -473,7 +473,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -554,7 +554,7 @@
                 <!-- Left Content -->
                 <div>
                     <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
-                        What Makes <span class="text-indigo-400">CloudCareHost</span> Different
+                        What Makes <span class="text-orange-400">CloudCareHost</span> Different
                     </h2>
 
                     <p class="text-gray-400 text-lg mb-8 leading-relaxed">
@@ -570,8 +570,8 @@
                         <div
                             class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
                             <div
-                                class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                class="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4">
@@ -594,8 +594,8 @@
                     <div
                         class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
                         <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            class="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mt-1">
+                            <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
@@ -612,8 +612,8 @@
                     <div
                         class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
                         <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            class="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mt-1">
+                            <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
@@ -631,8 +631,8 @@
                     <div
                         class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
                         <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            class="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mt-1">
+                            <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -648,8 +648,8 @@
                     <div
                         class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
                         <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            class="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mt-1">
+                            <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -666,8 +666,8 @@
                     <div
                         class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
                         <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            class="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mt-1">
+                            <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -684,8 +684,8 @@
                     <div
                         class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
                         <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            class="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mt-1">
+                            <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -764,7 +764,7 @@
                     </h2>
                     <p class="text-lg text-gray-400 max-w-3xl mx-auto">Experience enterprise-grade performance with our
                         fully managed Virtual Private Server solutions</p>
-                    <div class="w-20 h-1 bg-indigo-500 mx-auto mt-6 rounded-full"></div>
+                    <div class="w-20 h-1 bg-orange-500 mx-auto mt-6 rounded-full"></div>
                 </div>
 
                 <!-- Features Grid -->
@@ -773,8 +773,8 @@
                     <!-- Feature 1 -->
                     <div
                         class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2">
@@ -789,8 +789,8 @@
                     <!-- Feature 2 -->
                     <div
                         class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
@@ -805,8 +805,8 @@
                     <!-- Feature 3 -->
                     <div
                         class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -820,8 +820,8 @@
                     <!-- Feature 4 -->
                     <div
                         class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
@@ -836,8 +836,8 @@
                     <!-- Feature 5 -->
                     <div
                         class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -851,8 +851,8 @@
                     <!-- Feature 6 -->
                     <div
                         class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z">
@@ -869,7 +869,7 @@
                 <!-- CTA Button -->
                 <!-- <div class="text-center mt-12">
                     <a href="#"
-                        class="inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-medium py-3 px-8 rounded-lg transition duration-300 transform hover:-translate-y-1">
+                        class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-8 rounded-lg transition duration-300 transform hover:-translate-y-1">
                         Explore VPS Hosting Plans
                     </a>
                 </div> -->
@@ -904,10 +904,10 @@
                     <div class="md:w-1/2 flex justify-center">
                         <div class="relative w-full max-w-md">
                             <div
-                                class="absolute -top-6 -left-6 w-24 h-24 bg-indigo-500/20 rounded-lg opacity-50 animate-pulse">
+                                class="absolute -top-6 -left-6 w-24 h-24 bg-orange-500/20 rounded-lg opacity-50 animate-pulse">
                             </div>
                             <div
-                                class="absolute -bottom-6 -right-6 w-24 h-24 bg-indigo-500/15 rounded-lg opacity-50 animate-pulse delay-500">
+                                class="absolute -bottom-6 -right-6 w-24 h-24 bg-orange-500/15 rounded-lg opacity-50 animate-pulse delay-500">
                             </div>
                             <div class="relative p-6 rounded-xl" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
                                 <div class="flex items-center mb-4">
@@ -920,9 +920,9 @@
                                     <div class="h-4 bg-gray-700 rounded w-1/2"></div>
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
-                                    <div class="bg-indigo-500/15 p-3 rounded-lg">
-                                        <div class="text-sm text-indigo-300 font-medium">CPU</div>
-                                        <div class="text-lg font-bold text-indigo-200">Custom</div>
+                                    <div class="bg-orange-500/15 p-3 rounded-lg">
+                                        <div class="text-sm text-orange-300 font-medium">CPU</div>
+                                        <div class="text-lg font-bold text-orange-200">Custom</div>
                                     </div>
                                     <div class="bg-green-500/15 p-3 rounded-lg">
                                         <div class="text-sm text-green-300 font-medium">RAM</div>
@@ -932,9 +932,9 @@
                                         <div class="text-sm text-purple-300 font-medium">Storage</div>
                                         <div class="text-lg font-bold text-purple-200">Custom</div>
                                     </div>
-                                    <div class="bg-indigo-500/15 p-3 rounded-lg">
-                                        <div class="text-sm text-indigo-300 font-medium">Bandwidth</div>
-                                        <div class="text-lg font-bold text-indigo-200">Custom</div>
+                                    <div class="bg-orange-500/15 p-3 rounded-lg">
+                                        <div class="text-sm text-orange-300 font-medium">Bandwidth</div>
+                                        <div class="text-lg font-bold text-orange-200">Custom</div>
                                     </div>
                                 </div>
                                 <div class="mt-4 text-center text-xs text-gray-500">
@@ -1212,7 +1212,7 @@
                 ? 'knowledge-base/' . $blog->slug
                 : '#');
                                         @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400">
+                                        <a href="{{ url($path) }}" class="hover:text-orange-400">
                                             {{ Str::limit($blog->title, 70) }}
                                         </a>
                                     </h3>

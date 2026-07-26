@@ -7,19 +7,19 @@
                     <div class="sticky top-24 bg-white rounded-lg border shadow-sm p-4">
                         <h4 class="text-sm font-semibold text-gray-700 mb-3">On this page</h4>
                         <nav class="text-sm text-gray-600 space-y-2">
-                            <a href="#intro" class="block hover:text-indigo-600">Introduction</a>
-                            <a href="#info" class="block hover:text-indigo-600">1. Your Information</a>
-                            <a href="#commitment" class="block hover:text-indigo-600">2. Our Commitment</a>
-                            <a href="#use" class="block hover:text-indigo-600">3. How We Use Your Data</a>
-                            <a href="#marketing" class="block hover:text-indigo-600">4. Marketing & Notices</a>
-                            <a href="#consent" class="block hover:text-indigo-600">5. Consent & Preferences</a>
-                            <a href="#email-privacy" class="block hover:text-indigo-600">6. Email Privacy</a>
-                            <a href="#protection" class="block hover:text-indigo-600">7. How We Protect Data</a>
-                            <a href="#rights" class="block hover:text-indigo-600">8. Your Rights</a>
-                            <a href="#third-party" class="block hover:text-indigo-600">9. Third-Party Links</a>
-                            <a href="#handling" class="block hover:text-indigo-600">10. How We Handle Data</a>
-                            <a href="#surveys" class="block hover:text-indigo-600">11. Surveys</a>
-                            <a href="#agreement" class="block hover:text-indigo-600">12. Agreement</a>
+                            <a href="#intro" class="block hover:text-orange-600">Introduction</a>
+                            <a href="#info" class="block hover:text-orange-600">1. Your Information</a>
+                            <a href="#commitment" class="block hover:text-orange-600">2. Our Commitment</a>
+                            <a href="#use" class="block hover:text-orange-600">3. How We Use Your Data</a>
+                            <a href="#marketing" class="block hover:text-orange-600">4. Marketing & Notices</a>
+                            <a href="#consent" class="block hover:text-orange-600">5. Consent & Preferences</a>
+                            <a href="#email-privacy" class="block hover:text-orange-600">6. Email Privacy</a>
+                            <a href="#protection" class="block hover:text-orange-600">7. How We Protect Data</a>
+                            <a href="#rights" class="block hover:text-orange-600">8. Your Rights</a>
+                            <a href="#third-party" class="block hover:text-orange-600">9. Third-Party Links</a>
+                            <a href="#handling" class="block hover:text-orange-600">10. How We Handle Data</a>
+                            <a href="#surveys" class="block hover:text-orange-600">11. Surveys</a>
+                            <a href="#agreement" class="block hover:text-orange-600">12. Agreement</a>
                         </nav>
                     </div>
                 </aside>

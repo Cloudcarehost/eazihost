@@ -7,7 +7,7 @@
 
     <div class="mb-12">
 
-        <!-- <section class="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white">
+        <!-- <section class="relative bg-gradient-to-br from-orange-600 via-purple-600 to-pink-500 text-white">
             <div class="absolute inset-0 bg-black/30"></div>
             <div
                 class="relative container mx-auto px-6 lg:px-20 py-20 lg:py-28 flex flex-col lg:flex-row items-center gap-12">
@@ -79,7 +79,7 @@
                         <input type="text" placeholder="Find your perfect domain name..."
                             class="flex-grow px-5 py-4 focus:outline-none text-gray-700">
                         <button type="submit"
-                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
+                            class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
                     </form>
                 </div> -->
 
@@ -166,8 +166,8 @@
                 looking for an affordable way to get online. With our easy-to-use control panel and one-click installs,
                 you can have your website up and running in minutes.</p>
 
-            <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 mb-6">
-                <h3 class="font-bold text-indigo-800 mb-2">Best For:</h3>
+            <div class="bg-orange-50 border-l-4 border-orange-600 p-4 mb-6">
+                <h3 class="font-bold text-orange-800 mb-2">Best For:</h3>
                 <ul class="list-disc list-inside text-gray-700">
                     <li>Personal websites and blogs</li>
                     <li>Small business websites</li>
@@ -214,7 +214,7 @@
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" class="sr-only peer" id="billing-toggle">
                         <div
-                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600">
+                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600">
                         </div>
                         <span class="ml-3">Yearly (Save 50%)</span>
                     </label>
@@ -248,7 +248,7 @@
                 <div id="plans" class="flex justify-center mb-8">
                     <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
                         <button data-period="monthly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
+                            class="px-4 py-2 rounded-md font-medium billing-btn bg-orange-600 text-white">Monthly</button>
                         <button data-period="annually"
                             class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
                             Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
@@ -274,10 +274,10 @@
                                         <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
                                         @if($loop->first)
                                             <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
+                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
                                         @elseif($loop->index == 1)
                                             <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
+                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
                                                 VALUE</span>
                                         @endif
                                     </div>
@@ -316,7 +316,7 @@
                                         @endphp
                                         @foreach($features as $feature)
                                             <li class="flex items-start">
-                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
+                                                <i class="fas fa-check-circle text-orange-400 mt-1 mr-2 text-sm"></i>
                                                 <span class="text-gray-400">{{ $feature }}</span>
                                             </li>
                                         @endforeach
@@ -375,9 +375,9 @@
                     billingButtons.forEach(btn => {
                         if (btn && btn.dataset.period === period) {
                             btn.classList.remove('bg-transparent', 'text-gray-400');
-                            btn.classList.add('bg-indigo-600', 'text-white');
+                            btn.classList.add('bg-orange-600', 'text-white');
                         } else if (btn) {
-                            btn.classList.remove('bg-indigo-600', 'text-white');
+                            btn.classList.remove('bg-orange-600', 'text-white');
                             btn.classList.add('bg-transparent', 'text-gray-400');
                         }
                     });
@@ -502,7 +502,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                         <i class="fas fa-bolt"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">SSD Storage</h3>
@@ -512,7 +512,7 @@
                 </div>
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                         <i class="fas fa-network-wired"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">LiteSpeed Web Server</h3>
@@ -522,7 +522,7 @@
                 </div>
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                         <i class="fas fa-memory"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Advanced Caching</h3>
@@ -538,15 +538,15 @@
             <div style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(59, 130, 246, 0.1) 100%); border-top: 1px solid rgba(55, 65, 81, 0.5); border-bottom: 1px solid rgba(55, 65, 81, 0.5);" class="text-white py-6">
                 <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-server text-2xl text-indigo-400"></i>
+                        <i class="fas fa-server text-2xl text-orange-400"></i>
                         <span class="font-semibold">99.99% UPTIME</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-undo text-2xl text-indigo-400"></i>
+                        <i class="fas fa-undo text-2xl text-orange-400"></i>
                         <span class="font-semibold">MONEY-BACK GUARANTEE</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-bolt text-2xl text-indigo-400"></i>
+                        <i class="fas fa-bolt text-2xl text-orange-400"></i>
                         <span class="font-semibold">ULTRA-FAST PLATFORM</span>
                     </div>
                 </div>
@@ -598,28 +598,28 @@
                 <!-- Top Features -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center mb-16">
                     <div class="dark-card p-6 rounded-xl">
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-tags"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Affordable Pricing</h3>
                         <p class="text-gray-400">No hidden fees or surprise charges.</p>
                     </div>
                     <div class="dark-card p-6 rounded-xl">
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-headset"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Reliable Support</h3>
                         <p class="text-gray-400">24/7 live chat, email, and ticket support.</p>
                     </div>
                     <div class="dark-card p-6 rounded-xl">
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-cloud"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Stress-Free Hosting</h3>
                         <p class="text-gray-400">Focus on your content or business, not server management.</p>
                     </div>
                     <div class="dark-card p-6 rounded-xl">
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-rocket"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Fast Setup</h3>
@@ -628,28 +628,28 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center mb-16">
                     <div class="dark-card p-6 rounded-xl">
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-database"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Automatic Backups</h3>
                         <p class="text-gray-400">Daily backups to protect your data.</p>
                     </div>
                     <div class="dark-card p-6 rounded-xl">
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-shield-virus"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Malware Protection</h3>
                         <p class="text-gray-400">Keep your website safe from threats.</p>
                     </div>
                     <div class="dark-card p-6 rounded-xl">
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-envelope"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Email Hosting</h3>
                         <p class="text-gray-400">Professional email accounts with your domain.</p>
                     </div>
                     <div class="dark-card p-6 rounded-xl">
-                        <div class="text-indigo-400 text-3xl mb-4">
+                        <div class="text-orange-400 text-3xl mb-4">
                             <i class="fas fa-chart-line"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Analytics & Metrics</h3>
@@ -671,7 +671,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-server"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white text-center mb-3">SSD & NVMe Storage for Lightning-Fast Performance
@@ -683,7 +683,7 @@
 
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-shield-alt"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white text-center mb-3">Easy Website Management</h3>
@@ -695,7 +695,7 @@
 
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-headset"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white text-center mb-3">Free SSL Certificates & Security</h3>
@@ -707,7 +707,7 @@
 
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-server"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white text-center mb-3">Global Data Centers for Faster Loading</h3>
@@ -718,7 +718,7 @@
 
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-shield-alt"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white text-center mb-3">Scalable Resources</h3>
@@ -730,7 +730,7 @@
 
                     <div class="dark-card p-8 rounded-xl">
                         <div
-                            class="w-20 h-20 rounded-full flex items-center justify-center text-indigo-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
+                            class="w-20 h-20 rounded-full flex items-center justify-center text-orange-400 text-3xl mb-6 mx-auto" style="background: rgba(99, 102, 241, 0.1);">
                             <i class="fas fa-headset"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white text-center mb-3">Developer-Friendly Features</h3>
@@ -840,7 +840,7 @@
                 ? 'knowledge-base/' . $blog->slug
                 : '#');
                                         @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400 transition-colors">
+                                        <a href="{{ url($path) }}" class="hover:text-orange-400 transition-colors">
                                             {{ Str::limit($blog->title, 70) }}
                                         </a>
                                     </h3>

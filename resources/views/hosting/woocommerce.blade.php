@@ -106,7 +106,7 @@
                 <div id="plans" class="flex justify-center mb-8">
                     <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
                         <button data-period="monthly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
+                            class="px-4 py-2 rounded-md font-medium billing-btn bg-orange-600 text-white">Monthly</button>
                         <button data-period="annually"
                             class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
                             Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
@@ -132,10 +132,10 @@
                                                         <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
                                                         @if($loop->first)
                                                             <span
-                                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
+                                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
                                                         @elseif($loop->index == 1)
                                                             <span
-                                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
+                                                                class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
                                                                 VALUE</span>
                                                         @endif
                                                     </div>
@@ -174,7 +174,7 @@
                                                         @endphp
                                                         @foreach($features as $feature)
                                                             <li class="flex items-start">
-                                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
+                                                                <i class="fas fa-check-circle text-orange-400 mt-1 mr-2 text-sm"></i>
                                                                 <span class="text-gray-400">{{ $feature }}</span>
                                                             </li>
                                                         @endforeach
@@ -233,9 +233,9 @@
                     billingButtons.forEach(btn => {
                         if (btn && btn.dataset.period === period) {
                             btn.classList.remove('bg-transparent', 'text-gray-400');
-                            btn.classList.add('bg-indigo-600', 'text-white');
+                            btn.classList.add('bg-orange-600', 'text-white');
                         } else if (btn) {
-                            btn.classList.remove('bg-indigo-600', 'text-white');
+                            btn.classList.remove('bg-orange-600', 'text-white');
                             btn.classList.add('bg-transparent', 'text-gray-400');
                         }
                     });
@@ -356,15 +356,15 @@
             <div style="background: rgba(99, 102, 241, 0.1); border-top: 1px solid rgba(55, 65, 81, 0.5); border-bottom: 1px solid rgba(55, 65, 81, 0.5);" class="py-6">
                 <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-server text-2xl text-indigo-400"></i>
+                        <i class="fas fa-server text-2xl text-orange-400"></i>
                         <span class="font-semibold text-white">99.99% UPTIME</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-undo text-2xl text-indigo-400"></i>
+                        <i class="fas fa-undo text-2xl text-orange-400"></i>
                         <span class="font-semibold text-white">MONEY-BACK GUARANTEE</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-bolt text-2xl text-indigo-400"></i>
+                        <i class="fas fa-bolt text-2xl text-orange-400"></i>
                         <span class="font-semibold text-white">ULTRA-FAST PLATFORM</span>
                     </div>
                 </div>
@@ -390,7 +390,7 @@
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
                                 <!-- green check icon -->
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -404,7 +404,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -418,7 +418,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -432,7 +432,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -447,7 +447,7 @@
 
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
+                                <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
                                     <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
@@ -546,8 +546,8 @@
                     <div
                         class="dark-card rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1">
                         <div class="p-6">
-                            <div class="w-14 h-14 bg-blue-500/10 rounded-lg flex items-center justify-center mb-5">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-400" fill="none"
+                            <div class="w-14 h-14 bg-orange-500/10 rounded-lg flex items-center justify-center mb-5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-400" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -558,7 +558,7 @@
                                 you sales.</p>
                             <ul class="space-y-2">
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -567,7 +567,7 @@
                                     <span class="text-gray-400">Built-in caching</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -576,7 +576,7 @@
                                     <span class="text-gray-400">Optimized PHP & MySQL</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -585,7 +585,7 @@
                                     <span class="text-gray-400">Lightweight server stack</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -595,7 +595,7 @@
                                 </li>
                             </ul>
                             <div class="mt-5 pt-4 border-t border-gray-700/50">
-                                <p class="text-blue-400 font-semibold">Result: Fast page loads, better SEO rankings, and
+                                <p class="text-orange-400 font-semibold">Result: Fast page loads, better SEO rankings, and
                                     more sales.</p>
                             </div>
                         </div>
@@ -617,7 +617,7 @@
                                 seriously.</p>
                             <ul class="space-y-2">
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -626,7 +626,7 @@
                                     <span class="text-gray-400">Free SSL certificate included</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -635,7 +635,7 @@
                                     <span class="text-gray-400">Daily automatic backups</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -644,7 +644,7 @@
                                     <span class="text-gray-400">DDoS protection & firewalls</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -677,7 +677,7 @@
                             </p>
                             <ul class="space-y-2">
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -686,7 +686,7 @@
                                     <span class="text-gray-400">Easy-to-use control panel</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -695,7 +695,7 @@
                                     <span class="text-gray-400">WordPress auto-installer with WooCommerce</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -704,7 +704,7 @@
                                     <span class="text-gray-400">One-click updates for plugins & themes</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -735,7 +735,7 @@
                             <p class="text-gray-400 mb-4">You're never alone. Our expert team is here to help with:</p>
                             <ul class="space-y-2">
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -744,7 +744,7 @@
                                     <span class="text-gray-400">Plugin conflicts</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -753,7 +753,7 @@
                                     <span class="text-gray-400">Speed issues</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -762,7 +762,7 @@
                                     <span class="text-gray-400">Security setup</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -771,7 +771,7 @@
                                     <span class="text-gray-400">Payment gateway problems</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -803,7 +803,7 @@
                             </p>
                             <ul class="space-y-2">
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 极速 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-极速.293a1 1 0 011.414 0z"
@@ -812,7 +812,7 @@
                                     <span class="text-gray-400">Fashion & apparel stores</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns极速="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns极速="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0极速-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -821,7 +821,7 @@
                                     <span class="text-gray-400">Digital product sales</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -830,7 +830,7 @@
                                     <span class="text-gray-400">Dropshipping businesses</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0极速"
@@ -839,7 +839,7 @@
                                     <span class="text-gray-400">Subscription-based models</span>
                                 </li>
                                 <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-400 mt-0.5 mr-2"
                                         viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -960,7 +960,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
                         @foreach($blogs as $blog)
-                            <div class="dark-card rounded-xl overflow-hidden transition hover:border-indigo-500/50">
+                            <div class="dark-card rounded-xl overflow-hidden transition hover:border-orange-500/50">
                                 <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}"
                                     class="w-full h-40 object-cover">
                                 <div class="p-5">
@@ -974,7 +974,7 @@
                 ? 'knowledge-base/' . $blog->slug
                 : '#');
                                         @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400 transition-colors">
+                                        <a href="{{ url($path) }}" class="hover:text-orange-400 transition-colors">
                                             {{ Str::limit($blog->title, 70) }}
                                         </a>
                                     </h3>

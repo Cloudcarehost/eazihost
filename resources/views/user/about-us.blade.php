@@ -9,8 +9,8 @@
 
         <!-- Animated background elements -->
         <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-10 left-10 w-20 h-20 bg-indigo-500 rounded-full animate-pulse"></div>
-            <div class="absolute bottom-20 right-20 w-16 h-16 bg-indigo-400 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-10 left-10 w-20 h-20 bg-orange-500 rounded-full animate-pulse"></div>
+            <div class="absolute bottom-20 right-20 w-16 h-16 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
             <div class="absolute top-1/2 left-1/4 w-12 h-12 bg-purple-500 rounded-full animate-pulse" style="animation-delay: 2s;"></div>
         </div>
 
@@ -27,7 +27,7 @@
     <!-- Mission Statement -->
     <section class="py-16 md:py-20 section-dark section-hidden">
         <div class="container max-w-4xl mx-auto px-6 text-center">
-            <div class="w-20 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mb-8"></div>
+            <div class="w-20 h-1 bg-gradient-to-r from-orange-500 to-purple-500 mx-auto mb-8"></div>
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Our Mission</h2>
             <p class="text-lg md:text-xl text-gray-400 leading-relaxed max-w-3xl mx-auto">
                 At CloudCareHost, our mission is simple: to provide high-speed, reliable, and scalable web hosting that is easy to use, affordable, and backed by exceptional customer care. We believe hosting should empower businesses and individuals, no matter the size of their website or the stage of their journey.
@@ -73,8 +73,8 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 <!-- Shared Hosting -->
                 <div class="dark-card p-6 feature-card group">
-                    <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-indigo-500/30 transition-colors duration-300">
-                        <i class="fas fa-share-alt text-indigo-400 text-xl feature-icon"></i>
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-orange-500/30 transition-colors duration-300">
+                        <i class="fas fa-share-alt text-orange-400 text-xl feature-icon"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Shared Hosting</h3>
                     <p class="text-gray-400">Perfect for beginners and small websites with reliable performance at an affordable price.</p>
@@ -91,8 +91,8 @@
 
                 <!-- VPS & Cloud Hosting -->
                 <div class="dark-card p-6 feature-card group">
-                    <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-500/30 transition-colors duration-300">
-                        <i class="fas fa-cloud text-blue-400 text-xl feature-icon"></i>
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-orange-500/30 transition-colors duration-300">
+                        <i class="fas fa-cloud text-orange-400 text-xl feature-icon"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">VPS & Cloud Hosting</h3>
                     <p class="text-gray-400">Scalable virtual private servers with full root access and guaranteed resources.</p>
@@ -140,8 +140,8 @@
                 <!-- Performance -->
                 <div class="dark-card p-6">
                     <div class="flex items-start mb-4">
-                        <div class="w-10 h-10 bg-indigo-500/20 rounded-lg flex items-center justify-center mr-4">
-                            <i class="fas fa-bolt text-indigo-400"></i>
+                        <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-bolt text-orange-400"></i>
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-white">Performance-Driven Technology</h3>
@@ -166,8 +166,8 @@
                 <!-- Global Reach -->
                 <div class="dark-card p-6">
                     <div class="flex items-start mb-4">
-                        <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center mr-4">
-                            <i class="fas fa-globe-americas text-blue-400"></i>
+                        <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-globe-americas text-orange-400"></i>
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-white">Global Reach</h3>
@@ -212,7 +212,7 @@
                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Story</h2>
             </div>
 
-            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;" class="p-8 md:p-12 hover:border-indigo-500/30 transition-all duration-300">
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;" class="p-8 md:p-12 hover:border-orange-500/30 transition-all duration-300">
                 <p class="text-gray-400 text-lg leading-relaxed mb-6">
                     CloudCareHost was built by professionals who experienced first-hand the common frustrations in hosting—slow websites, hidden fees, poor customer service, and lack of scalability. We set out to change that by creating a hosting platform that values speed, transparency, and customer care above everything else.
                 </p>
@@ -233,28 +233,28 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-left">
                 <div class="flex items-start p-4 rounded-lg hover:bg-white/5 transition-colors duration-300">
-                    <i class="fas fa-check-circle text-indigo-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
+                    <i class="fas fa-check-circle text-orange-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
                     <div>
                         <h4 class="font-bold text-lg mb-2 text-white">99.99% Uptime Guarantee</h4>
                         <p class="text-gray-400">Delivering consistent performance and reliability</p>
                     </div>
                 </div>
                 <div class="flex items-start p-4 rounded-lg hover:bg-white/5 transition-colors duration-300">
-                    <i class="fas fa-check-circle text-indigo-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
+                    <i class="fas fa-check-circle text-orange-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
                     <div>
                         <h4 class="font-bold text-lg mb-2 text-white">Transparent Pricing</h4>
                         <p class="text-gray-400">Honest pricing with no hidden costs or surprises</p>
                     </div>
                 </div>
                 <div class="flex items-start p-4 rounded-lg hover:bg-white/5 transition-colors duration-300">
-                    <i class="fas fa-check-circle text-indigo-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
+                    <i class="fas fa-check-circle text-orange-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
                     <div>
                         <h4 class="font-bold text-lg mb-2 text-white">Continuous Innovation</h4>
                         <p class="text-gray-400">Always improving to meet tomorrow's challenges</p>
                     </div>
                 </div>
                 <div class="flex items-start p-4 rounded-lg hover:bg-white/5 transition-colors duration-300">
-                    <i class="fas fa-check-circle text-indigo-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
+                    <i class="fas fa-check-circle text-orange-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
                     <div>
                         <h4 class="font-bold text-lg mb-2 text-white">24/7 Expert Support</h4>
                         <p class="text-gray-400">Real people who care about your success</p>
@@ -276,7 +276,7 @@
                 <a href="{{Route('domain-name')}}" class="btn-accent px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
                     Get Your Domain
                 </a>
-                <a href="{{Route('hosting.index')}}" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="text-gray-300 px-8 py-3 rounded-lg font-semibold hover:border-indigo-500/50 transition-all duration-300 transform hover:scale-105">
+                <a href="{{Route('hosting.index')}}" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="text-gray-300 px-8 py-3 rounded-lg font-semibold hover:border-orange-500/50 transition-all duration-300 transform hover:scale-105">
                     View Hosting Plans
                 </a>
             </div>
@@ -286,7 +286,7 @@
     <!-- Final Tagline -->
     <section class="py-12 md:py-16 section-darker section-hidden">
         <div class="container max-w-4xl mx-auto px-6 text-center">
-            <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mb-6"></div>
+            <div class="w-16 h-1 bg-gradient-to-r from-orange-500 to-purple-500 mx-auto mb-6"></div>
             <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">
                 CloudCareHost – Hosting That Truly Cares.
             </h3>

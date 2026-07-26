@@ -7,13 +7,13 @@
                     <div class="sticky top-24 bg-white rounded-lg border shadow-sm p-4">
                         <h4 class="text-sm font-semibold text-gray-700 mb-3">On this page</h4>
                         <nav class="text-sm text-gray-600 space-y-2">
-                            <a href="#intro" class="block hover:text-indigo-600">Introduction</a>
-                            <a href="#eligibility" class="block hover:text-indigo-600">Refund Eligibility</a>
-                            <a href="#standard-terms" class="block hover:text-indigo-600">Standard Refund Terms</a>
-                            <a href="#restrictions" class="block hover:text-indigo-600">Restrictions & Limitations</a>
-                            <a href="#by-plan" class="block hover:text-indigo-600">Refunds by Plan</a>
-                            <a href="#chargebacks" class="block hover:text-indigo-600">Chargebacks & Disputes</a>
-                            <a href="#processing" class="block hover:text-indigo-600">Refund Processing</a>
+                            <a href="#intro" class="block hover:text-orange-600">Introduction</a>
+                            <a href="#eligibility" class="block hover:text-orange-600">Refund Eligibility</a>
+                            <a href="#standard-terms" class="block hover:text-orange-600">Standard Refund Terms</a>
+                            <a href="#restrictions" class="block hover:text-orange-600">Restrictions & Limitations</a>
+                            <a href="#by-plan" class="block hover:text-orange-600">Refunds by Plan</a>
+                            <a href="#chargebacks" class="block hover:text-orange-600">Chargebacks & Disputes</a>
+                            <a href="#processing" class="block hover:text-orange-600">Refund Processing</a>
                         </nav>
                     </div>
                 </aside>
@@ -22,7 +22,7 @@
                 <div class="md:col-span-3 bg-white rounded-xl shadow-md p-8">
                     <div class="text-center mb-12">
                         <h1 class="text-4xl md:text-5xl font-bold font-montserrat text-gray-900 mb-4">Cancellation &
-                            <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
+                            <span class="bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
                                 Refunds
                             </span> Policy
                         </h1>
@@ -30,7 +30,7 @@
                     </div>
 
                     <!-- Intro Highlight -->
-                    <div id="intro" class="p-6 mb-10 rounded-lg text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 shadow-md">
+                    <div id="intro" class="p-6 mb-10 rounded-lg text-white bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 shadow-md">
                         <p class="text-lg leading-relaxed">
                             Please note that not all payments are automatically refunded when you cancel a service with CloudCareHost.
                             Refund eligibility depends on the type of service and the payment method used.

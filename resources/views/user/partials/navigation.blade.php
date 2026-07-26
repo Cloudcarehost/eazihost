@@ -3,27 +3,7 @@
         <nav class="flex justify-between items-center py-4">
             <!-- Logo -->
             <a href="{{ route('user.home') }}" class="flex items-center flex-shrink-0">
-                <!-- Logo Icon -->
-                <div
-                    class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-tr from-indigo-600 via-purple-500 to-pink-500 rounded-xl sm:rounded-2xl flex items-center justify-center mr-2 sm:mr-3 shadow-lg shadow-indigo-500/20">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24" class="sm:w-7 sm:h-7">
-                        <!-- Cloud Shape -->
-                        <path d="M7 18a5 5 0 010-10 6.5 6.5 0 0112.5 1.5A4.5 4.5 0 0119 18H7z" />
-                        <!-- Hosting / Network Lines -->
-                        <path d="M9 20h6M12 16v8" stroke="white" stroke-width="2" stroke-linecap="round" />
-                    </svg>
-                </div>
-
-                <!-- Logo Text -->
-                <div>
-                    <div
-                        class="text-xl sm:text-2xl leading-none font-extrabold font-montserrat bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                        CloudCare
-                    </div>
-                    <div class="text-[10px] sm:text-sm tracking-widest text-gray-500 font-medium font-montserrat uppercase">
-                        Host
-                    </div>
-                </div>
+                <img src="{{ asset('images/cloudcare-logo.png') }}" alt="CloudCareHost Logo" class="h-16 sm:h-20 object-contain">
             </a>
 
             <!-- Desktop Navigation with Dropdowns -->
@@ -32,7 +12,7 @@
                 <!-- Domains -->
                 <li class="relative group">
                     <a href="{{route('domain-name')}}"
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
+                        class="flex items-center text-gray-300 hover:text-orange-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all group-hover:after:w-full">
                         Domain
                     </a>
                 </li>
@@ -40,7 +20,7 @@
                 <!-- Hosting Dropdown -->
                 <li class="relative group">
                     <button
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
+                        class="flex items-center text-gray-300 hover:text-orange-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all group-hover:after:w-full">
                         Cloud Hosting <i
                             class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
                     </button>
@@ -50,60 +30,60 @@
                         <div class="py-2">
                             <!-- Shared Hosting -->
                             <a href="{{ route('hosting.shared') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fas fa-server text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Shared Hosting</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">Shared Hosting</div>
                                     <div class="text-xs text-gray-500 mt-1">Perfect for small websites and blogs</div>
                                 </div>
                             </a>
 
                             <!-- WordPress Hosting -->
                             <a href="{{ route('hosting.wordpress') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fab fa-wordpress text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">WordPress Hosting</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">WordPress Hosting</div>
                                     <div class="text-xs text-gray-500 mt-1">Optimized for WordPress performance</div>
                                 </div>
                             </a>
 
                             <!-- VPS Hosting -->
                             <a href="{{ route('hosting.vps') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fas fa-cloud text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">VPS Hosting</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">VPS Hosting</div>
                                     <div class="text-xs text-gray-500 mt-1">Dedicated resources for growing sites</div>
                                 </div>
                             </a>
 
                             <!-- Dedicated Hosting -->
                             <a href="{{ route('hosting.dedicated') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fas fa-tachometer-alt text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Dedicated Hosting</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">Dedicated Hosting</div>
                                     <div class="text-xs text-gray-500 mt-1">Full server control for high traffic</div>
                                 </div>
                             </a>
 
                             <!-- NodeJS Hosting -->
                             <a href="{{ route('hosting.nodejs') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fab fa-node-js text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Node.js Hosting</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">Node.js Hosting</div>
                                     <div class="text-xs text-gray-500 mt-1">Blazing fast & developer-friendly</div>
                                 </div>
                             </a>
@@ -114,7 +94,7 @@
                 <!-- Business Solution Dropdown -->
                 <li class="relative group">
                     <button
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
+                        class="flex items-center text-gray-300 hover:text-orange-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all group-hover:after:w-full">
                         Business Solution <i
                             class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
                     </button>
@@ -124,24 +104,24 @@
                         <div class="py-2">
                             <!-- WooCommerce Hosting -->
                             <a href="{{ route('hosting.woocommerce') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fab fa-wordpress-simple text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">WooCommerce Hosting</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">WooCommerce Hosting</div>
                                     <div class="text-xs text-gray-500 mt-1">Optimized for online stores</div>
                                 </div>
                             </a>
 
                             <!-- Reseller Hosting -->
                             <a href="{{ route('hosting.reseller') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fas fa-users text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Reseller Hosting</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">Reseller Hosting</div>
                                     <div class="text-xs text-gray-500 mt-1">Start your own hosting business</div>
                                 </div>
                             </a>
@@ -151,7 +131,7 @@
 
                 <li class="relative group">
                     <a href="{{route('development')}}"
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
+                        class="flex items-center text-gray-300 hover:text-orange-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all group-hover:after:w-full">
                         Development
                     </a>
                 </li>
@@ -159,7 +139,7 @@
                 <!-- Help & Resources Dropdown -->
                 <li class="relative group">
                     <button
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
+                        class="flex items-center text-gray-300 hover:text-orange-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all group-hover:after:w-full">
                         Support <i
                             class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
                     </button>
@@ -169,48 +149,48 @@
                         <div class="py-2">
                             <!-- Knowledgebase -->
                             <a href="{{ route('knowledge-base') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fas fa-book text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Knowledgebase</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">Knowledgebase</div>
                                     <div class="text-xs text-gray-500 mt-1">Guides, tutorials and FAQs</div>
                                 </div>
                             </a>
 
                             <!-- Contact Us -->
                             <a href="{{ route('contact') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fas fa-headset text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Contact Us</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">Contact Us</div>
                                     <div class="text-xs text-gray-500 mt-1">24/7 expert support</div>
                                 </div>
                             </a>
 
                             <!-- Blog -->
                             <a href="{{ route('articles') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fas fa-newspaper text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Blog</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">Blog</div>
                                     <div class="text-xs text-gray-500 mt-1">Latest news and tips</div>
                                 </div>
                             </a>
 
                             <!-- About Us -->
                             <a href="{{ route('about-us') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
+                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors group/item">
+                                <div class="mr-3 mt-0.5 text-orange-400">
                                     <i class="fas fa-info-circle text-lg"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">About Us</div>
+                                    <div class="font-medium group-hover/item:text-orange-400">About Us</div>
                                     <div class="text-xs text-gray-500 mt-1">Learn about CloudCareHost</div>
                                 </div>
                             </a>
@@ -223,7 +203,7 @@
             <div class="hidden lg:flex items-center gap-3">
                 <!-- Currency Selector -->
                 <div class="relative group">
-                    <button class="flex items-center text-gray-300 hover:text-indigo-400 font-medium text-sm px-3 py-2 rounded-lg transition-colors" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);">
+                    <button class="flex items-center text-gray-300 hover:text-orange-400 font-medium text-sm px-3 py-2 rounded-lg transition-colors" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);">
                         <span id="current-currency-symbol">{{ session('currency') == 'INR' ? '₹' : (session('currency') == 'EUR' ? '€' : (session('currency') == 'AED' ? 'د.إ.' : (session('currency') == 'AUD' ? 'A$' : '$'))) }}</span>
                         <span class="ml-1" id="current-currency-code">{{ session('currency', 'USD') }}</span>
                         <i class="fas fa-chevron-down ml-1.5 text-[10px]"></i>
@@ -261,7 +241,7 @@
                 <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
                     <button class="w-full flex justify-between items-center py-3 text-gray-300 font-medium"
                         onclick="toggleMobileDropdown('currency-dropdown-mobile')">
-                        <span><i class="fas fa-coins mr-2 text-indigo-400"></i>Currency</span>
+                        <span><i class="fas fa-coins mr-2 text-orange-400"></i>Currency</span>
                         <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="currency-chevron-mobile"></i>
                     </button>
                     <ul class="pl-4 hidden" id="currency-dropdown-mobile">
@@ -275,8 +255,8 @@
 
                 <!-- Domains -->
                 <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
-                    <a href="{{route('domain-name')}}" class="w-full flex justify-between items-center py-3 text-gray-300 font-medium hover:text-indigo-400 transition-colors">
-                        <span><i class="fas fa-globe mr-2 text-indigo-400"></i>Domains</span>
+                    <a href="{{route('domain-name')}}" class="w-full flex justify-between items-center py-3 text-gray-300 font-medium hover:text-orange-400 transition-colors">
+                        <span><i class="fas fa-globe mr-2 text-orange-400"></i>Domains</span>
                     </a>
                 </li>
 
@@ -284,14 +264,14 @@
                 <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
                     <button class="w-full flex justify-between items-center py-3 text-gray-300 font-medium"
                         onclick="toggleMobileDropdown('hosting-dropdown')">
-                        <span><i class="fas fa-server mr-2 text-indigo-400"></i>Cloud Hosting</span>
+                        <span><i class="fas fa-server mr-2 text-orange-400"></i>Cloud Hosting</span>
                         <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="hosting-chevron"></i>
                     </button>
                     <ul class="pl-4 hidden" id="hosting-dropdown">
                         <li>
                             <a href="{{ route('hosting.shared') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-server text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-server text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>Shared Hosting</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Perfect for small websites</div>
@@ -300,8 +280,8 @@
                         </li>
                         <li>
                             <a href="{{ route('hosting.wordpress') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fab fa-wordpress text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fab fa-wordpress text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>WordPress Hosting</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Optimized for WordPress</div>
@@ -310,8 +290,8 @@
                         </li>
                         <li>
                             <a href="{{ route('hosting.vps') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-cloud text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-cloud text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>VPS Hosting</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Dedicated resources</div>
@@ -320,8 +300,8 @@
                         </li>
                         <li>
                             <a href="{{ route('hosting.dedicated') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-tachometer-alt text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-tachometer-alt text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>Dedicated Hosting</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Full server control</div>
@@ -330,8 +310,8 @@
                         </li>
                         <li>
                             <a href="{{ route('hosting.nodejs') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fab fa-node-js text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fab fa-node-js text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>Node.js Hosting</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Developer-friendly</div>
@@ -345,14 +325,14 @@
                 <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
                     <button class="w-full flex justify-between items-center py-3 text-gray-300 font-medium"
                         onclick="toggleMobileDropdown('business-dropdown')">
-                        <span><i class="fas fa-briefcase mr-2 text-indigo-400"></i>Business Solution</span>
+                        <span><i class="fas fa-briefcase mr-2 text-orange-400"></i>Business Solution</span>
                         <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="business-chevron"></i>
                     </button>
                     <ul class="pl-4 hidden" id="business-dropdown">
                         <li>
                             <a href="{{ route('hosting.woocommerce') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fab fa-wordpress-simple text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fab fa-wordpress-simple text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>WooCommerce Hosting</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Optimized for online stores</div>
@@ -361,8 +341,8 @@
                         </li>
                         <li>
                             <a href="{{ route('hosting.reseller') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-users text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-users text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>Reseller Hosting</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Start your hosting business</div>
@@ -374,8 +354,8 @@
 
                 <!-- Development -->
                 <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
-                    <a href="{{route('development')}}" class="w-full flex justify-between items-center py-3 text-gray-300 font-medium hover:text-indigo-400 transition-colors">
-                        <span><i class="fas fa-code mr-2 text-indigo-400"></i>Development</span>
+                    <a href="{{route('development')}}" class="w-full flex justify-between items-center py-3 text-gray-300 font-medium hover:text-orange-400 transition-colors">
+                        <span><i class="fas fa-code mr-2 text-orange-400"></i>Development</span>
                     </a>
                 </li>
 
@@ -383,14 +363,14 @@
                 <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
                     <button class="w-full flex justify-between items-center py-3 text-gray-300 font-medium"
                         onclick="toggleMobileDropdown('help-dropdown')">
-                        <span><i class="fas fa-life-ring mr-2 text-indigo-400"></i>Support</span>
+                        <span><i class="fas fa-life-ring mr-2 text-orange-400"></i>Support</span>
                         <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="help-chevron"></i>
                     </button>
                     <ul class="pl-4 hidden" id="help-dropdown">
                         <li>
                             <a href="{{ route('knowledge-base') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-book text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-book text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>Knowledgebase</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Guides and tutorials</div>
@@ -399,8 +379,8 @@
                         </li>
                         <li>
                             <a href="{{ route('contact') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-headset text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-headset text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>Contact Us</div>
                                     <div class="text-xs text-gray-600 mt-0.5">24/7 support</div>
@@ -409,8 +389,8 @@
                         </li>
                         <li>
                             <a href="{{ route('articles') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-newspaper text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-newspaper text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>Blog</div>
                                     <div class="text-xs text-gray-600 mt-0.5">News and tips</div>
@@ -419,8 +399,8 @@
                         </li>
                         <li>
                             <a href="{{ route('about-us') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-info-circle text-indigo-500/60 mt-1 mr-3 w-4"></i>
+                                class="flex items-start py-2.5 text-gray-400 hover:text-orange-400 transition-colors">
+                                <i class="fas fa-info-circle text-orange-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>About Us</div>
                                     <div class="text-xs text-gray-600 mt-0.5">Learn about CloudCareHost</div>
@@ -539,7 +519,7 @@
             currencies.forEach(currency => {
                 const option = document.createElement('a');
                 option.href = '#';
-                option.className = 'block px-4 py-2 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors currency-option text-sm';
+                option.className = 'block px-4 py-2 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors currency-option text-sm';
                 option.dataset.code = currency.code;
                 option.dataset.symbol = currency.symbol;
                 option.textContent = `${currency.symbol} ${currency.code}`;
@@ -551,7 +531,7 @@
             mobileDropdown.innerHTML = '';
             currencies.forEach(currency => {
                 const option = document.createElement('div');
-                option.className = 'py-2.5 px-2 text-gray-400 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors cursor-pointer currency-option rounded-lg';
+                option.className = 'py-2.5 px-2 text-gray-400 hover:bg-orange-500/10 hover:text-orange-400 transition-colors cursor-pointer currency-option rounded-lg';
                 option.dataset.code = currency.code;
                 option.dataset.symbol = currency.symbol;
                 option.textContent = `${currency.symbol} ${currency.code}`;

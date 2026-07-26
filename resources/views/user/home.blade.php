@@ -9,19 +9,19 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="relative bg-[#0d0d0d] border border-white/5 rounded-[2.5rem] p-8 md:p-16 overflow-hidden">
                 <!-- Background subtle glow -->
-                <div class="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute right-0 top-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
                     <!-- Left Column: Content -->
                     <div class="lg:col-span-7 space-y-6 text-left">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                            <span class="w-1.5 h-1.5 bg-blue-400 rounded-full animate-ping"></span>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/10 text-orange-400 border border-orange-500/20">
+                            <span class="w-1.5 h-1.5 bg-orange-400 rounded-full animate-ping"></span>
                             Next-Generation NVMe SSD Hosting
                         </div>
                         <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight font-montserrat">
                             Reliable hosting <br>
                             built for your <br>
-                            <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                            <span class="bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent">
                                 success
                             </span>
                         </h1>
@@ -30,7 +30,7 @@
                         </p>
 
                         <div class="flex flex-wrap gap-4 pt-4">
-                            <a href="#plansData" class="btn-accent px-8 py-4 rounded-xl font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:shadow-blue-500/30">
+                            <a href="#plansData" class="btn-accent px-8 py-4 rounded-xl font-bold text-white shadow-lg shadow-orange-500/20 transition-all hover:shadow-orange-500/30">
                                 Get started
                             </a>
                             <a href="#what-we-offer" class="px-8 py-4 rounded-xl font-bold text-gray-300 hover:text-white transition-all border border-neutral-800 hover:bg-neutral-900 bg-black/40">
@@ -60,25 +60,25 @@
             <div class="bg-[#0d0d0d] border border-white/5 rounded-3xl p-8 max-w-4xl mx-auto">
                 <h3 class="text-xl font-extrabold text-white text-center mb-6 font-montserrat">Find Your Perfect Domain Name</h3>
                 <form action="{{ route('domain-name') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
-                    <input type="text" name="domain" required class="flex-grow bg-black border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-blue-500/80 text-sm" placeholder="Enter your ideal domain name (e.g. mybrand.com)...">
+                    <input type="text" name="domain" required class="flex-grow bg-black border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-orange-500/80 text-sm" placeholder="Enter your ideal domain name (e.g. mybrand.com)...">
                     <button type="submit" class="btn-accent px-8 py-4 rounded-xl font-bold text-sm">Search Domain</button>
                 </form>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 text-center">
                     <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
                         <div class="text-sm font-bold text-white">.com</div>
-                        <div class="text-xs text-blue-400 mt-0.5">$9.50/yr</div>
+                        <div class="text-xs text-orange-400 mt-0.5">$9.50/yr</div>
                     </div>
                     <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
                         <div class="text-sm font-bold text-white">.net</div>
-                        <div class="text-xs text-blue-400 mt-0.5">$11.00/yr</div>
+                        <div class="text-xs text-orange-400 mt-0.5">$11.00/yr</div>
                     </div>
                     <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
                         <div class="text-sm font-bold text-white">.org</div>
-                        <div class="text-xs text-blue-400 mt-0.5">$12.00/yr</div>
+                        <div class="text-xs text-orange-400 mt-0.5">$12.00/yr</div>
                     </div>
                     <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
                         <div class="text-sm font-bold text-white">.in</div>
-                        <div class="text-xs text-blue-400 mt-0.5">$6.99/yr</div>
+                        <div class="text-xs text-orange-400 mt-0.5">$6.99/yr</div>
                     </div>
                 </div>
             </div>
@@ -96,10 +96,10 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Card 1: Hosting -->
-                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
+                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-orange-500/30 transition-all group duration-300">
                     <div class="p-6 flex-grow space-y-4">
                         <span class="text-xs font-semibold text-neutral-500">Hosting</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Web hosting that stays online</h3>
+                        <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">Web hosting that stays online</h3>
                         <p class="text-neutral-400 text-sm">Shared, WordPress, and WooCommerce hosting with daily backups.</p>
                         <a href="{{ route('hosting.shared') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
                             Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
@@ -111,10 +111,10 @@
                 </div>
 
                 <!-- Card 2: Cloud -->
-                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
+                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-orange-500/30 transition-all group duration-300">
                     <div class="p-6 flex-grow space-y-4">
                         <span class="text-xs font-semibold text-neutral-500">Cloud</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">VPS and cloud infrastructure</h3>
+                        <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">VPS and cloud infrastructure</h3>
                         <p class="text-neutral-400 text-sm">Full root access, SSD storage, and DDoS protection included.</p>
                         <a href="{{ route('hosting.vps') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
                             Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
@@ -126,16 +126,16 @@
                 </div>
 
                 <!-- Card 3: Development (Highlighted with purple border and dots) -->
-                <div class="flex flex-col bg-[#0d0d0d] border border-blue-600/50 rounded-2xl overflow-hidden hover:border-blue-500 transition-all relative group duration-300 shadow-[0_0_30px_rgba(37,99,235,0.15)]">
+                <div class="flex flex-col bg-[#0d0d0d] border border-orange-600/50 rounded-2xl overflow-hidden hover:border-orange-500 transition-all relative group duration-300 shadow-[0_0_30px_rgba(37,99,235,0.15)]">
                     <!-- Left and Right border center dots -->
-                    <div class="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-500"></div>
-                    <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-500"></div>
+                    <div class="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-orange-500"></div>
+                    <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-orange-500"></div>
 
                     <div class="p-6 flex-grow space-y-4">
-                        <span class="text-xs font-semibold text-blue-400">Development</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Custom web and mobile apps</h3>
+                        <span class="text-xs font-semibold text-orange-400">Development</span>
+                        <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">Custom web and mobile apps</h3>
                         <p class="text-neutral-400 text-sm">WordPress, Laravel, React, and more built to your specifications.</p>
-                        <a href="{{ route('development') }}" class="inline-flex items-center text-xs font-bold text-blue-400 pt-2 hover:underline">
+                        <a href="{{ route('development') }}" class="inline-flex items-center text-xs font-bold text-orange-400 pt-2 hover:underline">
                             Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
@@ -145,10 +145,10 @@
                 </div>
 
                 <!-- Card 4: Support -->
-                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
+                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-orange-500/30 transition-all group duration-300">
                     <div class="p-6 flex-grow space-y-4">
                         <span class="text-xs font-semibold text-neutral-500">Support</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Help when you need it</h3>
+                        <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">Help when you need it</h3>
                         <p class="text-neutral-400 text-sm">24/7 support, free migrations, and security monitoring.</p>
                         <a href="{{ route('contact') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
                             Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
@@ -172,7 +172,7 @@
 
             <div id="plansData1" class="flex justify-center mb-12">
                 <div class="billing-toggle-dark flex flex-wrap justify-center gap-2 p-1.5 bg-[#0d0d0d] border border-white/5 rounded-full max-w-3xl mx-auto">
-                    <button data-period="monthly" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-white bg-blue-600 border border-blue-500/30">Monthly</button>
+                    <button data-period="monthly" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-white bg-orange-600 border border-orange-500/30">Monthly</button>
                     <button data-period="annually" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Annually -{{ $data[0]->usd_discounted_annually }}%</button>
                     <button data-period="biennially" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Biennially -{{ $data[0]->usd_discounted_biennially }}%</button>
                     <button data-period="triennially" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Triennial -{{ $data[0]->usd_discounted_triennially }}%</button>
@@ -187,9 +187,9 @@
                                 <div class="flex justify-between items-start mb-4">
                                     <h3 class="text-xl font-bold text-white font-montserrat">{{ $plan->name }}</h3>
                                     @if($loop->first)
-                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Popular</span>
+                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20">Popular</span>
                                     @elseif($loop->index == 1)
-                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">BEST VALUE</span>
+                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20">BEST VALUE</span>
                                     @endif
                                 </div>
 
@@ -226,7 +226,7 @@
                                     @endphp
                                     @foreach(array_slice($features, 0, 9) as $feature)
                                         <li class="flex items-start text-neutral-400 text-sm">
-                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2 text-sm"></i>
+                                            <i class="fas fa-check-circle text-orange-500 mt-0.5 mr-2 text-sm"></i>
                                             <span>{{ $feature }}</span>
                                         </li>
                                     @endforeach
@@ -256,7 +256,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Feature 1 -->
                 <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6">
                         <i class="fas fa-bolt text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">20x Faster NVMe Storage</h3>
@@ -265,7 +265,7 @@
 
                 <!-- Feature 2 -->
                 <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6">
                         <i class="fas fa-shipping-fast text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Free Website Migrations</h3>
@@ -274,7 +274,7 @@
 
                 <!-- Feature 3 -->
                 <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6">
                         <i class="fas fa-shield-virus text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Advanced WAF & Malware Scanner</h3>
@@ -283,7 +283,7 @@
 
                 <!-- Feature 4 -->
                 <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6">
                         <i class="fas fa-globe-americas text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">12+ Global Server Locations</h3>
@@ -292,7 +292,7 @@
 
                 <!-- Feature 5 -->
                 <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6">
                         <i class="fas fa-server text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">99.99% Uptime Guarantee</h3>
@@ -301,7 +301,7 @@
 
                 <!-- Feature 6 -->
                 <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6">
                         <i class="fas fa-headset text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">24/7/365 Expert Support</h3>
@@ -320,7 +320,7 @@
                     <div class="space-y-3">
                         <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Services</span>
                         <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat leading-tight">Everything a business <br>needs online</h2>
-                        <div class="p-4 border border-blue-600/30 bg-[#0d0d0d] rounded-xl max-w-xl">
+                        <div class="p-4 border border-orange-600/30 bg-[#0d0d0d] rounded-xl max-w-xl">
                             <p class="text-neutral-300 text-sm">
                                 From domain registration to enterprise software, CloudCareHost handles the technical side so you can focus on growing.
                             </p>
@@ -359,7 +359,7 @@
         </div>
         <div class="tech-scroll-container">
             <div class="tech-scroll flex gap-8">
-                @foreach(['Laravel' => 'fab fa-laravel text-red-500', 'React' => 'fab fa-react text-blue-400', 'Vue.js' => 'fab fa-vuejs text-green-400', 'Node.js' => 'fab fa-node-js text-green-500', 'Python' => 'fab fa-python text-yellow-400', 'WordPress' => 'fab fa-wordpress text-blue-400', 'Angular' => 'fab fa-angular text-red-500', 'Docker' => 'fab fa-docker text-blue-400', 'AWS' => 'fab fa-aws text-orange-400', 'PHP' => 'fab fa-php text-purple-400', 'JavaScript' => 'fab fa-js-square text-yellow-400'] as $name => $icon)
+                @foreach(['Laravel' => 'fab fa-laravel text-red-500', 'React' => 'fab fa-react text-orange-400', 'Vue.js' => 'fab fa-vuejs text-green-400', 'Node.js' => 'fab fa-node-js text-green-500', 'Python' => 'fab fa-python text-yellow-400', 'WordPress' => 'fab fa-wordpress text-orange-400', 'Angular' => 'fab fa-angular text-red-500', 'Docker' => 'fab fa-docker text-orange-400', 'AWS' => 'fab fa-aws text-orange-400', 'PHP' => 'fab fa-php text-purple-400', 'JavaScript' => 'fab fa-js-square text-yellow-400'] as $name => $icon)
                 <div class="tech-item flex flex-col items-center">
                     <div class="tech-icon w-14 h-14 bg-[#0d0d0d] border border-white/5 rounded-xl flex items-center justify-center mb-2">
                         <i class="{{ $icon }} text-2xl"></i>
@@ -379,22 +379,22 @@
                 <h2 class="text-3xl md:text-5xl font-extrabold font-montserrat text-white">Here to help 24/7</h2>
                 <ul class="space-y-4 text-neutral-400 text-lg">
                     <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
+                        <span class="text-orange-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
                         Access expert support whenever you need it via live chat and email
                     </li>
                     <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
+                        <span class="text-orange-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
                         Our specialists are fluent in 8+ languages so you can be sure communication will be smooth
                     </li>
                     <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
+                        <span class="text-orange-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
                         Spend less time waiting, our speedy support team typically responds in under 2 minutes
                     </li>
                 </ul>
             </div>
 
             <div class="bg-[#0d0d0d] border border-white/5 p-6 rounded-2xl relative shadow-2xl">
-                <div class="text-white text-sm px-4 py-2.5 rounded-xl flex justify-between items-center bg-blue-600 font-bold">
+                <div class="text-white text-sm px-4 py-2.5 rounded-xl flex justify-between items-center bg-orange-600 font-bold">
                     <span class="flex items-center">
                         <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full mr-2 animate-pulse"></span> Active
                     </span>
@@ -403,7 +403,7 @@
                 <div class="p-4 space-y-4">
                     <div class="flex items-start space-x-3">
                         <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="user" class="w-10 h-10 rounded-full border border-white/10">
-                        <div class="p-3 rounded-xl max-w-xs text-white bg-blue-600/30 text-sm">
+                        <div class="p-3 rounded-xl max-w-xs text-white bg-orange-600/30 text-sm">
                             Hello, I would like to migrate my website to CloudCareHost.
                         </div>
                     </div>
@@ -530,7 +530,7 @@
             function updatePrices(period) {
                 billingButtons.forEach(btn => {
                     if (btn && btn.dataset.period === period) {
-                        btn.className = 'billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-white bg-blue-600 border border-blue-500/30';
+                        btn.className = 'billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-white bg-orange-600 border border-orange-500/30';
                         btn.style.boxShadow = '0 0 15px rgba(59, 130, 246, 0.3)';
                     } else if (btn) {
                         btn.className = 'billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5';

@@ -16,7 +16,7 @@
                         <div class="flex justify-between items-center mb-6">
                             <!-- <h2 class="text-2xl font-semibold">Reset Plans Pricing</h2> -->
                             <a href="{{ route('plans.getPlansData') }}"
-                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition duration-300 flex items-center">
+                                class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-md transition duration-300 flex items-center">
                                 Reset
                             </a>
                         </div>
@@ -31,7 +31,7 @@
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-2xl font-semibold">Reset Plans Pricing</h2>
                         <button id="resetPlansBtn"
-                                class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition duration-300"
+                                class="inline-flex items-center bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-md transition duration-300"
                                 type="button">
                             <svg id="resetSpinner" class="animate-spin -ml-1 mr-2 h-5 w-5 hidden"
                                  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -66,7 +66,7 @@
                     </div>
                     <div class="mt-6 text-right">
                         <button id="modalOkBtn"
-                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md">
+                                class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-md">
                             OK
                         </button>
                     </div>
@@ -80,7 +80,7 @@
                         <h2 class="text-2xl font-semibold">Content Management</h2>
                         <div class="flex space-x-2">
                             <a href="{{ route('blogs.create') }}?type=blog"
-                               class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md">
+                               class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-md">
                                 Create Blog
                             </a>
                             <a href="{{ route('blogs.create') }}?type=kb"
@@ -98,13 +98,13 @@
                                 <label for="search"
                                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Search by Title</label>
                                 <input type="text" name="search" id="search" value="{{ request('search') }}"
-                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
                             </div>
                             <div>
                                 <label for="category"
                                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Filter by Category</label>
                                 <select name="category" id="category"
-                                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
+                                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
                                     <option value="">All Categories</option>
                                     @foreach($categories as $category)
                                         <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
@@ -115,12 +115,12 @@
                             </div>
                             <div class="flex items-end">
                                 <button type="submit"
-                                        class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md">
+                                        class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-md">
                                     Apply Filters
                                 </button>
                                 @if(request()->has('search') || request()->has('category'))
                                     <a href="{{ route('dashboard') }}"
-                                       class="ml-2 text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300">
+                                       class="ml-2 text-orange-600 hover:text-orange-800 dark:text-orange-400 dark:hover:text-orange-300">
                                         Clear Filters
                                     </a>
                                 @endif
@@ -162,7 +162,7 @@
                                                     @endif
                                                     <div>
                                                         <div class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                                            <a href="{{ route('blogs.show', $blog->slug) }}" class="hover:text-indigo-600 dark:hover:text-indigo-400">{{ $blog->title }}</a>
+                                                            <a href="{{ route('blogs.show', $blog->slug) }}" class="hover:text-orange-600 dark:hover:text-orange-400">{{ $blog->title }}</a>
                                                         </div>
                                                         <div class="text-sm text-gray-500 dark:text-gray-400">
                                                             {{ Str::limit($blog->excerpt, 50) }}
@@ -172,7 +172,7 @@
                                             </td>
 
                                             <td class="px-6 py-4 whitespace-nowrap">
-                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200">
                                                     {{ $blog->category->name }}
                                                 </span>
                                             </td>
@@ -193,7 +193,7 @@
 
                                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                                 <div class="flex justify-end space-x-2">
-                                                    <a href="{{ route('blogs.edit', $blog->id) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300">
+                                                    <a href="{{ route('blogs.edit', $blog->id) }}" class="text-orange-600 hover:text-orange-900 dark:text-orange-400 dark:hover:text-orange-300">
                                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                                                     </a>
 
@@ -214,7 +214,7 @@
                                     @empty
                                         <tr>
                                             <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
-                                                No blog posts found. <a href="{{ route('blogs.create') }}" class="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300">Create one now</a>.
+                                                No blog posts found. <a href="{{ route('blogs.create') }}" class="text-orange-600 hover:text-orange-800 dark:text-orange-400 dark:hover:text-orange-300">Create one now</a>.
                                             </td>
                                         </tr>
                                     @endforelse
@@ -262,7 +262,7 @@
                                                     @endif
                                                     <div>
                                                         <div class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                                            <a href="{{ route('blogs.show', $kb->slug) }}" class="hover:text-indigo-600 dark:hover:text-indigo-400">{{ $kb->title }}</a>
+                                                            <a href="{{ route('blogs.show', $kb->slug) }}" class="hover:text-orange-600 dark:hover:text-orange-400">{{ $kb->title }}</a>
                                                         </div>
                                                         <div class="text-sm text-gray-500 dark:text-gray-400">
                                                             {{ Str::limit($kb->excerpt, 50) }}
@@ -272,7 +272,7 @@
                                             </td>
 
                                             <td class="px-6 py-4 whitespace-nowrap">
-                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200">
                                                     {{ $kb->category->name }}
                                                 </span>
                                             </td>
@@ -293,7 +293,7 @@
 
                                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                                 <div class="flex justify-end space-x-2">
-                                                    <a href="{{ route('blogs.edit', $kb->id) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300">
+                                                    <a href="{{ route('blogs.edit', $kb->id) }}" class="text-orange-600 hover:text-orange-900 dark:text-orange-400 dark:hover:text-orange-300">
                                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                                                     </a>
 
@@ -314,7 +314,7 @@
                                     @empty
                                         <tr>
                                             <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
-                                                No KB items found. <a href="{{ route('blogs.create') }}?type=kb" class="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300">Create one now</a>.
+                                                No KB items found. <a href="{{ route('blogs.create') }}?type=kb" class="text-orange-600 hover:text-orange-800 dark:text-orange-400 dark:hover:text-orange-300">Create one now</a>.
                                             </td>
                                         </tr>
                                     @endforelse
@@ -334,7 +334,7 @@
                             <div class="flex justify-between items-center mb-6">
                                 <h2 class="text-2xl font-semibold">Categories Management</h2>
                                 <button onclick="openCreateModal()"
-                                        class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md">
+                                        class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-md">
                                     Create Category
                                 </button>
                             </div>
@@ -378,7 +378,7 @@
                                                     <div class="flex justify-end space-x-2">
                                                         <!-- Edit Button -->
                                                         <button onclick="enableEdit({{ $category->id }})" 
-                                                                class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 edit-btn">
+                                                                class="text-orange-600 hover:text-orange-900 dark:text-orange-400 dark:hover:text-orange-300 edit-btn">
                                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                                             </svg>
@@ -443,14 +443,14 @@
                                             Category Name *
                                         </label>
                                         <input type="text" name="name" id="categoryName" required
-                                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
+                                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
                                     </div>
                                     <div>
                                         <label for="categorySlug" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                                             Slug *
                                         </label>
                                         <input type="text" name="slug" id="categorySlug" required
-                                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
+                                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
                                     </div>
                                     
                                 </div>
@@ -460,7 +460,7 @@
                                         Cancel
                                     </button>
                                     <button type="submit"
-                                            class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md">
+                                            class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-md">
                                         Create Category
                                     </button>
                                 </div>

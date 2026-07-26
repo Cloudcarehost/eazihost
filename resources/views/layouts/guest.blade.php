@@ -61,7 +61,7 @@
     @include('user.partials.navigation')
 
     <!-- Auth Main Content -->
-    <main class="min-h-[70vh] flex flex-col justify-center items-center py-12 px-4 bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/50">
+    <main class="min-h-[70vh] flex flex-col justify-center items-center py-12 px-4 bg-gradient-to-br from-orange-50/50 via-white to-purple-50/50">
         <div class="w-full sm:max-w-md mt-6 px-8 py-8 bg-white shadow-xl border border-purple-100 rounded-3xl">
             <!-- Branded Logo Header inside auth card -->
             <div class="flex flex-col items-center mb-6">

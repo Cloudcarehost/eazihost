@@ -19,7 +19,7 @@
                     <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-6">
                         <span class="mr-4">Posted {{ $blog->created_at->diffForHumans() }}</span>
                         <span
-                            class="px-2 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs dark:bg-indigo-900 dark:text-indigo-200">
+                            class="px-2 py-1 bg-orange-100 text-orange-800 rounded-full text-xs dark:bg-orange-900 dark:text-orange-200">
                             {{ $blog->category->name }}
                         </span>
                     </div>
@@ -30,7 +30,7 @@
 
                     <div class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700">
                         <a href="{{ route('dashboard') }}"
-                            class="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300">
+                            class="text-orange-600 hover:text-orange-800 dark:text-orange-400 dark:hover:text-orange-300">
                             &larr; Back to all blogs
                         </a>
                     </div>

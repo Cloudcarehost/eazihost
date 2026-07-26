@@ -6,7 +6,7 @@
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div
-                        class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mr-4">
+                        class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
                         <i class="fas fa-server text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold">Shared Hosting</h3>
@@ -16,7 +16,7 @@
                 <div class="flex justify-between items-center">
                     <span class="text-2xl font-bold">From $2.99/mo</span>
                     <a href="{{ route('hosting.shared') }}"
-                        class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                        class="text-orange-600 hover:text-orange-800 font-medium flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
@@ -27,7 +27,7 @@
         <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             <div class="p-6">
                 <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mr-4">
+                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
                         <i class="fab fa-wordpress text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold">WordPress Hosting</h3>
@@ -37,7 +37,7 @@
                 <div class="flex justify-between items-center">
                     <span class="text-2xl font-bold">From $4.99/mo</span>
                     <a href="{{ route('hosting.wordpress') }}"
-                        class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                        class="text-orange-600 hover:text-orange-800 font-medium flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
@@ -57,7 +57,7 @@
                 <div class="flex justify-between items-center">
                     <span class="text-2xl font-bold">From $19.99/mo</span>
                     <a href="{{ route('hosting.vps') }}"
-                        class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                        class="text-orange-600 hover:text-orange-800 font-medium flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
@@ -77,7 +77,7 @@
                 <div class="flex justify-between items-center">
                     <span class="text-2xl font-bold">From $99.99/mo</span>
                     <a href="{{ route('hosting.dedicated') }}"
-                        class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                        class="text-orange-600 hover:text-orange-800 font-medium flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
@@ -99,7 +99,7 @@
                 <div class="flex justify-between items-center">
                     <span class="text-2xl font-bold">From $9.99/mo</span>
                     <a href="{{ route('hosting.woocommerce') }}"
-                        class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                        class="text-orange-600 hover:text-orange-800 font-medium flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
@@ -121,7 +121,7 @@
                 <div class="flex justify-between items-center">
                     <span class="text-2xl font-bold">From $9.99/mo</span>
                     <a href="{{ route('hosting.reseller') }}"
-                        class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                        class="text-orange-600 hover:text-orange-800 font-medium flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
@@ -131,11 +131,11 @@
 
         <!-- Compare Hosting Card -->
         <div
-            class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border-2 border-indigo-600">
+            class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border-2 border-orange-600">
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div
-                        class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mr-4">
+                        class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
                         <i class="fas fa-chart-bar text-xl"></i>
                     </div>
                     <h3 class="text-xl font-bold">Compare Hosting</h3>
@@ -143,9 +143,9 @@
                 <p class="text-gray-600 mb-6">Not sure which hosting is right for you? Compare all our hosting options.
                 </p>
                 <div class="flex justify-between items-center">
-                    <span class="text-2xl font-bold text-indigo-600">All Plans</span>
+                    <span class="text-2xl font-bold text-orange-600">All Plans</span>
                     <a href="{{ route('hosting.compare') }}"
-                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                        class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
                         Compare Now
                     </a>
                 </div>
@@ -159,7 +159,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="text-center">
                 <div
-                    class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 text-2xl mx-auto mb-4">
+                    class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                     <i class="fas fa-tachometer-alt"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-2">Blazing Fast Speed</h3>
@@ -168,7 +168,7 @@
             </div>
             <div class="text-center">
                 <div
-                    class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 text-2xl mx-auto mb-4">
+                    class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                     <i class="fas fa-shield-alt"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-2">Top-Notch Security</h3>
@@ -177,7 +177,7 @@
             </div>
             <div class="text-center">
                 <div
-                    class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 text-2xl mx-auto mb-4">
+                    class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                     <i class="fas fa-headset"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-2">24/7 Expert Support</h3>

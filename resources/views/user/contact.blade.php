@@ -6,7 +6,7 @@
         <div class="relative z-10 text-center px-6 max-w-4xl">
             <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
                 Contact <span
-                    class="bg-gradient-to-r from-indigo-400 to-indigo-200 bg-clip-text text-transparent">CloudCareHost</span>
+                    class="bg-gradient-to-r from-orange-400 to-orange-200 bg-clip-text text-transparent">CloudCareHost</span>
             </h1>
             <p class="text-xl text-gray-400">
                 We're here to help you with any questions about our hosting services, domains, or technical support.
@@ -38,8 +38,8 @@
                     <div class="mb-6">
                         <p class="text-gray-400 mb-4">Click the button below to open your default email client and send
                             us a message:</p>
-                        <div class="bg-indigo-500/20 rounded-lg p-4 mb-4 border border-indigo-500/30">
-                            <p class="text-indigo-300 font-medium text-center">info@cloudcarehost.com</p>
+                        <div class="bg-orange-500/20 rounded-lg p-4 mb-4 border border-orange-500/30">
+                            <p class="text-orange-300 font-medium text-center">info@cloudcarehost.com</p>
                         </div>
                         <p class="text-sm text-gray-500 mb-4">If your email client doesn't open automatically, you can
                             copy the email address above and send us a message manually.</p>
@@ -51,7 +51,7 @@
                         </button>
                         <button id="copyEmailBtn"
                             style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);"
-                            class="flex-1 text-gray-300 font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center hover:border-indigo-500/40">
+                            class="flex-1 text-gray-300 font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center hover:border-orange-500/40">
                             <i class="fas fa-copy mr-2"></i> Copy
                         </button>
                     </div>
@@ -128,11 +128,11 @@
                         <!-- Consent -->
                         <div class="flex items-start">
                             <input type="checkbox" id="consent" name="consent" required
-                                class="w-4 h-4 text-indigo-600 border-gray-600 rounded focus:ring-indigo-500 mr-3 mt-1 bg-gray-800">
+                                class="w-4 h-4 text-orange-600 border-gray-600 rounded focus:ring-orange-500 mr-3 mt-1 bg-gray-800">
                             <label for="consent" class="text-gray-400 text-sm">
                                 I agree to the <a href="{{ route('privacy.policy') }}"
-                                    class="text-indigo-400 hover:underline">privacy policy</a>
-                                and <a href="{{ route('terms') }}" class="text-indigo-400 hover:underline">terms of
+                                    class="text-orange-400 hover:underline">privacy policy</a>
+                                and <a href="{{ route('terms') }}" class="text-orange-400 hover:underline">terms of
                                     service</a>.
                                 I understand that CloudCareHost may contact me regarding my inquiry.
                             </label>
@@ -185,7 +185,7 @@
                             <!-- Location -->
                             <div class="flex items-start">
                                 <div
-                                    class="w-12 h-12 bg-indigo-500/20 rounded-xl flex items-center justify-center text-indigo-400 mr-4 flex-shrink-0">
+                                    class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-orange-400 mr-4 flex-shrink-0">
                                     <i class="fas fa-map-marker-alt text-lg"></i>
                                 </div>
                                 <div>
@@ -213,7 +213,7 @@
                             <!-- Email -->
                             <div class="flex items-start">
                                 <div
-                                    class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mr-4 flex-shrink-0">
+                                    class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-orange-400 mr-4 flex-shrink-0">
                                     <i class="fas fa-envelope text-lg"></i>
                                 </div>
                                 <div>
@@ -310,7 +310,7 @@
                 </a>
                 <a href="{{ route('domain-name') }}"
                     style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);"
-                    class="text-gray-300 px-8 py-3 rounded-lg font-semibold hover:border-indigo-500/40 transition-colors">
+                    class="text-gray-300 px-8 py-3 rounded-lg font-semibold hover:border-orange-500/40 transition-colors">
                     Get Your Domain
                 </a>
             </div>
@@ -513,10 +513,10 @@
             const inputs = contactForm.querySelectorAll('input, textarea, select');
             inputs.forEach(input => {
                 input.addEventListener('focus', function () {
-                    this.parentElement.classList.add('ring-2', 'ring-indigo-500/30');
+                    this.parentElement.classList.add('ring-2', 'ring-orange-500/30');
                 });
                 input.addEventListener('blur', function () {
-                    this.parentElement.classList.remove('ring-2', 'ring-indigo-500/30');
+                    this.parentElement.classList.remove('ring-2', 'ring-orange-500/30');
                 });
             });
         });

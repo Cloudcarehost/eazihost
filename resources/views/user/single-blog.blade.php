@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hero -->
-    <section class="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-16 md:py-24 overflow-hidden">
+    <section class="relative bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 py-16 md:py-24 overflow-hidden">
         <div class="absolute inset-0 opacity-10 max-w-screen-xl mx-auto">
             <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" stroke-width="2" stroke-dasharray="5,5" />
@@ -10,12 +10,12 @@
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="max-w-4xl mx-auto text-center">
                 <div class="flex justify-center mb-4">
-                    <span class="bg-indigo-100 text-indigo-800 text-sm font-semibold px-3 py-1 rounded-full">{{ $blog->category->name }}</span>
+                    <span class="bg-orange-100 text-orange-800 text-sm font-semibold px-3 py-1 rounded-full">{{ $blog->category->name }}</span>
                 </div>
                 <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">{{ $blog->title }}</h1>
-                <p class="text-xl text-indigo-100 mb-6">{{ $blog->excerpt ?? Str::limit(strip_tags($blog->content), 100) }}</p>
+                <p class="text-xl text-orange-100 mb-6">{{ $blog->excerpt ?? Str::limit(strip_tags($blog->content), 100) }}</p>
 
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 text-indigo-100">
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 text-orange-100">
                     <div class="flex items-center">
                         <img src="https://ui-avatars.com/api/?name={{ urlencode($blog->user->name) }}&background=random" alt="Author" class="w-10 h-10 rounded-full mr-3 border-2 border-white">
                         <span>{{ $blog->user->name }}</span>
@@ -44,7 +44,7 @@
                 @endif
 
                 <!-- Social Sharing -->
-                <div class="flex flex-col sm:flex-row justify-between items-center mb-10 p-6 bg-gradient-to-r from-gray-50 to-indigo-50 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-10 p-6 bg-gradient-to-r from-gray-50 to-orange-50 rounded-2xl shadow-sm border border-gray-100">
                     <div class="mb-4 sm:mb-0">
                         <span class="text-gray-700 font-medium text-lg">Share this article:</span>
                     </div>
@@ -59,7 +59,7 @@
                         <a
                             href="https://www.facebook.com/sharer/sharer.php?u={{ $currentUrl }}"
                             target="_blank" rel="noopener noreferrer"
-                            class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-all duration-300 transform hover:scale-110 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-300"
+                            class="w-12 h-12 rounded-full bg-orange-600 text-white flex items-center justify-center hover:bg-orange-700 transition-all duration-300 transform hover:scale-110 shadow-md focus:outline-none focus:ring-2 focus:ring-orange-300"
                             aria-label="Share on Facebook" title="Share on Facebook">
                             <i class="fab fa-facebook-f text-lg" aria-hidden="true"></i>
                         </a>
@@ -77,7 +77,7 @@
                         <a
                             href="https://www.linkedin.com/sharing/share-offsite/?url={{ $currentUrl }}"
                             target="_blank" rel="noopener noreferrer"
-                            class="w-12 h-12 rounded-full bg-indigo-900 text-white flex items-center justify-center hover:bg-indigo-800 transition-all duration-300 transform hover:scale-110 shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                            class="w-12 h-12 rounded-full bg-orange-900 text-white flex items-center justify-center hover:bg-orange-800 transition-all duration-300 transform hover:scale-110 shadow-md focus:outline-none focus:ring-2 focus:ring-orange-300"
                             aria-label="Share on LinkedIn" title="Share on LinkedIn">
                             <i class="fab fa-linkedin-in text-lg" aria-hidden="true"></i>
                         </a>
@@ -166,7 +166,7 @@
             @if($relatedBlogs->count() > 0)
                 <section class="mt-16">
                     <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
-                        <i class="fas fa-newspaper text-indigo-600"></i>
+                        <i class="fas fa-newspaper text-orange-600"></i>
                         Related Articles
                     </h2>
                     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -174,11 +174,11 @@
                             <a href="{{ route('single-articles', $related->slug) }}"
                                class="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 group">
                                 <div class="flex items-center mb-3">
-                                    <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded">
+                                    <span class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded">
                                         {{ $related->category->name }}
                                     </span>
                                 </div>
-                                <h3 class="font-semibold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                                <h3 class="font-semibold text-gray-800 mb-2 group-hover:text-orange-600 transition-colors line-clamp-2">
                                     {{ $related->title }}
                                 </h3>
                                 <p class="text-sm text-gray-500 line-clamp-2">{{ Str::limit(strip_tags($related->content), 80) }}</p>
@@ -193,15 +193,15 @@
             @endif
 
             <!-- Support Section -->
-            <section class="mt-16 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 border border-indigo-200">
+            <section class="mt-16 bg-gradient-to-br from-orange-50 to-purple-50 rounded-2xl p-8 border border-orange-200">
                 <div class="text-center max-w-2xl mx-auto">
-                    <div class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-headset text-white text-2xl"></i>
                     </div>
-                    <h2 class="text-2xl font-bold text-indigo-800 mb-2">Need More Help?</h2>
-                    <p class="text-indigo-600 mb-6">Our support team is available 24/7 to assist you with any questions</p>
+                    <h2 class="text-2xl font-bold text-orange-800 mb-2">Need More Help?</h2>
+                    <p class="text-orange-600 mb-6">Our support team is available 24/7 to assist you with any questions</p>
                     <a href="{{ route('contact') }}"
-                       class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-medium transition-colors shadow-md">
+                       class="inline-block bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-medium transition-colors shadow-md">
                         Contact Support
                     </a>
                 </div>
@@ -225,7 +225,7 @@
                 </div>
             </div>
             <div class="mt-6 text-right">
-                <button id="closeThanks" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium">Close</button>
+                <button id="closeThanks" class="px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors font-medium">Close</button>
             </div>
         </div>
     </div>

@@ -21,7 +21,7 @@
                     Get a Free Quote
                 </a>
                 <a href="#products"
-                    class="inline-block bg-transparent border-2 border-white text-white hover:bg-white hover:text-indigo-600 px-6 py-4 font-medium rounded-lg shadow-lg transition-colors text-center">
+                    class="inline-block bg-transparent border-2 border-white text-white hover:bg-white hover:text-orange-600 px-6 py-4 font-medium rounded-lg shadow-lg transition-colors text-center">
                     Explore Products
                 </a>
             </div>
@@ -37,8 +37,8 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <!-- Service 1: Web Development -->
                 <div class="dark-card rounded-xl overflow-hidden transition-all p-6">
-                    <div class="w-16 h-16 bg-indigo-500/20 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-laptop-code text-indigo-400 text-2xl"></i>
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-laptop-code text-orange-400 text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white">Web Development</h3>
                     <ul class="text-gray-400 space-y-2">
@@ -318,8 +318,8 @@
 
                 <!-- Service 3: Enterprise Solutions -->
                 <div class="dark-card rounded-xl overflow-hidden transition-all p-6">
-                    <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-building text-blue-400 text-2xl"></i>
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-building text-orange-400 text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white">Enterprise Solutions</h3>
                     <ul class="text-gray-400 space-y-2">
@@ -453,7 +453,7 @@
                 <div class="dark-card rounded-xl overflow-hidden transition-all hover:shadow-xl">
                     <div class="p-6">
                         <div class="flex items-start mb-4">
-                            <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center text-indigo-400 mr-4 flex-shrink-0">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 mr-4 flex-shrink-0">
                                 <i class="fas fa-chart-line text-lg"></i>
                             </div>
                             <div>
@@ -525,7 +525,7 @@
                 <div class="dark-card rounded-xl overflow-hidden transition-all hover:shadow-xl">
                     <div class="p-6">
                         <div class="flex items-start mb-4">
-                            <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 mr-4 flex-shrink-0">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 mr-4 flex-shrink-0">
                                 <i class="fas fa-headset text-lg"></i>
                             </div>
                             <div>
@@ -617,7 +617,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
                 <div class="dark-card rounded-xl p-6 transition-all">
-                    <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center text-indigo-400 mx-auto mb-4">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 mx-auto mb-4">
                         <i class="fas fa-layer-group text-lg"></i>
                     </div>
                     <h5 class="font-bold mb-2 text-lg text-white">End-to-End Solutions</h5>
@@ -631,7 +631,7 @@
                     <p class="text-gray-400">Full-stack developers, mobile engineers & ops experts</p>
                 </div>
                 <div class="dark-card rounded-xl p-6 transition-all">
-                    <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 mx-auto mb-4">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 mx-auto mb-4">
                         <i class="fas fa-tag text-lg"></i>
                     </div>
                     <h5 class="font-bold mb-2 text-lg text-white">Transparent Pricing</h5>
@@ -686,7 +686,7 @@
                         <p class="text-gray-400 mb-4 leading-relaxed">
                             Built an Android app for field technicians that reduced reporting time by 50%.
                         </p>
-                        <div class="flex items-center text-sm text-blue-400 font-medium">
+                        <div class="flex items-center text-sm text-orange-400 font-medium">
                             <i class="fas fa-clock mr-2"></i>
                             <span>50% faster reporting</span>
                         </div>
@@ -726,7 +726,7 @@
                 <!-- Testimonial 1 -->
                 <div class="dark-card rounded-xl p-6">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 mr-4">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center text-orange-400 mr-4">
                             <i class="fas fa-user text-lg"></i>
                         </div>
                         <div>
@@ -754,7 +754,7 @@
                 <!-- Testimonial 3 -->
                 <div class="dark-card rounded-xl p-6">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-400 mr-4">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center text-orange-400 mr-4">
                             <i class="fas fa-user text-lg"></i>
                         </div>
                         <div>
@@ -778,11 +778,11 @@
 
                 <!-- Website -->
                 <div class="dark-card rounded-xl p-6 transition-all">
-                    <div class="w-16 h-16 bg-indigo-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-laptop-code text-indigo-400 text-2xl"></i>
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-code text-orange-400 text-2xl"></i>
                     </div>
                     <h3 class="font-bold text-xl mb-2 text-white">Website</h3>
-                    <p class="text-gray-400 mb-4">Starting from <strong class="text-2xl text-indigo-400">$60</strong></p>
+                    <p class="text-gray-400 mb-4">Starting from <strong class="text-2xl text-orange-400">$60</strong></p>
 
                     <ul class="text-sm text-gray-400 text-left space-y-2 mb-4">
                         <li><strong class="text-gray-300">Single static page</strong> —> <span class="font-semibold">$60</span> (simple brochure / promo page)</li>
@@ -821,8 +821,8 @@
 
                 <!-- Enterprise -->
                 <div class="dark-card rounded-xl p-6 transition-all">
-                    <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-building text-blue-400 text-2xl"></i>
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-building text-orange-400 text-2xl"></i>
                     </div>
                     <h3 class="font-bold text-xl mb-2 text-white">Enterprise Software</h3>
                     <p class="text-gray-400 mb-4">Custom pricing —> Request a tailored quote</p>
@@ -831,7 +831,7 @@
                         <li><strong class="text-gray-300">Discovery Phase</strong> —> structured pre-project consultation to define scope, architecture, and budget accurately.</li>
                         <li><strong class="text-gray-300">Why quotes only?</strong> Enterprise projects vary widely (integrations, compliance, scale, security, etc.).</li>
                         <li><strong class="text-gray-300">Typical range</strong> —> projects can start from tens of thousands and scale with complexity.</li>
-                        <li class="text-xs mt-16 text-gray-500">Learn more about global software pricing trends <a href="https://decode.agency/article/software-development-costs/" target="_blank" class="text-indigo-400 underline">here</a>.</li>
+                        <li class="text-xs mt-16 text-gray-500">Learn more about global software pricing trends <a href="https://decode.agency/article/software-development-costs/" target="_blank" class="text-orange-400 underline">here</a>.</li>
                     </ul>
 
                     <div class="flex gap-3 justify-center sticky-bottom mt-4">
@@ -861,7 +861,7 @@
         <div class="mb-6">
             <p class="text-gray-400 mb-4">Click the button below to open your default email client and send us your requirements:</p>
             <div class="rounded-lg p-4 mb-4" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2);">
-            <p class="text-indigo-300 font-medium text-center">info@cloudcarehost.com</p>
+            <p class="text-orange-300 font-medium text-center">info@cloudcarehost.com</p>
             </div>
             <p class="text-sm text-gray-500 mb-4">If your email client doesn't open automatically, you can copy the email address above and send us a message manually.</p>
         </div>
@@ -941,7 +941,7 @@
                                                     ? 'knowledge-base/' . $blog->slug
                                                     : '#');
                                         @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400">
+                                        <a href="{{ url($path) }}" class="hover:text-orange-400">
                                             {{ Str::limit($blog->title, 70) }}
                                         </a>
                                     </h3>

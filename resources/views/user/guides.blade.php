@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-r from-indigo-600 to-indigo-800 py-20 md:py-28 overflow-hidden">
+    <section class="relative bg-gradient-to-r from-orange-600 to-orange-800 py-20 md:py-28 overflow-hidden">
         <div class="absolute max-w-screen-xl mx-auto mx-auto inset-0 opacity-10">
             <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" stroke-width="2"
@@ -10,13 +10,13 @@
         <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 relative z-10">
             <div class="max-w-3xl mx-auto text-center">
                 <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Step-by-Step Guides</h1>
-                <p class="text-xl text-indigo-100 mb-8">Comprehensive tutorials to help you master our services</p>
+                <p class="text-xl text-orange-100 mb-8">Comprehensive tutorials to help you master our services</p>
                 <div class="max-w-2xl mx-auto">
                     <form class="relative">
                         <input type="text" placeholder="Search guides..."
-                            class="w-full px-6 py-4 rounded-lg shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                            class="w-full px-6 py-4 rounded-lg shadow-lg focus:outline-none focus:ring-2 focus:ring-orange-400">
                         <button type="submit"
-                            class="absolute right-2 top-2 bg-indigo-600 hover:bg-indigo-700 text-white p-2 rounded-lg transition-colors">
+                            class="absolute right-2 top-2 bg-orange-600 hover:bg-orange-700 text-white p-2 rounded-lg transition-colors">
                             <i class="fas fa-search"></i>
                         </button>
                     </form>
@@ -36,9 +36,9 @@
                         <ul class="space-y-2">
                             <li>
                                 <a href="#"
-                                    class="flex items-center justify-between px-3 py-2 rounded-lg bg-indigo-50 text-indigo-700 font-medium">
+                                    class="flex items-center justify-between px-3 py-2 rounded-lg bg-orange-50 text-orange-700 font-medium">
                                     <span>All Guides</span>
-                                    <span class="bg-indigo-600 text-white text-xs px-2 py-1 rounded-full">42</span>
+                                    <span class="bg-orange-600 text-white text-xs px-2 py-1 rounded-full">42</span>
                                 </a>
                             </li>
                             <li>
@@ -100,15 +100,15 @@
                             <h3 class="text-xl font-semibold text-gray-800 mb-4">Popular Tags</h3>
                             <div class="flex flex-wrap gap-2">
                                 <a href="#"
-                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 rounded-full text-sm transition-colors">Installation</a>
+                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-orange-100 text-gray-700 hover:text-orange-700 rounded-full text-sm transition-colors">Installation</a>
                                 <a href="#"
-                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 rounded-full text-sm transition-colors">Configuration</a>
+                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-orange-100 text-gray-700 hover:text-orange-700 rounded-full text-sm transition-colors">Configuration</a>
                                 <a href="#"
-                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 rounded-full text-sm transition-colors">Security</a>
+                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-orange-100 text-gray-700 hover:text-orange-700 rounded-full text-sm transition-colors">Security</a>
                                 <a href="#"
-                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 rounded-full text-sm transition-colors">Optimization</a>
+                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-orange-100 text-gray-700 hover:text-orange-700 rounded-full text-sm transition-colors">Optimization</a>
                                 <a href="#"
-                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 rounded-full text-sm transition-colors">Migration</a>
+                                    class="inline-block px-3 py-1 bg-gray-100 hover:bg-orange-100 text-gray-700 hover:text-orange-700 rounded-full text-sm transition-colors">Migration</a>
                             </div>
                         </div>
                     </div>
@@ -121,7 +121,7 @@
                         <div class="flex items-center">
                             <span class="text-sm text-gray-500 mr-2">Sort by:</span>
                             <select
-                                class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                                class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
                                 <option>Most Popular</option>
                                 <option>Newest First</option>
                                 <option>Difficulty Level</option>
@@ -147,7 +147,7 @@
                             <div class="p-6">
                                 <div class="flex items-center mb-3">
                                     <span
-                                        class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded mr-2">Hosting</span>
+                                        class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded mr-2">Hosting</span>
                                     <span class="text-gray-500 text-sm"><i class="far fa-clock mr-1"></i> 15 min</span>
                                 </div>
                                 <p class="text-gray-600 mb-4">Complete step-by-step guide to setting up your first
@@ -158,7 +158,7 @@
                                         <span class="text-sm text-gray-600">4.8 (124)</span>
                                     </div>
                                     <a href="#"
-                                        class="text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center transition-colors">
+                                        class="text-orange-600 hover:text-orange-800 font-medium inline-flex items-center transition-colors">
                                         View Guide <i class="fas fa-chevron-right ml-1 text-sm"></i>
                                     </a>
                                 </div>
@@ -181,7 +181,7 @@
                             <div class="p-6">
                                 <div class="flex items-center mb-3">
                                     <span
-                                        class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded mr-2">WordPress</span>
+                                        class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded mr-2">WordPress</span>
                                     <span class="text-gray-500 text-sm"><i class="far fa-clock mr-1"></i> 25 min</span>
                                 </div>
                                 <p class="text-gray-600 mb-4">Advanced techniques to optimize your WordPress site for
@@ -192,7 +192,7 @@
                                         <span class="text-sm text-gray-600">4.9 (87)</span>
                                     </div>
                                     <a href="#"
-                                        class="text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center transition-colors">
+                                        class="text-orange-600 hover:text-orange-800 font-medium inline-flex items-center transition-colors">
                                         View Guide <i class="fas fa-chevron-right ml-1 text-sm"></i>
                                     </a>
                                 </div>
@@ -215,7 +215,7 @@
                             <div class="p-6">
                                 <div class="flex items-center mb-3">
                                     <span
-                                        class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded mr-2">Domains</span>
+                                        class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded mr-2">Domains</span>
                                     <span class="text-gray-500 text-sm"><i class="far fa-clock mr-1"></i> 20 min</span>
                                 </div>
                                 <p class="text-gray-600 mb-4">Step-by-step instructions for transferring your domain to
@@ -226,7 +226,7 @@
                                         <span class="text-sm text-gray-600">4.7 (56)</span>
                                     </div>
                                     <a href="#"
-                                        class="text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center transition-colors">
+                                        class="text-orange-600 hover:text-orange-800 font-medium inline-flex items-center transition-colors">
                                         View Guide <i class="fas fa-chevron-right ml-1 text-sm"></i>
                                     </a>
                                 </div>
@@ -249,7 +249,7 @@
                             <div class="p-6">
                                 <div class="flex items-center mb-3">
                                     <span
-                                        class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded mr-2">Security</span>
+                                        class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded mr-2">Security</span>
                                     <span class="text-gray-500 text-sm"><i class="far fa-clock mr-1"></i> 45 min</span>
                                 </div>
                                 <p class="text-gray-600 mb-4">Comprehensive guide to securing your server against common
@@ -260,7 +260,7 @@
                                         <span class="text-sm text-gray-600">4.9 (42)</span>
                                     </div>
                                     <a href="#"
-                                        class="text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center transition-colors">
+                                        class="text-orange-600 hover:text-orange-800 font-medium inline-flex items-center transition-colors">
                                         View Guide <i class="fas fa-chevron-right ml-1 text-sm"></i>
                                     </a>
                                 </div>
@@ -283,7 +283,7 @@
                             <div class="p-6">
                                 <div class="flex items-center mb-3">
                                     <span
-                                        class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded mr-2">Email</span>
+                                        class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded mr-2">Email</span>
                                     <span class="text-gray-500 text-sm"><i class="far fa-clock mr-1"></i> 18 min</span>
                                 </div>
                                 <p class="text-gray-600 mb-4">How to set up professional email accounts and configure
@@ -294,7 +294,7 @@
                                         <span class="text-sm text-gray-600">4.6 (73)</span>
                                     </div>
                                     <a href="#"
-                                        class="text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center transition-colors">
+                                        class="text-orange-600 hover:text-orange-800 font-medium inline-flex items-center transition-colors">
                                         View Guide <i class="fas fa-chevron-right ml-1 text-sm"></i>
                                     </a>
                                 </div>
@@ -317,7 +317,7 @@
                             <div class="p-6">
                                 <div class="flex items-center mb-3">
                                     <span
-                                        class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded mr-2">Hosting</span>
+                                        class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded mr-2">Hosting</span>
                                     <span class="text-gray-500 text-sm"><i class="far fa-clock mr-1"></i> 12 min</span>
                                 </div>
                                 <p class="text-gray-600 mb-4">Learn how to create backups of your website and restore
@@ -328,7 +328,7 @@
                                         <span class="text-sm text-gray-600">4.8 (91)</span>
                                     </div>
                                     <a href="#"
-                                        class="text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center transition-colors">
+                                        class="text-orange-600 hover:text-orange-800 font-medium inline-flex items-center transition-colors">
                                         View Guide <i class="fas fa-chevron-right ml-1 text-sm"></i>
                                     </a>
                                 </div>
@@ -339,7 +339,7 @@
                     <!-- Pagination -->
                     <div class="mt-10 flex justify-center">
                         <nav class="flex items-center space-x-2">
-                            <a href="#" class="px-3 py-1 rounded-md bg-indigo-600 text-white font-medium">
+                            <a href="#" class="px-3 py-1 rounded-md bg-orange-600 text-white font-medium">
                                 1
                             </a>
                             <a href="#" class="px-3 py-1 rounded-md hover:bg-gray-100 transition-colors">
@@ -365,18 +365,18 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-16 bg-indigo-600 text-white">
+    <section class="py-16 bg-orange-600 text-white">
         <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold mb-6">Need Personalized Help?</h2>
-            <p class="text-xl text-indigo-100 max-w-2xl mx-auto mb-8">Our experts are ready to assist you with any
+            <p class="text-xl text-orange-100 max-w-2xl mx-auto mb-8">Our experts are ready to assist you with any
                 questions or issues you might have.</p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 <a href="#"
-                    class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-gray-100 transition-colors">
+                    class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-orange-600 bg-white hover:bg-gray-100 transition-colors">
                     <i class="fas fa-headset mr-2"></i> Live Chat
                 </a>
                 <a href="#"
-                    class="inline-flex items-center justify-center px-6 py-3 border border-white text-base font-medium rounded-md shadow-sm text-white bg-transparent hover:bg-indigo-700 transition-colors">
+                    class="inline-flex items-center justify-center px-6 py-3 border border-white text-base font-medium rounded-md shadow-sm text-white bg-transparent hover:bg-orange-700 transition-colors">
                     <i class="fas fa-ticket-alt mr-2"></i> Submit Ticket
                 </a>
             </div>
@@ -407,12 +407,12 @@
 
                     // Remove active class from all filters
                     difficultyFilters.forEach(f => {
-                        f.classList.remove('bg-indigo-50', 'text-indigo-700');
+                        f.classList.remove('bg-orange-50', 'text-orange-700');
                         f.classList.add('hover:bg-gray-100');
                     });
 
                     // Add active class to clicked filter
-                    this.classList.add('bg-indigo-50', 'text-indigo-700');
+                    this.classList.add('bg-orange-50', 'text-orange-700');
                     this.classList.remove('hover:bg-gray-100');
 
                     // In a real implementation, this would filter the guides
