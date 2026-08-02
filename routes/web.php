@@ -166,7 +166,7 @@ Route::get('/about-us', function () {
 
 Route::get('/development', [BlogController::class, 'showDevelopment'])->name('development');
 
-Route::post('/contact', [ContactController::class, 'store'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 // Category Routes
 Route::resource('categories', CategoryController::class)->except(['show']);
