@@ -303,72 +303,109 @@
         </div>
     </section>
 
-    <!-- 6. Why Choose CloudCareHost (Zig-Zag / Asymmetrical) -->
-    <section class="py-20 relative z-10 border-b border-gray-900">
-        <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-12">
-            <div class="lg:col-span-1 sticky top-24 self-start">
-                <h2 class="text-3xl font-bold mb-6 font-montserrat text-white">Why Choose CloudCareHost VPS?</h2>
-                <p class="text-gray-400 text-base leading-relaxed mb-6">Whether you're hosting a business website, deploying applications, or managing production workloads, your infrastructure should support growth without creating unnecessary complexity.</p>
-                <p class="text-gray-400 text-base leading-relaxed">CloudCareHost VPS combines dedicated resources, modern hardware, and expert support to deliver a hosting environment built for performance, flexibility, and long-term reliability.</p>
+    <!-- 6. Why Choose CloudCareHost (Accordion & Image layout like Screenshot 1) -->
+    <section class="py-20 relative z-10 border-b border-gray-900 bg-[#050505]">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 font-montserrat text-white">Why Choose CloudCareHost VPS?</h2>
+                <p class="text-gray-400 text-base max-w-2xl mx-auto">CloudCareHost VPS combines dedicated resources, modern hardware, and expert support to deliver a hosting environment built for performance, flexibility, and long-term reliability.</p>
             </div>
             
-            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10">
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-microchip text-orange-500 text-xl mt-1"></i>
-                    <div>
-                        <h3 class="font-bold text-white mb-1">Dedicated CPU & RAM</h3>
-                        <p class="text-sm text-gray-500">Your VPS is allocated dedicated processing power and memory, ensuring consistent performance without competing for resources.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Accordion Left -->
+                <div class="space-y-3">
+                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden feat-accordion">
+                        <button class="feat-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none bg-orange-600 transition-colors">
+                            Dedicated CPU & RAM
+                            <i class="fas fa-chevron-up text-white transition-transform duration-300"></i>
+                        </button>
+                        <div class="feat-content px-6 pb-4 pt-2 text-gray-300 text-sm bg-gray-900">Your VPS is allocated dedicated processing power and memory, ensuring consistent performance without competing for resources.</div>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden feat-accordion">
+                        <button class="feat-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none transition-colors hover:bg-gray-800">
+                            High-Speed NVMe SSD
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="feat-content hidden px-6 pb-4 pt-2 text-gray-400 text-sm bg-gray-900">Enterprise NVMe storage reduces data access times, helping websites and databases respond more quickly.</div>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden feat-accordion">
+                        <button class="feat-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none transition-colors hover:bg-gray-800">
+                            Enterprise Security & DDoS
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="feat-content hidden px-6 pb-4 pt-2 text-gray-400 text-sm bg-gray-900">Built-in security measures and network-level DDoS mitigation protect your server from common online threats.</div>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden feat-accordion">
+                        <button class="feat-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none transition-colors hover:bg-gray-800">
+                            Instant Deployment
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="feat-content hidden px-6 pb-4 pt-2 text-gray-400 text-sm bg-gray-900">Launch your server in minutes and increase computing resources whenever your business requirements grow.</div>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden feat-accordion">
+                        <button class="feat-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none transition-colors hover:bg-gray-800">
+                            Full Root Access
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="feat-content hidden px-6 pb-4 pt-2 text-gray-400 text-sm bg-gray-900">Manage your VPS on your terms. Install preferred software, configure services, and customize the server environment.</div>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden feat-accordion">
+                        <button class="feat-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none transition-colors hover:bg-gray-800">
+                            99.9% Uptime Infrastructure
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="feat-content hidden px-6 pb-4 pt-2 text-gray-400 text-sm bg-gray-900">Redundant infrastructure and proactive monitoring are designed to keep your applications available with minimal interruption.</div>
+                    </div>
+
+                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden feat-accordion">
+                        <button class="feat-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none transition-colors hover:bg-gray-800">
+                            Free Website Migration
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="feat-content hidden px-6 pb-4 pt-2 text-gray-400 text-sm bg-gray-900">Moving from another hosting provider? Our specialists help transfer your websites and server data with minimal disruption.</div>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden feat-accordion">
+                        <button class="feat-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none transition-colors hover:bg-gray-800">
+                            24/7 Expert Tech Support
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="feat-content hidden px-6 pb-4 pt-2 text-gray-400 text-sm bg-gray-900">Our experienced support team is available around the clock to assist with troubleshooting and technical guidance.</div>
                     </div>
                 </div>
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-hdd text-orange-500 text-xl mt-1"></i>
-                    <div>
-                        <h3 class="font-bold text-white mb-1">High-Speed NVMe SSD</h3>
-                        <p class="text-sm text-gray-500">Enterprise NVMe storage reduces data access times, helping websites and databases respond more quickly.</p>
-                    </div>
+                
+                <!-- Image Right -->
+                <div class="relative flex justify-center items-center h-full min-h-[400px] border border-gray-800 rounded-xl bg-gray-900/30 overflow-hidden sticky top-24">
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-orange-900/20 via-[#050505] to-[#050505]"></div>
+                    <i class="fas fa-server text-[12rem] text-orange-500/20 relative z-10 animate-pulse"></i>
+                    <i class="fas fa-cloud text-[8rem] text-orange-400/40 absolute z-20 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
                 </div>
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-shield-virus text-orange-500 text-xl mt-1"></i>
-                    <div>
-                        <h3 class="font-bold text-white mb-1">Enterprise Security & DDoS</h3>
-                        <p class="text-sm text-gray-500">Built-in security measures and network-level DDoS mitigation protect your server from common online threats.</p>
-                    </div>
-                </div>
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-rocket text-orange-500 text-xl mt-1"></i>
-                    <div>
-                        <h3 class="font-bold text-white mb-1">Instant Deployment</h3>
-                        <p class="text-sm text-gray-500">Launch your server in minutes and increase computing resources whenever your business requirements grow.</p>
-                    </div>
-                </div>
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-user-cog text-orange-500 text-xl mt-1"></i>
-                    <div>
-                        <h3 class="font-bold text-white mb-1">Full Root Access</h3>
-                        <p class="text-sm text-gray-500">Manage your VPS on your terms. Install preferred software, configure services, and customize the server environment.</p>
-                    </div>
-                </div>
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-stopwatch text-orange-500 text-xl mt-1"></i>
-                    <div>
-                        <h3 class="font-bold text-white mb-1">99.9% Uptime Infrastructure</h3>
-                        <p class="text-sm text-gray-500">Redundant infrastructure and proactive monitoring are designed to keep your applications available with minimal interruption.</p>
-                    </div>
-                </div>
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-exchange-alt text-orange-500 text-xl mt-1"></i>
-                    <div>
-                        <h3 class="font-bold text-white mb-1">Free Website Migration</h3>
-                        <p class="text-sm text-gray-500">Moving from another hosting provider? Our specialists help transfer your websites and server data with minimal disruption.</p>
-                    </div>
-                </div>
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-headset text-orange-500 text-xl mt-1"></i>
-                    <div>
-                        <h3 class="font-bold text-white mb-1">24/7 Expert Tech Support</h3>
-                        <p class="text-sm text-gray-500">Our experienced support team is available around the clock to assist with troubleshooting and technical guidance.</p>
-                    </div>
-                </div>
+                <script>
+                    document.querySelectorAll('.feat-toggle').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const isActive = btn.classList.contains('bg-orange-600');
+                            document.querySelectorAll('.feat-accordion .feat-toggle').forEach(t => {
+                                t.classList.remove('bg-orange-600');
+                                t.classList.add('hover:bg-gray-800');
+                                t.querySelector('i').classList.replace('fa-chevron-up', 'fa-chevron-down');
+                                t.querySelector('i').classList.replace('text-white', 'text-gray-400');
+                                t.nextElementSibling.classList.add('hidden');
+                            });
+                            if (!isActive) {
+                                btn.classList.add('bg-orange-600');
+                                btn.classList.remove('hover:bg-gray-800');
+                                btn.querySelector('i').classList.replace('fa-chevron-down', 'fa-chevron-up');
+                                btn.querySelector('i').classList.replace('text-gray-400', 'text-white');
+                                btn.nextElementSibling.classList.remove('hidden');
+                            }
+                        });
+                    });
+                </script>
             </div>
         </div>
     </section>
@@ -604,109 +641,168 @@
         </div>
     </section>
 
-    <!-- 13. OS & Control Panel (Logos / Flex rows) -->
+    <!-- 13. OS & Control Panel (Cards Layout like Screenshot 2) -->
     <section class="py-20 bg-[#0a0a0a] border-y border-gray-800 relative z-10">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="text-center mb-14">
+        <div class="container max-w-screen-xl mx-auto px-4 space-y-12">
+            
+            <div class="text-center mb-8">
                 <h2 class="text-3xl font-bold font-montserrat text-white mb-4">Supported Operating Systems & Control Panels</h2>
                 <p class="text-gray-400 max-w-2xl mx-auto">Choose from a wide variety of industry-leading operating systems and control panels. Install your preferred environment in minutes.</p>
             </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                <!-- OS Grid -->
-                <div>
-                    <h3 class="text-xl font-bold mb-6 text-white text-center lg:text-left"><i class="fas fa-laptop-code text-orange-500 mr-2"></i> Operating Systems</h3>
-                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-4">
-                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Ubuntu">
-                            <span class="text-xs text-gray-400 font-medium">Ubuntu</span>
-                        </div>
-                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/debian/debian-original.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Debian">
-                            <span class="text-xs text-gray-400 font-medium">Debian</span>
-                        </div>
-                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/AlmaLinux_logo.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="AlmaLinux">
-                            <span class="text-xs text-gray-400 font-medium">AlmaLinux</span>
-                        </div>
-                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Rocky_Linux_logo.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Rocky Linux">
-                            <span class="text-[11px] text-gray-400 font-medium text-center leading-tight">Rocky Linux</span>
-                        </div>
-                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/centos/centos-original.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="CentOS">
-                            <span class="text-xs text-gray-400 font-medium">CentOS</span>
-                        </div>
-                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fedora/fedora-original.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Fedora">
-                            <span class="text-xs text-gray-400 font-medium">Fedora</span>
-                        </div>
-                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1 col-span-3 sm:col-span-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg" onerror="this.outerHTML='<i class=\'fab fa-windows text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Windows Server">
-                            <span class="text-xs text-orange-400 font-bold">Windows Server</span>
-                        </div>
-                    </div>
+
+            <!-- OS Card -->
+            <div class="bg-[#111] border border-gray-800 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-2xl">
+                <div class="p-10 lg:p-14 flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold font-montserrat text-white mb-6"><i class="fas fa-laptop-code text-orange-500 mr-3"></i> Operating Systems</h3>
+                    <ul class="grid grid-cols-2 gap-4 text-sm text-gray-300">
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>Ubuntu</span></li>
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>Debian</span></li>
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>AlmaLinux</span></li>
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>Rocky Linux</span></li>
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>CentOS</span></li>
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>Fedora</span></li>
+                        <li class="flex gap-2 items-center col-span-2"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span class="text-orange-400 font-bold">Windows Server</span></li>
+                    </ul>
                 </div>
-                
-                <!-- Control Panels Grid -->
-                <div>
-                    <h3 class="text-xl font-bold mb-6 text-white text-center lg:text-left"><i class="fas fa-sliders-h text-orange-500 mr-2"></i> Control Panels</h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/CPanel_logo.svg" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90" alt="cPanel">
-                            <span class="text-sm text-white font-bold">cPanel</span>
+                <div class="bg-[#1a1a1a] p-10 flex items-center justify-center relative border-l border-gray-800">
+                    <div class="absolute inset-0 bg-orange-600/5 blur-3xl"></div>
+                    <div class="flex gap-4 relative z-10 transform scale-90 lg:scale-100">
+                        <!-- Ubuntu -->
+                        <div class="w-32 bg-[#222] border border-gray-700 rounded-xl p-4 flex flex-col items-center shadow-lg relative transform translate-y-4">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg" class="w-16 h-16 mb-4" alt="Ubuntu">
+                            <span class="text-xs font-bold text-white mb-1">Ubuntu Server</span>
+                            <span class="text-[10px] text-gray-500">Version: 22.04</span>
                         </div>
-                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Plesk_logo.svg" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90" alt="Plesk">
-                            <span class="text-sm text-white font-bold">Plesk</span>
+                        <!-- Debian (Center/Elevated) -->
+                        <div class="w-32 bg-[#222] border border-gray-700 rounded-xl p-4 flex flex-col items-center shadow-2xl shadow-orange-500/20 relative z-20 transform -translate-y-4">
+                            <div class="absolute -left-16 top-1/2 transform -translate-y-1/2 bg-orange-600 text-white text-xs font-bold py-1 px-3 rounded-l-md rounded-r shadow-lg items-center gap-1 hidden md:flex"><i class="fas fa-mouse-pointer text-[10px]"></i> Install OS</div>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/debian/debian-original.svg" class="w-16 h-16 mb-4" alt="Debian">
+                            <span class="text-xs font-bold text-white mb-1">Debian</span>
+                            <span class="text-[10px] text-gray-500">Version: 11.0</span>
                         </div>
-                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://www.directadmin.com/images/da_logo.png" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90" alt="DirectAdmin">
-                            <span class="text-[13px] text-white font-bold">DirectAdmin</span>
-                        </div>
-                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Webmin_logo.png" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90" alt="Webmin">
-                            <span class="text-sm text-white font-bold">Webmin</span>
-                        </div>
-                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1 col-span-2 sm:col-span-2">
-                            <img src="https://cyberpanel.net/wp-content/uploads/2021/04/cyberpanel-logo-white.png" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90 filter drop-shadow-[0_0_5px_rgba(255,255,255,0.2)]" alt="CyberPanel">
-                            <span class="text-sm text-white font-bold mt-1">CyberPanel</span>
+                        <!-- Windows -->
+                        <div class="w-32 bg-[#222] border border-gray-700 rounded-xl p-4 flex flex-col items-center shadow-lg relative transform translate-y-4">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg" class="w-16 h-16 mb-4" alt="Windows">
+                            <span class="text-xs font-bold text-white mb-1">Windows</span>
+                            <span class="text-[10px] text-gray-500">Version: 2022</span>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Control Panel Card -->
+            <div class="bg-[#111] border border-gray-800 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-2xl mt-12">
+                <div class="bg-[#1a1a1a] p-10 flex items-center justify-center relative border-r border-gray-800 overflow-hidden min-h-[300px]">
+                    <div class="absolute inset-0 bg-blue-600/5 blur-3xl"></div>
+                    <!-- Stylized Dashboard Graphic -->
+                    <div class="w-[300px] h-[200px] bg-[#222] rounded-t-xl border border-gray-700 border-b-0 relative z-10 shadow-2xl transform translate-y-10 -translate-x-10 flex">
+                        <!-- Sidebar -->
+                        <div class="w-20 border-r border-gray-700 p-2 space-y-2">
+                            <div class="h-2 w-full bg-gray-700 rounded mb-4"></div>
+                            <div class="h-2 w-full bg-gray-700 rounded opacity-50"></div>
+                            <div class="h-2 w-full bg-gray-700 rounded opacity-50"></div>
+                            <div class="h-2 w-full bg-gray-700 rounded opacity-50"></div>
+                        </div>
+                        <!-- Main Area -->
+                        <div class="flex-1 p-4">
+                            <div class="text-[10px] font-bold text-gray-400 mb-4">Dashboard</div>
+                            <div class="space-y-3">
+                                <div class="h-8 bg-gray-800 rounded w-full flex items-center px-2 gap-2">
+                                    <div class="w-2 h-2 rounded-full bg-orange-500"></div><div class="h-1.5 w-20 bg-gray-700 rounded"></div>
+                                </div>
+                                <div class="h-8 bg-gray-800 rounded w-full flex items-center px-2 gap-2">
+                                    <div class="w-2 h-2 rounded-full bg-gray-600"></div><div class="h-1.5 w-16 bg-gray-700 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Panel Icons Box -->
+                    <div class="absolute z-20 bg-[#111] border border-gray-700 rounded-xl p-4 shadow-2xl right-10 bottom-10 grid grid-cols-3 gap-3">
+                        <div class="w-10 h-10 bg-gray-800 rounded flex items-center justify-center p-1"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/CPanel_logo.svg"></div>
+                        <div class="w-10 h-10 bg-gray-800 rounded flex items-center justify-center p-1"><img src="https://cyberpanel.net/wp-content/uploads/2021/04/cyberpanel-logo-white.png"></div>
+                        <div class="w-10 h-10 bg-gray-800 rounded flex items-center justify-center p-1"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Plesk_logo.svg"></div>
+                        <div class="w-10 h-10 bg-gray-800 rounded flex items-center justify-center p-1"><img src="https://www.directadmin.com/images/da_logo.png"></div>
+                        <div class="w-10 h-10 bg-gray-800 rounded flex items-center justify-center p-1"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Webmin_logo.png"></div>
+                    </div>
+                </div>
+                <div class="p-10 lg:p-14 flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold font-montserrat text-white mb-6"><i class="fas fa-sliders-h text-orange-500 mr-3"></i> Control Panels</h3>
+                    <ul class="grid grid-cols-2 gap-4 text-sm text-gray-300">
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>cPanel</span></li>
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>Plesk</span></li>
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>DirectAdmin</span></li>
+                        <li class="flex gap-2 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>Webmin</span></li>
+                        <li class="flex gap-2 items-center col-span-2"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></div><span>CyberPanel</span></li>
+                    </ul>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <!-- 14. Free Website Migration & Custom Config (Asymmetric) -->
+    <!-- 14. Free Website Migration & Custom Config (Banner Layouts like Screenshot 3) -->
     <section class="py-20 relative z-10">
-        <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div class="lg:col-span-5 bg-gray-900/50 p-8 rounded-2xl border border-gray-800 hover-lift">
-                <i class="fas fa-exchange-alt text-3xl text-orange-500 mb-4"></i>
-                <h3 class="text-2xl font-bold mb-4 text-white">Free Website Migration</h3>
-                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Our migration specialists handle the transfer process carefully to minimize downtime and reduce unnecessary interruptions for websites, databases, or an entire server environment.</p>
-                <ul class="space-y-2 text-sm text-gray-300">
-                    <li><i class="fas fa-check text-orange-500 mr-2"></i> Website & Database migration</li>
-                    <li><i class="fas fa-check text-orange-500 mr-2"></i> Email transfer support</li>
-                    <li><i class="fas fa-check text-orange-500 mr-2"></i> DNS & Server configuration review</li>
-                    <li><i class="fas fa-check text-orange-500 mr-2"></i> Post-migration testing</li>
-                </ul>
-            </div>
-            <div class="lg:col-span-7 bg-gray-900/50 p-8 rounded-2xl border border-gray-800 hover-lift">
-                <i class="fas fa-tools text-3xl text-orange-500 mb-4"></i>
-                <h3 class="text-2xl font-bold mb-4 text-white">Need a Custom Configuration?</h3>
-                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Some projects require more flexibility than standard hosting plans can provide. Our specialists can build a custom environment tailored to your exact requirements.</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-300">
-                    <div><i class="fas fa-check text-orange-500 mr-2"></i> Tailored CPU, RAM, & NVMe storage</div>
-                    <div><i class="fas fa-check text-orange-500 mr-2"></i> Backup & security configurations</div>
-                    <div><i class="fas fa-check text-orange-500 mr-2"></i> Flexible operating system options</div>
-                    <div><i class="fas fa-check text-orange-500 mr-2"></i> Data center location options</div>
-                    <div><i class="fas fa-check text-orange-500 mr-2"></i> Preferred control panel selection</div>
-                    <div><i class="fas fa-check text-orange-500 mr-2"></i> Workload-specific optimization</div>
-                    <div><i class="fas fa-check text-orange-500 mr-2"></i> Dedicated IP addresses</div>
-                    <div><i class="fas fa-check text-orange-500 mr-2"></i> Resource upgrades whenever required</div>
+        <div class="container max-w-screen-xl mx-auto px-4 space-y-16">
+            
+            <!-- Migration Banner -->
+            <div class="bg-gradient-to-r from-[#170B2E] to-[#0A051A] border border-[#2A185C] rounded-[2rem] p-8 md:p-16 flex flex-col md:flex-row items-center gap-10 shadow-2xl relative overflow-hidden">
+                <div class="md:w-1/2 relative z-10">
+                    <h3 class="text-4xl font-bold mb-4 text-white font-montserrat">Free Website Migration</h3>
+                    <p class="text-gray-300 text-sm mb-8 leading-relaxed max-w-md">Our migration specialists handle the transfer process carefully to minimize downtime and reduce unnecessary interruptions for websites, databases, or an entire server environment.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-2 text-sm text-green-400 font-medium mb-8">
+                        <div><i class="far fa-check-circle mr-2"></i> Website & Database migration</div>
+                        <div><i class="far fa-check-circle mr-2"></i> Email transfer support</div>
+                        <div><i class="far fa-check-circle mr-2"></i> DNS & Server configuration review</div>
+                        <div><i class="far fa-check-circle mr-2"></i> Post-migration testing</div>
+                    </div>
+                    <a href="#plansData" class="inline-block border-2 border-white hover:bg-white hover:text-[#170B2E] text-white font-bold py-2.5 px-8 rounded-lg transition-colors text-sm">
+                        Get Started
+                    </a>
+                </div>
+                <!-- Right Image / Graphics -->
+                <div class="md:w-1/2 flex justify-end relative z-10">
+                    <div class="relative w-full max-w-[400px]">
+                        <!-- Background abstract block -->
+                        <div class="absolute inset-0 bg-[#2A185C]/50 rounded-xl transform translate-x-4 translate-y-4 -z-10"></div>
+                        <!-- Woman Image (Using high quality unspash placeholder or falling back) -->
+                        <div class="w-full h-[250px] bg-[#1A1A1A] rounded-xl border-4 border-[#170B2E] flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=400&q=80" onerror="this.outerHTML='<i class=\'fas fa-user-headset text-6xl text-gray-600\'></i>'" class="w-full h-full object-cover" alt="Migration Expert">
+                        </div>
+                        <!-- Floating Badge -->
+                        <div class="absolute -left-10 top-1/2 transform -translate-y-1/2 bg-[#1A1A1A] border border-[#333] p-4 rounded-xl shadow-2xl flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-12 h-12 bg-green-500/10 border-2 border-green-500 rounded-full flex items-center justify-center text-green-500 text-xl"><i class="fas fa-check"></i></div>
+                            <div>
+                                <div class="text-white text-sm font-bold">Migration</div>
+                                <div class="text-gray-400 text-xs">Completed</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <!-- Custom Configuration Separate Box -->
+            <div class="bg-[#050505] border border-gray-800 rounded-[2rem] p-8 md:p-16 text-center max-w-5xl mx-auto shadow-2xl relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-b from-orange-600/5 to-transparent"></div>
+                <div class="relative z-10">
+                    <i class="fas fa-tools text-4xl text-orange-500 mb-6 bg-orange-500/10 w-20 h-20 rounded-full inline-flex items-center justify-center"></i>
+                    <h3 class="text-3xl font-bold mb-4 text-white font-montserrat">Need a Custom Configuration?</h3>
+                    <p class="text-gray-400 text-base mb-10 leading-relaxed max-w-2xl mx-auto">Some projects require more flexibility than standard hosting plans can provide. Our specialists can build a custom environment tailored to your exact requirements.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-300 text-left">
+                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fas fa-microchip text-orange-500 mb-2 block text-xl"></i> Tailored CPU, RAM, & NVMe storage</div>
+                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fas fa-shield-alt text-orange-500 mb-2 block text-xl"></i> Backup & security configurations</div>
+                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fab fa-linux text-orange-500 mb-2 block text-xl"></i> Flexible operating system options</div>
+                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fas fa-map-marker-alt text-orange-500 mb-2 block text-xl"></i> Data center location options</div>
+                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fas fa-sliders-h text-orange-500 mb-2 block text-xl"></i> Preferred control panel selection</div>
+                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fas fa-tachometer-alt text-orange-500 mb-2 block text-xl"></i> Workload-specific optimization</div>
+                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fas fa-network-wired text-orange-500 mb-2 block text-xl"></i> Dedicated IP addresses</div>
+                        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fas fa-arrow-up text-orange-500 mb-2 block text-xl"></i> Resource upgrades whenever required</div>
+                    </div>
+                    <div class="mt-8">
+                        <a href="mailto:support@cloudcarehost.com" class="text-orange-500 font-bold hover:text-orange-400 transition-colors bg-orange-500/10 px-6 py-3 rounded-full border border-orange-500/20">Contact us for custom setup <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            
         </div>
     </section>
 
