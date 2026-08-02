@@ -605,28 +605,74 @@
     </section>
 
     <!-- 13. OS & Control Panel (Logos / Flex rows) -->
-    <section class="py-12 bg-[#0c0c0c] border-y border-gray-800 relative z-10">
-        <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-                <h3 class="text-lg font-bold mb-4 text-white"><i class="fas fa-laptop-code text-orange-500 mr-2"></i> Operating Systems</h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">Ubuntu</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">Debian</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">AlmaLinux</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">Rocky Linux</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">CentOS</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">Fedora</span>
-                    <span class="px-3 py-1.5 bg-orange-900/20 border border-orange-500/30 rounded-md text-sm text-orange-400 cursor-default">Windows Server</span>
-                </div>
+    <section class="py-20 bg-[#0a0a0a] border-y border-gray-800 relative z-10">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl font-bold font-montserrat text-white mb-4">Supported Operating Systems & Control Panels</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Choose from a wide variety of industry-leading operating systems and control panels. Install your preferred environment in minutes.</p>
             </div>
-            <div>
-                <h3 class="text-lg font-bold mb-4 text-white"><i class="fas fa-sliders-h text-orange-500 mr-2"></i> Control Panels</h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">cPanel</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">Plesk</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">DirectAdmin</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">Webmin</span>
-                    <span class="px-3 py-1.5 bg-[#050505] border border-gray-800 rounded-md text-sm text-gray-400 hover:text-white transition-colors cursor-default">CyberPanel</span>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- OS Grid -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white text-center lg:text-left"><i class="fas fa-laptop-code text-orange-500 mr-2"></i> Operating Systems</h3>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-4">
+                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Ubuntu">
+                            <span class="text-xs text-gray-400 font-medium">Ubuntu</span>
+                        </div>
+                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/debian/debian-original.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Debian">
+                            <span class="text-xs text-gray-400 font-medium">Debian</span>
+                        </div>
+                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/AlmaLinux_logo.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="AlmaLinux">
+                            <span class="text-xs text-gray-400 font-medium">AlmaLinux</span>
+                        </div>
+                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Rocky_Linux_logo.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Rocky Linux">
+                            <span class="text-[11px] text-gray-400 font-medium text-center leading-tight">Rocky Linux</span>
+                        </div>
+                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/centos/centos-original.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="CentOS">
+                            <span class="text-xs text-gray-400 font-medium">CentOS</span>
+                        </div>
+                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fedora/fedora-original.svg" onerror="this.outerHTML='<i class=\'fab fa-linux text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Fedora">
+                            <span class="text-xs text-gray-400 font-medium">Fedora</span>
+                        </div>
+                        <div class="bg-[#050505] border border-gray-800 hover:border-orange-500/50 p-4 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1 col-span-3 sm:col-span-2">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg" onerror="this.outerHTML='<i class=\'fab fa-windows text-3xl mb-3 text-gray-500\'></i>'" class="w-10 h-10 mb-3 opacity-90" alt="Windows Server">
+                            <span class="text-xs text-orange-400 font-bold">Windows Server</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Control Panels Grid -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white text-center lg:text-left"><i class="fas fa-sliders-h text-orange-500 mr-2"></i> Control Panels</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/CPanel_logo.svg" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90" alt="cPanel">
+                            <span class="text-sm text-white font-bold">cPanel</span>
+                        </div>
+                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Plesk_logo.svg" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90" alt="Plesk">
+                            <span class="text-sm text-white font-bold">Plesk</span>
+                        </div>
+                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://www.directadmin.com/images/da_logo.png" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90" alt="DirectAdmin">
+                            <span class="text-[13px] text-white font-bold">DirectAdmin</span>
+                        </div>
+                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Webmin_logo.png" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90" alt="Webmin">
+                            <span class="text-sm text-white font-bold">Webmin</span>
+                        </div>
+                        <div class="bg-gray-900 border border-gray-800 hover:border-orange-500/50 p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:-translate-y-1 col-span-2 sm:col-span-2">
+                            <img src="https://cyberpanel.net/wp-content/uploads/2021/04/cyberpanel-logo-white.png" onerror="this.outerHTML='<i class=\'fas fa-cogs text-3xl mb-3 text-gray-500\'></i>'" class="h-10 w-auto mb-3 opacity-90 filter drop-shadow-[0_0_5px_rgba(255,255,255,0.2)]" alt="CyberPanel">
+                            <span class="text-sm text-white font-bold mt-1">CyberPanel</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
