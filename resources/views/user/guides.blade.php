@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-r from-orange-600 to-orange-800 py-20 md:py-28 overflow-hidden">
+    <section class="bg-black bg-[#101010] relative -to-r py-20 md:py-28 overflow-hidden">
         <div class="absolute max-w-screen-xl mx-auto mx-auto inset-0 opacity-10">
             <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" stroke-width="2"
@@ -26,12 +26,12 @@
     </section>
 
     <!-- Main Content -->
-    <section class="py-16">
+    <section class="bg-black bg-[#101010] py-16">
         <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4">
             <div class="flex flex-col lg:flex-row gap-8">
                 <!-- Sidebar -->
                 <div class="lg:w-1/4">
-                    <div class="bg-white rounded-xl shadow-md p-6 sticky top-6">
+                    <div class="rounded-xl shadow-md p-6 sticky top-6">
                         <h3 class="text-xl font-semibold text-gray-800 mb-4">Guide Categories</h3>
                         <ul class="space-y-2">
                             <li>
@@ -132,7 +132,7 @@
                     <!-- Guide Cards -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Guide 1 -->
-                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
                             <div class="relative h-48">
                                 <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
                                     alt="Guide thumbnail" class="w-full h-full object-cover">
@@ -140,7 +140,7 @@
                                     class="absolute top-0 left-0 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-br-lg">
                                     Beginner</div>
                                 <div
-                                    class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    class="absolute bottom-0 left-0 right-0 from-black to-transparent p-4">
                                     <h3 class="text-lg font-semibold text-white">Website Setup Guide</h3>
                                 </div>
                             </div>
@@ -166,7 +166,7 @@
                         </div>
 
                         <!-- Guide 2 -->
-                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
                             <div class="relative h-48">
                                 <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
                                     alt="Guide thumbnail" class="w-full h-full object-cover">
@@ -174,7 +174,7 @@
                                     class="absolute top-0 left-0 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-br-lg">
                                     Intermediate</div>
                                 <div
-                                    class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    class="absolute bottom-0 left-0 right-0 from-black to-transparent p-4">
                                     <h3 class="text-lg font-semibold text-white">WordPress Optimization</h3>
                                 </div>
                             </div>
@@ -200,7 +200,7 @@
                         </div>
 
                         <!-- Guide 3 -->
-                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
                             <div class="relative h-48">
                                 <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
                                     alt="Guide thumbnail" class="w-full h-full object-cover">
@@ -208,7 +208,7 @@
                                     class="absolute top-0 left-0 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-br-lg">
                                     Beginner</div>
                                 <div
-                                    class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    class="absolute bottom-0 left-0 right-0 from-black to-transparent p-4">
                                     <h3 class="text-lg font-semibold text-white">Domain Transfer Guide</h3>
                                 </div>
                             </div>
@@ -234,7 +234,7 @@
                         </div>
 
                         <!-- Guide 4 -->
-                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
                             <div class="relative h-48">
                                 <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
                                     alt="Guide thumbnail" class="w-full h-full object-cover">
@@ -242,7 +242,7 @@
                                     class="absolute top-0 left-0 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-br-lg">
                                     Advanced</div>
                                 <div
-                                    class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    class="absolute bottom-0 left-0 right-0 from-black to-transparent p-4">
                                     <h3 class="text-lg font-semibold text-white">Server Security Hardening</h3>
                                 </div>
                             </div>
@@ -268,7 +268,7 @@
                         </div>
 
                         <!-- Guide 5 -->
-                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
                             <div class="relative h-48">
                                 <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
                                     alt="Guide thumbnail" class="w-full h-full object-cover">
@@ -276,7 +276,7 @@
                                     class="absolute top-0 left-0 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-br-lg">
                                     Intermediate</div>
                                 <div
-                                    class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    class="absolute bottom-0 left-0 right-0 from-black to-transparent p-4">
                                     <h3 class="text-lg font-semibold text-white">Email Configuration Guide</h3>
                                 </div>
                             </div>
@@ -302,7 +302,7 @@
                         </div>
 
                         <!-- Guide 6 -->
-                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
                             <div class="relative h-48">
                                 <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
                                     alt="Guide thumbnail" class="w-full h-full object-cover">
@@ -310,7 +310,7 @@
                                     class="absolute top-0 left-0 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-br-lg">
                                     Beginner</div>
                                 <div
-                                    class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    class="absolute bottom-0 left-0 right-0 from-black to-transparent p-4">
                                     <h3 class="text-lg font-semibold text-white">Backup & Restore Guide</h3>
                                 </div>
                             </div>
@@ -365,7 +365,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-16 bg-orange-600 text-white">
+    <section class="bg-black bg-[#101010] py-16 text-white">
         <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold mb-6">Need Personalized Help?</h2>
             <p class="text-xl text-orange-100 max-w-2xl mx-auto mb-8">Our experts are ready to assist you with any

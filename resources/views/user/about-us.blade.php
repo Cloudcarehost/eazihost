@@ -4,7 +4,7 @@
     @section('meta_keywords', 'about Cloud Care Host, web hosting company, hosting services, secure hosting, hosting in India')
     @section('meta_author', 'Cloud Care Host')
     <!-- Hero Section -->
-    <section class="relative h-96 flex items-center justify-center overflow-hidden" style="background: #0b0f19;">
+    <section class="bg-black bg-[#101010] relative h-96 flex items-center justify-center overflow-hidden" style="background: #0b0f19;">
         <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div>
 
         <!-- Animated background elements -->
@@ -25,9 +25,9 @@
     </section>
 
     <!-- Mission Statement -->
-    <section class="py-16 md:py-20 section-dark section-hidden">
+    <section class="bg-black bg-[#101010] py-16 md:py-20 section-hidden">
         <div class="container max-w-4xl mx-auto px-6 text-center">
-            <div class="w-20 h-1 bg-gradient-to-r from-orange-500 to-purple-500 mx-auto mb-8"></div>
+            <div class="w-20 h-1 mx-auto mb-8"></div>
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Our Mission</h2>
             <p class="text-lg md:text-xl text-gray-400 leading-relaxed max-w-3xl mx-auto">
                 At CloudCareHost, our mission is simple: to provide high-speed, reliable, and scalable web hosting that is easy to use, affordable, and backed by exceptional customer care. We believe hosting should empower businesses and individuals, no matter the size of their website or the stage of their journey.
@@ -36,7 +36,7 @@
     </section>
 
     <!-- Who We Are -->
-    <section class="py-16 md:py-20 section-darker section-hidden">
+    <section class="bg-black bg-[#101010] py-16 md:py-20 section-hidden">
         <div class="container max-w-6xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="order-2 lg:order-1">
@@ -63,7 +63,7 @@
     </section>
 
     <!-- Services Section -->
-    <section class="py-16 md:py-20 section-dark section-hidden">
+    <section class="bg-black bg-[#101010] py-16 md:py-20 section-hidden">
         <div class="container max-w-6xl mx-auto px-6">
             <div class="text-center mb-12 md:mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Hosting Solutions</h2>
@@ -129,7 +129,7 @@
     </section>
 
     <!-- What Sets Us Apart -->
-    <section class="py-16 md:py-20 section-darker section-hidden">
+    <section class="bg-black bg-[#101010] py-16 md:py-20 section-hidden">
         <div class="container max-w-6xl mx-auto px-6">
             <div class="text-center mb-12 md:mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">What Sets Us Apart</h2>
@@ -206,7 +206,7 @@
     </section>
 
     <!-- Our Story -->
-    <section class="py-16 md:py-20 section-dark section-hidden">
+    <section class="bg-black bg-[#101010] py-16 md:py-20 section-hidden">
         <div class="container max-w-4xl mx-auto px-6">
             <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Story</h2>
@@ -224,7 +224,7 @@
     </section>
 
     <!-- Our Commitment -->
-    <section class="py-16 md:py-20 section-darker text-white section-hidden">
+    <section class="bg-black bg-[#101010] py-16 md:py-20 text-white section-hidden">
         <div class="container max-w-4xl mx-auto px-6 text-center">
             <h2 class="text-3xl md:text-4xl font-bold mb-8">Our Commitment</h2>
             <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
@@ -232,28 +232,28 @@
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-left">
-                <div class="flex items-start p-4 rounded-lg hover:bg-white/5 transition-colors duration-300">
+                <div class="flex items-start p-4 rounded-lg hover:/5 transition-colors duration-300">
                     <i class="fas fa-check-circle text-orange-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
                     <div>
                         <h4 class="font-bold text-lg mb-2 text-white">99.99% Uptime Guarantee</h4>
                         <p class="text-gray-400">Delivering consistent performance and reliability</p>
                     </div>
                 </div>
-                <div class="flex items-start p-4 rounded-lg hover:bg-white/5 transition-colors duration-300">
+                <div class="flex items-start p-4 rounded-lg hover:/5 transition-colors duration-300">
                     <i class="fas fa-check-circle text-orange-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
                     <div>
                         <h4 class="font-bold text-lg mb-2 text-white">Transparent Pricing</h4>
                         <p class="text-gray-400">Honest pricing with no hidden costs or surprises</p>
                     </div>
                 </div>
-                <div class="flex items-start p-4 rounded-lg hover:bg-white/5 transition-colors duration-300">
+                <div class="flex items-start p-4 rounded-lg hover:/5 transition-colors duration-300">
                     <i class="fas fa-check-circle text-orange-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
                     <div>
                         <h4 class="font-bold text-lg mb-2 text-white">Continuous Innovation</h4>
                         <p class="text-gray-400">Always improving to meet tomorrow's challenges</p>
                     </div>
                 </div>
-                <div class="flex items-start p-4 rounded-lg hover:bg-white/5 transition-colors duration-300">
+                <div class="flex items-start p-4 rounded-lg hover:/5 transition-colors duration-300">
                     <i class="fas fa-check-circle text-orange-400 text-xl mr-4 mt-1 flex-shrink-0"></i>
                     <div>
                         <h4 class="font-bold text-lg mb-2 text-white">24/7 Expert Support</h4>
@@ -265,7 +265,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-16 md:py-20 section-dark section-hidden relative overflow-hidden">
+    <section class="bg-black bg-[#101010] py-16 md:py-20 section-hidden relative overflow-hidden">
         <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 70%);"></div>
         <div class="container max-w-4xl mx-auto px-6 text-center relative z-10">
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Get Started?</h2>
@@ -284,9 +284,9 @@
     </section>
 
     <!-- Final Tagline -->
-    <section class="py-12 md:py-16 section-darker section-hidden">
+    <section class="bg-black bg-[#101010] py-12 md:py-16 section-hidden">
         <div class="container max-w-4xl mx-auto px-6 text-center">
-            <div class="w-16 h-1 bg-gradient-to-r from-orange-500 to-purple-500 mx-auto mb-6"></div>
+            <div class="w-16 h-1 mx-auto mb-6"></div>
             <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">
                 CloudCareHost – Hosting That Truly Cares.
             </h3>

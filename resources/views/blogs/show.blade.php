@@ -7,7 +7,7 @@
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="dark: overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     @if($blog->thumbnail)
                         <div class="mb-6">
@@ -28,7 +28,7 @@
                         {!! $blog->content !!}
                     </div>
 
-                    <div class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700">
+                    <div class="mt-12 pt-6 dark:">
                         <a href="{{ route('dashboard') }}"
                             class="text-orange-600 hover:text-orange-800 dark:text-orange-400 dark:hover:text-orange-300">
                             &larr; Back to all blogs

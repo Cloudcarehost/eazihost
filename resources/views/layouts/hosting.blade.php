@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hosting Hero Section -->
-    <!-- <section class="bg-gradient-to-br from-gray-50 to-orange-50 py-20">
+    <!-- <section class="bg-black bg-[#101010] -to-br py-20">
         <div class="container mx-auto px-4 text-center">
             <h1 class="text-4xl md:text-5xl font-bold font-montserrat text-gray-900 mb-4">{{ $title }}</h1>
             <p class="text-xl text-gray-600 max-w-3xl mx-auto">{{ $description }}</p>
@@ -42,7 +42,7 @@
     </div>
 
     <!-- CTA Section -->
-    <section class="bg-gradient-to-r from-orange-600 to-orange-700 py-16 text-white">
+    <section class="bg-black bg-[#101010] -to-r py-16 text-white">
         <div class="container mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold font-montserrat mb-6">Ready to Get Started?</h2>
             <p class="text-xl mb-8 max-w-2xl mx-auto">Choose the perfect hosting solution for your needs and launch your

@@ -5,7 +5,7 @@
             <a href="{{ url('/') }}" class="flex items-center">
                 <!-- Logo Icon -->
                 <div
-                    class="w-12 h-12 bg-gradient-to-tr from-orange-600 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mr-3 shadow-lg shadow-orange-300/40">
+                    class="w-12 h-12 rounded-2xl flex items-center justify-center mr-3 shadow-lg shadow-orange-300/40">
                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white" viewBox="0 0 24 24">
                         <!-- Cloud Shape -->
                         <path d="M7 18a5 5 0 010-10 6.5 6.5 0 0112.5 1.5A4.5 4.5 0 0119 18H7z" />
@@ -17,7 +17,7 @@
                 <!-- Logo Text -->
                 <div>
                     <div
-                        class="text-2xl leading-none font-extrabold font-montserrat bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
+                        class="text-2xl leading-none font-extrabold font-montserrat bg-clip-text text-transparent">
                         CloudCare
                     </div>
                     <div class="text-sm tracking-widest text-gray-500 font-medium font-montserrat uppercase">
@@ -37,7 +37,7 @@
                         <!-- <i class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i> -->
                     </a>
                     <!-- <div
-                        class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                        class="absolute left-0 mt-2 w-56 rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
                         <div class="py-1">
                             <a href="#"
                                 class="block px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors">Domain
@@ -66,7 +66,7 @@
                             class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
                     </button>
                     <div
-                        class="absolute left-0 mt-2 w-72 bg-white rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                        class="absolute left-0 mt-2 w-72 rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
                         <div class="py-2">
                             <!-- Shared Hosting -->
                             <a href="{{ route('hosting.shared') }}"
@@ -129,7 +129,7 @@
                             </a>
 
                             <!-- Divider -->
-                            <!-- <div class="border-t border-gray-100 my-1"></div> -->
+                            <!-- <div class="my-1"></div> -->
 
                             <!-- Compare Plans -->
                             <!-- <a href="#"
@@ -151,7 +151,7 @@
                             class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
                     </button>
                     <div
-                        class="absolute left-0 mt-2 w-72 bg-white rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                        class="absolute left-0 mt-2 w-72 rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
                         <div class="py-2">
                             <!-- WooCommerce Hosting -->
                             <a href="{{ route('hosting.woocommerce') }}"
@@ -178,7 +178,7 @@
                             </a>
 
                             <!-- Divider -->
-                            <!-- <div class="border-t border-gray-100 my-1"></div> -->
+                            <!-- <div class="my-1"></div> -->
 
                             <!-- Business Solutions Page -->
                             <!-- <a href="#"
@@ -206,7 +206,7 @@
                             class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
                     </button>
                     <div
-                        class="absolute left-0 mt-2 w-72 bg-white rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                        class="absolute left-0 mt-2 w-72 rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
                         <div class="py-2">
                             <!-- Knowledgebase -->
                             <a href="{{ route('knowledge-base') }}"
@@ -245,7 +245,7 @@
                             </a>
 
                             <!-- Divider -->
-                            <!-- <div class="border-t border-gray-100 my-1"></div> -->
+                            <!-- <div class="my-1"></div> -->
 
                             <!-- System Status -->
                             <!-- <a href="#"
@@ -268,7 +268,7 @@
                         <i class="fas fa-chevron-down ml-1 text-xs"></i>
                     </button>
                     <div
-                        class="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+                        class="absolute right-0 mt-2 w-40 rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
                         <div class="py-1 max-h-60 overflow-y-auto" id="currency-dropdown"> -->
                 <!-- Currencies will be loaded here via JavaScript -->
                 <!-- </div>
@@ -302,7 +302,7 @@
     </div>
 
     <!-- Mobile Menu -->
-    <div class="md:hidden fixed left-[-100%] top-[72px] w-full bg-white shadow-lg transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-72px)]"
+    <div class="md:hidden fixed left-[-100%] top-[72px] w-full shadow-lg transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-72px)]"
         id="mobileMenu">
         <div class="container mx-auto px-4">
             <!-- Mobile Navigation with Accordion -->
@@ -460,7 +460,7 @@
                 </li>
             </ul>
 
-            <div class="mt-6 pt-6 border-t border-gray-100">
+            <div class="mt-6 pt-6">
 
             </div>
 
@@ -468,7 +468,7 @@
                 class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-md font-medium transition-colors">CLIENT
                 AREA</a>
             <!-- Auth Links (Mobile) -->
-            <!-- <div class="mt-6 pt-6 border-t border-gray-100">
+            <!-- <div class="mt-6 pt-6">
                 @auth
                     <a href="{{ route('dashboard') }}" class="block py-2 text-gray-800 font-medium">Dashboard</a>
                     <form method="POST" action="{{ route('logout') }}">

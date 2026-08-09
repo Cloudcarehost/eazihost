@@ -5,7 +5,7 @@
     @section('meta_author', 'Cloud Care Host')
 
     <!-- Hero Section -->
-    <section class="relative min-h-[70vh] flex items-center justify-center py-20 overflow-hidden" style="background: #0b0f19;">
+    <section class="bg-black bg-[#101010] relative min-h-[70vh] flex items-center justify-center py-20 overflow-hidden" style="background: #0b0f19;">
         <!-- Glow Overlay -->
         <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);"></div>
 
@@ -59,7 +59,7 @@
     </section>
 
     <!-- Detailed Security Features -->
-    <section id="features-section" class="section-darker py-20 relative animate__animated animate__fadeIn" style="background: #0a0e17;">
+    <section id="features-section" class="bg-black bg-[#101010] py-20 relative animate__animated animate__fadeIn" style="background: #0a0e17;">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">Enterprise-grade Security Features</h2>
@@ -68,7 +68,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Feature 1 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-history text-xl"></i>
                     </div>
@@ -77,7 +77,7 @@
                 </div>
 
                 <!-- Feature 2 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-bug text-xl"></i>
                     </div>
@@ -86,7 +86,7 @@
                 </div>
 
                 <!-- Feature 3 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-shield-virus text-xl"></i>
                     </div>
@@ -95,7 +95,7 @@
                 </div>
 
                 <!-- Feature 4 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-network-wired text-xl"></i>
                     </div>
@@ -104,7 +104,7 @@
                 </div>
 
                 <!-- Feature 5 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-lock text-xl"></i>
                     </div>
@@ -113,7 +113,7 @@
                 </div>
 
                 <!-- Feature 6 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-user-check text-xl"></i>
                     </div>
@@ -125,7 +125,7 @@
     </section>
 
     <!-- Live Status Section -->
-    <section class="py-20" style="background: #0b0f19;">
+    <section class="bg-black bg-[#101010] py-20" style="background: #0b0f19;">
         <div class="container max-w-screen-xl mx-auto px-4 text-center">
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-sm font-semibold mb-6">
                 <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -135,19 +135,19 @@
             <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10">We check database health, storage node status, backup snapshots, and firewall rules in real-time, delivering a reliable 99.99% uptime guarantee.</p>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-                <div class="p-6 bg-gray-800/20 border border-gray-700/30 rounded-2xl">
+                <div class="p-6 /20 border /30 rounded-2xl">
                     <div class="text-3xl font-extrabold text-white mb-1">99.99%</div>
                     <div class="text-xs text-gray-500">Security Uptime</div>
                 </div>
-                <div class="p-6 bg-gray-800/20 border border-gray-700/30 rounded-2xl">
+                <div class="p-6 /20 border /30 rounded-2xl">
                     <div class="text-3xl font-extrabold text-white mb-1">24/7/365</div>
                     <div class="text-xs text-gray-500">Active Monitoring</div>
                 </div>
-                <div class="p-6 bg-gray-800/20 border border-gray-700/30 rounded-2xl">
+                <div class="p-6 /20 border /30 rounded-2xl">
                     <div class="text-3xl font-extrabold text-white mb-1">1 Click</div>
                     <div class="text-xs text-gray-500">Backup Restoration</div>
                 </div>
-                <div class="p-6 bg-gray-800/20 border border-gray-700/30 rounded-2xl">
+                <div class="p-6 /20 border /30 rounded-2xl">
                     <div class="text-3xl font-extrabold text-white mb-1">Zero</div>
                     <div class="text-xs text-gray-500">Threat Leaks</div>
                 </div>
@@ -156,7 +156,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="section-darker py-20" style="background: #0a0e17;">
+    <section class="bg-black bg-[#101010] py-20" style="background: #0a0e17;">
         <div class="container max-w-screen-md mx-auto px-4">
             <h2 class="text-3xl font-bold font-montserrat text-white mb-10 text-center">Frequently Asked Questions</h2>
 

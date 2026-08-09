@@ -1,10 +1,10 @@
 <x-user-layout>
-    <section class="py-24 md:py-32 bg-white">
+    <section class="bg-black bg-[#101010] py-24 md:py-32">
         <div class="container mx-auto px-4">
             <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
                 <!-- Sticky TOC -->
                 <aside class="hidden md:block">
-                    <div class="sticky top-24 bg-white rounded-lg border shadow-sm p-4">
+                    <div class="sticky top-24 rounded-lg border shadow-sm p-4">
                         <h4 class="text-sm font-semibold text-gray-700 mb-3">On this page</h4>
                         <nav class="text-sm text-gray-600 space-y-2">
                             <a href="#intro" class="block hover:text-orange-600">Introduction</a>
@@ -19,7 +19,7 @@
                 </aside>
 
                 <!-- Main Content -->
-                <div class="md:col-span-3 bg-white rounded-xl shadow-md p-8">
+                <div class="md:col-span-3 rounded-xl shadow-md p-8">
                     <div class="text-center mb-12">
                         <h1 class="text-4xl md:text-5xl font-bold font-montserrat text-gray-900 mb-4">Cancellation &
                             <span class="bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
@@ -30,7 +30,7 @@
                     </div>
 
                     <!-- Intro Highlight -->
-                    <div id="intro" class="p-6 mb-10 rounded-lg text-white bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 shadow-md">
+                    <div id="intro" class="p-6 mb-10 rounded-lg text-white shadow-md">
                         <p class="text-lg leading-relaxed">
                             Please note that not all payments are automatically refunded when you cancel a service with CloudCareHost.
                             Refund eligibility depends on the type of service and the payment method used.
@@ -40,7 +40,7 @@
 
                     <div class="prose max-w-none text-gray-700 space-y-10">
                         <!-- Refund Eligibility Section -->
-                        <section id="eligibility" class="pb-6 border-b border-gray-100">
+                        <section id="eligibility" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Refund Eligibility</h2>
                             <p class="mb-4">Products and services purchased from CloudCareHost are eligible for a refund only if they are canceled within the applicable refund period outlined in this policy. Please be aware that some products may have specific refund conditions or limitations, and certain items may be non-refundable under any circumstances.</p>
                             <p class="mb-4">Only refund requests submitted through the CloudCareHost Client Area will be considered valid and reviewed by our team. Please refer to the sections below for the specific refund terms that apply to each type of product or service.</p>
@@ -48,7 +48,7 @@
                         </section>
 
                         <!-- Standard Refund Terms Section -->
-                        <section id="standard-terms" class="pb-6 border-b border-gray-100">
+                        <section id="standard-terms" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Standard Refund Terms</h2>
 
                             <div class="mb-6">
@@ -74,7 +74,7 @@
                         </section>
 
                         <!-- Restrictions & Limitations Section -->
-                        <section id="restrictions" class="pb-6 border-b border-gray-100">
+                        <section id="restrictions" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Restrictions & Limitations</h2>
 
                             <div class="mb-6">
@@ -95,7 +95,7 @@
                         </section>
 
                         <!-- Refunds by Plan Section -->
-                        <section id="by-plan" class="pb-6 border-b border-gray-100">
+                        <section id="by-plan" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Refunds by Hosting Plan</h2>
 
                             <div class="mb-8">
@@ -130,7 +130,7 @@
                         </section>
 
                         <!-- Chargebacks & Disputes Section -->
-                        <section id="chargebacks" class="pb-6 border-b border-gray-100">
+                        <section id="chargebacks" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Chargebacks & Disputes</h2>
 
                             <div class="mb-6">
@@ -175,7 +175,7 @@
                         </section>
 
                         <!-- Refund Processing Section -->
-                        <section id="processing">
+                        <section class="bg-black bg-[#101010]" id="processing">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Refund Processing</h2>
                             <p>All approved refunds will be processed within <strong>five (5) business days</strong> of receiving your notification.</p>
                         </section>

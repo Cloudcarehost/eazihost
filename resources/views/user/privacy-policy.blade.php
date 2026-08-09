@@ -1,10 +1,10 @@
 <x-user-layout>
-    <section class="py-24 md:py-32 bg-white">
+    <section class="bg-black bg-[#101010] py-24 md:py-32">
         <div class="container mx-auto px-4">
             <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
                 <!-- Sticky TOC -->
                 <aside class="hidden md:block">
-                    <div class="sticky top-24 bg-white rounded-lg border shadow-sm p-4">
+                    <div class="sticky top-24 rounded-lg border shadow-sm p-4">
                         <h4 class="text-sm font-semibold text-gray-700 mb-3">On this page</h4>
                         <nav class="text-sm text-gray-600 space-y-2">
                             <a href="#intro" class="block hover:text-orange-600">Introduction</a>
@@ -25,7 +25,7 @@
                 </aside>
 
                 <!-- Main Content -->
-                <div class="md:col-span-3 bg-white rounded-xl shadow-md p-8">
+                <div class="md:col-span-3 rounded-xl shadow-md p-8">
                     <div class="text-center mb-12">
                         <h1 class="text-4xl md:text-5xl font-bold font-montserrat text-gray-900 mb-4">Privacy Policy</h1>
                         <p class="text-sm text-gray-500">Last updated: {{ now()->format('F j, Y') }}</p>
@@ -33,7 +33,7 @@
 
                     <div class="prose max-w-none text-gray-700 space-y-10">
                         <!-- Introduction Section -->
-                        <section id="intro" class="pb-6 border-b border-gray-100">
+                        <section id="intro" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Introduction</h2>
                             <p class="text-lg font-medium text-gray-700 mb-4">We value your privacy.</p>
                             <p class="mb-4">This policy explains how we collect, use, and protect your personal information when you use our website or services, and what rights you have regarding your data.</p>
@@ -41,7 +41,7 @@
                         </section>
 
                         <!-- Your Information Section -->
-                        <section id="info" class="pb-6 border-b border-gray-100">
+                        <section id="info" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">1. Your Information</h2>
 
                             <div class="mb-6">
@@ -61,7 +61,7 @@
                         </section>
 
                         <!-- Our Commitment Section -->
-                        <section id="commitment" class="pb-6 border-b border-gray-100">
+                        <section id="commitment" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">2. Our Commitment to Your Privacy</h2>
 
                             <div class="mb-6">
@@ -74,7 +74,7 @@
                         </section>
 
                         <!-- How We Use Your Data Section -->
-                        <section id="use" class="pb-6 border-b border-gray-100">
+                        <section id="use" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">3. The Way We Use Your Data</h2>
 
                             <div class="mb-6">
@@ -95,7 +95,7 @@
                         </section>
 
                         <!-- Marketing Section -->
-                        <section id="marketing" class="pb-6 border-b border-gray-100">
+                        <section id="marketing" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">4. Marketing Emails and Service Renewal Notices</h2>
 
                             <div class="mb-6">
@@ -116,7 +116,7 @@
                         </section>
 
                         <!-- Consent Section -->
-                        <section id="consent" class="pb-6 border-b border-gray-100">
+                        <section id="consent" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">5. Managing Your Consent and Preferences</h2>
 
                             <div class="mb-6">
@@ -133,7 +133,7 @@
                         </section>
 
                         <!-- Email Privacy Section -->
-                        <section id="email-privacy" class="pb-6 border-b border-gray-100">
+                        <section id="email-privacy" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">6. Email Privacy and User Responsibility</h2>
 
                             <div class="mb-6">
@@ -146,7 +146,7 @@
                         </section>
 
                         <!-- Data Protection Section -->
-                        <section id="protection" class="pb-6 border-b border-gray-100">
+                        <section id="protection" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">7. How We Protect Your Data</h2>
 
                             <div class="mb-6">
@@ -163,7 +163,7 @@
                         </section>
 
                         <!-- Your Rights Section -->
-                        <section id="rights" class="pb-6 border-b border-gray-100">
+                        <section id="rights" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">8. Your Privacy Rights</h2>
 
                             <div class="mb-6">
@@ -176,7 +176,7 @@
                         </section>
 
                         <!-- Third-Party Links Section -->
-                        <section id="third-party" class="pb-6 border-b border-gray-100">
+                        <section id="third-party" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">9. Third-Party Website Links</h2>
 
                             <div class="mb-6">
@@ -189,7 +189,7 @@
                         </section>
 
                         <!-- Data Handling Section -->
-                        <section id="handling" class="pb-6 border-b border-gray-100">
+                        <section id="handling" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">10. How We Handle Your Personal Data</h2>
 
                             <div class="mb-6">
@@ -210,7 +210,7 @@
                         </section>
 
                         <!-- Surveys Section -->
-                        <section id="surveys" class="pb-6 border-b border-gray-100">
+                        <section id="surveys" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">11. Your Feedback Matters (Surveys)</h2>
 
                             <div>
@@ -221,7 +221,7 @@
                         </section>
 
                         <!-- Agreement Section -->
-                        <section id="agreement">
+                        <section class="bg-black bg-[#101010]" id="agreement">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">12. By Using Our Services, You Agree</h2>
 
                             <div>

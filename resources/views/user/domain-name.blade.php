@@ -3,10 +3,10 @@
     @section('meta_description', 'Register your domain with CloudCareHost. Enjoy free DNS, SSL options, and 24/7 support while building your trusted online presence.')
     @section('meta_keywords', 'buy domain, domain registration, cheap domain names, best domain provider, register domain online, domain search tool, affordable domains, secure domain registration, domain with free dns')
     @section('meta_author', 'Cloud Care Host')
-    <section class="relative h-screen bg-cover bg-center flex items-center justify-center"
+    <section class="bg-black bg-[#101010] relative h-screen flex items-center justify-center"
     style="background-image: url('{{ asset('images/domain-bg.webp') }}')">
     <!-- Overlay for readability -->
-    <div class="absolute inset-0 bg-gray-900/60"></div>
+    <div class="absolute inset-0 /60"></div>
 
     <!-- Centered Content (shifted 40px up) -->
     <div class="relative z-10 text-center px-6 max-w-2xl animate__animated animate__fadeInDown transform -translate-y-35">
@@ -39,7 +39,7 @@
     </div>
 </section>
 <!-- Results Section (initially hidden) -->
-    <section id="resultsSection" class="py-12 section-darker hidden">
+    <section id="resultsSection" class="bg-black bg-[#101010] py-12 hidden">
         <div class="container mx-auto px-4 max-w-6xl">
             <h2 class="text-2xl font-bold text-gray-100 mb-8">Domain Search Results</h2>
 
@@ -96,15 +96,14 @@
             </button>
         </div>
     </div>
-<section class="section-dark py-20">
+<section class="bg-black bg-[#101010] py-20">
     <div class="container mx-auto px-6">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @foreach ($tldPricing as $tld)
             @if (in_array($tld->tld, ['com', 'in', 'org']))
                 <div class="dark-card rounded-2xl overflow-hidden transition-transform transform hover:-translate-y-2 p-8 text-center">
 
-                    <div class="w-20 h-20 mx-auto mb-5 flex items-center justify-center rounded-full
-                                bg-gradient-to-br from-orange-600 to-purple-600 text-white shadow-md">
+                    <div class="w-20 h-20 mx-auto mb-5 flex items-center justify-center rounded-full text-white shadow-md">
                         <span class="text-2xl font-extrabold">.{{ $tld->tld }}</span>
                     </div>
                     <div class="text-3xl font-extrabold text-orange-400">
@@ -120,7 +119,7 @@
 
 
 
-    <section class="section-darker py-16">
+    <section class="bg-black bg-[#101010] py-16">
     <div class="container max-w-screen-xl mx-auto px-4 mt-12 text-center">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-white">
                 Why You Need the Perfect Domain Name
@@ -166,7 +165,7 @@
 
 </section>
 
-<section class="relative flex items-center justify-center py-6" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(99, 102, 241, 0.15) 100%); border-top: 1px solid rgba(99, 102, 241, 0.2); border-bottom: 1px solid rgba(99, 102, 241, 0.2);">
+<section class="bg-black bg-[#101010] relative flex items-center justify-center py-6" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(99, 102, 241, 0.15) 100%); border-top: 1px solid rgba(99, 102, 241, 0.2); border-bottom: 1px solid rgba(99, 102, 241, 0.2);">
     <!-- Overlay for readability -->
     <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.1) 0%, transparent 70%);"></div>
 
@@ -184,7 +183,7 @@
 
 </section>
 
-<section class="section-darker py-20">
+<section class="bg-black bg-[#101010] py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
      <!-- Quick Setup Section -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
@@ -244,14 +243,14 @@
 </section>
 
 
-    <section class="section-dark p-20 py-20">
+    <section class="bg-black bg-[#101010] p-20 py-20">
     <div class="rounded-xl p-8 py-12" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
         <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
 
         <div class="space-y-4">
 
             <!-- Q2 -->
-            <div class="border-b border-gray-700/50 pb-4">
+            <div class="/50 pb-4">
                 <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>How do I choose the best domain name for my website?</span>
                     <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -265,7 +264,7 @@
             </div>
 
             <!-- Q3 -->
-            <div class="border-b border-gray-700/50 pb-4">
+            <div class="/50 pb-4">
                 <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>What are domain extensions, and which one should I choose?</span>
                     <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -279,7 +278,7 @@
             </div>
 
             <!-- Q4 -->
-            <div class="border-b border-gray-700/50 pb-4">
+            <div class="/50 pb-4">
                 <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>How do I register a domain with you?</span>
                     <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -293,7 +292,7 @@
             </div>
 
             <!-- Q5 -->
-            <div class="border-b border-gray-700/50 pb-4">
+            <div class="/50 pb-4">
                 <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>Can I transfer my existing domain to your platform?</span>
                     <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -307,7 +306,7 @@
             </div>
 
             <!-- Q8 -->
-            <div class="border-b border-gray-700/50 pb-4">
+            <div class="/50 pb-4">
                 <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>What is WHOIS privacy, and why should I enable it?</span>
                     <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -321,7 +320,7 @@
             </div>
 
             <!-- Q11 -->
-            <div class="border-b border-gray-700/50 pb-4">
+            <div class="/50 pb-4">
                 <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>What happens if my domain expires?</span>
                     <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -335,7 +334,7 @@
             </div>
 
             <!-- Q12 -->
-            <div class="border-b border-gray-700/50 pb-4">
+            <div class="/50 pb-4">
                 <button class="flex justify-between items-center w-full text-left font-medium text-gray-200 faq-toggle" aria-expanded="false">
                     <span>Can I change my domain name after registration?</span>
                     <i class="fas fa-chevron-down transition-transform text-gray-400"></i>

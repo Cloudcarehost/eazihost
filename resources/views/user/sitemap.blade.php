@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-orange-600 to-orange-700 py-20 text-white">
+    <section class="bg-black bg-[#101010] -to-br py-20 text-white">
         <div class="container mx-auto px-4 text-center">
             <h1 class="text-4xl md:text-5xl font-bold font-montserrat mb-6">Website Sitemap</h1>
             <p class="text-xl opacity-90 max-w-3xl mx-auto">Explore all the pages and services we offer at Cloud Care
@@ -9,11 +9,11 @@
     </section>
 
     <!-- Sitemap Content -->
-    <section class="py-20 bg-gray-50">
+    <section class="bg-black bg-[#101010] py-20">
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Hosting Section -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                <div class="p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
                     <div class="flex items-center mb-6">
                         <div
                             class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
@@ -53,7 +53,7 @@
                 </div>
 
                 <!-- Domains Section -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                <div class="p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
                     <div class="flex items-center mb-6">
                         <div
                             class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
@@ -92,7 +92,7 @@
                 </div>
 
                 <!-- Company Section -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                <div class="p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
                     <div class="flex items-center mb-6">
                         <div
                             class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
@@ -129,7 +129,7 @@
                 </div>
 
                 <!-- Support Section -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                <div class="p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
                     <div class="flex items-center mb-6">
                         <div
                             class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
@@ -167,7 +167,7 @@
                 </div>
 
                 <!-- Legal Section -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                <div class="p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
                     <div class="flex items-center mb-6">
                         <div
                             class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
@@ -207,7 +207,7 @@
                 </div>
 
                 <!-- Resources Section -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                <div class="p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
                     <div class="flex items-center mb-6">
                         <div
                             class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
@@ -251,7 +251,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="bg-orange-600 py-16 text-white">
+    <section class="bg-black bg-[#101010] py-16 text-white">
         <div class="container mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold font-montserrat mb-6">Need Help Finding Something?</h2>
             <p class="text-xl mb-8 max-w-2xl mx-auto">Our support team is available 24/7 to assist you with any

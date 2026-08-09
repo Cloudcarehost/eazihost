@@ -7,7 +7,7 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="dark: overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <form method="POST" action="{{ route('blogs.store') }}" enctype="multipart/form-data">
                         @csrf
@@ -104,7 +104,7 @@
                             </div>
 
                             <!-- SEO Fields -->
-                            <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                            <div class="dark: pt-4">
                                 <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">SEO Settings</h3>
 
                                 <!-- Meta Title -->

@@ -1,5 +1,5 @@
 <x-hosting-layout title="Configure Your Hosting" description="Customize and complete your hosting setup">
-    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden mb-16">
+    <div class="max-w-4xl mx-auto rounded-xl shadow-md overflow-hidden mb-16">
         <div class="md:flex">
             <div class="p-8 md:w-2/3">
                 <h2 class="text-2xl font-bold font-montserrat mb-6">Configure Your Hosting Plan</h2>
@@ -26,7 +26,7 @@
                 </div>
 
                 <!-- Billing Cycle -->
-                <div class="mb-8 p-6 bg-gray-50 rounded-lg">
+                <div class="mb-8 p-6 rounded-lg">
                     <h3 class="text-lg font-bold mb-4">2. Choose Billing Cycle</h3>
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                         <div
@@ -124,9 +124,9 @@
             </div>
 
             <!-- Order Summary -->
-            <div class="p-8 bg-gray-50 md:w-1/3">
+            <div class="p-8 md:w-1/3">
                 <h3 class="text-lg font-bold mb-4">Order Summary</h3>
-                <div class="bg-white p-4 rounded-lg border border-gray-200 mb-6">
+                <div class="p-4 rounded-lg border mb-6">
                     <div class="flex justify-between items-center mb-3">
                         <span class="font-medium">Business Hosting</span>
                         <span class="font-bold">$9.99/mo</span>
@@ -139,7 +139,7 @@
                         <span class="font-medium">Domain</span>
                         <span class="font-bold">New domain</span>
                     </div>
-                    <div class="border-t border-gray-200 pt-3 mt-3">
+                    <div class="pt-3 mt-3">
                         <div class="flex justify-between items-center">
                             <span class="font-bold">Total Due Today</span>
                             <span class="text-xl font-bold">$9.99</span>
@@ -171,7 +171,7 @@
                     </li>
                 </ul>
 
-                <div class="bg-white p-4 rounded-lg border border-gray-200">
+                <div class="p-4 rounded-lg border">
                     <h4 class="font-bold mb-2">Need help configuring?</h4>
                     <p class="text-gray-600 text-sm mb-3">Our experts can help you choose the perfect setup for your
                         needs.</p>

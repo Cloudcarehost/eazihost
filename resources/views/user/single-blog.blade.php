@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hero -->
-    <section class="relative bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 py-16 md:py-24 overflow-hidden">
+    <section class="bg-black bg-[#101010] relative -to-r py-16 md:py-24 overflow-hidden">
         <div class="absolute inset-0 opacity-10 max-w-screen-xl mx-auto">
             <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" stroke-width="2" stroke-dasharray="5,5" />
@@ -30,7 +30,7 @@
     </section>
 
     <!-- Main Content -->
-    <section class="py-16">
+    <section class="bg-black bg-[#101010] py-16">
         <div class="container max-w-screen-xl mx-auto px-4">
             <!-- Article -->
             <article class="max-w-4xl mx-auto" aria-labelledby="article-title">
@@ -44,7 +44,7 @@
                 @endif
 
                 <!-- Social Sharing -->
-                <div class="flex flex-col sm:flex-row justify-between items-center mb-10 p-6 bg-gradient-to-r from-gray-50 to-orange-50 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-10 p-6 rounded-2xl shadow-sm border">
                     <div class="mb-4 sm:mb-0">
                         <span class="text-gray-700 font-medium text-lg">Share this article:</span>
                     </div>
@@ -113,12 +113,12 @@
                 </div>
 
                 <!-- NOTEBOOK STYLE MAIN CONTENT -->
-                <div class="notebook bg-white border border-gray-200 rounded-2xl shadow-sm p-8 prose prose-lg max-w-none">
+                <div class="notebook border rounded-2xl shadow-sm p-8 prose prose-lg max-w-none">
                     {!! $blog->content !!}
                 </div>
 
                 <!-- Article Meta -->
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-10 p-6 bg-gray-50 rounded-2xl">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-10 p-6 rounded-2xl">
                     <div class="flex flex-wrap items-center gap-3 text-sm text-gray-600">
                         <span class="font-medium">Categories:</span>
                         <span class="px-3 py-1 rounded-full bg-white text-gray-700 border">{{ $blog->category->name }}</span>
@@ -140,7 +140,7 @@
                 </div>
 
                 <!-- Footer helpful -->
-                <div class="mt-12 pt-8 border-t border-gray-200">
+                <div class="mt-12 pt-8">
                     <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
                         <div class="flex flex-col sm:flex-row items-center gap-4">
                             <span class="text-gray-700 font-medium text-lg">Was this article helpful?</span>
@@ -164,7 +164,7 @@
 
             <!-- Related Articles Section -->
             @if($relatedBlogs->count() > 0)
-                <section class="mt-16">
+                <section class="bg-black bg-[#101010] mt-16">
                     <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
                         <i class="fas fa-newspaper text-orange-600"></i>
                         Related Articles
@@ -193,7 +193,7 @@
             @endif
 
             <!-- Support Section -->
-            <section class="mt-16 bg-gradient-to-br from-orange-50 to-purple-50 rounded-2xl p-8 border border-orange-200">
+            <section class="bg-black bg-[#101010] mt-16 -to-br rounded-2xl p-8 -orange-200">
                 <div class="text-center max-w-2xl mx-auto">
                     <div class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-headset text-white text-2xl"></i>
@@ -212,7 +212,7 @@
     <!-- Thanks Modal - Fixed positioning and centering -->
     <div id="thanksModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4 backdrop-blur-sm">
         <div class="absolute inset-0 bg-black/40" id="modalBackdrop"></div>
-        <div  id="thanksModalContent" class="relative max-w-md w-full bg-white rounded-2xl shadow-xl p-6 transform transition-all duration-300 scale-95">
+        <div  id="thanksModalContent" class="relative max-w-md w-full rounded-2xl shadow-xl p-6 transform transition-all duration-300 scale-95">
             <div class="flex items-start gap-4">
                 <div class="flex-shrink-0">
                     <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600">

@@ -2,7 +2,7 @@
     description="Choose the perfect hosting solution for your website with our reliable and high-performance hosting services.">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
         <!-- Shared Hosting Card -->
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div
@@ -24,7 +24,7 @@
         </div>
 
         <!-- WordPress Hosting Card -->
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 mr-4">
@@ -45,7 +45,7 @@
         </div>
 
         <!-- VPS Hosting Card -->
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mr-4">
@@ -65,7 +65,7 @@
         </div>
 
         <!-- Dedicated Servers Card -->
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-red-600 mr-4">
@@ -85,7 +85,7 @@
         </div>
 
         <!-- Cloud Hosting Card -->
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div
@@ -107,7 +107,7 @@
         </div>
 
         <!-- Cloud Hosting Card -->
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+        <div class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div
@@ -131,7 +131,7 @@
 
         <!-- Compare Hosting Card -->
         <div
-            class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border-2 border-orange-600">
+            class="rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border-2 border-orange-600">
             <div class="p-6">
                 <div class="flex items-center mb-4">
                     <div
@@ -154,7 +154,7 @@
     </div>
 
     <!-- Features Section -->
-    <div class="bg-white rounded-xl shadow-md p-8 mb-16">
+    <div class="rounded-xl shadow-md p-8 mb-16">
         <h2 class="text-3xl font-bold font-montserrat mb-8 text-center">Why Choose Our Hosting?</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="text-center">

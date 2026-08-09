@@ -8,7 +8,7 @@
     <div class="mb-12">
 
         <!-- Hero Section -->
-        <section class="relative overflow-hidden py-18" style="background: #0b0f19;">
+        <section class="bg-black bg-[#101010] relative overflow-hidden py-18" style="background: #0b0f19;">
             <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div>
             <div
                 class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10">
@@ -111,7 +111,7 @@
         </section>
 
         <!-- Billing Toggle -->
-        <section class="section-darker py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Host Your Node.js Apps
                     Without Limits</h2>
@@ -205,7 +205,7 @@
                                     <!-- Other Billing Options -->
                                     <div class="mt-4 text-xs text-gray-500">
                                         @if(($plan->usd_discounted_biennially ?? 0) > 0)
-                                        <div class="flex justify-between py-1 border-b border-gray-700/50">
+                                        <div class="flex justify-between py-1 /50">
                                             <span>2 Years</span>
                                             <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} <span
                                                     class="text-red-500">({{ $plan->usd_discounted_biennially }}%
@@ -369,7 +369,7 @@
         </style>
 
         <!-- Section 1: Hero/Intro Section -->
-        <section class="py-16 section-dark" style="background: #0b0f19;">
+        <section class="bg-black bg-[#101010] py-16" style="background: #0b0f19;">
             <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.06) 0%, transparent 70%);"></div>
             <div class="container mx-auto px-4 max-w-6xl relative z-10">
                 <div class="flex flex-col md:flex-row items-center">
@@ -406,7 +406,7 @@
         </section>
 
         <!-- Section 2: Features Section -->
-        <section class="py-16 section-darker">
+        <section class="bg-black bg-[#101010] py-16">
             <div class="container mx-auto px-4 max-w-6xl">
                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">Developer-Friendly Hosting
                 </h2>
@@ -487,7 +487,7 @@
         </section>
 
         <!-- Section 3: Why Choose Us Section -->
-        <section class="py-16 section-dark">
+        <section class="bg-black bg-[#101010] py-16">
             <div class="container mx-auto px-4 max-w-6xl">
                 <div class="flex flex-col md:flex-row items-center">
                     <div class="md:w-1/2 mb-10 md:mb-0">
@@ -649,7 +649,7 @@
             <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium faq-toggle text-gray-100">
                         <span>What makes Node.js hosting different from regular hosting?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -660,7 +660,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium faq-toggle text-gray-100">
                         <span>Can I host multiple apps on one plan?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -670,7 +670,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium faq-toggle text-gray-100">
                         <span>Which Node.js versions do you support?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -680,7 +680,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium faq-toggle text-gray-100">
                         <span>Do you offer free migrations?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -690,7 +690,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium faq-toggle text-gray-100">
                         <span>Is Node.js hosting right for me?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -705,7 +705,7 @@
         </div>
 
         <!-- Blog Section -->
-        <section class="section-dark py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Heading + Button -->
                 <div class="flex justify-between items-center mb-10">

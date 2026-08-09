@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             <!-- Pricing Plans Section -->
-            <div class="bg-white p-4 dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="p-4 dark: overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-2xl font-semibold">Reset Plans Pricing --</h2>
@@ -26,7 +26,7 @@
 
 
             <!-- Pricing Plans Section -->
-            <div class="bg-white p-4 dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="p-4 dark: overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-2xl font-semibold">Reset Plans Pricing</h2>
@@ -49,7 +49,7 @@
             <!-- Result Modal -->
             <div id="plansResultModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4">
                 <div class="absolute inset-0 bg-black opacity-50"></div>
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-lg w-full z-10 p-6">
+                <div class="dark: rounded-lg shadow-xl max-w-lg w-full z-10 p-6">
                     <div class="flex items-start justify-between">
                         <h3 id="modalTitle" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Sync Result</h3>
                         <button id="closeModal" class="text-gray-500 hover:text-gray-700 dark:text-gray-400">&times;</button>
@@ -74,7 +74,7 @@
             </div>
 
             <!-- Content Management Section -->
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg mt-6">
+            <div class="dark: overflow-hidden shadow-sm sm:rounded-lg mt-6">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-2xl font-semibold">Content Management</h2>
@@ -91,7 +91,7 @@
                     </div>
 
                     <!-- Search & Filters -->
-                    <div class="mb-6 bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                    <div class="mb-6 dark: p-4 rounded-lg">
                         <form action="{{ route('dashboard') }}" method="GET"
                               class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
@@ -329,7 +329,7 @@
                     </div>
 
                     <!-- Categories Management Section -->
-                    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg mt-6">
+                    <div class="dark: overflow-hidden shadow-sm sm:rounded-lg mt-6">
                         <div class="p-6 text-gray-900 dark:text-gray-100">
                             <div class="flex justify-between items-center mb-6">
                                 <h2 class="text-2xl font-semibold">Categories Management</h2>
@@ -430,7 +430,7 @@
                     <!-- Create Category Modal -->
                     <div id="createCategoryModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4">
                         <div class="absolute inset-0 bg-black opacity-50"></div>
-                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full z-10 p-6">
+                        <div class="dark: rounded-lg shadow-xl max-w-md w-full z-10 p-6">
                             <div class="flex items-start justify-between mb-4">
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Create New Category</h3>
                                 <button onclick="closeCreateModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400">&times;</button>
@@ -471,7 +471,7 @@
                     <!-- Delete Confirmation Modal -->
                     <div id="deleteCategoryModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4">
                         <div class="absolute inset-0 bg-black opacity-50"></div>
-                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full z-10 p-6">
+                        <div class="dark: rounded-lg shadow-xl max-w-md w-full z-10 p-6">
                             <div class="flex items-start justify-between mb-4">
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Delete Category</h3>
                                 <button onclick="closeDeleteModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400">&times;</button>

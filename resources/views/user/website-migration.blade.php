@@ -5,7 +5,7 @@
     @section('meta_author', 'Cloud Care Host')
 
     <!-- Hero Section -->
-    <section class="relative min-h-[70vh] flex items-center justify-center py-20 overflow-hidden" style="background: #0b0f19;">
+    <section class="bg-black bg-[#101010] relative min-h-[70vh] flex items-center justify-center py-20 overflow-hidden" style="background: #0b0f19;">
         <!-- Glow Overlay -->
         <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);"></div>
 
@@ -60,7 +60,7 @@
     </section>
 
     <!-- Why Us Section -->
-    <section class="section-darker py-20 relative" style="background: #0a0e17;">
+    <section class="bg-black bg-[#101010] py-20 relative" style="background: #0a0e17;">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">Why Migrate to CloudCareHost?</h2>
@@ -69,7 +69,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Feature 1 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-hourglass-half text-xl"></i>
                     </div>
@@ -78,7 +78,7 @@
                 </div>
 
                 <!-- Feature 2 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-user-shield text-xl"></i>
                     </div>
@@ -87,7 +87,7 @@
                 </div>
 
                 <!-- Feature 3 -->
-                <div class="bg-gray-800/30 border border-gray-700/40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
+                <div class="/30 border /40 p-8 rounded-2xl hover:border-orange-500/30 transition-all group hover:-translate-y-1 duration-300">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
                         <i class="fas fa-envelope-open-text text-xl"></i>
                     </div>
@@ -99,7 +99,7 @@
     </section>
 
     <!-- How it works -->
-    <section class="py-20" style="background: #0b0f19;">
+    <section class="bg-black bg-[#101010] py-20" style="background: #0b0f19;">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">How the Migration Process Works</h2>
@@ -139,10 +139,10 @@
     </section>
 
     <!-- Migration Form Section -->
-    <section id="migration-form-section" class="section-darker py-20" style="background: #0a0e17;">
+    <section id="migration-form-section" class="bg-black bg-[#101010] py-20" style="background: #0a0e17;">
         <div class="container max-w-screen-md mx-auto px-4">
-            <div class="bg-gray-800/20 border border-gray-700/50 rounded-3xl p-8 sm:p-12 shadow-2xl relative">
-                <div class="absolute inset-0 bg-gradient-to-tr from-orange-500/5 to-purple-500/5 rounded-3xl pointer-events-none"></div>
+            <div class="/20 border /50 rounded-3xl p-8 sm:p-12 shadow-2xl relative">
+                <div class="absolute inset-0 /5 /5 rounded-3xl pointer-events-none"></div>
 
                 <div class="relative z-10">
                     <h3 class="text-2xl sm:text-3xl font-extrabold font-montserrat text-white mb-2 text-center">Submit Migration Request</h3>
@@ -185,7 +185,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="py-20" style="background: #0b0f19;">
+    <section class="bg-black bg-[#101010] py-20" style="background: #0b0f19;">
         <div class="container max-w-screen-md mx-auto px-4">
             <h2 class="text-3xl font-bold font-montserrat text-white mb-10 text-center">Frequently Asked Questions</h2>
 

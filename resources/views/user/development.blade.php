@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hero Section -->
-    <section class="relative h-screen bg-cover bg-center flex items-center"
+    <section class="bg-black bg-[#101010] relative h-screen flex items-center"
         style="background-image: url('{{ asset('images/hero-bg.webp') }}')">
         <!-- Overlay -->
         
@@ -29,7 +29,7 @@
     </section>
 
     <!-- Services Snapshot Section -->
-    <section id="services" class="section-dark py-20">
+    <section id="services" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Our Services</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">From quick websites to enterprise-grade applications we deliver reliable, maintainable solutions.</p>
@@ -439,7 +439,7 @@
         </div>
     </section>
     <!-- Products Section -->
-    {{-- <section id="products" class="section-darker py-20">
+    {{-- <section id="products" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Our Ready-to-Use Products</h2>
@@ -610,7 +610,7 @@
     </section> --}}
 
     <!-- Why Choose Us Section -->
-    <section class="section-darker py-20">
+    <section class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Why Choose Us</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">We're committed to delivering exceptional value and results</p>
@@ -649,7 +649,7 @@
     </section>
 
     <!-- Portfolio / Case Studies -->
-    <section id="portfolio" class="section-dark py-20">
+    <section id="portfolio" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Selected Work</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">Real projects that delivered measurable results</p>
@@ -717,7 +717,7 @@
     
 
     <!-- Testimonials Section -->
-    {{-- <section class="section-darker py-20">
+    {{-- <section class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">What Our Clients Say</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">Hear from businesses that have transformed with our solutions</p>
@@ -769,7 +769,7 @@
     </section> --}}
 
     <!-- Pricing Snapshot -->
-    <section id="pricing" class="section-darker py-20">
+    <section id="pricing" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-6xl mx-auto px-4 text-center">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-white">Pricing (Starting Ranges)</h2>
             <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">Transparent starting ranges to help you estimate budget, custom quotes available for every project. (Final price depends on scope & integrations.)</p>
@@ -912,7 +912,7 @@
     </style>
 
      <!-- Blog Section -->
-        <section class="section-dark py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Heading + Button -->
                 <div class="flex justify-between items-center mb-10">
@@ -959,7 +959,7 @@
             </div>
         </section>
     <!-- Final CTA Section -->
-    <section id="contact" class="relative flex items-center justify-center py-20" style="background: #111827;">
+    <section id="contact" class="bg-black bg-[#101010] relative flex items-center justify-center py-20" style="background: #111827;">
         
         <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.15) 0%, transparent 70%);"></div>
 

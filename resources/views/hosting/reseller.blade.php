@@ -8,7 +8,7 @@
     <div class="mb-12">
 
         <!-- Hero Section -->
-        <section class="relative overflow-hidden py-18" style="background: #0b0f19;">
+        <section class="bg-black bg-[#101010] relative overflow-hidden py-18" style="background: #0b0f19;">
             <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div>
             <div
                 class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10">
@@ -95,7 +95,7 @@
         </section>
 
         <!-- Billing Toggle -->
-        <section class="section-darker py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">
                     Reseller Hosting for Entrepreneurs, Agencies, and Brands
@@ -192,7 +192,7 @@
                                     <!-- Other Billing Options -->
                                     <div class="mt-4 text-xs text-gray-500">
                                         @if(($plan->usd_discounted_biennially ?? 0) > 0)
-                                        <div class="flex justify-between py-1 border-b border-gray-700/50">
+                                        <div class="flex justify-between py-1 /50">
                                             <span>2 Years</span>
                                             <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} <span
                                                     class="text-red-400">({{ $plan->usd_discounted_biennially }}%
@@ -355,7 +355,7 @@
             }
         </style>
 
-        <section class="section-dark" style="font-family: 'Montserrat', sans-serif;">
+        <section class="bg-black bg-[#101010]" style="font-family: 'Montserrat', sans-serif;">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4" style="padding: 2rem 0;">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white"
                     style="letter-spacing: -0.5px;">
@@ -384,7 +384,7 @@
             </div>
         </section>
 
-        <section class="py-16 section-darker">
+        <section class="bg-black bg-[#101010] py-16">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <div class="text-center max-w-3xl mx-auto mb-16">
                     <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -495,7 +495,7 @@
             </div>
         </section>
 
-        <section class="py-16 section-dark">
+        <section class="bg-black bg-[#101010] py-16">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <div class="text-center mb-16">
                     <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -603,7 +603,7 @@
             </div>
         </section>
 
-        <section class="section-darker py-16">
+        <section class="bg-black bg-[#101010] py-16">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-white">
                     Benefits of Choosing CloudCareHost Reseller Hosting
@@ -705,7 +705,7 @@
             </div>
         </section>
 
-        <section class="py-16 section-dark">
+        <section class="bg-black bg-[#101010] py-16">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <div class="flex flex-col md:flex-row items-center justify-between">
                     <div class="md:w-1/2 mb-10 md:mb-0">
@@ -749,7 +749,7 @@
             <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>What is reseller hosting and how does it work?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -764,7 +764,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>Do I need technical experience to start with reseller hosting?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -778,7 +778,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>Can I use my own brand and logo?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -792,7 +792,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>What tools are included in reseller hosting?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -805,7 +805,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>Will my clients get access to cPanel?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -818,7 +818,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>Is reseller hosting good for freelancers and agencies?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -848,7 +848,7 @@
         </div>
 
         <!-- Blog Section -->
-        <section class="section-dark py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Heading + Button -->
                 <div class="flex justify-between items-center mb-10">

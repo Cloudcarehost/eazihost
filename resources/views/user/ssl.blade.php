@@ -4,7 +4,7 @@
     @section('meta_keywords', 'buy ssl certificate, website ssl security, ssl for website, https ssl certificate, affordable ssl certificates, wildcard ssl, trusted ssl provider')
     @section('meta_author', 'Cloud Care Host')
     <!-- Hero Section with anchor link -->
-    <section class="relative h-screen bg-cover bg-center flex items-center"
+    <section class="bg-black bg-[#101010] relative h-screen flex items-center"
         style="background-image: url('{{ asset('images/ssl.webp') }}')">
         <!-- Overlay -->
         <div class="absolute inset-0 bg-black bg-opacity-60"></div>
@@ -35,7 +35,7 @@
     </section>
 
     <!-- Plans Section with ID for anchor navigation -->
-    <section id="plans-section" class="section-darker py-20 scroll-mt-20">
+    <section id="plans-section" class="bg-black bg-[#101010] py-20 scroll-mt-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Buy SSL Certificates</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-8">Choose a plan that fits your budget,
@@ -84,7 +84,7 @@
     </section>
 
     <!-- CTA Section with anchor link -->
-    <section class="relative flex items-center justify-center py-16" style="background: #0b0f19;">
+    <section class="bg-black bg-[#101010] relative flex items-center justify-center py-16" style="background: #0b0f19;">
         <!-- Glow overlay -->
         <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 70%);"></div>
 
@@ -111,7 +111,7 @@
     </section>
 
     <!-- Why SSL Section -->
-    <section id="plans" class="py-20 section-darker">
+    <section id="plans" class="bg-black bg-[#101010] py-20">
         <div class="container mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
             <!-- Left Content -->
@@ -138,7 +138,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="section-dark p-20 py-20">
+    <section class="bg-black bg-[#101010] p-20 py-20">
         <div class="rounded-xl p-8 py-12" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
             <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
 

@@ -1,10 +1,10 @@
 <x-user-layout>
-    <section class="py-24 md:py-32 bg-white">
+    <section class="bg-black bg-[#101010] py-24 md:py-32">
         <div class="container mx-auto px-4">
             <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
                 <!-- Sidebar / Mini TOC -->
                 <aside class="hidden lg:block">
-                    <div class="sticky top-24 bg-white border rounded-lg p-4 shadow-sm">
+                    <div class="sticky top-24 border rounded-lg p-4 shadow-sm">
                         <h3 class="text-lg font-semibold mb-3">On this page</h3>
                         <ul class="text-sm space-y-2 text-gray-600">
                             <li><a href="#introduction" class="hover:text-orange-600">Introduction</a></li>
@@ -24,7 +24,7 @@
                 </aside>
 
                 <!-- Main content -->
-                <div class="lg:col-span-3 bg-white rounded-xl shadow-md p-8">
+                <div class="lg:col-span-3 rounded-xl shadow-md p-8">
                     <div class="text-center mb-12">
                         <h1 id="introduction" class="text-4xl md:text-5xl font-bold font-montserrat text-gray-900 mb-4">Terms of Service</h1>
                         <p class="text-sm text-gray-500 mb-6">Last updated: {{ now()->format('F j, Y') }}</p>
@@ -33,7 +33,7 @@
 
                     <div class="prose max-w-none text-gray-700 space-y-10">
                         <!-- Introduction Section -->
-                        <section id="introduction" class="pb-6 border-b border-gray-100">
+                        <section id="introduction" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Introduction</h2>
                             <p class="mb-4">Welcome to CloudCareHost! These Terms of Service ("Terms") outline the rules, responsibilities, and expectations for all users of our hosting solutions and related services. By signing up for an account, purchasing a plan, or otherwise using our website and services, you acknowledge that you have read, understood, and agreed to be bound by these Terms, along with our Privacy Policy and any other policies referenced herein.</p>
                             <p class="mb-4">CloudCareHost ("we," "our," or "us") provides hosting, domain registration, and digital infrastructure services designed to support individuals, businesses, and organizations of all sizes. These Terms are intended to ensure a safe, secure, and reliable environment for all customers while protecting the integrity of our network and services.</p>
@@ -41,7 +41,7 @@
                         </section>
 
                         <!-- Eligibility & Acceptance Section -->
-                        <section id="eligibility" class="pb-6 border-b border-gray-100">
+                        <section id="eligibility" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Eligibility & Acceptance</h2>
                             <p class="mb-4">By registering for or using any service provided by CloudCareHost, you confirm that you are at least eighteen (18) years of age or otherwise legally able to form a binding contract under applicable law. Our services are not intended for, and may not be used by, anyone under the age of 18. If you are accessing or using our services on behalf of a company, organization, or another party, you represent and warrant that you are authorized to bind that entity to this Agreement, and all references to "you" or "your" shall refer to that entity.</p>
 
@@ -58,7 +58,7 @@
                         </section>
 
                         <!-- Transfers & Migration Section -->
-                        <section id="transfers" class="pb-6 border-b border-gray-100">
+                        <section id="transfers" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Transfers & Migration</h2>
                             <p class="mb-4">At CloudCareHost, we're happy to help you move your website from your current hosting provider to our platform. We offer a complimentary migration service for new customers within 30 days of signing up, and our team will make every reasonable effort to transfer your website files, databases, and configurations. However, because every hosting environment is different and some providers use incompatible or proprietary formats, we cannot guarantee a flawless or uninterrupted migration in every case.</p>
 
@@ -76,7 +76,7 @@
                         </section>
 
                         <!-- Acceptable Use Section -->
-                        <section id="acceptable-use" class="pb-6 border-b border-gray-100">
+                        <section id="acceptable-use" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Acceptable Use Policy</h2>
                             <p class="mb-4">When you use CloudCareHost's website and services, you agree to follow these Terms of Service, our Privacy Policy, and all other policies or service agreements that apply to your account. You are also required to comply with all applicable local, state, national, and international laws and regulations while using our services. By using our platform, you agree to act responsibly, ethically, and in good faith at all times.</p>
 
@@ -113,7 +113,7 @@
                         </section>
 
                         <!-- Abuse Policy Section -->
-                        <section id="abuse-policy" class="pb-6 border-b border-gray-100">
+                        <section id="abuse-policy" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Acceptable Use & Abuse Policy</h2>
                             <p class="mb-4">At CloudCareHost, we take abuse reports very seriously to ensure a safe, secure, and stable hosting environment for all customers. Abuse includes, but is not limited to, malicious activity, illegal content, resource overuse, and violations of intellectual property rights. We actively investigate all complaints and reserve the right to suspend or terminate services immediately if we determine there is a critical threat or ongoing abuse.</p>
 
@@ -135,7 +135,7 @@
                         </section>
 
                         <!-- Anti-Spam Policy Section -->
-                        <section id="antispam" class="pb-6 border-b border-gray-100">
+                        <section id="antispam" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Anti-Spam Policy</h2>
                             <p class="mb-4">At CloudCareHost, we maintain a strict zero-tolerance policy against spam to ensure a safe and reliable hosting environment for all customers. By using our services, you agree to comply with this policy and all applicable anti-spam laws, including but not limited to the CAN-SPAM Act (USA), GDPR (EU), and relevant local regulations. Any violation of this policy may result in immediate account suspension or termination, financial penalties, and legal action.</p>
 
@@ -208,7 +208,7 @@
                         </section>
 
                         <!-- Backup Policy Section -->
-                        <section id="backup" class="pb-6 border-b border-gray-100">
+                        <section id="backup" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Backup Policy</h2>
                             <p class="mb-4">At CloudCareHost, we understand the importance of data security and offer backup services as a courtesy to help safeguard your website content. However, the responsibility for maintaining and protecting your data ultimately lies with you, the customer. By using our services, you agree to this policy and accept that CloudCareHost is not liable for data loss under any circumstances.</p>
 
@@ -256,7 +256,7 @@
                         </section>
 
                         <!-- Third-Party Services Section -->
-                        <section id="third-party" class="pb-6 border-b border-gray-100">
+                        <section id="third-party" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Third-Party Products and Services</h2>
                             <p class="mb-4">At CloudCareHost, we may offer products, services, hardware, software, or equipment provided by third-party companies ("Third-Party Services"). Some of these may be included as part of your hosting plan, while others may be optional add-ons or special offers. Please note that all Third-Party Services are subject to their own terms and conditions, set by the respective providers. We strongly encourage customers to review these terms, privacy policies, and service details before using or purchasing any third-party product.</p>
 
@@ -302,7 +302,7 @@
                         </section>
 
                         <!-- Domain Registration Section -->
-                        <section id="domain-registration" class="pb-6 border-b border-gray-100">
+                        <section id="domain-registration" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Domain Registration</h2>
                             <p class="mb-4">When you register a domain through CloudCareHost, you gain full ownership and management rights. However, domain names are registered on a first-come, first-served basis, and we cannot guarantee that your preferred name will be available at the time of registration. Every domain you purchase will always be registered in your name, and you are responsible for keeping your WHOIS contact details accurate and up to date. Incorrect or unverifiable contact information could lead to your domain being suspended or taken offline. For smooth operations, we may change the registrar of your domain at our discretion and without prior notice.</p>
 
@@ -323,7 +323,7 @@
                         </section>
 
                         <!-- Service Uptime Section -->
-                        <section id="uptime" class="pb-6 border-b border-gray-100">
+                        <section id="uptime" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Service Uptime</h2>
                             <p class="mb-4">At CloudCareHost, we are dedicated to delivering 99.9% uptime, ensuring your website stays online, reliable, and accessible around the clock. Our hosting is built on enterprise-grade servers, global data centers, and 24/7 monitoring, offering exceptional speed, security, and stability. With redundant systems, DDoS protection, and proactive maintenance, we work tirelessly to prevent downtime and give your business a strong foundation to grow.</p>
                             <p>While we strive for uninterrupted service, some factors are beyond our control and are not counted toward our uptime guarantee. This includes scheduled maintenance, software and hardware updates, DNS propagation, and external network issues. Rare events such as natural disasters, government actions, power outages, telecom disruptions, or strikes may also temporarily impact service availability.</p>
@@ -331,7 +331,7 @@
                         </section>
 
                         <!-- Changes to Terms Section -->
-                        <section id="changes" class="pb-6 border-b border-gray-100">
+                        <section id="changes" class="bg-black bg-[#101010] pb-6">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Changes to These Terms</h2>
                             <p class="mb-4">We're always working to make CloudCareHost better, and that means our Terms of Service may need updates from time to time. If we make changes, we'll post the updated version on our website so you always know what's new. For significant changes that could impact you, we'll do our best to notify you in advance by email or through your client dashboard.</p>
                             <p class="mb-4">By continuing to use our services after the updated Terms are published, you're letting us know that you accept and agree to the changes. If you ever feel uncomfortable with an update, you can review your account settings or contact our support team for help.</p>
@@ -339,7 +339,7 @@
                         </section>
 
                         <!-- Contact Section -->
-                        <section id="contact">
+                        <section class="bg-black bg-[#101010]" id="contact">
                             <h2 class="text-2xl font-semibold text-gray-800 mb-6">Contact & Notices</h2>
                             <p class="mb-4">If you have questions about these Terms, please contact our support team:</p>
 

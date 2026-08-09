@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 py-20 md:py-28 overflow-hidden">
+    <section class="bg-black bg-[#101010] relative -to-r py-20 md:py-28 overflow-hidden">
         <div class="absolute inset-0 opacity-10 max-w-screen-xl mx-auto">
             <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" stroke-width="2" stroke-dasharray="5,5" />
@@ -33,12 +33,12 @@
     </section>
 
     <!-- Main Content -->
-    <section class="py-16 bg-gray-50">
+    <section class="bg-black bg-[#101010] py-16">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="flex flex-col lg:flex-row gap-8">
                 <!-- Sidebar -->
                 <div class="lg:w-1/4">
-                    <div class="bg-white rounded-xl shadow-md p-6 sticky top-6">
+                    <div class="rounded-xl shadow-md p-6 sticky top-6">
                         <h3 class="text-xl font-semibold text-gray-800 mb-4">Categories</h3>
                         <ul class="space-y-2">
                             <li>
@@ -85,7 +85,7 @@
                                 <div class="md:flex">
                                     @if($blog->thumbnail)
                                         <div class="md:w-1/3">
-                                            <div class="relative aspect-[4/3] bg-gray-50 overflow-hidden">
+                                            <div class="relative aspect-[4/3] overflow-hidden">
                                                 <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}"
                                                     class="absolute inset-0 w-full h-full object-contain p-4">
                                             </div>
@@ -114,7 +114,7 @@
                                 </div>
                             </article>
                         @empty
-                            <div class="bg-white rounded-xl shadow-md p-6 text-center">
+                            <div class="rounded-xl shadow-md p-6 text-center">
                                 <p class="text-gray-600">No articles found. Check back later!</p>
                             </div>
                         @endforelse

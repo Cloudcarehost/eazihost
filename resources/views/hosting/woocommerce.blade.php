@@ -8,7 +8,7 @@
     <div class="mb-12">
 
         <!-- Hero Section -->
-        <section class="relative overflow-hidden" style="background: #0b0f19;">
+        <section class="bg-black bg-[#101010] relative overflow-hidden" style="background: #0b0f19;">
             <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div>
             <div
                 class="container max-w-screen-xl mx-auto px-4 py-18 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10">
@@ -92,7 +92,7 @@
         </section>
 
         <!-- Billing Toggle -->
-        <section class="section-darker py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">WooCommerce Hosting Made for
                     Your Online Store</h2>
@@ -188,7 +188,7 @@
                                                     <!-- Other Billing Options -->
                                                     <div class="mt-4 text-xs text-gray-500">
                                                         @if(($plan->usd_discounted_biennially ?? 0) > 0)
-                                    <div class="flex justify-between py-1 border-b border-gray-700/50">
+                                    <div class="flex justify-between py-1 /50">
                                         <span class="text-gray-400">2 Years</span>
                                         <span class="font-medium text-gray-300">{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} <span
                                                 class="text-red-400">({{ $plan->usd_discounted_biennially }}%
@@ -352,7 +352,7 @@
         </style>
 
         <!-- Section -->
-        <section class="section-dark py-16">
+        <section class="bg-black bg-[#101010] py-16">
             <div style="background: rgba(99, 102, 241, 0.1); border-top: 1px solid rgba(55, 65, 81, 0.5); border-bottom: 1px solid rgba(55, 65, 81, 0.5);" class="py-6">
                 <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
                     <div class="flex items-center justify-center space-x-2">
@@ -530,7 +530,7 @@
         </section>
 
         <!-- WooCommerce Features Section -->
-        <section class="py-16 section-dark">
+        <section class="bg-black bg-[#101010] py-16">
             <div class="container max-w-6xl mx-auto px-4">
                 <!-- Section Heading -->
                 <div class="text-center mb-16">
@@ -594,7 +594,7 @@
                                     <span class="text-gray-400">Content Delivery Network (CDN) ready</span>
                                 </li>
                             </ul>
-                            <div class="mt-5 pt-4 border-t border-gray-700/50">
+                            <div class="mt-5 pt-4 /50">
                                 <p class="text-orange-400 font-semibold">Result: Fast page loads, better SEO rankings, and
                                     more sales.</p>
                             </div>
@@ -653,7 +653,7 @@
                                     <span class="text-gray-400">Malware scanning & brute force defense</span>
                                 </li>
                             </ul>
-                            <div class="mt-5 pt-4 border-t border-gray-700/50">
+                            <div class="mt-5 pt-4 /50">
                                 <p class="text-green-400 font-semibold">You're covered from day one.</p>
                             </div>
                         </div>
@@ -713,7 +713,7 @@
                                     <span class="text-gray-400">Staging environment for testing before going live</span>
                                 </li>
                             </ul>
-                            <div class="mt-5 pt-4 border-t border-gray-700/50">
+                            <div class="mt-5 pt-4 /50">
                                 <p class="text-purple-400 font-semibold">We handle the tech so you can focus on growing
                                     your business.</p>
                             </div>
@@ -780,7 +780,7 @@
                                     <span class="text-gray-400">Anything WooCommerce-related!</span>
                                 </li>
                             </ul>
-                            <div class="mt-5 pt-4 border-t border-gray-700/50">
+                            <div class="mt-5 pt-4 /50">
                                 <p class="text-yellow-400 font-semibold">Reach out via chat, email, or ticket. We are
                                     real people who love solving real problems.</p>
                             </div>
@@ -872,7 +872,7 @@
             <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>Can I install WooCommerce with one click?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -882,7 +882,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>Is WooCommerce hosting good for beginners?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -895,7 +895,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>How fast is your WooCommerce hosting?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -907,7 +907,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>Can I use any WooCommerce plugin or theme?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -918,7 +918,7 @@
                     </div>
                 </div>
 
-                <div class="border-b border-gray-700/50 pb-4">
+                <div class="/50 pb-4">
                     <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                         <span>Is your WooCommerce hosting scalable?</span>
                         <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -944,7 +944,7 @@
         </div>
 
         <!-- Blog Section -->
-        <section class="section-darker py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Heading + Button -->
                 <div class="flex justify-between items-center mb-10">

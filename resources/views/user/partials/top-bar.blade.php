@@ -1,4 +1,4 @@
-<!-- <div class="bg-gray-800 text-white py-2 text-sm">
+<!-- <div class="text-white py-2 text-sm">
     <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
         <div class="flex flex-wrap justify-center md:justify-start gap-4">
             <span><i class="fas fa-phone-alt text-orange-500 mr-1"></i> +1 (800) 123-4567</span>

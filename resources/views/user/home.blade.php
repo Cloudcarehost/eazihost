@@ -5,7 +5,7 @@
     @section('meta_author', 'Cloud Care Host')
 
     <!-- Hero Section (UltaHost-Inspired Main Banner Card) -->
-    <section class="relative overflow-hidden py-12 md:py-16 bg-black">
+    <section class="bg-black bg-[#101010] relative overflow-hidden py-12 md:py-16">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="relative bg-[#0d0d0d] border border-white/5 rounded-[2.5rem] p-8 md:p-16 overflow-hidden">
                 <!-- Background subtle glow -->
@@ -41,10 +41,10 @@
 
                     <!-- Right Column: Video/Image Graphic -->
                     <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative rounded-2xl overflow-hidden border border-white/5 w-full aspect-[4/3] bg-neutral-900 flex items-center justify-center group">
+                        <div class="relative rounded-2xl overflow-hidden border border-white/5 w-full aspect-[4/3] flex items-center justify-center group">
                             <img src="{{ asset('images/shared_hero.png') }}" alt="CloudCareHost Success illustration" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700">
                             <!-- Play button overlay -->
-                            <div class="relative z-10 w-16 h-16 bg-white text-black rounded-full flex items-center justify-center shadow-2xl cursor-pointer transform group-hover:scale-110 transition-transform">
+                            <div class="relative z-10 w-16 h-16 text-black rounded-full flex items-center justify-center shadow-2xl cursor-pointer transform group-hover:scale-110 transition-transform">
                                 <i class="fas fa-play text-lg ml-1"></i>
                             </div>
                         </div>
@@ -55,7 +55,7 @@
     </section>
 
     <!-- Domain Registration TLD Section -->
-    <section class="py-12 bg-black border-t border-white/5">
+    <section class="bg-black bg-[#101010] py-12 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="bg-[#0d0d0d] border border-white/5 rounded-3xl p-8 max-w-4xl mx-auto">
                 <h3 class="text-xl font-extrabold text-white text-center mb-6 font-montserrat">Find Your Perfect Domain Name</h3>
@@ -86,7 +86,7 @@
     </section>
 
     <!-- Core: What We Offer Section (4 styled columns with images at bottom) -->
-    <section id="what-we-offer" class="py-20 bg-black">
+    <section id="what-we-offer" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
                 <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Core</span>
@@ -105,7 +105,7 @@
                             Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
-                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
+                    <div class="h-44 w-full overflow-hidden relative border-white/5">
                         <img src="{{ asset('images/shared_hero.png') }}" alt="Shared Hosting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                 </div>
@@ -120,7 +120,7 @@
                             Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
-                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
+                    <div class="h-44 w-full overflow-hidden relative border-white/5">
                         <img src="{{ asset('images/vps_hero.png') }}" alt="VPS Hosting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                 </div>
@@ -139,7 +139,7 @@
                             Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
-                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
+                    <div class="h-44 w-full overflow-hidden relative border-white/5">
                         <img src="{{ asset('images/home_hero.png') }}" alt="Custom Development" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                 </div>
@@ -154,7 +154,7 @@
                             Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
-                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
+                    <div class="h-44 w-full overflow-hidden relative border-white/5">
                         <img src="{{ asset('images/shared_hero.png') }}" alt="Help Support" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                 </div>
@@ -163,7 +163,7 @@
     </section>
 
     <!-- Pricing Plans Section -->
-    <section id="plansData" class="py-20 bg-black border-t border-white/5">
+    <section id="plansData" class="bg-black bg-[#101010] py-20 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">The Right Hosting for Every Stage of Your Journey</h2>
             <p class="text-neutral-400 text-lg text-center max-w-2xl mx-auto mb-10">
@@ -245,7 +245,7 @@
     </section>
 
     <!-- Why Choose CloudCareHost (Core technological advantages) -->
-    <section class="py-20 bg-black border-t border-white/5">
+    <section class="bg-black bg-[#101010] py-20 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
                 <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Speed & Power</span>
@@ -312,7 +312,7 @@
     </section>
 
     <!-- Services Section (Everything a Business Needs Online) -->
-    <section class="py-20 bg-black border-t border-white/5">
+    <section class="bg-black bg-[#101010] py-20 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <!-- Left text content -->
@@ -336,7 +336,7 @@
                         </a>
                     </div>
 
-                    <div class="pt-6 border-t border-white/5 max-w-xl">
+                    <div class="pt-6 border-white/5 max-w-xl">
                         <h3 class="text-lg font-bold text-white mb-2">04 Enterprise software</h3>
                         <p class="text-neutral-400 text-sm">ERP and CRM systems, mobile apps, and backend development for complex business needs.</p>
                     </div>
@@ -344,7 +344,7 @@
 
                 <!-- Right Side: Collaboration image -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/5 bg-neutral-900">
+                    <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/5">
                         <img src="{{ asset('images/vps_hero.png') }}" alt="Everything a business needs online" class="w-full h-full object-cover">
                     </div>
                 </div>
@@ -353,7 +353,7 @@
     </section>
 
     <!-- High-Performance Technology Stack Carousel -->
-    <section class="py-16 bg-black border-t border-white/5 overflow-hidden">
+    <section class="bg-black bg-[#101010] py-16 -white/5 overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 text-center mb-8">
             <h3 class="text-xl font-extrabold text-white font-montserrat">Optimized for Your Favorite Frameworks</h3>
         </div>
@@ -372,7 +372,7 @@
     </section>
 
     <!-- Support Section -->
-    <section class="py-20 bg-black border-t border-white/5">
+    <section class="bg-black bg-[#101010] py-20 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div class="space-y-6 text-left">
                 <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Support</span>
@@ -408,7 +408,7 @@
                         </div>
                     </div>
                     <div class="flex items-start space-x-3 justify-end">
-                        <div class="p-3 rounded-xl max-w-xs text-sm text-neutral-300 bg-neutral-900 border border-white/5">
+                        <div class="p-3 rounded-xl max-w-xs text-sm text-neutral-300 border border-white/5">
                             Hi, I'll be glad to help you out. It's just three simple steps. Let me show you how.
                         </div>
                         <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="support" class="w-10 h-10 rounded-full border border-white/10">
@@ -419,7 +419,7 @@
     </section>
 
     <!-- Testimonials Section -->
-    <section class="py-20 bg-black border-t border-white/5">
+    <section class="bg-black bg-[#101010] py-20 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">What Our Customers Say</h2>
             <p class="text-neutral-400 text-lg text-center max-w-2xl mx-auto mb-16">Join 50,000+ happy customers worldwide</p>
@@ -468,12 +468,12 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="py-20 bg-black border-t border-white/5">
+    <section class="bg-black bg-[#101010] py-20 -white/5">
         <div class="bg-[#0d0d0d] border border-white/5 p-8 py-12 max-w-4xl mx-auto rounded-3xl">
             <h2 class="text-3xl font-bold font-montserrat text-white mb-8 text-center">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
-                <div class="pb-4 border-b border-white/5">
+                <div class="pb-4 border-white/5">
                     <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
                         <span>What is shared hosting?</span>
                         <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
@@ -483,7 +483,7 @@
                     </div>
                 </div>
 
-                <div class="pb-4 border-b border-white/5">
+                <div class="pb-4 border-white/5">
                     <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
                         <span>Can I upgrade my plan later?</span>
                         <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
@@ -493,7 +493,7 @@
                     </div>
                 </div>
 
-                <div class="pb-4 border-b border-white/5">
+                <div class="pb-4 border-white/5">
                     <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
                         <span>Do you offer a money-back guarantee?</span>
                         <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>

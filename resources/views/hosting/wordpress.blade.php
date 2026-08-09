@@ -7,7 +7,7 @@
     
     <div class="mb-12">
 
-        <!-- <section class="relative bg-gradient-to-br from-orange-600 via-purple-600 to-pink-500 text-white">
+        <!-- <section class="bg-black bg-[#101010] relative -to-br text-white">
             <div class="absolute inset-0 bg-black/30"></div>
             <div
                 class="relative container mx-auto px-6 lg:px-20 py-20 lg:py-28 flex flex-col lg:flex-row items-center gap-12">
@@ -32,17 +32,17 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12">
-                        <div class="p-4 bg-white/10 backdrop-blur-md rounded-xl shadow-lg">
+                        <div class="p-4 /10 backdrop-blur-md rounded-xl shadow-lg">
                             <h3 class="font-bold text-xl mb-2">⚡ Optimized Speed</h3>
                             <p class="text-sm text-gray-200">Enjoy lightning-fast load times with our high-performance
                                 servers.</p>
                         </div>
-                        <div class="p-4 bg-white/10 backdrop-blur-md rounded-xl shadow-lg">
+                        <div class="p-4 /10 backdrop-blur-md rounded-xl shadow-lg">
                             <h3 class="font-bold text-xl mb-2">🔒 Secure & Reliable</h3>
                             <p class="text-sm text-gray-200">99.9% uptime guarantee with advanced security protocols.
                             </p>
                         </div>
-                        <div class="p-4 bg-white/10 backdrop-blur-md rounded-xl shadow-lg">
+                        <div class="p-4 /10 backdrop-blur-md rounded-xl shadow-lg">
                             <h3 class="font-bold text-xl mb-2">🌍 Global Support</h3>
                             <p class="text-sm text-gray-200">24/7 expert support available anytime, anywhere.</p>
                         </div>
@@ -62,7 +62,7 @@
 
 
         <!-- Hero Section -->
-        <section style="background: #0b0f19;" class="py-18 relative overflow-hidden">
+        <section style="background: #0b0f19;" class="bg-black bg-[#101010] py-18 relative overflow-hidden">
             <div style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%); position: absolute; inset: 0;"></div>
             <div
                 class="relative container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center">
@@ -213,7 +213,7 @@
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" class="sr-only peer" id="billing-toggle">
                         <div
-                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600">
+                            class="w-11 h-6 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-["'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600">
                         </div>
                         <span class="ml-3">Yearly (Save 50%)</span>
                     </label>
@@ -234,7 +234,7 @@
         @endforeach -->
 
         <!-- Billing Toggle -->
-        <section class="section-darker py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">WordPress Hosting for
                     Creators, Businesses, and Dreamers</h2>
@@ -328,7 +328,7 @@
                                     <!-- Other Billing Options -->
                                     <div class="mt-4 text-xs text-gray-500">
                                         @if(($plan->usd_discounted_biennially ?? 0) > 0)
-                                        <div class="flex justify-between py-1 border-b border-gray-700/50">
+                                        <div class="flex justify-between py-1 /50">
                                             <span>2 Years</span>
                                             <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} <span
                                                     class="text-red-400">({{ $plan->usd_discounted_biennially }}%
@@ -495,7 +495,7 @@
 
 
         <!-- Performance Section -->
-        <!-- <div class="bg-white rounded-xl shadow-md p-8 mb-16">
+        <!-- <div class="rounded-xl shadow-md p-8 mb-16">
             <h2 class="text-3xl font-bold font-montserrat mb-8 text-center">Performance Optimized</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="text-center">
@@ -532,7 +532,7 @@
         </div> -->
 
         <!-- Section -->
-        <section class="section-dark py-16">
+        <section class="bg-black bg-[#101010] py-16">
             <div style="background: rgba(99, 102, 241, 0.08);" class="text-white py-6">
                 <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
                     <div class="flex items-center justify-center space-x-2">
@@ -735,7 +735,7 @@
         </section>
 
         <!-- Features Section -->
-        <section class="section-darker py-14">
+        <section class="bg-black bg-[#101010] py-14">
             <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-10 text-white">Feature-Rich WordPress
                     Hosting
@@ -928,7 +928,7 @@
                 <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
 
                 <div class="space-y-4">
-                    <div class="border-b border-gray-700/50 pb-4">
+                    <div class="/50 pb-4">
                         <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                             <span>Do you offer 1-click WordPress installation?</span>
                             <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -939,7 +939,7 @@
                         </div>
                     </div>
 
-                    <div class="border-b border-gray-700/50 pb-4">
+                    <div class="/50 pb-4">
                         <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                             <span>Is this hosting beginner-friendly?</span>
                             <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -950,7 +950,7 @@
                         </div>
                     </div>
 
-                    <div class="border-b border-gray-700/50 pb-4">
+                    <div class="/50 pb-4">
                         <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                             <span>How fast is your WordPress hosting?</span>
                             <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -961,7 +961,7 @@
                         </div>
                     </div>
 
-                    <div class="border-b border-gray-700/50 pb-4">
+                    <div class="/50 pb-4">
                         <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                             <span>Can I install any plugin or theme?</span>
                             <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -971,7 +971,7 @@
                         </div>
                     </div>
 
-                    <div class="border-b border-gray-700/50 pb-4">
+                    <div class="/50 pb-4">
                         <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
                             <span>Is your hosting scalable?</span>
                             <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
@@ -997,7 +997,7 @@
         </div>
 
         <!-- Blog Section -->
-        <section class="section-darker py-20">
+        <section class="bg-black bg-[#101010] py-20">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Heading + Button -->
                 <div class="flex justify-between items-center mb-10">

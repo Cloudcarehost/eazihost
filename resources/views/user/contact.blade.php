@@ -1,6 +1,6 @@
 <x-user-layout>
     <!-- Hero Section -->
-    <section class="relative h-80 flex items-center justify-center" style="background: #0b0f19;">
+    <section class="bg-black bg-[#101010] relative h-80 flex items-center justify-center" style="background: #0b0f19;">
         <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div>
 
         <div class="relative z-10 text-center px-6 max-w-4xl">
@@ -14,7 +14,7 @@
         </div>
     </section>
 
-    <section class="py-10 section-darker">
+    <section class="bg-black bg-[#101010] py-10">
         <!-- Mail Us Button -->
         <div class="container max-w-6xl mx-auto px-6 mb-8">
             <div class="text-center">
@@ -61,7 +61,7 @@
     </section>
 
     <!-- Contact Form & Information Section -->
-    <section class="py-5 section-darker">
+    <section class="bg-black bg-[#101010] py-5">
         <div class="container max-w-6xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <!-- Contact Form -->
@@ -275,7 +275,7 @@
 
 
     <!-- Map Section -->
-    <section class="py-16 section-dark">
+    <section class="bg-black bg-[#101010] py-16">
         <div class="container max-w-6xl mx-auto px-6">
             <div class="text-center mb-12">
                 <h2 class="text-3xl font-bold text-white mb-4">Visit Our Office</h2>
@@ -297,7 +297,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-16 section-darker">
+    <section class="bg-black bg-[#101010] py-16">
         <div class="container max-w-4xl mx-auto px-6 text-center">
             <h2 class="text-3xl font-bold text-white mb-4">Ready to Get Started?</h2>
             <p class="text-xl text-gray-400 mb-8">
