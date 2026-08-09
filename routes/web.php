@@ -74,7 +74,7 @@ Route::post('/api/currency/set', function (Illuminate\Http\Request $request) {
 
 // Hosting Routes
 Route::get('/shared-hosting', [HostingController::class, 'shared'])->name('hosting.shared');
-Route::get('/wordpress-hosting', [HostingController::class, 'wordpress'])->name('hosting.wordpress');
+Route::get('/managed-wordpress-hosting', [HostingController::class, 'wordpress'])->name('hosting.wordpress');
 Route::get('/woocommerce-hosting', [HostingController::class, 'woocommerce'])->name('hosting.woocommerce');
 Route::get('/vps-hosting', [HostingController::class, 'vps'])->name('hosting.vps');
 Route::get('/dedicated-server', [HostingController::class, 'dedicated'])->name('hosting.dedicated');
@@ -84,7 +84,8 @@ Route::get('/compare-hosting', [HostingController::class, 'compare'])->name('hos
 
 // Legacy Hosting Redirects
 Route::redirect('/hosting/shared', '/shared-hosting', 301);
-Route::redirect('/hosting/wordpress', '/wordpress-hosting', 301);
+Route::redirect('/hosting/wordpress', '/managed-wordpress-hosting', 301);
+Route::redirect('/wordpress-hosting', '/managed-wordpress-hosting', 301);
 Route::redirect('/hosting/woo-commerce', '/woocommerce-hosting', 301);
 Route::redirect('/hosting/vps', '/vps-hosting', 301);
 Route::redirect('/hosting/dedicated', '/dedicated-server', 301);
