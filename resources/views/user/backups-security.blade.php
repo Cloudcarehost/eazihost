@@ -16,7 +16,7 @@
                     <span class="w-1.5 h-1.5 bg-orange-400 rounded-full animate-ping"></span>
                     24/7 Enterprise Protection
                 </span>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight font-montserrat">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight font-poppins">
                     Advanced Security & <br>
                     <span class="bg-gradient-to-r from-orange-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                         Automated Backups
@@ -62,7 +62,7 @@
     <section id="features-section" class="bg-black bg-[#101010] py-20 relative animate__animated animate__fadeIn" style="background: #0a0e17;">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">Enterprise-grade Security Features</h2>
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-white mb-4">Enterprise-grade Security Features</h2>
                 <p class="text-gray-400 text-lg">Every hosting account includes standard protection systems configured and managed by our sysadmin team.</p>
             </div>
 
@@ -131,7 +131,7 @@
                 <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
                 All Systems Operational
             </div>
-            <h2 class="text-3xl md:text-5xl font-extrabold font-montserrat text-white mb-6">Rest Easy with Proactive Protection</h2>
+            <h2 class="text-3xl md:text-5xl font-extrabold font-poppins text-white mb-6">Rest Easy with Proactive Protection</h2>
             <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10">We check database health, storage node status, backup snapshots, and firewall rules in real-time, delivering a reliable 99.99% uptime guarantee.</p>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -158,7 +158,7 @@
     <!-- FAQ Section -->
     <section class="bg-black bg-[#101010] py-20" style="background: #0a0e17;">
         <div class="container max-w-screen-md mx-auto px-4">
-            <h2 class="text-3xl font-bold font-montserrat text-white mb-10 text-center">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold font-poppins text-white mb-10 text-center">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
                 <details class="border-b border-gray-800 pb-4 group">

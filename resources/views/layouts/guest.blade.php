@@ -11,7 +11,7 @@
     <!-- Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700|montserrat:400,500,600,700" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700" rel="stylesheet" />
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -47,7 +47,7 @@
         }
 
         /* Custom font family for Montserrat */
-        .font-montserrat {
+        .font-poppins {
             font-family: 'Montserrat', sans-serif;
         }
     </style>
@@ -68,7 +68,7 @@
                 <a href="/">
                     <img src="{{ asset('images/logo.png') }}" alt="CloudCareHost Logo" class="h-12 w-auto mb-2" onerror="this.src='/logo.png'; this.onerror=null;">
                 </a>
-                <h2 class="text-xl font-bold font-montserrat text-gray-800">Welcome back</h2>
+                <h2 class="text-xl font-bold font-poppins text-gray-800">Welcome back</h2>
                 <p class="text-sm text-gray-500 mt-1">Please enter your credentials to access your account</p>
             </div>
             

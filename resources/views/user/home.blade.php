@@ -18,7 +18,7 @@
                             <span class="w-1.5 h-1.5 bg-orange-400 rounded-full animate-ping"></span>
                             Next-Generation NVMe SSD Hosting
                         </div>
-                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight font-montserrat">
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight font-poppins">
                             Reliable hosting <br>
                             built for your <br>
                             <span class="bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent">
@@ -58,7 +58,7 @@
     <section class="bg-black bg-[#101010] py-12 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="bg-[#0d0d0d] border border-white/5 rounded-3xl p-8 max-w-4xl mx-auto">
-                <h3 class="text-xl font-extrabold text-white text-center mb-6 font-montserrat">Find Your Perfect Domain Name</h3>
+                <h3 class="text-xl font-extrabold text-white text-center mb-6 font-poppins">Find Your Perfect Domain Name</h3>
                 <form action="{{ route('domain-name') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
                     <input type="text" name="domain" required class="flex-grow bg-black border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-orange-500/80 text-sm" placeholder="Enter your ideal domain name (e.g. mybrand.com)...">
                     <button type="submit" class="btn-accent px-8 py-4 rounded-xl font-bold text-sm">Search Domain</button>
@@ -90,7 +90,7 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
                 <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Core</span>
-                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat">What we offer</h2>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-poppins">What we offer</h2>
                 <p class="text-neutral-400 text-lg">Everything you need to build and run your online presence.</p>
             </div>
 
@@ -165,7 +165,7 @@
     <!-- Pricing Plans Section -->
     <section id="plansData" class="bg-black bg-[#101010] py-20 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">The Right Hosting for Every Stage of Your Journey</h2>
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center text-white mb-4">The Right Hosting for Every Stage of Your Journey</h2>
             <p class="text-neutral-400 text-lg text-center max-w-2xl mx-auto mb-10">
                 Choose a plan that fits your budget. Our hosting is built to expand with you, every step of the way.
             </p>
@@ -185,7 +185,7 @@
                         <div class="plan-card-dark bg-[#0d0d0d] border border-white/5">
                             <div class="p-6">
                                 <div class="flex justify-between items-start mb-4">
-                                    <h3 class="text-xl font-bold text-white font-montserrat">{{ $plan->name }}</h3>
+                                    <h3 class="text-xl font-bold text-white font-poppins">{{ $plan->name }}</h3>
                                     @if($loop->first)
                                         <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20">Popular</span>
                                     @elseif($loop->index == 1)
@@ -200,7 +200,7 @@
 
                                 <div class="mb-6">
                                     <div class="text-3xl font-bold text-white mb-1">
-                                        <span class="plan-price font-montserrat" data-monthly="{{ $plan->usd_monthly }}"
+                                        <span class="plan-price font-poppins" data-monthly="{{ $plan->usd_monthly }}"
                                             data-annually="{{ $plan->usd_annually }}"
                                             data-biennially="{{ $plan->usd_biennially }}"
                                             data-triennially="{{ $plan->usd_triennially }}"
@@ -249,7 +249,7 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
                 <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Speed & Power</span>
-                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat">Why Choose Us?</h2>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-poppins">Why Choose Us?</h2>
                 <p class="text-neutral-400 text-lg">We deliver performance, security, and scalability with zero compromises.</p>
             </div>
 
@@ -319,7 +319,7 @@
                 <div class="lg:col-span-7 space-y-8 text-left">
                     <div class="space-y-3">
                         <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Services</span>
-                        <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat leading-tight">Everything a business <br>needs online</h2>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-white font-poppins leading-tight">Everything a business <br>needs online</h2>
                         <div class="p-4 border border-orange-600/30 bg-[#0d0d0d] rounded-xl max-w-xl">
                             <p class="text-neutral-300 text-sm">
                                 From domain registration to enterprise software, CloudCareHost handles the technical side so you can focus on growing.
@@ -355,7 +355,7 @@
     <!-- High-Performance Technology Stack Carousel -->
     <section class="bg-black bg-[#101010] py-16 -white/5 overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 text-center mb-8">
-            <h3 class="text-xl font-extrabold text-white font-montserrat">Optimized for Your Favorite Frameworks</h3>
+            <h3 class="text-xl font-extrabold text-white font-poppins">Optimized for Your Favorite Frameworks</h3>
         </div>
         <div class="tech-scroll-container">
             <div class="tech-scroll flex gap-8">
@@ -376,7 +376,7 @@
         <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div class="space-y-6 text-left">
                 <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Support</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold font-montserrat text-white">Here to help 24/7</h2>
+                <h2 class="text-3xl md:text-5xl font-extrabold font-poppins text-white">Here to help 24/7</h2>
                 <ul class="space-y-4 text-neutral-400 text-lg">
                     <li class="flex items-start">
                         <span class="text-orange-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
@@ -421,7 +421,7 @@
     <!-- Testimonials Section -->
     <section class="bg-black bg-[#101010] py-20 -white/5">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">What Our Customers Say</h2>
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center text-white mb-4">What Our Customers Say</h2>
             <p class="text-neutral-400 text-lg text-center max-w-2xl mx-auto mb-16">Join 50,000+ happy customers worldwide</p>
 
             <div class="flex overflow-x-auto gap-8 py-4 px-2 -mx-2" id="testimonialSlider">
@@ -470,7 +470,7 @@
     <!-- FAQ Section -->
     <section class="bg-black bg-[#101010] py-20 -white/5">
         <div class="bg-[#0d0d0d] border border-white/5 p-8 py-12 max-w-4xl mx-auto rounded-3xl">
-            <h2 class="text-3xl font-bold font-montserrat text-white mb-8 text-center">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold font-poppins text-white mb-8 text-center">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
                 <div class="pb-4 border-white/5">

@@ -14,7 +14,7 @@
             <div
                 class="container max-w-screen-xl mx-auto px-4 py-18 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10">
                 <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown">
-                    <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-white mb-6 leading-tight">
+                    <h1 class="text-3xl md:text-5xl font-bold font-poppins text-white mb-6 leading-tight">
                         Powerful Dedicated Servers Made Simple</h1>
                     <p class="text-lg text-gray-400 mb-8 animate__animated animate__fadeInDown animate__delay-1s">
                         Get full control, high speed, and reliable performance, all with friendly support from real
@@ -75,7 +75,7 @@
                         <div class="mb-6 text-left">
                             <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span>
                             <div class="flex items-baseline gap-2 flex-wrap">
-                                <span class="text-3xl font-extrabold text-white font-montserrat">
+                                <span class="text-3xl font-extrabold text-white font-poppins">
                                     {{ $currencyPrefix }}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span>
                                 </span>
                                 @if($maxDiscount > 0)
@@ -103,7 +103,7 @@
         <!-- Billing Toggle -->
         <section class="bg-black bg-[#101010] py-20">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Dedicated Servers Made for
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-white">Dedicated Servers Made for
                     High-Performance Hosting</h2>
                 <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-6">
                     Power your websites, apps, and business with CloudCareHost Dedicated Servers delivering unmatched
@@ -709,7 +709,7 @@
         <div class="section-darker py-16">
             <div class="container max-w-screen-xl mx-auto px-4">
                 <div class="dark-card rounded-xl p-8 px-18">
-                    <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
+                    <h2 class="text-3xl font-bold font-poppins mb-8 text-center text-white">Frequently Asked Questions</h2>
 
                     <div class="space-y-4">
                         <div class="/50 pb-4">

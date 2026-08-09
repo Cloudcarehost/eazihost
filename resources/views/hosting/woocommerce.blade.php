@@ -13,7 +13,7 @@
             <div
                 class="container max-w-screen-xl mx-auto px-4 py-18 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10">
                 <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown">
-                    <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-white mb-6 leading-tight">
+                    <h1 class="text-3xl md:text-5xl font-bold font-poppins text-white mb-6 leading-tight">
                         Sell More with Powerful WooCommerce Hosting</h1>
                     <p class="text-lg text-gray-400 mb-8 animate__animated animate__fadeInDown animate__delay-1s">
                         Say goodbye to slow load times and checkout issues. Our hosting is designed to keep your store
@@ -66,7 +66,7 @@
                         <div class="mb-6 text-left">
                             <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span>
                             <div class="flex items-baseline gap-2 flex-wrap">
-                                <span class="text-3xl font-extrabold text-white font-montserrat">
+                                <span class="text-3xl font-extrabold text-white font-poppins">
                                     {{ $currencyPrefix }}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span>
                                 </span>
                                 @if($maxDiscount > 0)
@@ -94,7 +94,7 @@
         <!-- Billing Toggle -->
         <section class="bg-black bg-[#101010] py-20">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">WooCommerce Hosting Made for
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center text-white mb-4">WooCommerce Hosting Made for
                     Your Online Store</h2>
                 <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-6">
                     Grow your WooCommerce store with ease. CloudCareHost offers fast, secure, and stress-free
@@ -476,7 +476,7 @@
             <div class="section-darker py-16">
                 <div class="container max-w-screen-xl mx-auto px-4">
                     <!-- Heading -->
-                    <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">
+                    <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center text-white mb-4">
                         Powerful WooCommerce Hosting for Your Online Store
                     </h2>
                     <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-16">
@@ -869,7 +869,7 @@
 
         <!-- FAQ Section -->
         <div class="section-darker py-16 px-18" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold font-poppins mb-8 text-center text-white">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
                 <div class="/50 pb-4">

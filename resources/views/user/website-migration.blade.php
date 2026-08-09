@@ -16,7 +16,7 @@
                     <span class="w-1.5 h-1.5 bg-orange-400 rounded-full animate-ping"></span>
                     100% Free Migration Service
                 </span>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight font-montserrat">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight font-poppins">
                     Hassle-Free Website <br>
                     <span class="bg-gradient-to-r from-orange-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                         Migration & Transfer
@@ -63,7 +63,7 @@
     <section class="bg-black bg-[#101010] py-20 relative" style="background: #0a0e17;">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">Why Migrate to CloudCareHost?</h2>
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-white mb-4">Why Migrate to CloudCareHost?</h2>
                 <p class="text-gray-400 text-lg">We handle the technical heavy lifting so you can focus on growing your business without any interruption.</p>
             </div>
 
@@ -102,35 +102,35 @@
     <section class="bg-black bg-[#101010] py-20" style="background: #0b0f19;">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">How the Migration Process Works</h2>
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-white mb-4">How the Migration Process Works</h2>
                 <p class="text-gray-400 text-lg">Four simple steps to get your website migrated and configured on CloudCareHost.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
                 <!-- Step 1 -->
                 <div class="relative">
-                    <div class="text-5xl font-extrabold text-orange-500/20 mb-4 font-montserrat">01</div>
+                    <div class="text-5xl font-extrabold text-orange-500/20 mb-4 font-poppins">01</div>
                     <h3 class="text-xl font-bold text-white mb-2">Request Transfer</h3>
                     <p class="text-gray-400 text-sm">Fill in the simple request form below with details of your current hosting environment.</p>
                 </div>
 
                 <!-- Step 2 -->
                 <div class="relative">
-                    <div class="text-5xl font-extrabold text-orange-500/20 mb-4 font-montserrat">02</div>
+                    <div class="text-5xl font-extrabold text-orange-500/20 mb-4 font-poppins">02</div>
                     <h3 class="text-xl font-bold text-white mb-2">Expert Review</h3>
                     <p class="text-gray-400 text-sm">Our dedicated support technicians assess your website size, database, and system configurations.</p>
                 </div>
 
                 <!-- Step 3 -->
                 <div class="relative">
-                    <div class="text-5xl font-extrabold text-orange-500/20 mb-4 font-montserrat">03</div>
+                    <div class="text-5xl font-extrabold text-orange-500/20 mb-4 font-poppins">03</div>
                     <h3 class="text-xl font-bold text-white mb-2">Seamless Migration</h3>
                     <p class="text-gray-400 text-sm">We migrate files, databases, and emails securely. We then test the site functionality completely.</p>
                 </div>
 
                 <!-- Step 4 -->
                 <div class="relative">
-                    <div class="text-5xl font-extrabold text-orange-500/20 mb-4 font-montserrat">04</div>
+                    <div class="text-5xl font-extrabold text-orange-500/20 mb-4 font-poppins">04</div>
                     <h3 class="text-xl font-bold text-white mb-2">Go Live!</h3>
                     <p class="text-gray-400 text-sm">Once verified, we guide you to change your DNS records to point to your new CloudCareHost server.</p>
                 </div>
@@ -145,7 +145,7 @@
                 <div class="absolute inset-0 /5 /5 rounded-3xl pointer-events-none"></div>
 
                 <div class="relative z-10">
-                    <h3 class="text-2xl sm:text-3xl font-extrabold font-montserrat text-white mb-2 text-center">Submit Migration Request</h3>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold font-poppins text-white mb-2 text-center">Submit Migration Request</h3>
                     <p class="text-gray-400 text-center text-sm mb-8">Ready to switch? Share your details and our team will get back to you within 30 minutes.</p>
 
                     <form class="space-y-6" onsubmit="event.preventDefault(); alert('Thank you! Your migration request has been submitted. A team member will contact you shortly.');">
@@ -187,7 +187,7 @@
     <!-- FAQ Section -->
     <section class="bg-black bg-[#101010] py-20" style="background: #0b0f19;">
         <div class="container max-w-screen-md mx-auto px-4">
-            <h2 class="text-3xl font-bold font-montserrat text-white mb-10 text-center">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold font-poppins text-white mb-10 text-center">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
                 <details class="border-b border-gray-800 pb-4 group">

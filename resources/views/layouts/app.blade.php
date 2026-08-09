@@ -46,7 +46,7 @@
         }
 
         /* Custom font family for Montserrat */
-        .font-montserrat {
+        .font-poppins {
             font-family: 'Montserrat', sans-serif;
         }
     </style>

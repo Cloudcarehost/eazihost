@@ -4,7 +4,7 @@
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-8">
             <!-- Hosting Solutions Column -->
             <div class="col-span-2 lg:col-span-1">
-                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Hosting Solutions</h3>
+                <h3 class="text-base font-bold font-poppins text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Hosting Solutions</h3>
                 <ul class="space-y-2.5">
                     <li><a href="{{ route('hosting.shared') }}"
                             class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
@@ -46,7 +46,7 @@
 
             <!-- Services Column -->
             <div class="col-span-1">
-                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Services</h3>
+                <h3 class="text-base font-bold font-poppins text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Services</h3>
                 <ul class="space-y-2.5">
                     <li><a href="{{route('domain-name')}}"
                             class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
@@ -77,7 +77,7 @@
 
             <!-- Company Column -->
             <div class="col-span-1">
-                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Company</h3>
+                <h3 class="text-base font-bold font-poppins text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Company</h3>
                 <ul class="space-y-2.5">
                     <li><a href="{{route('about-us')}}"
                             class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
@@ -99,7 +99,7 @@
 
             <!-- Support Column -->
             <div class="col-span-1">
-                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Support</h3>
+                <h3 class="text-base font-bold font-poppins text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Support</h3>
                 <ul class="space-y-2.5">
                     <li><a href="{{ route('knowledge-base') }}"
                             class="text-gray-400 hover:text-orange-400 transition-colors flex items-center group text-sm">
@@ -116,7 +116,7 @@
 
             <!-- Contact Column -->
             <div class="col-span-2 lg:col-span-1">
-                <h3 class="text-base font-bold font-montserrat text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Get in Touch</h3>
+                <h3 class="text-base font-bold font-poppins text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">Get in Touch</h3>
                 <ul class="space-y-3">
                     <li class="flex items-start">
                         <i class="fas fa-phone-alt text-orange-400/70 mt-1 mr-3 w-4 text-sm"></i>

@@ -31,7 +31,7 @@
     <!-- Services Snapshot Section -->
     <section id="services" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Our Services</h2>
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-white">Our Services</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">From quick websites to enterprise-grade applications we deliver reliable, maintainable solutions.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -442,7 +442,7 @@
     {{-- <section id="products" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Our Ready-to-Use Products</h2>
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-white">Our Ready-to-Use Products</h2>
                 <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto">
                     Along with custom solutions, we also offer ready-to-use products to help businesses save time and scale faster.
                 </p>
@@ -612,7 +612,7 @@
     <!-- Why Choose Us Section -->
     <section class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Why Choose Us</h2>
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-white">Why Choose Us</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">We're committed to delivering exceptional value and results</p>
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
@@ -651,7 +651,7 @@
     <!-- Portfolio / Case Studies -->
     <section id="portfolio" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Selected Work</h2>
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-white">Selected Work</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">Real projects that delivered measurable results</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -719,7 +719,7 @@
     <!-- Testimonials Section -->
     {{-- <section class="bg-black bg-[#101010] py-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">What Our Clients Say</h2>
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-white">What Our Clients Say</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-12">Hear from businesses that have transformed with our solutions</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -771,7 +771,7 @@
     <!-- Pricing Snapshot -->
     <section id="pricing" class="bg-black bg-[#101010] py-20">
         <div class="container max-w-6xl mx-auto px-4 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-white">Pricing (Starting Ranges)</h2>
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-white">Pricing (Starting Ranges)</h2>
             <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">Transparent starting ranges to help you estimate budget, custom quotes available for every project. (Final price depends on scope & integrations.)</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">

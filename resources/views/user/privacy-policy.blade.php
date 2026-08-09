@@ -27,7 +27,7 @@
                 <!-- Main Content -->
                 <div class="md:col-span-3 rounded-xl shadow-md p-8">
                     <div class="text-center mb-12">
-                        <h1 class="text-4xl md:text-5xl font-bold font-montserrat text-gray-900 mb-4">Privacy Policy</h1>
+                        <h1 class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-4">Privacy Policy</h1>
                         <p class="text-sm text-gray-500">Last updated: {{ now()->format('F j, Y') }}</p>
                     </div>
 

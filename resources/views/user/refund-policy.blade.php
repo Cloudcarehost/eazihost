@@ -21,7 +21,7 @@
                 <!-- Main Content -->
                 <div class="md:col-span-3 rounded-xl shadow-md p-8">
                     <div class="text-center mb-12">
-                        <h1 class="text-4xl md:text-5xl font-bold font-montserrat text-gray-900 mb-4">Cancellation &
+                        <h1 class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-4">Cancellation &
                             <span class="bg-gradient-to-r from-orange-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
                                 Refunds
                             </span> Policy

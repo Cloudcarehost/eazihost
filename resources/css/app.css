@@ -33,8 +33,8 @@
     }
 
     /* Custom font family for Montserrat */
-    .font-montserrat {
-        font-family: 'Montserrat', sans-serif;
+    .font-poppins {
+        font-family: 'Poppins', sans-serif;
     }
 }
 
@@ -132,7 +132,7 @@
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Poppins', sans-serif;
     color: var(--dark);
     line-height: 1.6;
     background-color: #f8fafc;

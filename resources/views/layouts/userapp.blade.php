@@ -18,7 +18,7 @@
     <!-- Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700|montserrat:400,500,600,700"
+    <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700"
         rel="stylesheet" />
 
     <!-- Font Awesome -->
@@ -77,7 +77,7 @@
         }
 
         /* Custom font family for Montserrat */
-        .font-montserrat {
+        .font-poppins {
             font-family: 'Montserrat', sans-serif;
         }
 

@@ -17,10 +17,10 @@
                 <!-- Logo Text -->
                 <div>
                     <div
-                        class="text-2xl leading-none font-extrabold font-montserrat bg-clip-text text-transparent">
+                        class="text-2xl leading-none font-extrabold font-poppins bg-clip-text text-transparent">
                         CloudCare
                     </div>
-                    <div class="text-sm tracking-widest text-gray-500 font-medium font-montserrat uppercase">
+                    <div class="text-sm tracking-widest text-gray-500 font-medium font-poppins uppercase">
                         Host
                     </div>
                 </div>

@@ -68,7 +68,7 @@
             <div
                 class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center">
                 <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown">
-                    <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-white mb-6 leading-tight">
+                    <h1 class="text-3xl md:text-5xl font-bold font-poppins text-white mb-6 leading-tight">
                         Launch Your Website in Minutes with Powerful Shared Hosting</h1>
                     <p class="text-lg text-gray-400 mb-8 animate__animated animate__fadeInDown animate__delay-1s">
                         Step into the online world with hosting optimized for performance and
@@ -133,7 +133,7 @@
                         <div class="mb-6 text-left">
                             <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span>
                             <div class="flex items-baseline gap-2 flex-wrap">
-                                <span class="text-3xl font-extrabold text-white font-montserrat">
+                                <span class="text-3xl font-extrabold text-white font-poppins">
                                     {{ $currencyPrefix }}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span>
                                 </span>
                                 @if($maxDiscount > 0)
@@ -161,7 +161,7 @@
 
         <!-- Description Section -->
         <!-- <div class="mb-12">
-            <h2 class="text-3xl font-bold font-montserrat mb-6">Shared Hosting Solutions</h2>
+            <h2 class="text-3xl font-bold font-poppins mb-6">Shared Hosting Solutions</h2>
             <p class="text-gray-600 mb-6">Our shared hosting plans are perfect for individuals and small businesses
                 looking for an affordable way to get online. With our easy-to-use control panel and one-click installs,
                 you can have your website up and running in minutes.</p>
@@ -237,7 +237,7 @@
         <!-- Billing Toggle -->
         <section class="bg-black bg-[#101010] py-20">
             <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">The Right Hosting for Every
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center text-white mb-4">The Right Hosting for Every
                     Stage of
                     Your Journey</h2>
                 <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-8">
@@ -498,7 +498,7 @@
 
         <!-- Performance Section -->
         <!-- <div class="rounded-xl shadow-md p-8 mb-16">
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center">Performance Optimized</h2>
+            <h2 class="text-3xl font-bold font-poppins mb-8 text-center">Performance Optimized</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="text-center">
                     <div
@@ -593,7 +593,7 @@
                 </div>
 
             </div>
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Why CloudCareHost Shared Hosting?</h2>
+            <h2 class="text-3xl font-bold font-poppins mb-8 text-center text-white">Why CloudCareHost Shared Hosting?</h2>
             <div class="container max-w-screen-xl mx-auto px-4">
                 <!-- Top Features -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center mb-16">
@@ -662,7 +662,7 @@
         <!-- Features Section -->
         <section class="bg-black bg-[#101010] py-14">
             <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-10">Feature-Rich Shared Hosting
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center text-white mb-10">Feature-Rich Shared Hosting
                 </h2>
                 <!-- <p class="text-gray-500 text-lg text-center max-w-2xl mx-auto mb-16">From domains to hosting, we've got
                     you
@@ -750,7 +750,7 @@
         <!-- FAQ Section -->
         <div class="section-dark py-12 px-18" style="background: rgba(30, 41, 59, 0.5);">
             <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold font-poppins mb-8 text-center text-white">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
                 <div class="/50 pb-4">

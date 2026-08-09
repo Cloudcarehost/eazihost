@@ -121,7 +121,7 @@
 
     <section class="bg-black bg-[#101010] py-16">
     <div class="container max-w-screen-xl mx-auto px-4 mt-12 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-white">
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-white">
                 Why You Need the Perfect Domain Name
             </h2>
             <p class="text-gray-400 text-lg max-w-3xl mx-auto mb-12">
@@ -245,7 +245,7 @@
 
     <section class="bg-black bg-[#101010] p-20 py-20">
     <div class="rounded-xl p-8 py-12" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
-        <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
+        <h2 class="text-3xl font-bold font-poppins mb-8 text-center text-white">Frequently Asked Questions</h2>
 
         <div class="space-y-4">
 

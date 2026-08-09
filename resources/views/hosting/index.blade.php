@@ -155,7 +155,7 @@
 
     <!-- Features Section -->
     <div class="rounded-xl shadow-md p-8 mb-16">
-        <h2 class="text-3xl font-bold font-montserrat mb-8 text-center">Why Choose Our Hosting?</h2>
+        <h2 class="text-3xl font-bold font-poppins mb-8 text-center">Why Choose Our Hosting?</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="text-center">
                 <div

@@ -2,7 +2,7 @@
     <div class="max-w-4xl mx-auto rounded-xl shadow-md overflow-hidden mb-16">
         <div class="md:flex">
             <div class="p-8 md:w-2/3">
-                <h2 class="text-2xl font-bold font-montserrat mb-6">Configure Your Hosting Plan</h2>
+                <h2 class="text-2xl font-bold font-poppins mb-6">Configure Your Hosting Plan</h2>
 
                 <!-- Plan Selection -->
                 <div class="mb-8">

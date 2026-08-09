@@ -97,7 +97,7 @@
     <section class="bg-black pt-24 pb-16 relative overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-                <h1 class="text-4xl lg:text-5xl font-bold font-montserrat mb-6 text-white leading-tight">
+                <h1 class="text-4xl lg:text-5xl font-bold font-poppins mb-6 text-white leading-tight">
                     <span class="gradient-text">Managed WordPress Hosting</span> That Just Works
                 </h1>
                 <p class="text-xl text-gray-400 mb-8 leading-relaxed">
@@ -114,7 +114,7 @@
                 @if($startingPrice !== null)
                     <div class="mb-8">
                         <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
-                        <div class="text-4xl font-extrabold text-white font-montserrat">
+                        <div class="text-4xl font-extrabold text-white font-poppins">
                             {{$currencyPrefix}}{{ number_format($startingPrice, 2) }}<span class="text-lg text-gray-500 font-normal">/mo</span>
                         </div>
                     </div>
@@ -159,7 +159,7 @@
     <section id="plansData" class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-white">Choose the Right Managed WordPress Hosting Plan</h2>
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-white">Choose the Right Managed WordPress Hosting Plan</h2>
                 <p class="text-gray-400 max-w-3xl mx-auto text-lg">Whether you’re launching a new website or managing an established business, there’s a plan to match your needs. Pick the resources you need today and scale comfortably as your website grows.</p>
             </div>
 
@@ -233,7 +233,7 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="flex flex-col md:flex-row gap-12 items-center">
                 <div class="md:w-1/2">
-                    <h2 class="text-3xl font-bold font-montserrat text-white mb-6">What Is Managed WordPress Hosting?</h2>
+                    <h2 class="text-3xl font-bold font-poppins text-white mb-6">What Is Managed WordPress Hosting?</h2>
                     <p class="text-gray-400 text-lg leading-relaxed mb-6">
                         Managed WordPress hosting is a hosting service where the provider takes care of the technical side of running a WordPress website. This can include updates, security, backups, performance monitoring, and server maintenance.
                     </p>
@@ -271,7 +271,7 @@
     <section class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">Why Choose Managed WordPress Hosting?</h2>
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-white mb-4">Why Choose Managed WordPress Hosting?</h2>
                 <p class="text-gray-400 text-lg max-w-2xl mx-auto">Your website needs more than server space. Managed WordPress hosting takes care of the technical work behind the scenes, so you can focus on running your website and growing your business.</p>
             </div>
             
@@ -303,7 +303,7 @@
     <!-- 6. How Managed WordPress Hosting Works -->
     <section class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-md mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-6 text-center font-montserrat text-white">How Managed WordPress Hosting Works</h2>
+            <h2 class="text-3xl font-bold mb-6 text-center font-poppins text-white">How Managed WordPress Hosting Works</h2>
             <p class="text-gray-400 text-center text-lg mb-12">Getting started is simple. Choose your plan, launch your WordPress website, and let CloudCareHost take care of the technical work behind it.</p>
             
             <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-800 before:to-transparent">
@@ -355,7 +355,7 @@
     <section class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">Why Choose CloudCareHost?</h2>
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-white mb-4">Why Choose CloudCareHost?</h2>
                 <p class="text-gray-400 text-lg max-w-3xl mx-auto">Choosing a WordPress host is about more than comparing storage, bandwidth, and monthly prices. The real difference shows up when your website is busy, something needs fixing, or you need help making the right hosting decision.</p>
             </div>
             
@@ -398,7 +398,7 @@
     <section class="bg-black py-20 relative z-10 border-t border-purple-500/10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold font-montserrat text-white mb-4">Everything Your WordPress Website Needs</h2>
+                <h2 class="text-3xl font-bold font-poppins text-white mb-4">Everything Your WordPress Website Needs</h2>
                 <p class="text-gray-400 text-lg max-w-2xl mx-auto">Good hosting is not just about having more features. What matters is how those features work together to make your website faster, safer, easier to manage, and more dependable.</p>
             </div>
             
@@ -471,7 +471,7 @@
     <!-- 9. Managed vs Shared -->
     <section class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-lg mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-6 text-center font-montserrat text-white">Managed WordPress Hosting vs Shared Hosting</h2>
+            <h2 class="text-3xl font-bold mb-6 text-center font-poppins text-white">Managed WordPress Hosting vs Shared Hosting</h2>
             <p class="text-gray-400 text-center mb-10 max-w-3xl mx-auto">Shared hosting can be a sensible choice for smaller websites with basic requirements. Managed WordPress hosting is a better fit when you want more hands-off management, WordPress-focused performance, and ongoing technical support.</p>
             <div class="overflow-x-auto rounded-2xl border border-purple-500/10">
                 <table class="w-full text-left text-sm text-gray-400">
@@ -550,7 +550,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                 <!-- Performance -->
                 <div>
-                    <h2 class="text-3xl font-bold mb-6 font-montserrat text-white">Performance Optimisation for Faster WordPress Websites</h2>
+                    <h2 class="text-3xl font-bold mb-6 font-poppins text-white">Performance Optimisation for Faster WordPress Websites</h2>
                     <p class="text-gray-400 mb-8 leading-relaxed">A fast website feels better to use and gives visitors less reason to leave. CloudCareHost combines performance-focused server technology with caching and modern web protocols to give WordPress websites a strong foundation for faster page delivery.</p>
                     
                     <h3 class="text-xl font-bold text-white mb-4">What Makes Your WordPress Website Faster?</h3>
@@ -571,7 +571,7 @@
 
                 <!-- Security -->
                 <div>
-                    <h2 class="text-3xl font-bold mb-6 font-montserrat text-white">Security & Reliability You Can Count On</h2>
+                    <h2 class="text-3xl font-bold mb-6 font-poppins text-white">Security & Reliability You Can Count On</h2>
                     <p class="text-gray-400 mb-8 leading-relaxed">Your WordPress website is part of your business, so keeping it protected should not be treated as an afterthought. CloudCareHost combines several layers of protection and recovery features to help reduce common risks and keep your website dependable.</p>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -628,7 +628,7 @@
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-500 text-xs font-bold uppercase tracking-wider mb-6">
                         <i class="fas fa-magic"></i> Hands-Off Management
                     </div>
-                    <h2 class="text-3xl font-bold mb-6 font-montserrat text-white">A Fully Managed WordPress Experience</h2>
+                    <h2 class="text-3xl font-bold mb-6 font-poppins text-white">A Fully Managed WordPress Experience</h2>
                     <p class="text-gray-400 mb-8 leading-relaxed">WordPress gives you plenty of control, but you should not have to spend every week maintaining the technical side of your website. CloudCareHost takes care of routine hosting responsibilities.</p>
                     
                     <ul class="space-y-6">
@@ -653,7 +653,7 @@
                 
                 <!-- Migration -->
                 <div class="flex flex-col justify-center">
-                    <h2 class="text-3xl font-bold mb-6 font-montserrat text-white">Free WordPress Migration</h2>
+                    <h2 class="text-3xl font-bold mb-6 font-poppins text-white">Free WordPress Migration</h2>
                     <p class="text-gray-400 mb-8 leading-relaxed">Moving a website should not feel like starting from scratch. With CloudCareHost's free WordPress migration service, you can move your existing website to a managed hosting environment with assistance from the technical team.</p>
                     
                     <h3 class="text-xl font-bold text-white mb-4">A Simpler Migration Process</h3>
@@ -690,7 +690,7 @@
     <section class="bg-black py-20 relative z-10 border-y border-purple-500/10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-montserrat text-white">Is Managed WordPress Hosting Right for You?</h2>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-poppins text-white">Is Managed WordPress Hosting Right for You?</h2>
                 <p class="text-gray-400 text-lg max-w-3xl mx-auto">Managed WordPress hosting makes sense when the website matters enough that you would rather not spend your time maintaining the hosting environment yourself.</p>
             </div>
             
@@ -722,7 +722,7 @@
             </div>
 
             <div class="text-center mb-10">
-                <h3 class="text-2xl font-bold mb-4 font-montserrat text-white">Managed WordPress Hosting for Every Website Type</h3>
+                <h3 class="text-2xl font-bold mb-4 font-poppins text-white">Managed WordPress Hosting for Every Website Type</h3>
                 <p class="text-gray-400 max-w-2xl mx-auto">Different websites have different priorities. CloudCareHost provides a managed WordPress environment that can support a wide range of requirements.</p>
             </div>
             
@@ -793,7 +793,7 @@
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm font-bold uppercase tracking-wider mb-6 shadow-lg shadow-purple-500/10">
                 <i class="fas fa-robot"></i> AI-Powered Management
             </div>
-            <h2 class="text-3xl md:text-4xl font-bold mb-6 font-montserrat text-white">Build Smarter WordPress Websites With AI</h2>
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 font-poppins text-white">Build Smarter WordPress Websites With AI</h2>
             <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10">
                 Build, manage, and improve your WordPress website with smarter tools. AI can simplify routine tasks, speed up development, and help you make better use of your time.
             </p>
@@ -821,7 +821,7 @@
             <div class="bg-purple-900/5 backdrop-blur-lg border border-purple-500/20 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 shadow-2xl relative overflow-hidden">
                 <div class="absolute inset-0 bg-purple-500/5"></div>
                 <div class="md:w-2/3 relative z-10">
-                    <h2 class="text-3xl font-bold mb-4 font-montserrat text-white">Choose Your Data Center</h2>
+                    <h2 class="text-3xl font-bold mb-4 font-poppins text-white">Choose Your Data Center</h2>
                     <h3 class="text-xl font-bold text-purple-400 mb-2">Global Data Centers for Faster WordPress Performance</h3>
                     <p class="text-gray-300 text-sm mb-6 leading-relaxed max-w-2xl">Host your WordPress website closer to your audience with data centers in New York (USA), London (UK), Singapore, and Mumbai (India). A nearby location can help reduce latency and improve website responsiveness, backed by high-speed connectivity, redundant power and networking, and high-availability infrastructure.</p>
                     <div class="flex flex-wrap gap-4">
@@ -842,7 +842,7 @@
     <section class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold mb-4 font-montserrat text-white">What Our Customers Say</h2>
+                <h2 class="text-3xl font-bold mb-4 font-poppins text-white">What Our Customers Say</h2>
                 <p class="text-gray-400 text-lg max-w-2xl mx-auto">Good hosting is important, but good support makes a real difference when something goes wrong. Here’s what customers have to say about their experience with CloudCareHost.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -878,7 +878,7 @@
     <section class="bg-black py-16 relative z-10 border-t border-purple-500/10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-3xl font-bold mb-4 font-montserrat text-white">Contact Our Team</h2>
+                <h2 class="text-3xl font-bold mb-4 font-poppins text-white">Contact Our Team</h2>
                 <p class="text-gray-400 text-sm mb-8">Every project has unique requirements, and our team is here to help you choose the right solution. Whether you need hosting advice, migration assistance, or a custom setup, we'll guide you every step of the way.</p>
                 <div class="flex flex-wrap justify-center gap-6 mb-8">
                     <a href="mailto:support@cloudcarehost.com" class="flex items-center gap-2 text-white bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full transition-colors border border-gray-700"><i class="fas fa-envelope text-purple-500"></i> support@cloudcarehost.com</a>
@@ -891,7 +891,7 @@
     <!-- 20. FAQ Section -->
     <section class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-md mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-10 text-center font-montserrat text-white">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold mb-10 text-center font-poppins text-white">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <div class="border border-purple-500/10 bg-black rounded-lg overflow-hidden">
                     <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none hover:bg-gray-800 transition-colors">

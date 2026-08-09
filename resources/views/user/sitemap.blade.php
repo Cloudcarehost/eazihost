@@ -2,7 +2,7 @@
     <!-- Hero Section -->
     <section class="bg-black bg-[#101010] -to-br py-20 text-white">
         <div class="container mx-auto px-4 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold font-montserrat mb-6">Website Sitemap</h1>
+            <h1 class="text-4xl md:text-5xl font-bold font-poppins mb-6">Website Sitemap</h1>
             <p class="text-xl opacity-90 max-w-3xl mx-auto">Explore all the pages and services we offer at Cloud Care
                 Host</p>
         </div>
@@ -253,7 +253,7 @@
     <!-- CTA Section -->
     <section class="bg-black bg-[#101010] py-16 text-white">
         <div class="container mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold font-montserrat mb-6">Need Help Finding Something?</h2>
+            <h2 class="text-3xl font-bold font-poppins mb-6">Need Help Finding Something?</h2>
             <p class="text-xl mb-8 max-w-2xl mx-auto">Our support team is available 24/7 to assist you with any
                 questions.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">

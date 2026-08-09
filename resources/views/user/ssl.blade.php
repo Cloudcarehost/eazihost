@@ -37,7 +37,7 @@
     <!-- Plans Section with ID for anchor navigation -->
     <section id="plans-section" class="bg-black bg-[#101010] py-20 scroll-mt-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Buy SSL Certificates</h2>
+            <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-white">Buy SSL Certificates</h2>
             <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-8">Choose a plan that fits your budget,
                 Our platform is truly unique. We've got you covered with both managed and self-managed hosting.</p>
 
@@ -140,7 +140,7 @@
     <!-- FAQ Section -->
     <section class="bg-black bg-[#101010] p-20 py-20">
         <div class="rounded-xl p-8 py-12" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold font-poppins mb-8 text-center text-white">Frequently Asked Questions</h2>
 
             <div class="space-y-4">
                 <!-- Q2 -->

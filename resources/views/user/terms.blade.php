@@ -26,7 +26,7 @@
                 <!-- Main content -->
                 <div class="lg:col-span-3 rounded-xl shadow-md p-8">
                     <div class="text-center mb-12">
-                        <h1 id="introduction" class="text-4xl md:text-5xl font-bold font-montserrat text-gray-900 mb-4">Terms of Service</h1>
+                        <h1 id="introduction" class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-4">Terms of Service</h1>
                         <p class="text-sm text-gray-500 mb-6">Last updated: {{ now()->format('F j, Y') }}</p>
                         <p class="text-lg text-gray-700">Welcome to CloudCareHost. These Terms of Service ("Terms") describe your rights and responsibilities when using our hosting, domain, and related services. If you do not agree, please discontinue use immediately.</p>
                     </div>

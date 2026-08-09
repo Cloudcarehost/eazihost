@@ -131,7 +131,7 @@
     <section class="bg-black bg-[#101010] pt-24 pb-16 relative overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-                <h1 class="text-4xl lg:text-5xl font-bold font-montserrat mb-6 text-white leading-tight">
+                <h1 class="text-4xl lg:text-5xl font-bold font-poppins mb-6 text-white leading-tight">
                     Managed <span class="gradient-text">VPS Hosting</span> for High Performance
                 </h1>
                 <p class="text-xl text-gray-400 mb-8 leading-relaxed">
@@ -148,7 +148,7 @@
                 @if($startingPrice !== null)
                     <div class="mb-8">
                         <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
-                        <div class="text-4xl font-extrabold text-white font-montserrat">
+                        <div class="text-4xl font-extrabold text-white font-poppins">
                             {{ $currencyPrefix }}{{ number_format($startingPrice, 2) }}<span class="text-lg text-gray-500 font-normal">/mo</span>
                         </div>
                     </div>
@@ -180,7 +180,7 @@
     <section id="plansData" class="bg-black bg-[#101010] py-16 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-white">Choose the Right VPS Plan for Your Workload</h2>
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-white">Choose the Right VPS Plan for Your Workload</h2>
                 <p class="text-gray-400 max-w-3xl mx-auto text-lg">Choose a VPS plan that matches your workload today and scales effortlessly as your business grows. Every plan delivers dedicated resources, complete server control, and reliable performance.</p>
             </div>
 
@@ -306,7 +306,7 @@
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-xs font-bold uppercase tracking-wider mb-6">
                         <i class="fas fa-bolt"></i> The VPS Advantage
                     </div>
-                    <h2 class="text-3xl md:text-4xl font-bold mb-6 font-montserrat text-white leading-tight">What Is VPS Hosting?</h2>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 font-poppins text-white leading-tight">What Is VPS Hosting?</h2>
                     <p class="text-gray-400 text-lg mb-6 leading-relaxed">
                         VPS (Virtual Private Server) hosting uses KVM virtualization to divide a physical server into multiple completely independent virtual servers. 
                     </p>
@@ -336,7 +336,7 @@
     <!-- 5. Why Businesses Choose (Bento Box Layout) -->
     <section class="bg-black bg-[#101010] py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center font-montserrat text-white">Why Businesses Choose VPS Hosting</h2>
+            <h2 class="text-3xl font-bold mb-12 text-center font-poppins text-white">Why Businesses Choose VPS Hosting</h2>
             
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Card 1: Tall (Col 1, Row 1-2) - Dedicated Resources -->
@@ -444,7 +444,7 @@
     <section class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-montserrat text-white">Why Choose CloudCareHost VPS?</h2>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-poppins text-white">Why Choose CloudCareHost VPS?</h2>
                 <p class="text-gray-400 text-lg max-w-2xl mx-auto">CloudCareHost VPS combines dedicated resources, modern hardware, and expert support to deliver a hosting environment built for ultimate performance and reliability.</p>
             </div>
             
@@ -621,7 +621,7 @@
     <!-- 7. How Does VPS Work (Modern Vertical Timeline) -->
     <section class="bg-black py-20 relative z-10">
         <div class="container max-w-screen-md mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-center font-montserrat text-white">How Does VPS Hosting Work?</h2>
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-center font-poppins text-white">How Does VPS Hosting Work?</h2>
             <p class="text-gray-400 text-lg text-center mb-16 max-w-2xl mx-auto">VPS hosting uses KVM virtualization to seamlessly split a physical server into completely isolated, high-performance virtual machines.</p>
             
             <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-800 before:to-transparent">
@@ -702,7 +702,7 @@
     <!-- 8. Signs It's Time to Upgrade (Grid with distinct borders) -->
     <section class="bg-black bg-[#101010] py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-4 text-center font-montserrat text-white">Signs It's Time to Upgrade to VPS Hosting</h2>
+            <h2 class="text-3xl font-bold mb-4 text-center font-poppins text-white">Signs It's Time to Upgrade to VPS Hosting</h2>
             <p class="text-center text-gray-400 max-w-3xl mx-auto mb-12">As your website or application grows, shared hosting may no longer provide the performance, flexibility, or control you need. Upgrading to a VPS gives you dedicated resources and greater stability.</p>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -745,7 +745,7 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="flex flex-col md:flex-row items-center gap-8">
                 <div class="md:w-1/3">
-                    <h2 class="text-2xl font-bold font-montserrat text-white">Who Should Use VPS Hosting?</h2>
+                    <h2 class="text-2xl font-bold font-poppins text-white">Who Should Use VPS Hosting?</h2>
                     <p class="text-gray-500 text-sm mt-2">A practical choice for individuals and businesses that need greater flexibility, stronger performance, and more control.</p>
                 </div>
                 <div class="md:w-2/3 flex flex-wrap gap-3">
@@ -766,7 +766,7 @@
     <section class="bg-black bg-[#101010] py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-                <h2 class="text-3xl font-bold mb-4 font-montserrat text-white">Benefits of VPS Hosting</h2>
+                <h2 class="text-3xl font-bold mb-4 font-poppins text-white">Benefits of VPS Hosting</h2>
                 <p class="text-gray-400 mb-8">A VPS gives you more than additional server resources. It gives you the freedom to run your workloads in an environment built around performance, flexibility, and control.</p>
                 <ul class="feature-list text-gray-300 space-y-4">
                     <li><strong class="text-white">Better Performance:</strong> Operate more smoothly without competing with other users.</li>
@@ -792,7 +792,7 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             
             <div class="mb-20">
-                <h2 class="text-3xl font-bold mb-4 text-center font-montserrat text-white">How to Choose the Right VPS Plan</h2>
+                <h2 class="text-3xl font-bold mb-4 text-center font-poppins text-white">How to Choose the Right VPS Plan</h2>
                 <p class="text-center text-gray-400 max-w-3xl mx-auto mb-10">The best option depends on the applications you run, the amount of traffic you receive, and how much flexibility you expect to need in the future.</p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="/50 p-6 border-l-2 border-orange-500 rounded-r-lg">
@@ -825,7 +825,7 @@
             <!-- VS Table -->
             <div class="/30 border rounded-2xl overflow-hidden p-1">
                 <div class="bg-[#050505] p-8 md:p-10 rounded-xl">
-                    <h2 class="text-2xl font-bold mb-4 font-montserrat text-center text-white">VPS Hosting vs Shared Hosting</h2>
+                    <h2 class="text-2xl font-bold mb-4 font-poppins text-center text-white">VPS Hosting vs Shared Hosting</h2>
                     <p class="text-center text-gray-500 max-w-2xl mx-auto mb-10 text-sm">Shared hosting works well for smaller websites, while VPS hosting is better suited for growing businesses.</p>
                     
                     <div class="overflow-x-auto">
@@ -875,7 +875,7 @@
     <section class="bg-black bg-[#101010] py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div class="border p-8 md:p-12 rounded-3xl hover: transition-colors">
-                <h2 class="text-2xl font-bold mb-4 font-montserrat text-white">High-Performance Infrastructure</h2>
+                <h2 class="text-2xl font-bold mb-4 font-poppins text-white">High-Performance Infrastructure</h2>
                 <p class="text-gray-500 mb-8 text-sm leading-relaxed">Modern hardware, dependable networking, and enterprise-grade technologies designed for stability, speed, and long-term growth.</p>
                 <div class="space-y-5">
                     <div class="flex gap-4"><div class="text-orange-500"><i class="fas fa-server"></i></div><div><h4 class="text-white text-sm font-bold">NVMe SSD Storage</h4><p class="text-gray-500 text-xs">Improves data access speeds and reduces latency.</p></div></div>
@@ -887,7 +887,7 @@
             
             <div class="bg-orange-950/20 border border-orange-900/30 p-8 md:p-12 rounded-3xl hover:border-orange-500/50 transition-colors relative overflow-hidden">
                 <div class="absolute -right-10 -bottom-10 opacity-10 text-[15rem] text-orange-500 pointer-events-none"><i class="fas fa-shield-alt"></i></div>
-                <h2 class="text-2xl font-bold mb-4 font-montserrat text-white relative z-10">Advanced Security Features</h2>
+                <h2 class="text-2xl font-bold mb-4 font-poppins text-white relative z-10">Advanced Security Features</h2>
                 <p class="text-orange-200/50 mb-8 text-sm leading-relaxed relative z-10">Every layer works together to protect your applications and data from potential threats while maintaining reliable performance.</p>
                 <div class="space-y-5 relative z-10">
                     <div class="flex gap-4"><div class="text-orange-400"><i class="fas fa-shield-virus"></i></div><div><h4 class="text-white text-sm font-bold">DDoS & Firewall Protection</h4><p class="text-orange-200/50 text-xs">Filters suspicious activity and controls incoming/outgoing traffic.</p></div></div>
@@ -904,7 +904,7 @@
         <div class="container max-w-screen-xl mx-auto px-4 space-y-12">
             
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold font-montserrat text-white mb-4">Supported Operating Systems & Control Panels</h2>
+                <h2 class="text-3xl font-bold font-poppins text-white mb-4">Supported Operating Systems & Control Panels</h2>
                 <p class="text-gray-400 max-w-2xl mx-auto">Choose from a wide variety of industry-leading operating systems and control panels. Install your preferred environment in minutes.</p>
             </div>
 
@@ -916,7 +916,7 @@
                         <div class="w-10 h-10 bg-orange-500/10 rounded-lg flex items-center justify-center border border-orange-500/20">
                             <i class="fas fa-laptop-code text-orange-500 text-lg"></i>
                         </div>
-                        <h3 class="text-3xl font-bold font-montserrat text-white">Operating Systems</h3>
+                        <h3 class="text-3xl font-bold font-poppins text-white">Operating Systems</h3>
                     </div>
                     <ul class="grid grid-cols-2 gap-y-5 gap-x-4 text-sm text-gray-400 font-medium">
                         <li class="flex gap-3 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 shadow-[0_0_8px_#f97316]"></div><span class="hover:text-white transition-colors cursor-default">Ubuntu</span></li>
@@ -1014,7 +1014,7 @@
                         <div class="w-10 h-10 bg-orange-500/10 rounded-lg flex items-center justify-center border border-orange-500/20">
                             <i class="fas fa-sliders-h text-orange-500 text-lg"></i>
                         </div>
-                        <h3 class="text-3xl font-bold font-montserrat text-white">Control Panels</h3>
+                        <h3 class="text-3xl font-bold font-poppins text-white">Control Panels</h3>
                     </div>
                     <ul class="grid grid-cols-2 gap-y-5 gap-x-4 text-sm text-gray-400 font-medium">
                         <li class="flex gap-3 items-center"><div class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 shadow-[0_0_8px_#f97316]"></div><span class="hover:text-white transition-colors cursor-default">cPanel</span></li>
@@ -1036,7 +1036,7 @@
             <!-- Migration Banner -->
             <div class="bg-[#050505] border rounded-[2rem] p-8 md:p-16 flex flex-col md:flex-row items-center gap-10 shadow-2xl relative overflow-hidden">
                 <div class="md:w-1/2 relative z-10">
-                    <h3 class="text-4xl font-bold mb-4 text-white font-montserrat">Free Website Migration</h3>
+                    <h3 class="text-4xl font-bold mb-4 text-white font-poppins">Free Website Migration</h3>
                     <p class="text-gray-300 text-sm mb-8 leading-relaxed max-w-md">Our migration specialists handle the transfer process carefully to minimize downtime and reduce unnecessary interruptions for websites, databases, or an entire server environment.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-2 text-sm text-green-400 font-medium mb-8">
                         <div><i class="far fa-check-circle mr-2"></i> Website & Database migration</div>
@@ -1074,7 +1074,7 @@
                 <div class="absolute inset-0 /5 to-transparent"></div>
                 <div class="relative z-10">
                     <i class="fas fa-tools text-4xl text-orange-500 mb-6 bg-orange-500/10 w-20 h-20 rounded-full inline-flex items-center justify-center"></i>
-                    <h3 class="text-3xl font-bold mb-4 text-white font-montserrat">Need a Custom Configuration?</h3>
+                    <h3 class="text-3xl font-bold mb-4 text-white font-poppins">Need a Custom Configuration?</h3>
                     <p class="text-gray-400 text-base mb-10 leading-relaxed max-w-2xl mx-auto">Some projects require more flexibility than standard hosting plans can provide. Our specialists can build a custom environment tailored to your exact requirements.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-300 text-left">
                         <div class="border p-4 rounded-xl hover:border-orange-500/30 transition-colors"><i class="fas fa-microchip text-orange-500 mb-2 block text-xl"></i> Tailored CPU, RAM, & NVMe storage</div>
@@ -1100,7 +1100,7 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="/40 /80 border border-orange-500/20 rounded-3xl p-8 md:p-12 mb-12 flex flex-col md:flex-row items-center gap-8 shadow-2xl">
                 <div class="md:w-2/3">
-                    <h2 class="text-3xl font-bold mb-4 font-montserrat text-white">Global Data Centers for Better Performance</h2>
+                    <h2 class="text-3xl font-bold mb-4 font-poppins text-white">Global Data Centers for Better Performance</h2>
                     <p class="text-orange-100/70 text-sm mb-6 leading-relaxed max-w-2xl">Deploy your websites and applications closer to your audience with strategically located data centres in New York (USA), London (UK), Singapore, and Mumbai (India). Built to deliver reliable connectivity and low latency.</p>
                     <div class="flex flex-wrap gap-4">
                         <span class="bg-black/40 text-orange-400 px-3 py-1 rounded text-xs font-bold border border-orange-500/30">Built-In DDoS Protection</span>
@@ -1114,7 +1114,7 @@
             </div>
 
             <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-3xl font-bold mb-4 font-montserrat text-white">Contact Our Team</h2>
+                <h2 class="text-3xl font-bold mb-4 font-poppins text-white">Contact Our Team</h2>
                 <p class="text-gray-400 text-sm mb-8">Every project has unique requirements, and our team is here to help you choose the right solution. Whether you need hosting advice, migration assistance, or a custom setup, we'll guide you every step of the way.</p>
                 <div class="flex flex-wrap justify-center gap-6 mb-8">
                     <a href="mailto:support@cloudcarehost.com" class="flex items-center gap-2 text-white bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full transition-colors border border-gray-700"><i class="fas fa-envelope text-orange-500"></i> support@cloudcarehost.com</a>
@@ -1127,7 +1127,7 @@
     <!-- 16. Testimonials (Row of cards) -->
     <section class="bg-black bg-[#101010] py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center font-montserrat text-white">What Our Customers Say</h2>
+            <h2 class="text-3xl font-bold mb-12 text-center font-poppins text-white">What Our Customers Say</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="border p-6 rounded-xl flex flex-col hover-lift relative overflow-hidden">
                     <div class="absolute -right-4 -top-4 opacity-5 text-6xl text-white"><i class="fas fa-quote-right"></i></div>
@@ -1160,7 +1160,7 @@
     <!-- 17. FAQ Section (Minimal Accordion) -->
     <section class="bg-black bg-[#101010] py-20 relative z-10">
         <div class="container max-w-screen-md mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-10 text-center font-montserrat text-white">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold mb-10 text-center font-poppins text-white">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <div class="/60 border rounded-lg overflow-hidden">
                     <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-white flex justify-between items-center focus:outline-none hover:bg-gray-800 transition-colors">
