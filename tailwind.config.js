@@ -17,8 +17,8 @@ export default {
             },
             colors: {
                 primary: {
-                    DEFAULT: '#4f46e5',
-                    hover: '#4338ca',
+                    DEFAULT: '#146EF5',
+                    hover: '#1059c4',
                 },
                 dark: '#1e293b',
                 light: '#f8fafc',
