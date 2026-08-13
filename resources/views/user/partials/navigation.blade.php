@@ -77,9 +77,9 @@
             console.error('Error loading currencies:', error);
             // Fallback: populate with default currencies
             const fallbackCurrencies = [
-                {code: 'USD', symbol: ', name: 'US Dollar'},
+                {code: 'USD', symbol: '$', name: 'US Dollar'},
                 {code: 'EUR', symbol: '€', name: 'Euro'},
-                {code: 'AUD', symbol: 'A, name: 'Australian Dollar'},
+                {code: 'AUD', symbol: 'A$', name: 'Australian Dollar'},
                 {code: 'INR', symbol: '₹', name: 'Indian Rupee'},
                 {code: 'AED', symbol: 'AED', name: 'UAE Dirham'}
             ];
@@ -127,7 +127,7 @@
         if (savedCurrency && savedSymbol) {
             updateCurrencyDisplay(savedCurrency, savedSymbol);
         } else {
-            updateCurrencyDisplay('USD', ');
+            updateCurrencyDisplay('USD', '$');
         }
     }
 
