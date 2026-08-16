@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" role="img" aria-label="SSL hosting background">
+  <rect width="1440" height="900" fill="#F0F9FF"/>
+  <circle cx="1120" cy="180" r="220" fill="#E0F2FE" opacity="0.7"/>
+  <circle cx="240" cy="720" r="260" fill="#ECFDF5" opacity="0.8"/>
+  <g opacity="0.35" transform="translate(780 220)">
+    <rect width="360" height="280" rx="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <path d="M180 70l-42 18v30c0 28 19 52 42 58 23-6 42-30 42-58V88L180 70z" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+    <rect x="40" y="150" width="280" height="36" rx="10" fill="#F8FAFC"/>
+    <rect x="40" y="198" width="280" height="36" rx="10" fill="#F8FAFC"/>
+  </g>
+</svg>

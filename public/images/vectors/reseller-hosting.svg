@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="Reseller hosting dashboard">
+  <defs>
+    <filter id="res" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#9333EA" flood-opacity="0.12"/></filter>
+  </defs>
+  <rect width="480" height="360" fill="#FAF5FF"/>
+  <circle cx="240" cy="190" r="140" fill="#EDE9FE" opacity="0.55"/>
+  <g filter="url(#res)">
+    <rect x="72" y="40" width="336" height="280" rx="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="92" y="72" font-family="Poppins,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">Reseller Panel</text>
+    <rect x="92" y="88" width="96" height="72" rx="14" fill="#F5F3FF" stroke="#DDD6FE"/>
+    <rect x="204" y="88" width="96" height="72" rx="14" fill="#F5F3FF" stroke="#DDD6FE"/>
+    <rect x="316" y="88" width="72" height="72" rx="14" fill="#9333EA"/>
+    <text x="108" y="132" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#64748B">Clients</text>
+    <text x="220" y="132" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#64748B">Accounts</text>
+    <text x="336" y="128" font-family="Poppins,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">WHM</text>
+    <rect x="92" y="178" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="199" r="5" fill="#9333EA"/>
+    <text x="128" y="204" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">White Label Branding</text>
+    <text x="372" y="204" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#9333EA">Ready</text>
+    <rect x="92" y="228" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="249" r="5" fill="#22C55E"/>
+    <text x="128" y="254" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">cPanel Accounts</text>
+    <text x="372" y="254" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#22C55E">Unlimited</text>
+    <rect x="92" y="278" width="296" height="28" rx="10" fill="#9333EA" opacity="0.12"/>
+    <text x="240" y="296" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="11" font-weight="600" fill="#7E22CE">Launch Your Hosting Business</text>
+  </g>
+</svg>

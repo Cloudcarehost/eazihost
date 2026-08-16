@@ -1,6 +1,6 @@
 <x-user-layout>
-@section('title', 'Premium Cloud & Web Hosting | CloudCareHost')
-@section('meta_description', 'Experience ultra-fast NVMe hosting, advanced security, and seamless global infrastructure built for scaling businesses.')
+@section('title', 'CloudCareHost: Fast, Secure & Reliable Web Hosting')
+@section('meta_description', 'Choose reliable web hosting with fast performance, strong security, free SSL, migration assistance, 24/7 support, and flexible hosting solutions for every website.')
 
 <style>
 /* Advanced Premium UI Styles */
@@ -81,17 +81,54 @@
 }
 
 .bento-card {
-    background: #ffffff;
     border-radius: 2rem;
     overflow: hidden;
     position: relative;
     box-shadow: 0 4px 24px rgba(0,0,0,0.03);
     border: 1px solid rgba(226, 232, 240, 0.6);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 0;
 }
 .bento-card:hover {
     box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-    transform: scale(1.02);
+    transform: translateY(-2px);
+}
+.bento-card-art {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 5.5rem;
+    max-height: 5.5rem;
+    opacity: 0.85;
+    pointer-events: none;
+}
+@media (min-width: 640px) {
+    .bento-card-art {
+        width: 6.5rem;
+        max-height: 6.5rem;
+    }
+}
+@media (min-width: 1024px) {
+    .bento-card-art {
+        width: 7.5rem;
+        max-height: 7.5rem;
+    }
+}
+.bento-card-art--lg {
+    width: 8rem;
+    max-height: 8rem;
+}
+@media (min-width: 768px) {
+    .bento-card-art--lg {
+        width: 10rem;
+        max-height: 10rem;
+    }
+}
+@media (min-width: 1024px) {
+    .bento-card-art--lg {
+        width: 11rem;
+        max-height: 11rem;
+    }
 }
 
 .text-gradient {
@@ -102,48 +139,60 @@
 </style>
 
 <!-- 1. HERO SECTION & 2. TRUST SECTION -->
-<section class="bg-white pt-20 pb-16 lg:pt-28 lg:pb-24 relative z-0 border-b border-gray-100">
-    <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-        <div class="text-center max-w-4xl mx-auto space-y-8">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-sm font-bold text-primary mb-2">
-                <span class="w-2 h-2 bg-primary rounded-full animate-ping"></span>
-                Next-Gen Cloud Infrastructure
-            </div>
-            
-            <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 tracking-tight font-poppins leading-[1.1]">
-                Launch faster. <br>
-                <span class="bg-gradient-to-r from-blue-600 to-purple-600 text-gradient">Scale instantly.</span>
-            </h1>
-            
-            <p class="text-xl text-neutral-500 max-w-2xl mx-auto font-medium">
-                Enterprise-grade website hosting with LiteSpeed, NVMe SSDs, and advanced security. Built for speed, designed for success.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <a href="#plans" class="px-8 py-4 rounded-2xl bg-gray-900 text-white font-bold text-lg hover:bg-primary transition-colors shadow-2xl hover:shadow-primary/30 transform hover:-translate-y-1">
-                    View Hosting Plans
-                </a>
-                <a href="#solutions" class="px-8 py-4 rounded-2xl bg-white text-gray-900 font-bold text-lg border border-gray-200 hover:border-gray-300 transition-colors shadow-sm hover:shadow-md">
-                    Explore Solutions
-                </a>
-            </div>
+<section class="bg-hero-gradient section-hero relative border-b border-gray-100">
+    <div class="container max-w-screen-xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
+                    <span class="w-2 h-2 bg-primary rounded-full"></span>
+                    Fast, Secure &amp; Reliable Web Hosting
+                </div>
 
-            <!-- Neumorphic Domain Search overlapping trust section -->
-            <div class="mt-20 max-w-3xl mx-auto">
-                <div class="neumorphic p-3 sm:p-4 flex flex-col sm:flex-row gap-3 relative z-20">
-                    <form action="{{ route('domain-name') }}" method="GET" class="flex-grow flex items-center neumorphic-inset px-5 py-3 sm:py-0">
-                        <i class="fas fa-search text-neutral-400 mr-3"></i>
-                        <input type="text" name="domain" placeholder="Find your perfect domain (.com, .net, .io)..." class="w-full bg-transparent border-none outline-none text-gray-700 font-medium placeholder-neutral-400">
-                    </form>
-                    <button type="submit" class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-blue-800 transition-all cursor-pointer border-none shrink-0">
-                        Search Domain
-                    </button>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight font-poppins leading-tight mb-6">
+                    Reliable Hosting for Every Website
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto lg:mx-0 mb-8">
+                    Build and grow online with fast, secure hosting, flexible resources, and dependable support designed to keep websites performing smoothly from day one.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#plans" class="cch-btn cch-btn-lg">Get Started</a>
+                    <a href="#solutions" class="cch-btn cch-btn-lg cch-btn-outline">Explore Solutions</a>
                 </div>
             </div>
-            
+
+            <div class="flex justify-center lg:justify-end w-full">
+                <div class="relative w-full max-w-md sm:max-w-lg lg:max-w-xl">
+                    <div class="absolute -top-8 right-0 w-40 h-40 bg-sky-200/50 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+                    <div class="absolute -bottom-6 left-4 w-28 h-28 bg-sky-100/70 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+                    <div class="clay-card p-3 relative z-10">
+                        <x-vector-illustration
+                            name="homepage-hero"
+                            alt="CloudCareHost live hosting performance dashboard"
+                            class="w-full h-auto rounded-2xl animate-float"
+                            loading="eager"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center max-w-4xl mx-auto">
+            <!-- Domain search -->
+            <div class="max-w-3xl mx-auto mb-16">
+                <form action="{{ route('domain-name') }}" method="GET" class="flex flex-col sm:flex-row gap-3 bg-white border border-gray-200 rounded-2xl p-2 shadow-sm">
+                    <div class="flex flex-grow items-center px-4 py-3 bg-gray-50 rounded-xl">
+                        <i class="fas fa-search text-gray-400 mr-3"></i>
+                        <input type="text" name="domain" placeholder="Find your perfect domain (.com, .net, .io)..." class="w-full bg-transparent border-none outline-none text-gray-800 font-medium placeholder-gray-400">
+                    </div>
+                    <button type="submit" class="cch-btn cch-btn-lg shrink-0 rounded-xl">Search Domain</button>
+                </form>
+            </div>
+
             <!-- 2. TRUST SECTION -->
-            <div class="pt-16 max-w-5xl mx-auto">
-                <p class="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-8">Trusted by developers and businesses worldwide</p>
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 font-poppins mb-8">Hosting You Can Count On</h2>
                 <div class="flex flex-wrap justify-center items-center gap-8 md:gap-10 lg:gap-8 lg:gap-10 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
                     <!-- Trust logos or text -->
                     <div class="flex items-center gap-2"><i class="fab fa-wordpress text-3xl"></i><span class="font-bold text-xl">WordPress</span></div>
@@ -161,8 +210,8 @@
 <section id="plans" class="py-12 md:py-16 bg-white relative z-10 border-b border-gray-100">
     <div class="container max-w-screen-xl mx-auto px-4">
         <div class="text-center max-w-3xl mx-auto mb-10 md:mb-8 md:mb-10 space-y-4">
-            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Transparent, scaleable pricing</h2>
-            <p class="text-neutral-500 text-xl">Power your business without breaking the bank. Zero hidden renewal fees.</p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Hosting Plans for Every Need</h2>
+            <p class="text-neutral-500 text-xl">Choose a plan that fits your website today and gives you room to grow tomorrow. Compare flexible hosting options and find the right balance of resources, performance, and value.</p>
             
             <div class="flex justify-center pt-6">
                 <!-- Neumorphic Billing Toggle -->
@@ -181,9 +230,9 @@
                 <!-- Glassmorphic Plan Card inside Claymorphic outer shell for extreme 3D depth -->
                 <div class="clay-card p-2 h-full flex flex-col relative overflow-hidden group">
                     @if($loop->index == 1)
-                        <div class="absolute top-0 right-0 left-0 h-1.5 bg-gradient-to-r from-blue-500 to-purple-500 z-20"></div>
+                        <div class="absolute top-0 right-0 left-0 h-1.5 bg-gradient-to-r from-sky-500 to-sky-300 z-20"></div>
                         <div class="absolute top-6 right-6 z-20">
-                            <span class="px-3 py-1 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-xs font-bold rounded-full shadow-lg">MOST POPULAR</span>
+                            <span class="px-3 py-1 bg-gradient-to-r from-sky-500 to-sky-300 text-white text-xs font-bold rounded-full shadow-lg">MOST POPULAR</span>
                         </div>
                     @endif
                     <div class="glass-panel rounded-[2rem] p-8 flex-grow flex flex-col h-full bg-white/60 relative z-10">
@@ -201,7 +250,7 @@
                             <p class="text-xs text-neutral-400 line-through mt-0.5 original-price h-4" data-monthly="" data-annually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 12, 2) }}" data-biennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 24, 2) }}" data-triennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 36, 2) }}"></p>
                         </div>
                         
-                        <a href="{{ $plan->product_url }}{{ $plan->url_curr_id }}" class="w-full py-4 text-center rounded-xl {{ $loop->index == 1 ? 'bg-gray-900 text-white shadow-xl hover:bg-primary' : 'bg-blue-50 text-blue-700 hover:bg-primary hover:text-white' }} font-bold transition-colors mb-8">
+                        <a href="{{ $plan->product_url }}{{ $plan->url_curr_id }}" class="w-full py-4 text-center rounded-xl {{ $loop->index == 1 ? 'bg-primary text-white hover:bg-primary-hover shadow-xl hover:bg-primary' : 'bg-blue-50 text-blue-700 hover:bg-primary hover:text-white' }} font-bold transition-colors mb-8">
                             Select Plan
                         </a>
                         
@@ -228,34 +277,37 @@
 <section class="py-12 md:py-16 relative overflow-hidden bg-white border-b border-gray-100">
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
         <div class="text-center max-w-3xl mx-auto mb-10 md:mb-8 md:mb-10 space-y-4">
-            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Focus on growing.<br>Let us handle the servers.</h2>
-            <p class="text-neutral-500 text-xl font-medium">Instead of simple features, we deliver measurable business benefits.</p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Why Choose CloudCareHost?</h2>
         </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-8 lg:gap-10 mt-12">
-            <!-- Benefit 1 -->
-            <div class="clay-card p-10 flex flex-col items-center text-center">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mt-12">
+            <div class="clay-card p-8 flex flex-col items-center text-center">
                 <div class="w-20 h-20 rounded-full neumorphic mb-6 flex items-center justify-center">
-                    <i class="fas fa-rocket text-3xl text-orange-500"></i>
+                    <i class="fas fa-rocket text-3xl text-sky-500"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900 mb-4 font-poppins">Zero Load Delays</h3>
-                <p class="text-neutral-500 leading-relaxed font-medium">We utilize custom LiteSpeed caching and enterprise NVMe drives so your visitors never abandon a slow page again.</p>
+                <h3 class="text-xl font-bold text-gray-900 mb-4 font-poppins">Built for Better Website Performance</h3>
+                <p class="text-neutral-500 leading-relaxed font-medium text-sm">SSD-powered servers and performance-focused infrastructure help websites load quickly and handle everyday traffic with confidence.</p>
             </div>
-            <!-- Benefit 2 -->
-            <div class="clay-card p-10 flex flex-col items-center text-center transform md:-translate-y-8">
+            <div class="clay-card p-8 flex flex-col items-center text-center">
                 <div class="w-20 h-20 rounded-full neumorphic mb-6 flex items-center justify-center">
                     <i class="fas fa-shield-alt text-3xl text-emerald-500"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900 mb-4 font-poppins">Ironclad Security</h3>
-                <p class="text-neutral-500 leading-relaxed font-medium">Proactive AI malware scanning and Web Application Firewalls ensure your customer data remains uncompromised.</p>
+                <h3 class="text-xl font-bold text-gray-900 mb-4 font-poppins">Protection That Works Behind the Scenes</h3>
+                <p class="text-neutral-500 leading-relaxed font-medium text-sm">Free SSL, DDoS protection, firewalls, and regular monitoring add multiple layers of protection without making website management complicated.</p>
             </div>
-            <!-- Benefit 3 -->
-            <div class="clay-card p-10 flex flex-col items-center text-center">
+            <div class="clay-card p-8 flex flex-col items-center text-center">
                 <div class="w-20 h-20 rounded-full neumorphic mb-6 flex items-center justify-center">
-                    <i class="fas fa-map-marked-alt text-3xl text-blue-500"></i>
+                    <i class="fas fa-headset text-3xl text-blue-500"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900 mb-4 font-poppins">Global Reach</h3>
-                <p class="text-neutral-500 leading-relaxed font-medium">With strategic data center placements worldwide, your website performs as if it were hosted next door to every user.</p>
+                <h3 class="text-xl font-bold text-gray-900 mb-4 font-poppins">Real Help, Whenever It Matters</h3>
+                <p class="text-neutral-500 leading-relaxed font-medium text-sm">Get access to 24/7 technical support when you need help with hosting, migration, setup, or unexpected issues.</p>
+            </div>
+            <div class="clay-card p-8 flex flex-col items-center text-center">
+                <div class="w-20 h-20 rounded-full neumorphic mb-6 flex items-center justify-center">
+                    <i class="fas fa-chart-line text-3xl text-orange-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4 font-poppins">Hosting That Grows With You</h3>
+                <p class="text-neutral-500 leading-relaxed font-medium text-sm">Start with the resources your website needs today and move to more powerful hosting as traffic, applications, and business demands increase.</p>
             </div>
         </div>
     </div>
@@ -264,89 +316,122 @@
 <!-- 5. HOSTING SOLUTIONS GRID (Bento Box) -->
 <section id="solutions" class="py-12 md:py-16 bg-white relative border-b border-gray-100">
     <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-8 md:mb-10 text-center">Hosting Solutions for Every Website</h2>
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-4 text-center">Hosting Solutions for Every Website</h2>
+        <p class="text-neutral-500 text-lg text-center max-w-3xl mx-auto mb-8 md:mb-10 font-medium">Whether it is a new website, growing business, online store, or resource-heavy application, CloudCareHost offers hosting solutions suited to different website requirements.</p>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[200px]">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 [grid-auto-rows:minmax(0,auto)]">
             <!-- Shared Hosting (Large) -->
-            <a href="{{ route('hosting.shared') }}" class="bento-card col-span-1 md:col-span-2 row-span-2 group">
-                <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-white -z-10 transition-transform group-hover:scale-105"></div>
-                <div class="p-8 h-full flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                            <i class="fas fa-server text-blue-600 text-xl"></i>
-                        </div>
-                        <h3 class="text-3xl font-extrabold text-gray-900 mb-3 font-poppins">Shared Hosting</h3>
-                        <p class="text-neutral-500 font-medium text-lg leading-relaxed max-w-sm">The perfect launchpad for personal blogs, portfolios, and small business websites. Easy to manage, affordable, and incredibly fast.</p>
+            <a href="{{ route('hosting.shared') }}" class="bento-card col-span-1 md:col-span-2 md:row-span-2 lg:row-span-2 group relative bg-gradient-to-br from-blue-50 to-white">
+                <div class="bento-card-art bento-card-art--lg">
+                    <x-vector-illustration name="shared-hosting" alt="Shared hosting performance dashboard" class="w-full h-full object-contain rounded-xl" />
+                </div>
+                <div class="p-6 md:p-8 flex flex-col gap-6 relative z-10 min-h-[280px] lg:min-h-full">
+                    <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center shadow-sm shrink-0">
+                        <i class="fas fa-server text-blue-600 text-xl"></i>
                     </div>
-                    <div class="font-bold text-blue-600 flex items-center gap-2 group-hover:gap-4 transition-all">
+                    <div class="flex-1 pr-0 sm:pr-28 md:pr-32 lg:pr-36">
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3 font-poppins">Shared Hosting</h3>
+                        <p class="text-neutral-500 font-medium text-base md:text-lg leading-relaxed">An affordable starting point for personal websites, blogs, portfolios, and small business websites that need reliable everyday hosting.</p>
+                    </div>
+                    <div class="font-bold text-blue-600 flex items-center gap-2 group-hover:gap-4 transition-all shrink-0">
                         Explore Shared Plans <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
             </a>
             
             <!-- WordPress Hosting -->
-            <a href="{{ route('hosting.wordpress') }}" class="bento-card col-span-1 lg:col-span-1 row-span-1 group bg-gradient-to-br from-[#0073AA]/10 to-white">
-                <div class="p-6 h-full flex flex-col justify-between">
-                    <div>
-                        <i class="fab fa-wordpress text-3xl text-[#0073AA] mb-4"></i>
+            <a href="{{ route('hosting.wordpress') }}" class="bento-card group relative bg-gradient-to-br from-[#0073AA]/10 to-white">
+                <div class="bento-card-art">
+                    <x-vector-illustration name="wordpress-hosting" alt="WordPress hosting dashboard" class="w-full h-full object-contain rounded-lg" />
+                </div>
+                <div class="p-6 flex flex-col gap-4 relative z-10">
+                    <i class="fab fa-wordpress text-3xl text-[#0073AA] shrink-0"></i>
+                    <div class="pr-0 sm:pr-24">
                         <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">WordPress Hosting</h3>
-                        <p class="text-neutral-500 text-sm font-medium leading-relaxed">Turnkey WordPress environments with automated updates.</p>
+                        <p class="text-neutral-500 text-sm font-medium leading-relaxed">Optimized hosting for WordPress websites, offering a convenient environment for creating, managing, and growing content-driven websites.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Cloud Hosting -->
+            <a href="{{ route('hosting.vps') }}" class="bento-card group relative bg-gradient-to-br from-sky-100/80 to-white">
+                <div class="bento-card-art">
+                    <x-vector-illustration name="cloud-hosting" alt="Cloud hosting metrics dashboard" class="w-full h-full object-contain rounded-lg" />
+                </div>
+                <div class="p-6 flex flex-col gap-4 relative z-10">
+                    <div class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center shrink-0">
+                        <i class="fas fa-cloud text-sky-600 text-xl"></i>
+                    </div>
+                    <div class="pr-0 sm:pr-24">
+                        <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">Cloud Hosting</h3>
+                        <p class="text-neutral-500 text-sm font-medium leading-relaxed">Flexible cloud infrastructure for websites that need scalable resources, dependable performance, and room to handle changing demands.</p>
+                    </div>
+                    <div class="font-bold text-sky-600 flex items-center gap-2 group-hover:gap-3 transition-all shrink-0">
+                        Explore Cloud Hosting <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
             </a>
             
             <!-- VPS Hosting -->
-            <a href="{{ route('hosting.vps') }}" class="bento-card col-span-1 lg:col-span-1 row-span-2 group relative overflow-hidden bg-gray-900">
-                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
-                <div class="p-6 h-full flex flex-col justify-between relative z-10">
-                    <div>
-                        <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center mb-6">
-                            <i class="fas fa-hdd text-white text-xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white font-poppins mb-2">VPS Hosting</h3>
-                        <p class="text-neutral-300 font-medium text-sm leading-relaxed mb-4">Dedicated power. Full root access. Maximum flexibility.</p>
+            <a href="{{ route('hosting.vps') }}" class="bento-card md:row-span-2 lg:row-span-2 group relative bg-gray-900 text-white border-gray-800">
+                <div class="absolute inset-0 opacity-20 rounded-[2rem]" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.35' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E&quot;);"></div>
+                <div class="bento-card-art opacity-60">
+                    <x-vector-illustration name="vps-hosting" alt="VPS resource usage dashboard" class="w-full h-full object-contain rounded-xl" />
+                </div>
+                <div class="p-6 flex flex-col gap-5 relative z-10 min-h-[260px] lg:min-h-full">
+                    <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center shrink-0">
+                        <i class="fas fa-hdd text-white text-xl"></i>
                     </div>
-                    <div class="font-bold text-white flex items-center gap-2">
+                    <div class="flex-1 pr-0 sm:pr-24">
+                        <h3 class="text-2xl font-bold text-white font-poppins mb-2">VPS Hosting</h3>
+                        <p class="text-neutral-300 font-medium text-sm leading-relaxed">Get dedicated resources and greater control with VPS hosting designed for websites, applications, and projects that need more power.</p>
+                    </div>
+                    <div class="font-bold text-white flex items-center gap-2 shrink-0">
                         View Premium VPS <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
             </a>
 
             <!-- Reseller Hosting -->
-            <a href="{{ route('hosting.reseller') }}" class="bento-card col-span-1 lg:col-span-1 row-span-1 group">
-                <div class="p-6 h-full flex flex-col justify-between bg-purple-50/50">
-                    <div>
-                        <i class="fas fa-users-cog text-3xl text-purple-600 mb-4"></i>
+            <a href="{{ route('hosting.reseller') }}" class="bento-card group relative bg-purple-50/50">
+                <div class="bento-card-art">
+                    <x-vector-illustration name="reseller-hosting" alt="Reseller hosting panel dashboard" class="w-full h-full object-contain rounded-lg" />
+                </div>
+                <div class="p-6 flex flex-col gap-4 relative z-10">
+                    <i class="fas fa-users-cog text-3xl text-purple-600 shrink-0"></i>
+                    <div class="pr-0 sm:pr-24">
                         <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">Reseller Hosting</h3>
-                        <p class="text-neutral-500 text-sm font-medium">Start your own hosting company effortlessly.</p>
+                        <p class="text-neutral-500 text-sm font-medium leading-relaxed">Launch your own hosting business with reseller plans that let agencies, developers, and entrepreneurs manage hosting for multiple clients.</p>
                     </div>
                 </div>
             </a>
             
             <!-- Dedicated Servers (Wide) -->
-            <a href="{{ route('hosting.dedicated') }}" class="bento-card col-span-1 md:col-span-2 lg:col-span-2 row-span-1 group">
-                <div class="absolute inset-0 bg-gradient-to-r from-orange-50 to-white -z-10"></div>
-                <div class="p-6 h-full flex flex-col justify-center">
-                    <div class="flex items-center gap-6">
-                        <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center shrink-0">
-                            <i class="fas fa-microchip text-orange-600 text-2xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900 font-poppins mb-1">Dedicated Bare Metal Servers</h3>
-                            <p class="text-neutral-500 font-medium">Enterprise processing power isolated exclusively for your applications.</p>
-                        </div>
+            <a href="{{ route('hosting.dedicated') }}" class="bento-card col-span-1 md:col-span-2 group relative bg-gradient-to-r from-orange-50 to-white">
+                <div class="bento-card-art hidden sm:block">
+                    <x-vector-illustration name="dedicated-hosting" alt="Dedicated server metrics dashboard" class="w-full h-full object-contain rounded-xl" />
+                </div>
+                <div class="p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 relative z-10">
+                    <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center shrink-0">
+                        <i class="fas fa-microchip text-orange-600 text-2xl"></i>
+                    </div>
+                    <div class="flex-1 pr-0 sm:pr-28 md:pr-32">
+                        <h3 class="text-2xl font-bold text-gray-900 font-poppins mb-2">Dedicated Servers</h3>
+                        <p class="text-neutral-500 font-medium leading-relaxed">Get an entire physical server for demanding workloads, high-traffic websites, and applications that require dedicated computing resources.</p>
                     </div>
                 </div>
             </a>
             
             <!-- Domain Registration -->
-            <a href="{{ route('domain-name') }}" class="bento-card col-span-1 md:col-span-1 lg:col-span-2 row-span-1 group bg-teal-50/30">
-                <div class="p-6 h-full flex items-center justify-between">
-                    <div>
+            <a href="{{ route('domain-name') }}" class="bento-card col-span-1 md:col-span-2 lg:col-span-1 group relative bg-teal-50/30">
+                <div class="bento-card-art">
+                    <x-vector-illustration name="domain" alt="Domain registration dashboard" class="w-full h-full object-contain rounded-lg" />
+                </div>
+                <div class="p-6 relative z-10">
+                    <div class="pr-0 sm:pr-28">
                         <h3 class="text-2xl font-bold text-gray-900 font-poppins mb-2">Domain Registration</h3>
-                        <p class="text-neutral-500 font-medium">Claim your branded namespace instantly.</p>
+                        <p class="text-neutral-500 font-medium leading-relaxed">Find and register the right domain name for your brand, website, or project and establish a memorable identity online.</p>
                     </div>
-                    <i class="fas fa-globe text-6xl text-teal-100 transform -rotate-12 group-hover:rotate-0 transition-transform duration-500"></i>
                 </div>
             </a>
         </div>
@@ -368,69 +453,71 @@
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-900/30 text-blue-400 font-bold text-sm tracking-wider uppercase border border-blue-800/50">
                     <i class="fas fa-tachometer-alt"></i> Performance
                 </div>
-                <h2 class="text-4xl md:text-5xl font-extrabold font-poppins leading-[1.2]">Built for speed <br>from the <span class="text-blue-500">ground up</span></h2>
+                <h2 class="text-4xl md:text-5xl font-extrabold font-poppins leading-[1.2]">Built for Speed <br>from the <span class="text-blue-500">Ground Up</span></h2>
                 <p class="text-neutral-400 text-xl font-medium leading-relaxed">
-                    We don't compromise on hardware. Our specialized hosting stacks deliver sub-second loading times worldwide.
+                    A fast website starts with the infrastructure behind it. CloudCareHost combines modern server technology, efficient caching, and optimized delivery to help websites load smoothly and respond quickly.
                 </p>
                 
-                <div class="grid grid-cols-2 gap-x-6 gap-y-6 pt-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 pt-6">
                     <div class="flex items-start gap-4">
                         <i class="fas fa-microchip text-2xl text-blue-500 mt-1"></i>
                         <div>
                             <h4 class="font-bold text-lg">NVMe SSD Storage</h4>
-                            <p class="text-neutral-500 text-sm mt-1">Up to 20x faster read/write speeds than traditional SSDs.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <i class="fab fa-php text-2xl text-blue-500 mt-1"></i>
-                        <div>
-                            <h4 class="font-bold text-lg">PHP 8.x + HTTP/3</h4>
-                            <p class="text-neutral-500 text-sm mt-1">Maximum request efficiency through the latest web protocols.</p>
+                            <p class="text-neutral-500 text-sm mt-1">High-speed NVMe storage helps websites access files, databases, and application data quickly for responsive day-to-day performance.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
                         <i class="fas fa-bolt text-2xl text-blue-500 mt-1"></i>
                         <div>
                             <h4 class="font-bold text-lg">LiteSpeed Enterprise</h4>
-                            <p class="text-neutral-500 text-sm mt-1">Advanced server-level caching dramatically outperforms NGINX/Apache.</p>
+                            <p class="text-neutral-500 text-sm mt-1">LiteSpeed Enterprise is built to handle web requests efficiently, helping websites deliver pages faster while managing heavy traffic more effectively.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
+                        <i class="fas fa-wifi text-2xl text-blue-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-lg">HTTP/3</h4>
+                            <p class="text-neutral-500 text-sm mt-1">HTTP/3 uses a modern network protocol designed for faster and more reliable communication between browsers and web servers, particularly on variable connections.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fab fa-php text-2xl text-blue-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-lg">PHP 8.x</h4>
+                            <p class="text-neutral-500 text-sm mt-1">Support for modern PHP versions gives compatible websites access to improved processing efficiency, security updates, and the latest PHP capabilities.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-database text-2xl text-blue-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-lg">Redis Cache</h4>
+                            <p class="text-neutral-500 text-sm mt-1">Redis caching keeps frequently requested data readily available, reducing repeated processing and helping dynamic websites respond more efficiently.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-globe text-2xl text-blue-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-lg">CDN Integration</h4>
+                            <p class="text-neutral-500 text-sm mt-1">CDN compatibility helps deliver website content from locations closer to visitors, reducing the distance data needs to travel and improving content delivery.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 sm:col-span-2">
                         <i class="fas fa-network-wired text-2xl text-blue-500 mt-1"></i>
                         <div>
-                            <h4 class="font-bold text-lg">Global CDN Ready</h4>
-                            <p class="text-neutral-500 text-sm mt-1">Easily cache your static assets across hundreds of edge locations.</p>
+                            <h4 class="font-bold text-lg">Optimized Network</h4>
+                            <p class="text-neutral-500 text-sm mt-1">A performance-focused network helps move website data efficiently between visitors and hosting infrastructure, supporting consistent access across different locations.</p>
                         </div>
                     </div>
                 </div>
             </div>
             
             <div class="flex justify-center relative">
-                <!-- Data Illustration Glass Container -->
-                <div class="w-full max-w-lg aspect-square rounded-[3rem] bg-white border border-gray-200 p-8 shadow-2xl relative">
-                    <div class="absolute inset-4 border border-gray-700/50 rounded-[2.5rem] p-6 flex flex-col gap-4">
-                        <div class="flex justify-between items-center bg-gray-50/50 p-4 rounded-2xl border border-gray-100">
-                            <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]"></span><span class="font-mono text-sm">Server Latency</span></div>
-                            <span class="font-mono font-bold text-emerald-400">12ms</span>
-                        </div>
-                        <div class="flex justify-between items-center bg-gray-50/50 p-4 rounded-2xl border border-gray-100">
-                            <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-blue-500"></span><span class="font-mono text-sm">I/O Speed</span></div>
-                            <span class="font-mono font-bold text-blue-400">5.4 GB/s</span>
-                        </div>
-                        <div class="flex justify-between items-center bg-gray-50/50 p-4 rounded-2xl border border-gray-100">
-                            <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-purple-500"></span><span class="font-mono text-sm">Cache HIT Ratio</span></div>
-                            <span class="font-mono font-bold text-purple-400">98.9%</span>
-                        </div>
-                        
-                        <!-- Mini graphs -->
-                        <div class="flex-grow mt-4 flex items-end gap-2 px-2">
-                            <div class="flex-1 bg-blue-500/20 hover:bg-blue-500/40 transition-colors rounded-t-lg h-[40%] relative"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-mono text-neutral-500">MON</div></div>
-                            <div class="flex-1 bg-blue-500/20 hover:bg-blue-500/40 transition-colors rounded-t-lg h-[55%] relative"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-mono text-neutral-500">TUE</div></div>
-                            <div class="flex-1 bg-blue-500/40 hover:bg-blue-500/60 transition-colors rounded-t-lg h-[70%] relative"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-mono text-blue-400">WED</div></div>
-                            <div class="flex-1 bg-blue-500/80 hover:bg-blue-500 transition-colors rounded-t-lg h-[95%] shadow-[0_0_20px_rgba(59,130,246,0.3)] relative"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-mono text-blue-400 font-bold">THU</div></div>
-                            <div class="flex-1 bg-blue-500/30 hover:bg-blue-500/50 transition-colors rounded-t-lg h-[60%] relative"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-mono text-neutral-500">FRI</div></div>
-                        </div>
-                    </div>
+                <div class="clay-card p-3 w-full max-w-lg">
+                    <x-vector-illustration
+                        name="hosting-hero"
+                        alt="Web hosting performance dashboard"
+                        class="w-full rounded-[1.75rem]"
+                    />
                 </div>
             </div>
         </div>
@@ -443,34 +530,57 @@
     
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
         <div class="bg-black text-white p-8 md:p-12 mb-10 md:mb-8 md:mb-10 shadow-[12px_12px_0px_#f97316] border-4 border-black transform -rotate-1 hover:rotate-0 transition-transform">
-            <h2 class="text-4xl md:text-6xl font-black font-poppins uppercase tracking-widest text-orange-100">UNBREAKABLE SECURITY</h2>
-            <p class="text-lg md:text-xl font-bold mt-4 max-w-3xl">Military-grade protection mechanisms that keep hackers completely blocked from your environment.</p>
+            <h2 class="text-3xl md:text-5xl font-black font-poppins uppercase tracking-widest text-orange-100">Security That Protects Your Business</h2>
+            <p class="text-lg md:text-xl font-bold mt-4 max-w-3xl">Your website holds more than pages and files. It can carry customer information, business data, emails, and important account details. CloudCareHost brings multiple layers of protection together to help keep your website and hosting environment safer.</p>
         </div>
         
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
-            <!-- Brutalist Card 1 -->
             <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#000] hover:shadow-[12px_12px_0px_#2563eb] transition-all hover:-translate-y-2 group">
                 <i class="fas fa-lock text-4xl mb-4 text-gray-900 group-hover:text-blue-600"></i>
                 <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">Free SSL</h3>
-                <p class="text-sm font-bold text-gray-700">Bank-level encryption issued automatically to secure site traffic.</p>
+                <p class="text-sm font-bold text-gray-700">Secure data exchanged between your website and visitors with SSL encryption, while giving visitors the familiar HTTPS connection they expect.</p>
             </div>
             
             <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#000] hover:shadow-[12px_12px_0px_#dc2626] transition-all hover:-translate-y-2 group">
                 <i class="fas fa-spider text-4xl mb-4 text-gray-900 group-hover:text-red-600"></i>
-                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">Malware Scan</h3>
-                <p class="text-sm font-bold text-gray-700">24/7 AI-driven scanning to instantly detect and quarantine malicious code.</p>
+                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">Malware Scanner</h3>
+                <p class="text-sm font-bold text-gray-700">Regularly scan your hosting environment for suspicious files and potential malware, helping identify security concerns before they become bigger problems.</p>
             </div>
             
             <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#000] hover:shadow-[12px_12px_0px_#16a34a] transition-all hover:-translate-y-2 group">
                 <i class="fas fa-filter text-4xl mb-4 text-gray-900 group-hover:text-green-600"></i>
-                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">Cloud WAF</h3>
-                <p class="text-sm font-bold text-gray-700">Intelligent Web Application Firewall blocking SQL injection and XSS.</p>
+                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">Web Application Firewall</h3>
+                <p class="text-sm font-bold text-gray-700">A Web Application Firewall helps inspect incoming web traffic and filter suspicious requests before they reach your website or application.</p>
             </div>
             
             <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#000] hover:shadow-[12px_12px_0px_#9333ea] transition-all hover:-translate-y-2 group">
                 <i class="fas fa-shield-virus text-4xl mb-4 text-gray-900 group-hover:text-purple-600"></i>
-                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">DDoS Protect</h3>
-                <p class="text-sm font-bold text-gray-700">Mitigate volumetric traffic attacks up to entirely massive capacities instantly.</p>
+                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">DDoS Protection</h3>
+                <p class="text-sm font-bold text-gray-700">Help keep your website accessible during unwanted traffic surges with protection designed to reduce the impact of distributed denial-of-service attacks.</p>
+            </div>
+
+            <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#000] hover:shadow-[12px_12px_0px_#2563eb] transition-all hover:-translate-y-2 group">
+                <i class="fas fa-history text-4xl mb-4 text-gray-900 group-hover:text-blue-600"></i>
+                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">Daily Backups</h3>
+                <p class="text-sm font-bold text-gray-700">Keep recent copies of important website data available for recovery, giving you an additional safety net when something goes wrong.</p>
+            </div>
+
+            <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#000] hover:shadow-[12px_12px_0px_#16a34a] transition-all hover:-translate-y-2 group">
+                <i class="fas fa-user-shield text-4xl mb-4 text-gray-900 group-hover:text-green-600"></i>
+                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">Account Isolation</h3>
+                <p class="text-sm font-bold text-gray-700">Separate hosting accounts help limit the impact of problems within one account, adding another layer of protection to the hosting environment.</p>
+            </div>
+
+            <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#000] hover:shadow-[12px_12px_0px_#dc2626] transition-all hover:-translate-y-2 group">
+                <i class="fas fa-envelope-open-text text-4xl mb-4 text-gray-900 group-hover:text-red-600"></i>
+                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">Secure Email</h3>
+                <p class="text-sm font-bold text-gray-700">Protect business communication with secure email hosting designed to keep messages, accounts, and sensitive correspondence better protected during everyday use.</p>
+            </div>
+
+            <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#000] hover:shadow-[12px_12px_0px_#9333ea] transition-all hover:-translate-y-2 group">
+                <i class="fas fa-key text-4xl mb-4 text-gray-900 group-hover:text-purple-600"></i>
+                <h3 class="text-xl font-black uppercase tracking-wide border-b-2 border-black pb-2 mb-3">2FA</h3>
+                <p class="text-sm font-bold text-gray-700">Add an extra verification step to your account login, making it harder for unauthorized users to access your hosting account even if a password is exposed.</p>
             </div>
         </div>
     </div>
@@ -484,28 +594,56 @@
         <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-8 lg:gap-10">
             <div class="lg:w-1/2 space-y-6">
                 <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins leading-[1.2]">Enterprise Infrastructure <br>You Can Trust</h2>
-                <p class="text-lg font-medium">We don't use consumer-grade hardware. Our environments are deployed exclusively inside Tier III+ interconnected datacenters.</p>
+                <p class="text-lg font-medium">Behind every website is an infrastructure that matters. CloudCareHost uses performance-focused hosting infrastructure designed to provide dependable resources, stable connectivity, and the foundation websites need to stay available.</p>
                 
                 <ul class="space-y-4 pt-4">
                     <li class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow">
                         <i class="fas fa-server text-blue-400 text-2xl w-8 text-center"></i>
                         <div>
-                            <strong class="text-gray-900 block">Premium Datacenters</strong>
-                            <span class="text-sm">Located centrally in NASHIK for highly redundant latency optimizations.</span>
+                            <strong class="text-gray-900 block">Premium Data Centers</strong>
+                            <span class="text-sm">Host websites on professionally managed data center infrastructure built to provide dependable server performance and reliable access to hosted services.</span>
                         </div>
                     </li>
                     <li class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow">
-                        <i class="fas fa-plug text-emerald-400 text-2xl w-8 text-center"></i>
+                        <i class="fas fa-building text-emerald-400 text-2xl w-8 text-center"></i>
                         <div>
-                            <strong class="text-gray-900 block">Redundant Power</strong>
-                            <span class="text-sm">A/B power feeds with multiple UPS clusters ensure continuous operability.</span>
+                            <strong class="text-gray-900 block">Tier III Infrastructure</strong>
+                            <span class="text-sm">Tier III data center infrastructure is designed with redundancy and maintainability in mind, helping keep critical systems available during maintenance and infrastructure changes.</span>
                         </div>
                     </li>
                     <li class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow">
                         <i class="fas fa-network-wired text-purple-400 text-2xl w-8 text-center"></i>
                         <div>
-                            <strong class="text-gray-900 block">Tier III Architecture</strong>
-                            <span class="text-sm">Geographically dispersed architecture built for flawless failovers.</span>
+                            <strong class="text-gray-900 block">Redundant Network</strong>
+                            <span class="text-sm">Network redundancy provides alternative paths for data traffic, helping maintain connectivity and reduce the impact of individual network component failures.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow">
+                        <i class="fas fa-microchip text-orange-400 text-2xl w-8 text-center"></i>
+                        <div>
+                            <strong class="text-gray-900 block">Enterprise Hardware</strong>
+                            <span class="text-sm">Reliable server hardware provides the processing power, memory, and storage performance needed to support websites, applications, databases, and business workloads.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow">
+                        <i class="fas fa-plug text-emerald-400 text-2xl w-8 text-center"></i>
+                        <div>
+                            <strong class="text-gray-900 block">Multiple Power Sources</strong>
+                            <span class="text-sm">Redundant power arrangements help protect critical hosting equipment against individual power-related disruptions and support continued operation of the infrastructure.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow">
+                        <i class="fas fa-check-circle text-blue-400 text-2xl w-8 text-center"></i>
+                        <div>
+                            <strong class="text-gray-900 block">99.9% Uptime</strong>
+                            <span class="text-sm">A 99.9% uptime commitment gives businesses a clear availability benchmark and reflects the importance of keeping websites accessible to their visitors.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow">
+                        <i class="fas fa-globe-americas text-sky-400 text-2xl w-8 text-center"></i>
+                        <div>
+                            <strong class="text-gray-900 block">Global Connectivity</strong>
+                            <span class="text-sm">Well-connected hosting infrastructure helps websites serve visitors across different locations while providing dependable network access for everyday browsing and online services.</span>
                         </div>
                     </li>
                 </ul>
@@ -538,52 +676,56 @@
 <!-- 9. INDUSTRIES / USE CASES (Soft Neumorphic Masonry) -->
 <section class="py-12 md:py-16 bg-white border-b border-gray-100">
     <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-8 md:mb-10 text-center">Hosting Solutions for Every Industry</h2>
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-4 text-center">Hosting Solutions for Every Industry</h2>
+        <p class="text-neutral-500 text-lg text-center max-w-3xl mx-auto mb-8 md:mb-10 font-medium">Different websites come with different demands. CloudCareHost provides hosting options that can support everything from simple business websites to growing online stores, professional projects, and resource-intensive applications.</p>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- E-Commerce -->
             <div class="neumorphic p-8 flex flex-col items-start gap-4">
                 <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white shadow-lg">
-                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <i class="fas fa-store text-xl"></i>
                 </div>
-                <h3 class="text-2xl font-bold font-poppins text-gray-900">E-Commerce & Retail</h3>
-                <p class="text-neutral-500 font-medium">PCI-compliant WooCommerce structures handling massive checkout queues and inventory loads seamlessly.</p>
+                <h3 class="text-2xl font-bold font-poppins text-gray-900">Small Businesses</h3>
+                <p class="text-neutral-500 font-medium">Give your business a dependable online presence with hosting suited to company websites, service pages, contact forms, and everyday business needs.</p>
             </div>
             
-            <!-- Agencies -->
             <div class="neumorphic p-8 flex flex-col items-start gap-4">
                 <div class="w-14 h-14 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg">
-                    <i class="fas fa-paint-brush text-xl"></i>
+                    <i class="fas fa-shopping-cart text-xl"></i>
                 </div>
-                <h3 class="text-2xl font-bold font-poppins text-gray-900">Agencies & Creators</h3>
-                <p class="text-neutral-500 font-medium">Reseller networks enabling agencies to spin up fully white-labeled instances for demanding clients.</p>
+                <h3 class="text-2xl font-bold font-poppins text-gray-900">Online Stores</h3>
+                <p class="text-neutral-500 font-medium">Support ecommerce websites with hosting resources designed to handle product pages, customer visits, transactions, and the activity that comes with an online store.</p>
             </div>
             
-            <!-- SaaS -->
-            <div class="neumorphic p-8 flex flex-col items-start gap-4 lg:row-span-2 justify-center lg:items-center text-center">
-                <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white shadow-xl shadow-blue-500/30">
-                    <i class="fas fa-code text-3xl"></i>
-                </div>
-                <h3 class="text-3xl font-extrabold font-poppins text-gray-900">SaaS & Startups</h3>
-                <p class="text-neutral-500 font-medium text-lg leading-relaxed">Dedicated clusters scaling your monolithic databases and microservices without unpredictable public cloud fees.</p>
-            </div>
-
-            <!-- Gaming -->
-            <div class="neumorphic p-8 flex flex-col items-start gap-4">
-                <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-white shadow-lg">
-                    <i class="fas fa-gamepad text-xl"></i>
-                </div>
-                <h3 class="text-2xl font-bold font-poppins text-gray-900">Gaming Communities</h3>
-                <p class="text-neutral-500 font-medium">Ultra-low latency, unmetered bandwidth, and active DDoS scrubbing to keep player bases online universally.</p>
-            </div>
-            
-            <!-- Media -->
             <div class="neumorphic p-8 flex flex-col items-start gap-4">
                 <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl flex items-center justify-center text-white shadow-lg">
-                    <i class="fas fa-photo-video text-xl"></i>
+                    <i class="fas fa-pen-nib text-xl"></i>
                 </div>
-                <h3 class="text-2xl font-bold font-poppins text-gray-900">Media Publications</h3>
-                <p class="text-neutral-500 font-medium">Caching-heavy architectures powering giant traffic spikes during viral article distributions entirely gracefully.</p>
+                <h3 class="text-2xl font-bold font-poppins text-gray-900">Bloggers &amp; Creators</h3>
+                <p class="text-neutral-500 font-medium">Create a reliable home for blogs, portfolios, publications, and personal projects with hosting that gives content creators room to build their audience.</p>
+            </div>
+
+            <div class="neumorphic p-8 flex flex-col items-start gap-4">
+                <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-code text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-poppins text-gray-900">Agencies &amp; Developers</h3>
+                <p class="text-neutral-500 font-medium">Manage websites and client projects with flexible hosting options that provide the resources and control needed for development and ongoing maintenance.</p>
+            </div>
+
+            <div class="neumorphic p-8 flex flex-col items-start gap-4">
+                <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-lightbulb text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-poppins text-gray-900">Startups</h3>
+                <p class="text-neutral-500 font-medium">Build your digital presence on hosting that can adapt as your website, applications, traffic, and business requirements begin to expand.</p>
+            </div>
+            
+            <div class="neumorphic p-8 flex flex-col items-start gap-4">
+                <div class="w-14 h-14 bg-gradient-to-br from-sky-500 to-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-chart-line text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-poppins text-gray-900">Growing Websites</h3>
+                <p class="text-neutral-500 font-medium">Move beyond basic hosting when your website needs additional resources, stronger performance, or greater control to support its next stage of growth.</p>
             </div>
         </div>
     </div>
@@ -598,19 +740,24 @@
             
             <div class="flex flex-col md:flex-row items-center gap-8 lg:gap-10 relative z-10">
                 <div class="flex-1 space-y-6 text-white text-center md:text-left">
-                    <h2 class="text-4xl md:text-5xl font-extrabold font-poppins leading-[1.2]">Switch to CloudCareHost <br>Without Downtime</h2>
+                    <h2 class="text-4xl md:text-5xl font-extrabold font-poppins leading-[1.2]">Free WordPress Migration</h2>
                     <p class="text-neutral-400 text-lg max-w-lg mx-auto md:mx-0 font-medium pb-2">
-                        Our migration experts will smoothly transfer your databases, emails, and files from your old host entirely free of charge. No headaches, zero data loss.
+                        Moving your WordPress website to a new host does not have to be complicated. CloudCareHost handles the migration carefully, from transferring your files and database to checking your website before the final switch.
                     </p>
-                    <a href="{{ route('website-migration') }}" class="inline-block px-8 py-4 rounded-xl font-bold bg-white text-gray-900 hover:bg-gray-100 transition-colors shadow-lg">
-                        Request Free Migration
+                    <ul class="text-neutral-300 text-sm space-y-2 max-w-lg mx-auto md:mx-0 text-left md:text-left">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-sky-400"></i> Complete file &amp; database transfer</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-sky-400"></i> WordPress setup &amp; configuration</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-sky-400"></i> Post-migration testing</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-sky-400"></i> Minimal disruption during the switch</li>
+                    </ul>
+                    <a href="{{ route('website-migration') }}" class="inline-block px-8 py-4 rounded-xl font-bold bg-primary hover:bg-primary-hover text-white transition-colors shadow-lg mt-4">
+                        Migrate Your Website
                     </a>
                 </div>
                 
-                <div class="flex-shrink-0 animate-[bounce_5s_infinite]">
-                    <div class="w-48 h-48 md:w-64 md:h-64 rounded-full border-2 border-dashed border-white/20 flex flex-col items-center justify-center p-6 bg-white/5 backdrop-blur-md">
-                        <i class="fas fa-exchange-alt text-4xl md:text-5xl text-blue-400 mb-4"></i>
-                        <span class="font-bold text-center text-sm">Automated <br>Transfer Process</span>
+                <div class="flex-shrink-0 w-full max-w-xs md:max-w-sm">
+                    <div class="rounded-[1.75rem] p-3 bg-white shadow-xl">
+                        <x-vector-illustration name="migration" alt="Website migration progress dashboard" class="w-full rounded-2xl" />
                     </div>
                 </div>
             </div>
@@ -622,8 +769,8 @@
 <section class="py-12 md:py-16 bg-white border-t border-b border-gray-100">
     <div class="container max-w-screen-lg mx-auto px-4">
         <div class="text-center mb-10 md:mb-8 md:mb-10">
-            <h2 class="text-4xl font-extrabold text-gray-900 font-poppins mb-4">Compare Our Standards</h2>
-            <p class="text-neutral-500 text-lg font-medium">See how we stack up against traditional hosting providers.</p>
+            <h2 class="text-4xl font-extrabold text-gray-900 font-poppins mb-4">Hosting Features at a Glance</h2>
+            <p class="text-neutral-500 text-lg font-medium max-w-2xl mx-auto">See what comes with CloudCareHost hosting and how each feature supports a faster, safer, and easier website management experience.</p>
         </div>
         
         <div class="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden">
@@ -638,34 +785,44 @@
                     </thead>
                     <tbody class="text-sm font-medium">
                         <tr>
-                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Storage Technology</td>
+                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">NVMe SSD Storage</td>
                             <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Standard SATA/SSD</td>
-                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 text-gray-900 font-bold">Enterprise NVMe SSD</td>
+                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 text-gray-900 font-bold">Fast NVMe storage helps websites access files and data quickly for smoother performance.</td>
                         </tr>
                         <tr>
-                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Web Server</td>
+                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">LiteSpeed</td>
                             <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Apache / Nginx</td>
-                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 text-gray-900 font-bold">LiteSpeed Enterprise</td>
+                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 text-gray-900 font-bold">LiteSpeed web server technology helps process requests efficiently and deliver website content faster.</td>
                         </tr>
                         <tr>
-                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Security Certificates</td>
+                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Free SSL</td>
                             <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Paid Add-ons</td>
-                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600"><i class="fas fa-check-circle"></i> Free Unlimited SSL</td>
+                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600">Free SSL encrypts visitor connections and helps keep website data protected over HTTPS.</td>
                         </tr>
                         <tr>
-                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Data Backups</td>
+                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Daily Backup</td>
                             <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Weekly / Manual</td>
-                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600"><i class="fas fa-check-circle"></i> Daily Automated</td>
+                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600">Daily backups create recent copies of website data for added recovery and peace of mind.</td>
                         </tr>
                         <tr>
-                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Website Migration</td>
+                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Malware Protection</td>
+                            <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Limited / Optional</td>
+                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600">Malware protection helps detect and reduce common threats that can put website files at risk.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">Free Migration</td>
                             <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Time-consuming DIY</td>
-                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600"><i class="fas fa-check-circle"></i> 100% Free Expert Migration</td>
+                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600">Free migration assistance makes moving an existing website to CloudCareHost simpler and less stressful.</td>
                         </tr>
                         <tr>
-                            <td class="p-5 border-r border-gray-100 text-gray-700">Support Availability</td>
-                            <td class="p-5 text-center border-r border-gray-100 text-neutral-400">Tier 1 Scripts</td>
-                            <td class="p-5 text-center bg-blue-50/50 text-gray-900 font-bold">24/7 Priority System Admins</td>
+                            <td class="p-5 border-b border-r border-gray-100 text-gray-700">24/7 Support</td>
+                            <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Limited Hours</td>
+                            <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 text-gray-900 font-bold">24/7 support gives customers access to technical assistance whenever hosting issues need attention.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-5 border-r border-gray-100 text-gray-700">One-Click Apps</td>
+                            <td class="p-5 text-center border-r border-gray-100 text-neutral-400">Manual Setup</td>
+                            <td class="p-5 text-center bg-blue-50/50 text-gray-900 font-bold">One-click app installation makes it easier to deploy popular applications without complicated manual setup.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -678,8 +835,10 @@
 <section class="py-12 md:py-16 relative overflow-hidden text-center bg-white border-b border-gray-100">
     <div class="absolute inset-0 opacity-30" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'#9C92AC\' fill-opacity=\'0.1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10 mb-8 md:mb-10">
-        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Loved by 5,000+ creators</h2>
-        <p class="text-neutral-400 text-lg mt-4 max-w-2xl mx-auto">Don't take our word for it. Read verified experiences from real site owners.</p>
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Trusted by Businesses Worldwide</h2>
+        <p class="text-neutral-500 text-lg mt-4 max-w-2xl mx-auto">From new websites to growing online businesses, customers choose CloudCareHost for dependable hosting, responsive support, and a hosting experience built around their needs.</p>
+        <h3 class="text-2xl font-bold text-gray-900 font-poppins mt-8">What Our Customers Say</h3>
+        <p class="text-neutral-400 text-base mt-2 max-w-2xl mx-auto">Real experiences from website owners, businesses, developers, and teams who trust CloudCareHost to host their websites and online projects.</p>
     </div>
     
     <!-- Scrolling Track -->
@@ -693,7 +852,7 @@
                     <div class="flex text-yellow-400 text-sm mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                     <p class="text-gray-600 italic mb-6">"Migrating to their NVMe VPS was the best decision for my e-commerce site. Load times dropped from 3s to 0.8s overnight."</p>
                     <div class="flex items-center gap-3 mt-auto">
-                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500"></div>
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-sky-500 to-sky-300"></div>
                         <div>
                             <h4 class="font-bold text-gray-900 text-sm">Marcus L.</h4>
                             <span class="text-xs text-neutral-500">Shopify Developer</span>
@@ -771,7 +930,7 @@
                     <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
                         <div class="flex items-center gap-3">
                             <div class="relative">
-                                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-12 h-12 rounded-full border-2 border-white shadow-sm" alt="Agent">
+                                <x-vector-illustration name="support-agent" alt="CloudCareHost support agent" class="w-12 h-12 rounded-full border-2 border-white shadow-sm" />
                                 <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
                             </div>
                             <div>
@@ -807,22 +966,35 @@
 <!-- 15. NUMBERS THAT BUILD TRUST (Oversized typography) -->
 <section class="py-10 md:py-14 bg-white border-b border-gray-100 relative z-20">
     <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-gray-200">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 font-poppins mb-4">Growing With Websites Around the World</h2>
+            <p class="text-neutral-500 font-medium">Good hosting is measured by more than server specifications. It is about the websites hosted, customers supported, and trust built over time. Here are a few numbers that show the reach of CloudCareHost.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 divide-x divide-gray-200">
             <div class="text-center px-4">
-                <div class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200 mb-2 font-poppins">5K+</div>
-                <div class="text-sm font-bold text-neutral-400 uppercase tracking-widest">Websites Hosted</div>
+                <div class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200 mb-2 font-poppins">5,000+</div>
+                <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Websites Hosted</div>
+                <p class="text-xs text-neutral-400 mt-2 hidden md:block">Thousands of websites rely on CloudCareHost to keep their online presence up and running.</p>
             </div>
             <div class="text-center px-4">
-                <div class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-200 mb-2 font-poppins">99.9%</div>
-                <div class="text-sm font-bold text-neutral-400 uppercase tracking-widest">Uptime SLA</div>
+                <div class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-200 mb-2 font-poppins">99.9%</div>
+                <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Uptime</div>
+                <p class="text-xs text-neutral-400 mt-2 hidden md:block">A strong uptime record helps businesses keep their websites available when customers come looking for them.</p>
             </div>
             <div class="text-center px-4">
-                <div class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-200 mb-2 font-poppins">12+</div>
-                <div class="text-sm font-bold text-neutral-400 uppercase tracking-widest">Server Locations</div>
+                <div class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-sky-200 mb-2 font-poppins">24/7</div>
+                <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Support</div>
+                <p class="text-xs text-neutral-400 mt-2 hidden md:block">Hosting does not follow a 9-to-5 schedule, which is why technical assistance is available around the clock.</p>
             </div>
             <div class="text-center px-4">
-                <div class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-200 mb-2 font-poppins">24/7</div>
-                <div class="text-sm font-bold text-neutral-400 uppercase tracking-widest">Expert Support</div>
+                <div class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-200 mb-2 font-poppins">15+</div>
+                <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Hosting Solutions</div>
+                <p class="text-xs text-neutral-400 mt-2 hidden md:block">From shared hosting to VPS, cloud, dedicated, and reseller solutions, customers have options for different website needs.</p>
+            </div>
+            <div class="text-center px-4 col-span-2 md:col-span-1">
+                <div class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-200 mb-2 font-poppins">10+</div>
+                <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Countries Served</div>
+                <p class="text-xs text-neutral-400 mt-2 hidden md:block">CloudCareHost supports website owners and businesses across multiple countries, bringing its hosting services to a growing global audience.</p>
             </div>
         </div>
     </div>
@@ -832,63 +1004,67 @@
 <section class="py-12 md:py-16 bg-white border-b border-gray-100">
     <div class="container max-w-screen-md mx-auto px-4">
         <div class="text-center mb-8 md:mb-10 space-y-4">
-            <h2 class="text-4xl font-extrabold text-gray-900 font-poppins">Common Questions</h2>
-            <p class="text-neutral-500 font-medium text-lg">Got further inquiries? Contact our pre-sales team.</p>
+            <h2 class="text-4xl font-extrabold text-gray-900 font-poppins">Frequently Asked Questions About CloudCareHost Hosting</h2>
         </div>
         
         <div class="space-y-4">
-            <!-- FAQ 1 -->
             <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
                 <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
-                    <span class="font-bold text-gray-900 text-lg">Which hosting should I choose?</span>
+                    <span class="font-bold text-gray-900 text-lg">Which hosting should I choose for my website?</span>
                     <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
                 </button>
                 <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
-                    If you are starting a new blog or small business, Shared Hosting is perfect. For high-traffic applications, choose VPS or Dedicated Servers. We recommend Managed WordPress Hosting specifically for WP users.
+                    The right hosting depends on your website's size, traffic, technical requirements, and expected growth. Shared hosting suits smaller websites, while WordPress, VPS, cloud, and dedicated hosting provide different levels of performance, resources, and control.
                 </div>
             </div>
             
-            <!-- FAQ 2 -->
             <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
                 <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
-                    <span class="font-bold text-gray-900 text-lg">Do you migrate websites for free?</span>
+                    <span class="font-bold text-gray-900 text-lg">Does CloudCareHost provide free website migration?</span>
                     <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
                 </button>
                 <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
-                    Absolutely! Our internal migration experts will transfer your files, databases, and emails from your existing provider to CloudCareHost without any downtime or data loss, entirely free of charge.
+                    Yes, CloudCareHost offers free migration assistance for eligible websites. The migration team can help transfer your website and hosting data to CloudCareHost and check the setup before the final switch.
                 </div>
             </div>
             
-            <!-- FAQ 3 -->
             <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
                 <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
-                    <span class="font-bold text-gray-900 text-lg">Are SSL certificates included?</span>
+                    <span class="font-bold text-gray-900 text-lg">Is SSL included with CloudCareHost hosting?</span>
                     <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
                 </button>
                 <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
-                    Yes, auto-renewing Let's Encrypt SSL certificates are provided free of charge for all domains hosted on our networks. They are installed automatically upon deployment!
+                    Yes, SSL is included with eligible CloudCareHost hosting plans. An SSL certificate encrypts the connection between your website and visitors and enables HTTPS, helping protect information exchanged through your website.
                 </div>
             </div>
             
-            <!-- FAQ 4 -->
             <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
                 <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
-                    <span class="font-bold text-gray-900 text-lg">Can I upgrade my plan later?</span>
+                    <span class="font-bold text-gray-900 text-lg">Can I upgrade my hosting plan later?</span>
                     <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
                 </button>
                 <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
-                    Yes, CloudCareHost infrastructure is highly scalable. You can easily upgrade from Shared to VPS, or scale up your VPS resources instantaneously from your client area without experiencing application downtime.
+                    Yes, you can upgrade your hosting as your website grows. Moving to a plan with more resources can provide additional capacity when your traffic, applications, storage requirements, or overall hosting needs increase.
                 </div>
             </div>
             
-            <!-- FAQ 5 -->
             <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
                 <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
-                    <span class="font-bold text-gray-900 text-lg">Do you provide a control panel?</span>
+                    <span class="font-bold text-gray-900 text-lg">Do you support WordPress websites?</span>
                     <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
                 </button>
                 <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
-                    Yes, we provide industry-standard cPanel for Shared Hosting, allowing seamless management over your domains, databases, emails, and file systems.
+                    Yes, CloudCareHost supports WordPress websites and offers WordPress hosting designed for users who want a hosting environment suited to running and managing WordPress.
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
+                <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
+                    <span class="font-bold text-gray-900 text-lg">What is the difference between VPS and shared hosting?</span>
+                    <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
+                </button>
+                <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
+                    Shared hosting places multiple websites on the same server environment, making it suitable for many smaller websites. VPS hosting provides dedicated portions of server resources and greater control, making it a better fit for websites with higher resource requirements or specific technical needs.
                 </div>
             </div>
         </div>

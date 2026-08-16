@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="Domain registration dashboard">
+  <defs>
+    <filter id="dom2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#14B8A6" flood-opacity="0.12"/></filter>
+  </defs>
+  <rect width="480" height="360" fill="#F0FDFA"/>
+  <circle cx="240" cy="190" r="140" fill="#CCFBF1" opacity="0.55"/>
+  <g filter="url(#dom2)">
+    <rect x="72" y="40" width="336" height="280" rx="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="92" y="68" width="296" height="52" rx="14" fill="#F8FAFC" stroke="#99F6E4"/>
+    <text x="108" y="100" font-family="Poppins,Arial,sans-serif" font-size="16" fill="#64748B">yourbrand</text>
+    <text x="300" y="100" font-family="Poppins,Arial,sans-serif" font-size="16" font-weight="700" fill="#0D9488">.com</text>
+    <rect x="320" y="78" width="52" height="32" rx="10" fill="#14B8A6"/>
+    <text x="346" y="98" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Search</text>
+    <rect x="92" y="138" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="159" r="5" fill="#22C55E"/>
+    <text x="128" y="164" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">Domain Available</text>
+    <text x="372" y="164" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#22C55E">Yes</text>
+    <rect x="92" y="188" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="209" r="5" fill="#0EA5E9"/>
+    <text x="128" y="214" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">Free DNS Management</text>
+    <text x="372" y="214" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#0EA5E9">Included</text>
+  </g>
+</svg>

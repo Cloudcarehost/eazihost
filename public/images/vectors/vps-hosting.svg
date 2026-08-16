@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="VPS hosting dashboard">
+  <defs>
+    <filter id="vps" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0284C7" flood-opacity="0.2"/></filter>
+  </defs>
+  <rect width="480" height="360" fill="#F0F9FF"/>
+  <circle cx="240" cy="190" r="140" fill="#E0F2FE" opacity="0.5"/>
+  <g filter="url(#vps)">
+    <rect x="72" y="40" width="336" height="280" rx="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="92" y="62" width="296" height="56" rx="14" fill="#0F172A"/>
+    <rect x="108" y="78" width="64" height="24" rx="6" fill="#0EA5E9"/>
+    <circle cx="340" cy="90" r="6" fill="#22C55E"/>
+    <text x="352" y="94" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#E2E8F0">Online</text>
+    <rect x="92" y="132" width="140" height="72" rx="14" fill="#F8FAFC"/>
+    <text x="108" y="156" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#64748B">CPU Usage</text>
+    <text x="108" y="188" font-family="Poppins,Arial,sans-serif" font-size="22" font-weight="700" fill="#0EA5E9">24%</text>
+    <rect x="248" y="132" width="140" height="72" rx="14" fill="#F8FAFC"/>
+    <text x="264" y="156" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#64748B">RAM Usage</text>
+    <text x="264" y="188" font-family="Poppins,Arial,sans-serif" font-size="22" font-weight="700" fill="#A855F7">6.2 GB</text>
+    <rect x="92" y="218" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="239" r="5" fill="#22C55E"/>
+    <text x="128" y="244" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">Root Access</text>
+    <text x="372" y="244" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#22C55E">Full</text>
+    <rect x="92" y="268" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="289" r="5" fill="#0EA5E9"/>
+    <text x="128" y="294" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">NVMe I/O</text>
+    <text x="372" y="294" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#0EA5E9">5.4 GB/s</text>
+  </g>
+</svg>

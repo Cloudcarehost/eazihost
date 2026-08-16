@@ -10,9 +10,8 @@ class CurrencyController extends Controller
 {
     public function index()
     {
-        dd("Okay");
-        // $currencies = Currency::active()->get();
-        return response()->json("Okjay data");
+        $currencies = Currency::active();
+        return response()->json($currencies);
     }
 
     public function setCurrency(Request $request)

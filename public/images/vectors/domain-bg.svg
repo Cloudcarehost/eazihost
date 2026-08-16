@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Domain search background">
+  <rect width="1440" height="900" fill="#F0FDFA"/>
+  <circle cx="1080" cy="200" r="240" fill="#CCFBF1" opacity="0.6"/>
+  <circle cx="280" cy="700" r="280" fill="#E0F2FE" opacity="0.5"/>
+  <g opacity="0.3" transform="translate(760 240)">
+    <rect width="380" height="260" rx="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="24" y="36" width="332" height="48" rx="12" fill="#F8FAFC" stroke="#99F6E4"/>
+    <text x="44" y="66" font-family="Poppins,Arial,sans-serif" font-size="18" fill="#64748B">findyourdomain.com</text>
+    <rect x="24" y="108" width="332" height="36" rx="10" fill="#F8FAFC"/>
+    <rect x="24" y="156" width="332" height="36" rx="10" fill="#F8FAFC"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="Website migration dashboard">
+  <defs>
+    <filter id="mig" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0EA5E9" flood-opacity="0.12"/></filter>
+  </defs>
+  <rect width="480" height="360" fill="#F0F9FF"/>
+  <circle cx="240" cy="190" r="140" fill="#E0F2FE" opacity="0.5"/>
+  <g filter="url(#mig)">
+    <rect x="72" y="40" width="336" height="280" rx="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="92" y="72" font-family="Poppins,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">Free Website Migration</text>
+    <rect x="92" y="92" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="113" r="5" fill="#22C55E"/>
+    <text x="128" y="118" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">Files Transferred</text>
+    <text x="372" y="118" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#22C55E">100%</text>
+    <rect x="92" y="142" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="163" r="5" fill="#0EA5E9"/>
+    <text x="128" y="168" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">Database Sync</text>
+    <text x="372" y="168" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#0EA5E9">Complete</text>
+    <rect x="92" y="192" width="296" height="42" rx="12" fill="#F8FAFC"/>
+    <circle cx="112" cy="213" r="5" fill="#A855F7"/>
+    <text x="128" y="218" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">DNS &amp; SSL Verified</text>
+    <text x="372" y="218" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#A855F7">Done</text>
+    <rect x="108" y="256" width="264" height="10" rx="5" fill="#E2E8F0"/>
+    <rect x="108" y="256" width="240" height="10" rx="5" fill="#0EA5E9"/>
+    <text x="240" y="286" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#64748B">Migration progress · 96%</text>
+  </g>
+</svg>

@@ -1,4 +1,11 @@
-@props(['active']) @php
-$classes = ($active ?? false) ? 'block w-full ps-3 pe-4 py-2 border-l-4 border-primary text-start text-base font-medium text-orange-700 bg-blue-50 focus:outline-none focus:text-orange-800 :text-gray-600 focus:bg-blue-100 :bg-orange-900 focus:border-orange-700 :border-primary transition duration-150 ease-in-out' : 'block w-full ps-3 pe-4 py-2 border-l-4 border-transparent text-start text-base font-medium text-gray-600 hover:text-gray-800 :text-gray-800 hover:bg-white :bg-gray-700 hover:border-gray-300 :border-gray-600 focus:outline-none focus:text-gray-800 :text-gray-800 focus:bg-white :bg-gray-700 focus:border-gray-300 :border-gray-600 transition duration-150 ease-in-out';
-@endphp <a {{ $attributes->merge(['class' => $classes]) }}> {{ $slot }}
+@props(['active'])
+
+@php
+$classes = ($active ?? false)
+    ? 'block w-full ps-3 pe-4 py-2 border-l-4 border-primary text-start text-base font-medium text-primary bg-sky-50 focus:outline-none focus:text-primary-hover focus:bg-sky-100 focus:border-primary-hover transition duration-150 ease-in-out'
+    : 'block w-full ps-3 pe-4 py-2 border-l-4 border-transparent text-start text-base font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-50 hover:border-gray-300 focus:outline-none focus:text-gray-800 focus:bg-gray-50 focus:border-gray-300 transition duration-150 ease-in-out';
+@endphp
+
+<a {{ $attributes->merge(['class' => $classes]) }}>
+    {{ $slot }}
 </a>

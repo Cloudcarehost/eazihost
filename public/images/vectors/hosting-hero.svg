@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="Web hosting performance dashboard">
+  <defs>
+    <filter id="heroShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0EA5E9" flood-opacity="0.12"/>
+    </filter>
+    <linearGradient id="heroBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="#F0F9FF"/>
+  <circle cx="240" cy="190" r="150" fill="#E0F2FE" opacity="0.55"/>
+  <g filter="url(#heroShadow)">
+    <rect x="72" y="36" width="336" height="288" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="92" y="58" width="296" height="46" rx="14" fill="#F8FAFC"/>
+    <circle cx="112" cy="81" r="6" fill="#22C55E"/>
+    <text x="128" y="86" font-family="Poppins,Arial,sans-serif" font-size="13" fill="#64748B">Server Latency</text>
+    <text x="372" y="86" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="15" font-weight="700" fill="#22C55E">12ms</text>
+    <rect x="92" y="114" width="296" height="46" rx="14" fill="#F8FAFC"/>
+    <circle cx="112" cy="137" r="6" fill="#0EA5E9"/>
+    <text x="128" y="142" font-family="Poppins,Arial,sans-serif" font-size="13" fill="#64748B">I/O Speed</text>
+    <text x="372" y="142" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="15" font-weight="700" fill="#0EA5E9">5.4 GB/s</text>
+    <rect x="92" y="170" width="296" height="46" rx="14" fill="#F8FAFC"/>
+    <circle cx="112" cy="193" r="6" fill="#A855F7"/>
+    <text x="128" y="198" font-family="Poppins,Arial,sans-serif" font-size="13" fill="#64748B">Cache HIT Ratio</text>
+    <text x="372" y="198" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="15" font-weight="700" fill="#A855F7">98.9%</text>
+    <text x="112" y="252" font-family="Poppins,Arial,sans-serif" font-size="10" fill="#94A3B8">MON</text>
+    <text x="168" y="252" font-family="Poppins,Arial,sans-serif" font-size="10" fill="#94A3B8">TUE</text>
+    <text x="224" y="252" font-family="Poppins,Arial,sans-serif" font-size="10" fill="#94A3B8">WED</text>
+    <text x="280" y="252" font-family="Poppins,Arial,sans-serif" font-size="10" font-weight="700" fill="#0EA5E9">THU</text>
+    <text x="336" y="252" font-family="Poppins,Arial,sans-serif" font-size="10" fill="#94A3B8">FRI</text>
+    <rect x="108" y="262" width="28" height="44" rx="8" fill="#BAE6FD"/>
+    <rect x="164" y="270" width="28" height="36" rx="8" fill="#BAE6FD"/>
+    <rect x="220" y="258" width="28" height="48" rx="8" fill="#BAE6FD"/>
+    <rect x="276" y="246" width="28" height="60" rx="8" fill="url(#heroBar)"/>
+    <rect x="332" y="266" width="28" height="40" rx="8" fill="#BAE6FD"/>
+  </g>
+</svg>
