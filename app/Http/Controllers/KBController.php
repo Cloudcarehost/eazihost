@@ -30,7 +30,7 @@ class KbController extends Controller
             ->paginate(5)
             ->withQueryString();
 
-        $categories = Category::withCount([
+        $categories = Category::where('type', 'kb')->withCount([
             'blogs' => function ($query) use ($searchTerm) {
                 $query->where('type', 'kb')
                       ->whereNotNull('published_at')

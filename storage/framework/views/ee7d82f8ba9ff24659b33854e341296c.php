@@ -1,174 +1,311 @@
-<header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b shadow-sm" > <div class="container max-w-screen-xl mx-auto px-4"> <nav class="flex justify-between items-center py-4"> <!-- Logo --> <a href="<?php echo e(route('user.home')); ?>" class="flex items-center flex-shrink-0"> <img src="<?php echo e(asset('images/cloudcare-logo.png')); ?>" alt="CloudCareHost Logo" class="h-16 sm:h-20 object-contain"> </a> <!-- Desktop Navigation with Dropdowns --> <ul class="hidden lg:flex gap-5 xl:gap-6 items-center"> <!-- Domains --> <li class="relative group"> <a href="<?php echo e(route('domain-name')); ?>" class="flex items-center text-gray-700 hover:text-primary font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all group-hover:after:w-full"> Domain </a> </li> <!-- Hosting Dropdown --> <li class="relative group"> <button class="flex items-center text-gray-700 hover:text-primary font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all group-hover:after:w-full"> Cloud Hosting <i class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i> </button> <div class="absolute left-0 mt-2 w-72 rounded-xl shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2" > <div class="py-2"> <!-- Shared Hosting --> <a href="<?php echo e(route('hosting.shared')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fas fa-server text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">Shared Hosting</div> <div class="text-xs text-gray-500 mt-1">Perfect for small websites and blogs</div> </div> </a> <!-- WordPress Hosting --> <a href="<?php echo e(route('hosting.wordpress')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fab fa-wordpress text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">WordPress Hosting</div> <div class="text-xs text-gray-500 mt-1">Optimized for WordPress performance</div> </div> </a> <!-- VPS Hosting --> <a href="<?php echo e(route('hosting.vps')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fas fa-cloud text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">VPS Hosting</div> <div class="text-xs text-gray-500 mt-1">Dedicated resources for growing sites</div> </div> </a> <!-- Dedicated Hosting --> <a href="<?php echo e(route('hosting.dedicated')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fas fa-tachometer-alt text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">Dedicated Hosting</div> <div class="text-xs text-gray-500 mt-1">Full server control for high traffic</div> </div> </a> <!-- NodeJS Hosting --> <a href="<?php echo e(route('hosting.nodejs')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fab fa-node-js text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">Node.js Hosting</div> <div class="text-xs text-gray-500 mt-1">Blazing fast & developer-friendly</div> </div> </a> </div> </div> </li> <!-- Business Solution Dropdown --> <li class="relative group"> <button class="flex items-center text-gray-700 hover:text-primary font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all group-hover:after:w-full"> Business Solution <i class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i> </button> <div class="absolute left-0 mt-2 w-72 rounded-xl shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2" > <div class="py-2"> <!-- WooCommerce Hosting --> <a href="<?php echo e(route('hosting.woocommerce')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fab fa-wordpress-simple text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">WooCommerce Hosting</div> <div class="text-xs text-gray-500 mt-1">Optimized for online stores</div> </div> </a> <!-- Reseller Hosting --> <a href="<?php echo e(route('hosting.reseller')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fas fa-users text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">Reseller Hosting</div> <div class="text-xs text-gray-500 mt-1">Start your own hosting business</div> </div> </a> </div> </div> </li> <li class="relative group"> <a href="<?php echo e(route('development')); ?>" class="flex items-center text-gray-700 hover:text-primary font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all group-hover:after:w-full"> Development </a> </li> <!-- Help & Resources Dropdown --> <li class="relative group"> <button class="flex items-center text-gray-700 hover:text-primary font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all group-hover:after:w-full"> Support <i class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i> </button> <div class="absolute left-0 mt-2 w-72 rounded-xl shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2" > <div class="py-2"> <!-- Knowledgebase --> <a href="<?php echo e(route('knowledge-base')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fas fa-book text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">Knowledgebase</div> <div class="text-xs text-gray-500 mt-1">Guides, tutorials and FAQs</div> </div> </a> <!-- Contact Us --> <a href="<?php echo e(route('contact')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fas fa-headset text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">Contact Us</div> <div class="text-xs text-gray-500 mt-1">24/7 expert support</div> </div> </a> <!-- Blog --> <a href="<?php echo e(route('articles')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fas fa-newspaper text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">Blog</div> <div class="text-xs text-gray-500 mt-1">Latest news and tips</div> </div> </a> <!-- About Us --> <a href="<?php echo e(route('about-us')); ?>" class="flex items-start px-4 py-3 text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors group/item"> <div class="mr-3 mt-0.5 text-primary"> <i class="fas fa-info-circle text-lg"></i> </div> <div> <div class="font-medium group-hover/item:text-primary">About Us</div> <div class="text-xs text-gray-500 mt-1">Learn about CloudCareHost</div> </div> </a> </div> </div> </li> </ul> <!-- Auth Links (Desktop) --> <div class="hidden lg:flex items-center gap-3"> <!-- Currency Selector --> <div class="relative group"> <button class="flex items-center text-gray-700 hover:text-primary font-medium text-sm px-3 py-2 rounded-lg transition-colors" > <span id="current-currency-symbol"><?php echo e(session('currency') == 'INR' ? '₹' : (session('currency') == 'EUR' ? '€' : (session('currency') == 'AED' ? 'د.إ.' : (session('currency') == 'AUD' ? 'A$' : '$')))); ?></span> <span class="ml-1" id="current-currency-code"><?php echo e(session('currency', 'USD')); ?></span> <i class="fas fa-chevron-down ml-1.5 text-[10px]"></i> </button> <div class="absolute right-0 mt-2 w-40 rounded-xl shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2" > <div class="py-2 max-h-60 overflow-y-auto" id="currency-dropdown"> <div class="px-4 py-2 text-gray-500 text-sm">Loading...</div> </div> </div> </div> <a href="https://clients.cloudcarehost.com/login" class="btn-accent text-white text-sm px-4 py-2 rounded-lg font-medium">CLIENT AREA</a> </div> <!-- Mobile Menu Button --> <button class="lg:hidden flex flex-col gap-1.5 p-2" id="mobileMenuButton" aria-label="Toggle menu"> <span class="w-6 h-0.5 bg-gray-700 transition-all"></span> <span class="w-6 h-0.5 bg-gray-700 transition-all"></span> <span class="w-6 h-0.5 bg-gray-700 transition-all"></span> </button> </nav> </div> <!-- Mobile Menu --> <div class="lg:hidden fixed left-[-100%] top-0 w-full shadow-2xl transition-all duration-300 z-40 py-5 overflow-y-auto bg-white" id="mobileMenu" style="max-height: calc(100vh - 80px);"> <div class="container mx-auto px-4"> <!-- Mobile Navigation with Accordion --> <ul class="flex flex-col gap-1"> <!-- Currency Selector Mobile --> <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);"> <button class="w-full flex justify-between items-center py-3 text-gray-700 font-medium" onclick="toggleMobileDropdown('currency-dropdown-mobile')"> <span><i class="fas fa-coins mr-2 text-primary"></i>Currency</span> <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="currency-chevron-mobile"></i> </button> <ul class="pl-4 hidden" id="currency-dropdown-mobile"> <li> <div class="py-2 text-gray-600" id="mobile-currency-list"> Loading currencies... </div> </li> </ul> </li> <!-- Domains --> <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);"> <a href="<?php echo e(route('domain-name')); ?>" class="w-full flex justify-between items-center py-3 text-gray-700 font-medium hover:text-primary transition-colors"> <span><i class="fas fa-globe mr-2 text-primary"></i>Domains</span> </a> </li> <!-- Hosting Accordion --> <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);"> <button class="w-full flex justify-between items-center py-3 text-gray-700 font-medium" onclick="toggleMobileDropdown('hosting-dropdown')"> <span><i class="fas fa-server mr-2 text-primary"></i>Cloud Hosting</span> <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="hosting-chevron"></i> </button> <ul class="pl-4 hidden" id="hosting-dropdown"> <li> <a href="<?php echo e(route('hosting.shared')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fas fa-server text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>Shared Hosting</div> <div class="text-xs text-gray-600 mt-0.5">Perfect for small websites</div> </div> </a> </li> <li> <a href="<?php echo e(route('hosting.wordpress')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fab fa-wordpress text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>WordPress Hosting</div> <div class="text-xs text-gray-600 mt-0.5">Optimized for WordPress</div> </div> </a> </li> <li> <a href="<?php echo e(route('hosting.vps')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fas fa-cloud text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>VPS Hosting</div> <div class="text-xs text-gray-600 mt-0.5">Dedicated resources</div> </div> </a> </li> <li> <a href="<?php echo e(route('hosting.dedicated')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fas fa-tachometer-alt text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>Dedicated Hosting</div> <div class="text-xs text-gray-600 mt-0.5">Full server control</div> </div> </a> </li> <li> <a href="<?php echo e(route('hosting.nodejs')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fab fa-node-js text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>Node.js Hosting</div> <div class="text-xs text-gray-600 mt-0.5">Developer-friendly</div> </div> </a> </li> </ul> </li> <!-- Business Solution Accordion --> <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);"> <button class="w-full flex justify-between items-center py-3 text-gray-700 font-medium" onclick="toggleMobileDropdown('business-dropdown')"> <span><i class="fas fa-briefcase mr-2 text-primary"></i>Business Solution</span> <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="business-chevron"></i> </button> <ul class="pl-4 hidden" id="business-dropdown"> <li> <a href="<?php echo e(route('hosting.woocommerce')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fab fa-wordpress-simple text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>WooCommerce Hosting</div> <div class="text-xs text-gray-600 mt-0.5">Optimized for online stores</div> </div> </a> </li> <li> <a href="<?php echo e(route('hosting.reseller')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fas fa-users text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>Reseller Hosting</div> <div class="text-xs text-gray-600 mt-0.5">Start your hosting business</div> </div> </a> </li> </ul> </li> <!-- Development --> <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);"> <a href="<?php echo e(route('development')); ?>" class="w-full flex justify-between items-center py-3 text-gray-700 font-medium hover:text-primary transition-colors"> <span><i class="fas fa-code mr-2 text-primary"></i>Development</span> </a> </li> <!-- Help & Resources Accordion --> <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);"> <button class="w-full flex justify-between items-center py-3 text-gray-700 font-medium" onclick="toggleMobileDropdown('help-dropdown')"> <span><i class="fas fa-life-ring mr-2 text-primary"></i>Support</span> <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="help-chevron"></i> </button> <ul class="pl-4 hidden" id="help-dropdown"> <li> <a href="<?php echo e(route('knowledge-base')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fas fa-book text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>Knowledgebase</div> <div class="text-xs text-gray-600 mt-0.5">Guides and tutorials</div> </div> </a> </li> <li> <a href="<?php echo e(route('contact')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fas fa-headset text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>Contact Us</div> <div class="text-xs text-gray-600 mt-0.5">24/7 support</div> </div> </a> </li> <li> <a href="<?php echo e(route('articles')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fas fa-newspaper text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>Blog</div> <div class="text-xs text-gray-600 mt-0.5">News and tips</div> </div> </a> </li> <li> <a href="<?php echo e(route('about-us')); ?>" class="flex items-start py-2.5 text-gray-600 hover:text-primary transition-colors"> <i class="fas fa-info-circle text-primary/60 mt-1 mr-3 w-4"></i> <div> <div>About Us</div> <div class="text-xs text-gray-600 mt-0.5">Learn about CloudCareHost</div> </div> </a> </li> </ul> </li> </ul> <div class="mt-6 pt-6" style="border-top: 1px solid rgba(55, 65, 81, 0.4);"> <a href="https://clients.cloudcarehost.com/login" class="block btn-accent text-white px-4 py-3 rounded-lg font-medium text-center">CLIENT AREA</a> </div> </div> </div>
+<header class="site-header bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="container max-w-screen-xl mx-auto px-4">
+        <nav class="flex items-center justify-between gap-4 py-4 min-h-[72px]">
+
+            
+            <a href="<?php echo e(url('/')); ?>" class="flex items-center shrink-0 gap-3">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center bg-primary shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="white" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 18a5 5 0 010-10 6.5 6.5 0 0112.5 1.5A4.5 4.5 0 0119 18H7z" />
+                        <path d="M9 20h6M12 16v8" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <div class="text-xl font-extrabold font-poppins text-primary">CloudCare</div>
+                    <div class="text-xs tracking-widest text-gray-900 font-bold font-poppins uppercase">Host</div>
+                </div>
+            </a>
+
+            
+            <ul class="hidden lg:flex flex-1 items-center justify-center gap-1 xl:gap-2 mx-4">
+                <li class="relative nav-item">
+                    <a href="<?php echo e(route('domain-name')); ?>" class="nav-link">Domain</a>
+                </li>
+
+                <li class="relative nav-item group">
+                    <button type="button" class="nav-link nav-link-btn">
+                        Cloud Hosting
+                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="<?php echo e(route('hosting.shared')); ?>" class="nav-dropdown-item">
+                            <i class="fas fa-server text-primary"></i>
+                            <span><strong>Shared Hosting</strong><small>Perfect for small websites and blogs</small></span>
+                        </a>
+                        <a href="<?php echo e(route('hosting.wordpress')); ?>" class="nav-dropdown-item">
+                            <i class="fab fa-wordpress text-primary"></i>
+                            <span><strong>WordPress Hosting</strong><small>Optimized for WordPress performance</small></span>
+                        </a>
+                        <a href="<?php echo e(route('hosting.vps')); ?>" class="nav-dropdown-item">
+                            <i class="fas fa-cloud text-primary"></i>
+                            <span><strong>VPS Hosting</strong><small>Dedicated resources for growing sites</small></span>
+                        </a>
+                        <a href="<?php echo e(route('hosting.dedicated')); ?>" class="nav-dropdown-item">
+                            <i class="fas fa-tachometer-alt text-primary"></i>
+                            <span><strong>Dedicated Hosting</strong><small>Full server control for high traffic</small></span>
+                        </a>
+                        <a href="<?php echo e(route('hosting.nodejs')); ?>" class="nav-dropdown-item">
+                            <i class="fas fa-code text-primary"></i>
+                            <span><strong>Node.js Hosting</strong><small>Blazing fast & developer-friendly</small></span>
+                        </a>
+                    </div>
+                </li>
+
+                <li class="relative nav-item group">
+                    <button type="button" class="nav-link nav-link-btn">
+                        Business Solution
+                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="<?php echo e(route('hosting.woocommerce')); ?>" class="nav-dropdown-item">
+                            <i class="fab fa-wordpress-simple text-primary"></i>
+                            <span><strong>WooCommerce Hosting</strong><small>Optimized for online stores</small></span>
+                        </a>
+                        <a href="<?php echo e(route('hosting.reseller')); ?>" class="nav-dropdown-item">
+                            <i class="fas fa-users text-primary"></i>
+                            <span><strong>Reseller Hosting</strong><small>Start your own hosting business</small></span>
+                        </a>
+                    </div>
+                </li>
+
+                <li class="relative nav-item">
+                    <a href="<?php echo e(route('development')); ?>" class="nav-link">Development Solutions</a>
+                </li>
+
+                <li class="relative nav-item group">
+                    <button type="button" class="nav-link nav-link-btn">
+                        Help &amp; Resources
+                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="<?php echo e(route('knowledge-base')); ?>" class="nav-dropdown-item">
+                            <i class="fas fa-book text-primary"></i>
+                            <span><strong>Knowledgebase</strong><small>Guides, tutorials and FAQs</small></span>
+                        </a>
+                        <a href="<?php echo e(route('contact')); ?>" class="nav-dropdown-item">
+                            <i class="fas fa-headset text-primary"></i>
+                            <span><strong>Contact Us</strong><small>24/7 expert support</small></span>
+                        </a>
+                        <a href="<?php echo e(route('blog')); ?>" class="nav-dropdown-item">
+                            <i class="fas fa-newspaper text-primary"></i>
+                            <span><strong>Blog</strong><small>Latest news and tips</small></span>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+
+            
+            <div class="hidden lg:flex items-center gap-3 shrink-0">
+                <div class="relative nav-item group">
+                    <button type="button" class="nav-link nav-link-btn px-2">
+                        <span id="current-currency-symbol">$</span>
+                        <span class="ml-1" id="current-currency-code">USD</span>
+                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
+                    </button>
+                    <div class="nav-dropdown nav-dropdown-sm right-0 left-auto">
+                        <div class="py-1 max-h-60 overflow-y-auto" id="currency-dropdown"></div>
+                    </div>
+                </div>
+                <a href="https://clients.cloudcarehost.com/login" class="cch-btn whitespace-nowrap px-4 py-2 text-sm rounded-md">Client Area</a>
+            </div>
+
+            
+            <button type="button" class="lg:hidden flex flex-col gap-1.5 p-2" id="mobileMenuButton" aria-label="Open menu">
+                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
+                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
+                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
+            </button>
+        </nav>
+    </div>
+
+    
+    <div class="lg:hidden fixed left-[-100%] top-[72px] w-full bg-white border-t border-gray-200 shadow-lg transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-72px)]" id="mobileMenu">
+        <div class="container mx-auto px-4">
+            <ul class="flex flex-col gap-1">
+                <li class="border-b border-gray-100">
+                    <a href="<?php echo e(route('domain-name')); ?>" class="block py-3 text-gray-800 font-medium hover:text-primary">Domain</a>
+                </li>
+                <li class="border-b border-gray-100">
+                    <button type="button" class="w-full flex justify-between items-center py-3 text-gray-800 font-medium" onclick="toggleMobileDropdown('hosting-dropdown')">
+                        <span>Cloud Hosting</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform" id="hosting-chevron"></i>
+                    </button>
+                    <ul class="pl-4 pb-2 hidden" id="hosting-dropdown">
+                        <li><a href="<?php echo e(route('hosting.shared')); ?>" class="block py-2 text-gray-600 hover:text-primary">Shared Hosting</a></li>
+                        <li><a href="<?php echo e(route('hosting.wordpress')); ?>" class="block py-2 text-gray-600 hover:text-primary">WordPress Hosting</a></li>
+                        <li><a href="<?php echo e(route('hosting.vps')); ?>" class="block py-2 text-gray-600 hover:text-primary">VPS Hosting</a></li>
+                        <li><a href="<?php echo e(route('hosting.dedicated')); ?>" class="block py-2 text-gray-600 hover:text-primary">Dedicated Hosting</a></li>
+                        <li><a href="<?php echo e(route('hosting.nodejs')); ?>" class="block py-2 text-gray-600 hover:text-primary">Node.js Hosting</a></li>
+                    </ul>
+                </li>
+                <li class="border-b border-gray-100">
+                    <button type="button" class="w-full flex justify-between items-center py-3 text-gray-800 font-medium" onclick="toggleMobileDropdown('business-dropdown')">
+                        <span>Business Solution</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform" id="business-chevron"></i>
+                    </button>
+                    <ul class="pl-4 pb-2 hidden" id="business-dropdown">
+                        <li><a href="<?php echo e(route('hosting.woocommerce')); ?>" class="block py-2 text-gray-600 hover:text-primary">WooCommerce Hosting</a></li>
+                        <li><a href="<?php echo e(route('hosting.reseller')); ?>" class="block py-2 text-gray-600 hover:text-primary">Reseller Hosting</a></li>
+                    </ul>
+                </li>
+                <li class="border-b border-gray-100">
+                    <a href="<?php echo e(route('development')); ?>" class="block py-3 text-gray-800 font-medium hover:text-primary">Development Solutions</a>
+                </li>
+                <li class="border-b border-gray-100">
+                    <button type="button" class="w-full flex justify-between items-center py-3 text-gray-800 font-medium" onclick="toggleMobileDropdown('help-dropdown')">
+                        <span>Help &amp; Resources</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform" id="help-chevron"></i>
+                    </button>
+                    <ul class="pl-4 pb-2 hidden" id="help-dropdown">
+                        <li><a href="<?php echo e(route('knowledge-base')); ?>" class="block py-2 text-gray-600 hover:text-primary">Knowledgebase</a></li>
+                        <li><a href="<?php echo e(route('contact')); ?>" class="block py-2 text-gray-600 hover:text-primary">Contact Us</a></li>
+                        <li><a href="<?php echo e(route('blog')); ?>" class="block py-2 text-gray-600 hover:text-primary">Blog</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="mt-6 pt-6 border-t border-gray-100">
+                <p class="text-sm font-bold text-gray-800 mb-2">Currency</p>
+                <div class="flex flex-col gap-2 mb-4" id="mobile-currency-dropdown"></div>
+                <a href="https://clients.cloudcarehost.com/login" class="block text-center cch-btn px-4 py-3 rounded-lg font-bold">Client Area</a>
+            </div>
+        </div>
+    </div>
 </header>
+
 <script>
-    // Toggle mobile menu
+document.addEventListener('DOMContentLoaded', function () {
     const mobileMenuButton = document.getElementById('mobileMenuButton');
     const mobileMenu = document.getElementById('mobileMenu');
     const bars = mobileMenuButton ? mobileMenuButton.querySelectorAll('span') : [];
 
-    if (mobileMenuButton) {
-        mobileMenuButton.addEventListener('click', function () {
-            // Toggle menu visibility
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', function (e) {
+            e.stopPropagation();
             mobileMenu.classList.toggle('left-[-100%]');
             mobileMenu.classList.toggle('left-0');
 
-            // Toggle hamburger icon
             if (mobileMenu.classList.contains('left-0')) {
-                bars[0].style.transform = 'translateY(8px) rotate(45deg)';
-                bars[1].style.opacity = '0';
-                bars[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+                if (bars[0]) bars[0].style.transform = 'translateY(8px) rotate(45deg)';
+                if (bars[1]) bars[1].style.opacity = '0';
+                if (bars[2]) bars[2].style.transform = 'translateY(-8px) rotate(-45deg)';
             } else {
-                bars[0].style.transform = '';
-                bars[1].style.opacity = '';
-                bars[2].style.transform = '';
+                if (bars[0]) bars[0].style.transform = '';
+                if (bars[1]) bars[1].style.opacity = '';
+                if (bars[2]) bars[2].style.transform = '';
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!mobileMenu.classList.contains('left-[-100%]')) {
+                if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+                    mobileMenu.classList.add('left-[-100%]');
+                    mobileMenu.classList.remove('left-0');
+                    if (bars[0]) bars[0].style.transform = '';
+                    if (bars[1]) bars[1].style.opacity = '';
+                    if (bars[2]) bars[2].style.transform = '';
+                }
             }
         });
     }
 
-    // Function to toggle mobile dropdowns
-    function toggleMobileDropdown(dropdownId) {
-        const dropdown = document.getElementById(dropdownId);
-        const chevronId = dropdownId.replace('-dropdown', '-chevron').replace('-mobile', '-mobile');
-        const chevron = document.getElementById(chevronId);
+    document.addEventListener('click', function (e) {
+        const option = e.target.closest('.currency-option');
+        if (option) {
+            e.preventDefault();
+            setCurrency(option.dataset.code);
+        }
+    });
 
+    fetchCurrencies();
+});
+
+window.toggleMobileDropdown = function (dropdownId) {
+    const dropdown = document.getElementById(dropdownId);
+    if (!dropdown) return;
+
+    const chevronId = dropdownId.replace('-dropdown', '-chevron');
+    const chevron = document.getElementById(chevronId);
+
+    dropdown.classList.toggle('hidden');
+    if (chevron) chevron.classList.toggle('rotate-180');
+};
+
+const FALLBACK_CURRENCIES = [
+    { code: 'USD', symbol: '$', name: 'US Dollar' },
+    { code: 'EUR', symbol: '€', name: 'Euro' },
+    { code: 'GBP', symbol: '£', name: 'British Pound' },
+    { code: 'INR', symbol: '₹', name: 'Indian Rupee' },
+    { code: 'AUD', symbol: 'A$', name: 'Australian Dollar' },
+    { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar' },
+];
+
+function populateCurrencies(data) {
+    const dropdown = document.getElementById('currency-dropdown');
+    if (dropdown) dropdown.innerHTML = '';
+    const mDropdown = document.getElementById('mobile-currency-dropdown');
+    if (mDropdown) mDropdown.innerHTML = '';
+
+    data.forEach(currency => {
         if (dropdown) {
-            dropdown.classList.toggle('hidden');
+            const option = document.createElement('a');
+            option.href = '#';
+            option.className = 'block px-4 py-2 text-gray-700 hover:bg-sky-50 hover:text-primary transition-colors cursor-pointer currency-option';
+            option.dataset.code = currency.code;
+            option.textContent = currency.symbol + ' ' + currency.code + ' - ' + currency.name;
+            dropdown.appendChild(option);
         }
-        if (chevron) {
-            chevron.classList.toggle('rotate-180');
-        }
-    }
-
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function (event) {
-        if (mobileMenu && mobileMenuButton && !mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
-            mobileMenu.classList.add('left-[-100%]');
-            mobileMenu.classList.remove('left-0');
-            if (bars.length) {
-                bars[0].style.transform = '';
-                bars[1].style.opacity = '';
-                bars[2].style.transform = '';
-            }
+        if (mDropdown) {
+            const mOption = document.createElement('a');
+            mOption.href = '#';
+            mOption.className = 'block px-3 py-2 text-gray-700 hover:bg-sky-50 border border-gray-100 rounded-lg cursor-pointer currency-option text-sm';
+            mOption.dataset.code = currency.code;
+            mOption.innerHTML = '<span class="font-bold text-primary">' + currency.symbol + '</span> ' + currency.code + ' - ' + currency.name;
+            mDropdown.appendChild(mOption);
         }
     });
+    fetchCurrentCurrency();
+}
 
-    // ===== Currency Selector =====
-    document.addEventListener('DOMContentLoaded', function () {
-        fetchCurrencies();
+function fetchCurrencies() {
+    fetch('<?php echo e(route('api.currencies')); ?>')
+        .then(response => {
+            if (!response.ok) throw new Error('API unavailable');
+            return response.json();
+        })
+        .then(data => populateCurrencies(data))
+        .catch(() => populateCurrencies(FALLBACK_CURRENCIES));
+}
 
-        // Event delegation for currency clicks
-        document.addEventListener('click', function (e) {
-            if (e.target.classList.contains('currency-option')) {
-                e.preventDefault();
-                setCurrency(e.target.dataset.code, e.target.dataset.symbol);
-            }
-        });
-    });
+function fetchCurrentCurrency() {
+    fetch('<?php echo e(route('api.currency.current')); ?>')
+        .then(response => response.json())
+        .then(data => {
+            const symbolEl = document.getElementById('current-currency-symbol');
+            const codeEl = document.getElementById('current-currency-code');
+            if (symbolEl) symbolEl.textContent = data.symbol;
+            if (codeEl) codeEl.textContent = data.code;
+        })
+        .catch(error => console.error('Error loading current currency:', error));
+}
 
-    // Fetch currencies from API
-    async function fetchCurrencies() {
-        try {
-            const response = await fetch('/api/currencies');
-            if (!response.ok) throw new Error('API returned ' + response.status);
-            const currencies = await response.json();
-            populateCurrencyDropdowns(currencies);
-            setCurrentCurrency();
-        } catch (error) {
-            console.error('Error loading currencies:', error);
-            // Fallback: populate with default currencies
-            const fallbackCurrencies = [
-                {code: 'USD', symbol: '$', name: 'US Dollar'},
-                {code: 'EUR', symbol: '€', name: 'Euro'},
-                {code: 'AUD', symbol: 'A$', name: 'Australian Dollar'},
-                {code: 'INR', symbol: '₹', name: 'Indian Rupee'},
-                {code: 'AED', symbol: 'AED', name: 'UAE Dirham'}
-            ];
-            populateCurrencyDropdowns(fallbackCurrencies);
-            setCurrentCurrency();
-        }
-    }
+function setCurrency(code) {
+    const metaTag = document.querySelector('meta[name="csrf-token"]');
+    if (!metaTag) return;
 
-    // Populate both desktop and mobile currency dropdowns
-    function populateCurrencyDropdowns(currencies) {
-        const desktopDropdown = document.getElementById('currency-dropdown');
-        const mobileDropdown = document.getElementById('mobile-currency-list');
-
-        if (desktopDropdown) {
-            desktopDropdown.innerHTML = '';
-            currencies.forEach(currency => {
-                const option = document.createElement('a');
-                option.href = '#';
-                option.className = 'block px-4 py-2 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400 transition-colors currency-option text-sm';
-                option.dataset.code = currency.code;
-                option.dataset.symbol = currency.symbol;
-                option.textContent = `${currency.symbol} ${currency.code}`;
-                desktopDropdown.appendChild(option);
-            });
-        }
-
-        if (mobileDropdown) {
-            mobileDropdown.innerHTML = '';
-            currencies.forEach(currency => {
-                const option = document.createElement('div');
-                option.className = 'py-2.5 px-2 text-gray-400 hover:bg-orange-500/10 hover:text-orange-400 transition-colors cursor-pointer currency-option rounded-lg';
-                option.dataset.code = currency.code;
-                option.dataset.symbol = currency.symbol;
-                option.textContent = `${currency.symbol} ${currency.code}`;
-                mobileDropdown.appendChild(option);
-            });
-        }
-    }
-
-    // Set current currency from localStorage
-    function setCurrentCurrency() {
-        const savedCurrency = localStorage.getItem('selectedCurrency');
-        const savedSymbol = localStorage.getItem('selectedCurrencySymbol');
-
-        if (savedCurrency && savedSymbol) {
-            updateCurrencyDisplay(savedCurrency, savedSymbol);
-        } else {
-            updateCurrencyDisplay('USD', '$');
-        }
-    }
-
-    // Set currency — redirects with query param, middleware handles session & strips param
-    function setCurrency(code, symbol) {
-        // Save to localStorage immediately
-        localStorage.setItem('selectedCurrency', code);
-        localStorage.setItem('selectedCurrencySymbol', symbol);
-
-        // Update display
-        updateCurrencyDisplay(code, symbol);
-
-        // Show notification
-        showCurrencyNotification(`Currency changed to ${code}`);
-
-        // Redirect with query param. CurrencyMiddleware will catch, save to session, and redirect to clean URL
-        const url = new URL(window.location.href);
-        url.searchParams.set('currency', code);
-        window.location.href = url.toString();
-    }
-
-    // Update currency display in header
-    function updateCurrencyDisplay(code, symbol) {
-        const symbolEl = document.getElementById('current-currency-symbol');
-        const codeEl = document.getElementById('current-currency-code');
-        if (symbolEl) symbolEl.textContent = symbol;
-        if (codeEl) codeEl.textContent = code;
-    }
-
-    // Notification toast
-    function showCurrencyNotification(message) {
-        const notification = document.createElement('div');
-        notification.className = 'fixed bottom-4 right-4 px-5 py-3 rounded-xl shadow-2xl z-50 text-sm font-medium transition-all duration-300';
-        notification.style.cssText = 'background: linear-gradient(135deg, #4f46e5, #6366f1); color: white;';
-        notification.textContent = message;
-        document.body.appendChild(notification);
-
-        setTimeout(() => {
-            notification.style.opacity = '0';
-            notification.style.transform = 'translateY(10px)';
-            setTimeout(() => notification.remove(), 300);
-        }, 2500);
-    }
-</script><?php /**PATH C:\xampp\htdocs\website\resources\views/user/partials/navigation.blade.php ENDPATH**/ ?>
+    fetch('<?php echo e(route('api.currency.set')); ?>', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': metaTag.content
+        },
+        body: JSON.stringify({ code: code })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) window.location.reload();
+    })
+    .catch(error => console.error('Error setting currency:', error));
+}
+</script>
+<?php /**PATH C:\xampp\htdocs\website\resources\views/user/partials/navigation.blade.php ENDPATH**/ ?>

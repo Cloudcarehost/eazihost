@@ -94,6 +94,14 @@ class Blog extends Model
     }
 
     /**
+     * Get the tags that belong to the blog.
+     */
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
+    }
+
+    /**
      * Scope a query to only include draft posts.
      *
      * @param  \Illuminate\Database\Eloquent\Builder  $query

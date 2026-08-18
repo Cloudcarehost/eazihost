@@ -22,25 +22,46 @@ class BlogController extends Controller
             });
 
         // paginate separately (10 per page each)
-        $blogs = (clone $baseQuery)->where('type', 'blog')->latest()->paginate(10, ['*'], 'blogs_page');
-        $kbs   = (clone $baseQuery)->where('type', 'kb')->latest()->paginate(10, ['*'], 'kbs_page');
+        $blogs = (clone $baseQuery)->where(function($q) {
+            $q->where('type', 'blog')->orWhereNull('type');
+        })->latest()->paginate(10, ['*'], 'blogs_page');
+        
+        $kbs = (clone $baseQuery)->where('type', 'kb')->latest()->paginate(10, ['*'], 'kbs_page');
 
-        $categories = Category::all();
-        $allCategories = Category::withCount('blogs')->latest()->paginate(10, ['*'], 'categories_page'); // This is paginated
+        if(request('type') == 'categories') {
+            $blogCategories = Category::where('type', 'blog')->withCount('blogs')->latest()->paginate(10, ['*'], 'blog_cat_page');
+            $kbCategories = Category::where('type', 'kb')->withCount('blogs')->latest()->paginate(10, ['*'], 'kb_cat_page');
+            
+            $blogParents = Category::where('type', 'blog')->whereNull('parent_id')->get();
+            $kbParents = Category::where('type', 'kb')->whereNull('parent_id')->get();
 
-    return view('dashboard', compact('blogs', 'kbs', 'categories','allCategories'));
+            return view('dashboard', compact('blogs', 'kbs', 'blogCategories', 'kbCategories', 'blogParents', 'kbParents'));
+        }
+
+        if(request('type') == 'tags') {
+            $blogTags = \App\Models\Tag::where('type', 'blog')->withCount('blogs')->latest()->paginate(10, ['*'], 'blog_tag_page');
+            $kbTags = \App\Models\Tag::where('type', 'kb')->withCount('blogs')->latest()->paginate(10, ['*'], 'kb_tag_page');
+            
+            return view('dashboard', compact('blogs', 'kbs', 'blogTags', 'kbTags'));
+        }
+
+        $type = request('type', 'blog');
+        $categories = Category::where('type', $type)->get();
+        
+    return view('dashboard', compact('blogs', 'kbs', 'categories'));
     }
 
     /**
      * Show create form.
      * Accepts optional ?type=kb to create KB item (default = blog).
      */
-    public function create()
+    public function create(Request $request)
     {
-        $categories = Category::all();
-        $type = request('type', 'blog');
+        $type = $request->get('type', 'blog');
+        $categories = Category::where('type', $type)->whereNull('parent_id')->with('subcategories')->get();
+        $tags = \App\Models\Tag::where('type', $type)->get();
 
-        return view('blogs.create', compact('categories', 'type'));
+        return view('blogs.create', compact('categories', 'tags', 'type'));
     }
 
     /**
@@ -57,6 +78,8 @@ class BlogController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:255',
             'type' => 'nullable|in:blog,kb',
+            'tags' => 'nullable|array',
+            'tags.*' => 'exists:tags,id'
         ]);
 
         $blog = new Blog();
@@ -86,6 +109,10 @@ class BlogController extends Controller
             $blog->save();
         }
 
+        if ($request->has('tags')) {
+            $blog->tags()->sync($request->tags);
+        }
+
         return redirect()->route('dashboard')->with('success', ucfirst($blog->type) . ' created successfully!');
     }
 
@@ -103,6 +130,8 @@ class BlogController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:255',
             'type' => 'nullable|in:blog,kb',
+            'tags' => 'nullable|array',
+            'tags.*' => 'exists:tags,id'
         ]);
 
         $blog->title = $request->title;
@@ -133,6 +162,12 @@ class BlogController extends Controller
 
         $blog->save();
 
+        if ($request->has('tags')) {
+            $blog->tags()->sync($request->tags);
+        } else {
+            $blog->tags()->detach();
+        }
+
         return redirect()->route('dashboard')->with('success', ucfirst($blog->type) . ' updated successfully!');
     }
 
@@ -150,8 +185,11 @@ class BlogController extends Controller
      */
     public function edit(Blog $blog)
     {
-        $categories = Category::all();
-        return view('blogs.edit', compact('blog', 'categories'));
+        $type = $blog->type ?? 'blog';
+        $categories = Category::where('type', $type)->whereNull('parent_id')->with('subcategories')->get();
+        $tags = \App\Models\Tag::where('type', $type)->get();
+
+        return view('blogs.edit', compact('blog', 'categories', 'tags', 'type'));
     }
 
     /**
@@ -183,24 +221,45 @@ class BlogController extends Controller
                 $query->where('title', 'like', '%' . $searchTerm . '%');
             })
             ->when(request('category'), function ($query) {
-                $query->where('category_id', request('category'));
+                $query->where('category_id', request('category'))
+                      ->orWhereHas('category', function($q) {
+                          $q->where('parent_id', request('category'));
+                      });
+            })
+            ->when(request('tag'), function ($query) {
+                $query->whereHas('tags', function($q) {
+                    $q->where('slug', request('tag'));
+                });
             })
             ->latest('published_at')
             ->paginate(5)
             ->withQueryString();
 
-        $categories = Category::withCount([
-            'blogs' => function ($query) use ($searchTerm) {
-                $query->where('type', 'blog')
-                      ->whereNotNull('published_at')
-                      ->where('published_at', '<=', now());
-                if ($searchTerm) {
-                    $query->where('title', 'like', '%' . $searchTerm . '%');
+        $categories = Category::where('type', 'blog')
+            ->whereNull('parent_id')
+            ->with([
+                'subcategories' => function ($query) {
+                    $query->withCount(['blogs' => function ($q) {
+                        $q->where('type', 'blog')
+                          ->whereNotNull('published_at')
+                          ->where('published_at', '<=', now());
+                    }]);
                 }
-            }
-        ])->get();
+            ])
+            ->withCount([
+                'blogs' => function ($query) use ($searchTerm) {
+                    $query->where('type', 'blog')
+                          ->whereNotNull('published_at')
+                          ->where('published_at', '<=', now());
+                    if ($searchTerm) {
+                        $query->where('title', 'like', '%' . $searchTerm . '%');
+                    }
+                }
+            ])->get();
 
-        return view('user.articles', compact('blogs', 'categories'));
+        $tags = \App\Models\Tag::where('type', 'blog')->get();
+
+        return view('user.blog', compact('blogs', 'categories', 'tags'));
     }
 
     /**

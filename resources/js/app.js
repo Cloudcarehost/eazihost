@@ -3,11 +3,14 @@ import Alpine from 'alpinejs';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 document.addEventListener('DOMContentLoaded', function() {
-    ClassicEditor
-        .create(document.querySelector('#editor'))
-        .catch(error => {
-            console.error(error);
-        });
+    const editorElement = document.querySelector('#editor');
+    if (editorElement) {
+        ClassicEditor
+            .create(editorElement)
+            .catch(error => {
+                console.error(error);
+            });
+    }
 });
 window.Alpine = Alpine;
 Alpine.start();

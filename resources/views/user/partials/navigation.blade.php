@@ -86,7 +86,7 @@
                             <i class="fas fa-headset text-primary"></i>
                             <span><strong>Contact Us</strong><small>24/7 expert support</small></span>
                         </a>
-                        <a href="{{ route('articles') }}" class="nav-dropdown-item">
+                        <a href="{{ route('blog') }}" class="nav-dropdown-item">
                             <i class="fas fa-newspaper text-primary"></i>
                             <span><strong>Blog</strong><small>Latest news and tips</small></span>
                         </a>
@@ -159,7 +159,7 @@
                     <ul class="pl-4 pb-2 hidden" id="help-dropdown">
                         <li><a href="{{ route('knowledge-base') }}" class="block py-2 text-gray-600 hover:text-primary">Knowledgebase</a></li>
                         <li><a href="{{ route('contact') }}" class="block py-2 text-gray-600 hover:text-primary">Contact Us</a></li>
-                        <li><a href="{{ route('articles') }}" class="block py-2 text-gray-600 hover:text-primary">Blog</a></li>
+                        <li><a href="{{ route('blog') }}" class="block py-2 text-gray-600 hover:text-primary">Blog</a></li>
                     </ul>
                 </li>
             </ul>

@@ -10,6 +10,7 @@ use App\Http\Controllers\SSLController;
 use App\Http\Controllers\DomainController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\TagController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -129,18 +130,27 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/{blog}/edit', [BlogController::class, 'edit'])->name('blogs.edit');
         Route::put('/{blog}', [BlogController::class, 'update'])->name('blogs.update');
         Route::delete('/{blog}', [BlogController::class, 'destroy'])->name('blogs.destroy');
-        //Route::get('/getplansdata', [PlanController::class, 'getplansdata'])->name('plans.getplansdata');
     });
+
+    // Category & Tag Routes
+    Route::resource('categories', CategoryController::class)->except(['show']);
+    Route::resource('tags', TagController::class)->except(['show']);
 });
 
 // get plans
 Route::post('/getplansdata', [PlanController::class, 'getplansdata'])->name('plans.getplansdata');
 
 // Replace your current articles route with:
-Route::get('/articles', [BlogController::class, 'publicIndex'])->name('articles');
+Route::get('/blog', [BlogController::class, 'publicIndex'])->name('blog');
 
 // Replace your current single-articles route with:
-Route::get('/single-articles/{slug}', [BlogController::class, 'publicShow'])->name('single-articles');
+Route::get('/blog/{slug}', [BlogController::class, 'publicShow'])->name('single-blog');
+
+// Legacy Articles Redirects
+Route::redirect('/articles', '/blog', 301);
+Route::get('/single-articles/{slug}', function ($slug) {
+    return redirect()->route('single-blog', ['slug' => $slug], 301);
+});
 Route::get('/knowledge-base', [KbController::class, 'publicIndex'])->name('knowledge-base');
 Route::get('/knowledge-base/{slug}', [KbController::class, 'publicShow'])->name('single-kb');
 
@@ -170,6 +180,5 @@ Route::get('/development', [BlogController::class, 'showDevelopment'])->name('de
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 // Category Routes
-Route::resource('categories', CategoryController::class)->except(['show']);
-
+// Moved to auth group
 require __DIR__ . '/auth.php';

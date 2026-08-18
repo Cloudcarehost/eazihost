@@ -18,6 +18,8 @@ class Category extends Model
     protected $fillable = [
         'name',
         'slug',
+        'parent_id',
+        'type',
     ];
 
     /**
@@ -52,5 +54,25 @@ class Category extends Model
     public function blogs()
     {
         return $this->hasMany(Blog::class);
+    }
+
+    public function parent()
+    {
+        return $this->belongsTo(Category::class, 'parent_id');
+    }
+
+    public function subcategories()
+    {
+        return $this->hasMany(Category::class, 'parent_id');
+    }
+
+    public function scopeBlog($query)
+    {
+        return $query->where('type', 'blog');
+    }
+
+    public function scopeKb($query)
+    {
+        return $query->where('type', 'kb');
     }
 }

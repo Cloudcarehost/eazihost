@@ -26,13 +26,31 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $user->fill($request->validated());
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        if ($request->hasFile('avatar')) {
+            $image = $request->file('avatar');
+            $filename = $user->id . '_' . time() . '.' . $image->getClientOriginalExtension();
+            $path = public_path('images/users');
+            
+            if (!file_exists($path)) {
+                mkdir($path, 0755, true);
+            }
+            
+            if ($user->avatar && file_exists(public_path($user->avatar))) {
+                @unlink(public_path($user->avatar));
+            }
+
+            $image->move($path, $filename);
+            $user->avatar = 'images/users/' . $filename;
         }
 
-        $request->user()->save();
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
