@@ -481,17 +481,49 @@ body {
 .plan-card,
 .plan-card-light,
 .plan-card-dark {
-    background: var(--plan-card-bg);
-    border: var(--plan-card-border);
-    border-radius: var(--plan-card-radius);
-    transition: var(--plan-card-transition);
+    background: var(--plan-card-bg) !important;
+    border: var(--plan-card-border) !important;
+    border-radius: var(--plan-card-radius) !important;
+    transition: var(--plan-card-transition) !important;
+    box-shadow: var(--plan-card-shadow) !important;
 }
 
 .plan-card:hover,
-.plan-card-light:hover {
-    border-color: var(--plan-card-hover-border);
-    box-shadow: var(--plan-card-hover-shadow);
-    transform: var(--plan-card-hover-transform);
+.plan-card-light:hover,
+.plan-card-dark:hover {
+    border: var(--plan-card-hover-border) !important;
+    box-shadow: var(--plan-card-shadow) !important;
+    transform: var(--plan-card-hover-transform) !important;
+}
+
+.plan-card .btn-accent,
+.plan-card .btn-primary,
+.plan-card-light .btn-accent,
+.plan-card-dark .btn-accent {
+    background: #0EA5E9 !important;
+    color: #fff !important;
+    border-radius: 9999px !important;
+    font-weight: 700 !important;
+    box-shadow: 
+        8px 8px 16px rgba(14, 165, 233, 0.3),
+        -8px -8px 16px rgba(255, 255, 255, 0.8),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.2),
+        inset -4px -4px 8px rgba(0, 0, 0, 0.1) !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+    border: none !important;
+}
+
+.plan-card .btn-accent:hover,
+.plan-card .btn-primary:hover,
+.plan-card-light .btn-accent:hover,
+.plan-card-dark .btn-accent:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 
+        10px 10px 20px rgba(14, 165, 233, 0.4),
+        -10px -10px 20px rgba(255, 255, 255, 0.9),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.3),
+        inset -4px -4px 8px rgba(0, 0, 0, 0.1) !important;
+    background: #0EA5E9 !important;
 }
 
 /* --- Billing toggle --- */

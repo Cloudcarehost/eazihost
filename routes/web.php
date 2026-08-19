@@ -82,6 +82,9 @@ Route::get('/dedicated-server', [HostingController::class, 'dedicated'])->name('
 Route::get('/nodejs-hosting', [HostingController::class, 'nodejs'])->name('hosting.nodejs');
 Route::get('/reseller-hosting', [HostingController::class, 'reseller'])->name('hosting.reseller');
 Route::get('/compare-hosting', [HostingController::class, 'compare'])->name('hosting.compare');
+Route::get('/ai-website-builder', function () {
+    return view('user.ai-builder');
+})->name('ai-builder');
 
 // Legacy Hosting Redirects
 Route::redirect('/hosting/shared', '/shared-hosting', 301);

@@ -270,11 +270,14 @@ class BlogController extends Controller
      */
     public function publicShow($slug)
     {
-        $blog = Blog::where('type', 'blog')
-                    ->where('slug', $slug)
-                    ->whereNotNull('published_at')
-                    ->where('published_at', '<=', now())
-                    ->firstOrFail();
+        $query = Blog::where('type', 'blog')->where('slug', $slug);
+        
+        if (!auth()->check()) {
+            $query->whereNotNull('published_at')
+                  ->where('published_at', '<=', now());
+        }
+
+        $blog = $query->firstOrFail();
 
         $relatedBlogs = Blog::where('type', 'blog')
             ->where('category_id', $blog->category_id)

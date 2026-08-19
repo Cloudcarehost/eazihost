@@ -17,7 +17,7 @@
             </a>
 
             {{-- Desktop menu --}}
-            <ul class="hidden lg:flex flex-1 items-center justify-center gap-1 xl:gap-2 mx-4">
+            <ul class="hidden xl:flex flex-1 items-center justify-center gap-1 xl:gap-2 mx-4">
                 <li class="relative nav-item">
                     <a href="{{ route('domain-name') }}" class="nav-link">Domain</a>
                 </li>
@@ -53,7 +53,7 @@
 
                 <li class="relative nav-item group">
                     <button type="button" class="nav-link nav-link-btn">
-                        Business Solution
+                        Business
                         <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
                     </button>
                     <div class="nav-dropdown">
@@ -68,13 +68,21 @@
                     </div>
                 </li>
 
+                <li class="relative nav-item flex items-center">
+                    <a href="{{ route('ai-builder') }}" class="nav-link font-bold text-gray-900 group-hover:text-primary transition-all flex items-center gap-1.5">
+                        <i class="fas fa-magic text-[#0EA5E9]"></i> 
+                        AI Builder
+                        <span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#0EA5E9] rounded-full shadow-sm ml-1">New</span>
+                    </a>
+                </li>
+
                 <li class="relative nav-item">
-                    <a href="{{ route('development') }}" class="nav-link">Development Solutions</a>
+                    <a href="{{ route('development') }}" class="nav-link">Development</a>
                 </li>
 
                 <li class="relative nav-item group">
                     <button type="button" class="nav-link nav-link-btn">
-                        Help &amp; Resources
+                        Help
                         <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
                     </button>
                     <div class="nav-dropdown">
@@ -95,7 +103,7 @@
             </ul>
 
             {{-- Desktop actions --}}
-            <div class="hidden lg:flex items-center gap-3 shrink-0">
+            <div class="hidden xl:flex items-center gap-3 shrink-0">
                 <div class="relative nav-item group">
                     <button type="button" class="nav-link nav-link-btn px-2">
                         <span id="current-currency-symbol">$</span>
@@ -110,7 +118,7 @@
             </div>
 
             {{-- Mobile toggle --}}
-            <button type="button" class="lg:hidden flex flex-col gap-1.5 p-2" id="mobileMenuButton" aria-label="Open menu">
+            <button type="button" class="xl:hidden flex flex-col gap-1.5 p-2" id="mobileMenuButton" aria-label="Open menu">
                 <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
                 <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
                 <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
@@ -119,7 +127,7 @@
     </div>
 
     {{-- Mobile menu --}}
-    <div class="lg:hidden fixed left-[-100%] top-[72px] w-full bg-white border-t border-gray-200 shadow-lg transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-72px)]" id="mobileMenu">
+    <div class="xl:hidden fixed left-[-100%] top-[72px] w-full bg-white border-t border-gray-200 shadow-lg transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-72px)]" id="mobileMenu">
         <div class="container mx-auto px-4">
             <ul class="flex flex-col gap-1">
                 <li class="border-b border-gray-100">
@@ -140,7 +148,7 @@
                 </li>
                 <li class="border-b border-gray-100">
                     <button type="button" class="w-full flex justify-between items-center py-3 text-gray-800 font-medium" onclick="toggleMobileDropdown('business-dropdown')">
-                        <span>Business Solution</span>
+                        <span>Business</span>
                         <i class="fas fa-chevron-down text-xs transition-transform" id="business-chevron"></i>
                     </button>
                     <ul class="pl-4 pb-2 hidden" id="business-dropdown">
@@ -149,11 +157,18 @@
                     </ul>
                 </li>
                 <li class="border-b border-gray-100">
-                    <a href="{{ route('development') }}" class="block py-3 text-gray-800 font-medium hover:text-primary">Development Solutions</a>
+                    <a href="{{ route('ai-builder') }}" class="flex items-center gap-2 py-3 text-gray-900 font-bold hover:text-[#0EA5E9]">
+                        <i class="fas fa-magic text-[#0EA5E9]"></i>
+                        <span>AI Builder</span>
+                        <span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#0EA5E9] rounded-full shadow-sm">New</span>
+                    </a>
+                </li>
+                <li class="border-b border-gray-100">
+                    <a href="{{ route('development') }}" class="block py-3 text-gray-800 font-medium hover:text-primary">Development</a>
                 </li>
                 <li class="border-b border-gray-100">
                     <button type="button" class="w-full flex justify-between items-center py-3 text-gray-800 font-medium" onclick="toggleMobileDropdown('help-dropdown')">
-                        <span>Help &amp; Resources</span>
+                        <span>Help</span>
                         <i class="fas fa-chevron-down text-xs transition-transform" id="help-chevron"></i>
                     </button>
                     <ul class="pl-4 pb-2 hidden" id="help-dropdown">
