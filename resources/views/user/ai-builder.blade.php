@@ -90,16 +90,16 @@
                 
                 <h1 class="text-5xl md:text-7xl font-black mb-8 leading-[1.15] tracking-tight">
                     AI Website Builder <br class="hidden md:block"/> 
-                    <span class="gradient-text">Create a Website with AI</span>
+                    <span class="gradient-text">- Create a Website with AI</span>
                 </h1>
                 
                 <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-                    Transform your vision into a stunning, fully-functional website in simply minutes. Just describe what you want, and let our intelligent engine build, design, and optimize it for you.
+                    Build a professional website in minutes with CloudCareHost’s AI Website Builder. Describe your idea, let AI create the layout and content, then customize your site without coding or design skills.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
                     <a href="#plans" class="clay-btn px-10 py-5 text-lg flex items-center gap-3">
-                        Start Building with AI <i class="fas fa-magic"></i>
+                        Build Your Website with AI <i class="fas fa-magic"></i>
                     </a>
                     <a href="#features" class="font-bold text-gray-600 hover:text-[#0EA5E9] transition-colors flex items-center gap-2">
                         Explore Features <i class="fas fa-arrow-down"></i>
@@ -129,19 +129,23 @@
             <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                 <div>
                     <div class="text-3xl text-[#0EA5E9] mb-2"><i class="fas fa-robot"></i></div>
-                    <div class="font-bold text-gray-800">AI-Powered Creation</div>
+                    <div class="font-bold text-gray-800 mb-2">AI-Powered Website Creation</div>
+                    <p class="text-sm text-gray-600">Turn a simple idea into a ready-to-edit website with AI-generated layouts, content, and design elements.</p>
                 </div>
                 <div>
                     <div class="text-3xl text-[#0EA5E9] mb-2"><i class="fas fa-code-branch"></i></div>
-                    <div class="font-bold text-gray-800">No Coding Required</div>
+                    <div class="font-bold text-gray-800 mb-2">No Coding Required</div>
+                    <p class="text-sm text-gray-600">Create and launch your website without writing code. Just choose what you need and let the builder handle the technical work.</p>
                 </div>
                 <div>
                     <div class="text-3xl text-[#0EA5E9] mb-2"><i class="fas fa-paint-brush"></i></div>
-                    <div class="font-bold text-gray-800">Easy Customization</div>
+                    <div class="font-bold text-gray-800 mb-2">Easy Customization</div>
+                    <p class="text-sm text-gray-600">Make the website your own with simple editing tools. Update text, images, sections, and styling whenever you want.</p>
                 </div>
                 <div>
                     <div class="text-3xl text-[#0EA5E9] mb-2"><i class="fas fa-server"></i></div>
-                    <div class="font-bold text-gray-800">Reliable Hosting</div>
+                    <div class="font-bold text-gray-800 mb-2">Reliable Hosting</div>
+                    <p class="text-sm text-gray-600">Keep your website online with dependable hosting built for smooth performance, security, and consistent availability.</p>
                 </div>
             </div>
         </section>
@@ -203,17 +207,18 @@
                     <span class="text-[#0EA5E9] font-bold uppercase tracking-widest text-sm mb-3 block">What is it?</span>
                     <h2 class="text-4xl md:text-5xl font-black mb-6 text-gray-900 leading-tight">What Is an AI Website Builder?</h2>
                     <p class="text-xl text-gray-600 mb-10 leading-relaxed">
-                        An AI website builder is an intelligent platform that uses artificial intelligence to automatically generate, design, and structure a complete website based on brief text descriptions or prompts provided by the user.
+                        An AI website builder uses artificial intelligence to create a website from a description of your business, project, or idea. It can generate the layout, design, content, images, and pages, giving you a ready-made website you can customize without coding.
                     </p>
                     
                     <h3 class="text-2xl font-bold mb-6 text-gray-900">How AI Simplifies Website Creation</h3>
+                    <p class="text-lg text-gray-600 mb-6">AI handles the time-consuming parts of building a website, so you can focus on making it fit your brand and goals.</p>
                     <ul class="space-y-4 text-gray-600 font-medium">
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> Website structure logic automatically mapped</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> Design generated perfectly to match your brand</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> Coprompted SEO-ready content inserted</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> Curated Images placed intelligently</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> Instant Page creation without dragging blocks</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> Granular manual customization post-generation</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> <div><strong>Website Structure:</strong> Creates a logical layout for your pages, sections, menus, and content.</div></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> <div><strong>Design:</strong> Generates a professional visual style based on your website type and preferences.</div></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> <div><strong>Content:</strong> Produces relevant headings, text, calls to action, and other website copy.</div></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> <div><strong>Images:</strong> Suggests or generates visuals that match your website's content and style.</div></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> <div><strong>Page Creation:</strong> Builds essential pages such as Home, About, Services, Contact, and more.</div></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> <div><strong>Customization:</strong> Lets you edit the generated website, change content, adjust design elements, and personalize the final look.</div></li>
                     </ul>
                 </div>
                 
@@ -224,26 +229,30 @@
                         <div class="space-y-8 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
                             <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                                 <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">1</div>
-                                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-0 md:mr-8">
+                                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-0 md:mr-8 text-left">
                                     <h3 class="font-bold text-gray-900 mb-1">Describe Your Website</h3>
+                                    <p class="text-gray-600 text-sm">Tell the AI about your business, website purpose, industry, preferred style, and the pages you need.</p>
                                 </div>
                             </div>
                             <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active text-right">
                                 <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">2</div>
                                 <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-8 md:mr-0 text-left">
                                     <h3 class="font-bold text-gray-900 mb-1">Generate Your Website</h3>
+                                    <p class="text-gray-600 text-sm">AI turns your input into a website with a suitable structure, design, content, and relevant visual elements.</p>
                                 </div>
                             </div>
                             <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                                 <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">3</div>
                                 <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-0 md:mr-8 text-left">
                                     <h3 class="font-bold text-gray-900 mb-1">Customize Your Website</h3>
+                                    <p class="text-gray-600 text-sm">Edit the generated content, images, sections, colours, and other design elements to match your brand.</p>
                                 </div>
                             </div>
                             <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active text-right">
                                 <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">4</div>
                                 <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-8 md:mr-0 text-left">
                                     <h3 class="font-bold text-gray-900 mb-1">Publish Your Website</h3>
+                                    <p class="text-gray-600 text-sm">Review your pages, make the final changes, and publish your website when everything looks right.</p>
                                 </div>
                             </div>
                         </div>
@@ -265,14 +274,14 @@
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-32">
                     @php
                         $features = [
-                            ['icon' => 'fa-magic', 'title' => 'AI-Powered Website Generation'],
-                            ['icon' => 'fa-pen-nib', 'title' => 'AI-Generated Website Content'],
-                            ['icon' => 'fa-palette', 'title' => 'AI-Assisted Design'],
-                            ['icon' => 'fa-edit', 'title' => 'AI-Powered Website Editing'],
-                            ['icon' => 'fa-sliders-h', 'title' => 'Easy Website Customization'],
-                            ['icon' => 'fa-mobile-alt', 'title' => 'Responsive Website Design'],
-                            ['icon' => 'fa-search', 'title' => 'SEO-Friendly Controls'],
-                            ['icon' => 'fa-tachometer-alt', 'title' => 'Simple Website Management'],
+                            ['icon' => 'fa-magic', 'title' => 'AI-Powered Website Generation', 'desc' => 'Describe your idea and let AI build the foundation of your website. It creates the structure, sections, and layout based on your input.'],
+                            ['icon' => 'fa-pen-nib', 'title' => 'AI-Generated Website Content', 'desc' => 'Create useful website copy for your pages, services, headings, and calls to action. Refine the generated content to suit your audience and brand.'],
+                            ['icon' => 'fa-palette', 'title' => 'AI-Assisted Design', 'desc' => 'Get a polished starting point with AI-assisted layouts, styling, colors, and visual elements. Choose and adjust the design to match your brand.'],
+                            ['icon' => 'fa-edit', 'title' => 'AI-Powered Website Editing', 'desc' => 'Make changes with AI assistance instead of rebuilding sections manually. Rewrite content, improve sections, and update your website faster.'],
+                            ['icon' => 'fa-sliders-h', 'title' => 'Easy Website Customization', 'desc' => 'Personalize your site by changing text, images, colors, sections, and other design elements. Keep the generated foundation while making it your own.'],
+                            ['icon' => 'fa-mobile-alt', 'title' => 'Responsive Website Design', 'desc' => 'Build websites that work smoothly across desktops, tablets, and smartphones. Your content and layout adjust to different screen sizes automatically.'],
+                            ['icon' => 'fa-search', 'title' => 'SEO-Friendly Website Controls', 'desc' => 'Manage important on-page SEO elements, including page titles, meta descriptions, headings, and content structure, to give search engines clearer context.'],
+                            ['icon' => 'fa-tachometer-alt', 'title' => 'Simple Website Management', 'desc' => 'Keep your website content and pages organized from an easy-to-use interface. Make updates without relying on complicated technical tools.'],
                         ];
                     @endphp
                     @foreach($features as $f)
@@ -280,33 +289,42 @@
                         <div class="clay-icon-wrap mb-6">
                             <i class="fas {{ $f['icon'] }}"></i>
                         </div>
-                        <h4 class="text-lg font-bold text-gray-900">{{ $f['title'] }}</h4>
+                        <h4 class="text-lg font-bold text-gray-900 mb-3">{{ $f['title'] }}</h4>
+                        <p class="text-sm text-gray-600">{{ $f['desc'] }}</p>
                     </div>
                     @endforeach
                 </div>
 
                 <!-- What Can You Build -->
-                <div class="grid lg:grid-cols-2 gap-20 items-center">
-                    <div>
-                        <div class="grid grid-cols-2 gap-6 relative z-10">
-                            @php
-                                $buildTypes = ['Business Websites', 'Portfolio Websites', 'Landing Pages', 'Blogs', 'Agency Websites', 'Service Websites', 'Personal Websites', 'Online Stores'];
-                            @endphp
-                            @foreach($buildTypes as $bt)
-                            <div class="bg-white/60 backdrop-blur-md rounded-2xl p-6 shadow-sm border border-white flex items-center gap-3">
-                                <div class="w-2 h-2 rounded-full bg-[#0EA5E9] flex-shrink-0"></div>
-                                <span class="font-bold text-gray-800">{{ $bt }}</span>
-                            </div>
-                            @endforeach
+                <div class="mb-10 text-center">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">Build Different Types of Websites with AI</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                        Create a website that fits your goal without building every page from scratch. CloudCareHost’s AI Website Builder can help create a strong starting point for business websites, portfolios, landing pages, blogs, agency sites, service websites, personal websites, and online stores.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+                    @php
+                        $buildTypes = [
+                            'Business Websites' => 'Create a professional online presence with pages for your business, services, team, contact details, and other essential information.',
+                            'Portfolio Websites' => 'Showcase your work, skills, projects, and experience through a clean website designed to put your best work in focus.',
+                            'Landing Pages' => 'Build focused landing pages for products, services, campaigns, promotions, or specific marketing goals.',
+                            'Blogs' => 'Create a content-focused website for publishing articles, guides, news, and industry insights in an organized layout.',
+                            'Agency Websites' => 'Present your agency’s services, expertise, projects, and client-focused solutions in one professional website.',
+                            'Service Websites' => 'Give potential customers a clear view of what you offer, why it matters, and how they can get in touch.',
+                            'Personal Websites' => 'Build a simple personal website for your profile, interests, professional background, or individual projects.',
+                            'Online Stores' => 'Create a product-focused website with dedicated sections for products, categories, store information, and customer interactions.'
+                        ];
+                    @endphp
+                    @foreach($buildTypes as $bt => $desc)
+                    <div class="bg-white/60 backdrop-blur-md rounded-2xl p-6 shadow-sm border border-white flex flex-col gap-2">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-2 h-2 rounded-full bg-[#0EA5E9] flex-shrink-0"></div>
+                            <span class="font-bold text-gray-800">{{ $bt }}</span>
                         </div>
+                        <p class="text-sm text-gray-600">{{ $desc }}</p>
                     </div>
-                    <div>
-                        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">Build Different Types of Websites with AI</h2>
-                        <p class="text-xl text-gray-600 mb-10 leading-relaxed">
-                            No matter your industry or goal, the AI intelligently structures modules and components suited exactly for your use-case. From corporate business sites to personal portfolios, let AI craft the perfect digital presence.
-                        </p>
-                        <a href="#plans" class="clay-btn px-8 py-4 inline-flex items-center gap-2 text-white">Start Your Project <i class="fas fa-arrow-right"></i></a>
-                    </div>
+                    @endforeach
                 </div>
 
             </div>
@@ -323,28 +341,35 @@
                                 <div class="w-12 h-12 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center justify-center text-[#0EA5E9] text-xl shrink-0"><i class="fas fa-store"></i></div>
                                 <div>
                                     <h4 class="font-bold text-gray-900 text-lg">Generate Your Store Design</h4>
-                                    <p class="text-gray-500">Perfectly crafted e-commerce layouts in seconds.</p>
+                                    <p class="text-gray-500">Start with an AI-created storefront based on your products, business type, and preferred style.</p>
                                 </div>
                             </li>
                             <li class="flex gap-4">
                                 <div class="w-12 h-12 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center justify-center text-[#0EA5E9] text-xl shrink-0"><i class="fas fa-box"></i></div>
                                 <div>
-                                    <h4 class="font-bold text-gray-900 text-lg">Add Products and Categories</h4>
-                                    <p class="text-gray-500">Auto-sorts and structures your product database.</p>
+                                    <h4 class="font-bold text-gray-900 text-lg">Add Products & Categories</h4>
+                                    <p class="text-gray-500">Organize your products into clear categories and create a structure that makes browsing easier for customers.</p>
                                 </div>
                             </li>
                             <li class="flex gap-4">
                                 <div class="w-12 h-12 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center justify-center text-[#0EA5E9] text-xl shrink-0"><i class="fas fa-pen-fancy"></i></div>
                                 <div>
                                     <h4 class="font-bold text-gray-900 text-lg">Create Product Content</h4>
-                                    <p class="text-gray-500">AI auto-writes compelling product descriptions.</p>
+                                    <p class="text-gray-500">Generate useful product descriptions and supporting content to help visitors understand what you offer.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-12 h-12 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center justify-center text-[#0EA5E9] text-xl shrink-0"><i class="fas fa-palette"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-lg">Customize Your Store</h4>
+                                    <p class="text-gray-500">Adjust the layout, branding, images, sections, and other elements to create a storefront that feels like your own.</p>
                                 </div>
                             </li>
                             <li class="flex gap-4">
                                 <div class="w-12 h-12 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center justify-center text-[#0EA5E9] text-xl shrink-0"><i class="fas fa-cogs"></i></div>
                                 <div>
                                     <h4 class="font-bold text-gray-900 text-lg">Manage Your Online Store</h4>
-                                    <p class="text-gray-500">Keep track of orders, inventory, and customization effortlessly.</p>
+                                    <p class="text-gray-500">Keep your products, pages, and store content organized so you can make updates as your business changes.</p>
                                 </div>
                             </li>
                         </ul>
@@ -360,11 +385,20 @@
                     <div class="order-2 lg:order-1 relative">
                         <div class="clay-card p-10 grid grid-cols-2 gap-6 relative z-10">
                             @php
-                                $customizes = ['Edit Website Content', 'Customize Colors and Fonts', 'Modify Page Sections', 'Add New Pages', 'Change Images and Media', 'Make AI-Assisted Changes', 'Update Your Website Anytime'];
+                                $customizes = [
+                                    'Edit Website Content' => 'Rewrite headings, descriptions, buttons, and other text to match your brand and message.',
+                                    'Customize Colors & Fonts' => 'Choose colors and typography that create a visual identity consistent with your brand.',
+                                    'Modify Page Sections' => 'Change, rearrange, or refine individual sections without rebuilding the entire page.',
+                                    'Add New Pages' => 'Expand your website with new pages when you introduce additional services, products, or content.',
+                                    'Change Images & Media' => 'Replace existing visuals with your own images and media to give the website a more authentic feel.',
+                                    'Make AI-Assisted Changes' => 'Use AI to refine selected content and make improvements without manually rewriting everything.',
+                                    'Update Your Website Anytime' => 'Keep your website current by making changes whenever your business, offers, or content evolves.'
+                                ];
                             @endphp
-                            @foreach($customizes as $index => $c)
-                            <div class="bg-gray-50 rounded-2xl p-5 shadow-inner border border-gray-100 {{ $index == 6 ? 'col-span-2 text-center' : '' }}">
-                                <span class="font-bold text-gray-800 text-sm">{{ $c }}</span>
+                            @foreach($customizes as $title => $desc)
+                            <div class="bg-gray-50 rounded-2xl p-4 shadow-inner border border-gray-100 {{ $loop->last ? 'col-span-2' : '' }}">
+                                <h4 class="font-bold text-gray-800 text-sm mb-1">{{ $title }}</h4>
+                                <p class="text-xs text-gray-600">{{ $desc }}</p>
                             </div>
                             @endforeach
                         </div>
@@ -373,7 +407,7 @@
                         <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">Your Website, Your Way</h2>
                         <h3 class="text-xl font-bold text-[#0EA5E9] mb-4">Can I edit an AI-generated website? Yes!</h3>
                         <p class="text-xl text-gray-600 mb-8 leading-relaxed">
-                            The AI builds the heavy lifting, but the steering wheel is yours. You have full granular control over every aspect of the output. 
+                            AI gives you the starting point, but you stay in control of the final website. Make changes to the content, design, pages, and media whenever you want.
                         </p>
                     </div>
                 </div>
@@ -384,53 +418,120 @@
         <section class="py-24 relative z-10">
             <div class="max-w-6xl mx-auto px-4">
                 
-                <div class="text-center mb-20">
+                <div class="text-center mb-16">
                     <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Build a Website Without Coding</h2>
-                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">No coding experience required. Enjoy simple website creation guided by AI, with effortless editing and a simple publishing process.</p>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">You don't need to know HTML, CSS, or JavaScript to get a website online. CloudCareHost’s AI Website Builder takes care of the technical foundation, so beginners can start with an idea, make simple changes, and publish a working website without writing code.</p>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div class="bg-white/60 backdrop-blur rounded-2xl p-5 border border-white text-left">
+                            <h4 class="font-bold text-gray-900 text-sm mb-2">No Coding Experience Required</h4>
+                            <p class="text-xs text-gray-600">Start building even if you have never worked with website code or development tools.</p>
+                        </div>
+                        <div class="bg-white/60 backdrop-blur rounded-2xl p-5 border border-white text-left">
+                            <h4 class="font-bold text-gray-900 text-sm mb-2">Simple Website Creation</h4>
+                            <p class="text-xs text-gray-600">Describe what you want and let AI turn your idea into a website structure you can work with.</p>
+                        </div>
+                        <div class="bg-white/60 backdrop-blur rounded-2xl p-5 border border-white text-left">
+                            <h4 class="font-bold text-gray-900 text-sm mb-2">AI-Assisted Content Creation</h4>
+                            <p class="text-xs text-gray-600">Get help turning basic information about your business or idea into website-ready content.</p>
+                        </div>
+                        <div class="bg-white/60 backdrop-blur rounded-2xl p-5 border border-white text-left">
+                            <h4 class="font-bold text-gray-900 text-sm mb-2">Easy Website Editing</h4>
+                            <p class="text-xs text-gray-600">Make changes visually instead of opening code files or dealing with complicated development settings.</p>
+                        </div>
+                        <div class="bg-white/60 backdrop-blur rounded-2xl p-5 border border-white text-left">
+                            <h4 class="font-bold text-gray-900 text-sm mb-2">Simple Publishing Process</h4>
+                            <p class="text-xs text-gray-600">Once your website is ready, publish it online without going through a lengthy technical setup.</p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-12 mb-24">
                     <!-- Builder + Hosting -->
                     <div class="clay-card p-10">
                         <div class="text-4xl text-[#0EA5E9] mb-6"><i class="fas fa-server"></i></div>
-                        <h3 class="text-3xl font-black text-gray-900 mb-6">Build, Host, and Manage in One Place</h3>
+                        <h3 class="text-3xl font-black text-gray-900 mb-4">Build, Host, and Manage Your Website in One Place</h3>
+                        <p class="text-gray-600 mb-6 text-sm">Creating a website is only the first step. CloudCareHost brings website creation and hosting together, giving you a single place to get your site online and manage it after launch.</p>
                         <ul class="space-y-4">
-                            <li class="flex gap-3"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <strong class="text-gray-800">Builder + Hosting:</strong> Auto-deployed to CloudCareHost infrastructure seamlessly.</li>
-                            <li class="flex gap-3"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <strong class="text-gray-800">Custom Domain Support:</strong> Register or map your own unique web address.</li>
-                            <li class="flex gap-3"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <strong class="text-gray-800">SSL Protection:</strong> Bank-grade encryption included free.</li>
-                            <li class="flex gap-3"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <strong class="text-gray-800">Business Email:</strong> Professional email addresses linked to your domain.</li>
-                            <li class="flex gap-3"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <strong class="text-gray-800">Website Management:</strong> Dashboard access to control your online empire.</li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">AI Website Builder & Hosting:</strong> Create your website with AI and host it through CloudCareHost, so you don't need to arrange separate hosting for your new site.</div></li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Custom Domain Support:</strong> Give your website a professional web address with a custom domain. Domain registration can be arranged through CloudCareHost.</div></li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">SSL Protection:</strong> Protect data exchanged between your visitors and website with SSL, helping provide a safer browsing experience and a secure HTTPS connection.</div></li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Reliable Hosting Infrastructure:</strong> Your website runs on CloudCareHost's hosting infrastructure, providing the server environment needed to keep your site accessible online.</div></li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Business Email:</strong> Create a professional email address using your domain when business email is included with your selected hosting plan.</div></li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Website Management:</strong> After publishing, continue managing your website from the same hosting environment. Update your site, make changes, and keep your online presence current without moving between multiple platforms.</div></li>
                         </ul>
                     </div>
 
                     <!-- Perf and Security -->
-                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-[36px] p-10 text-white shadow-2xl relative overflow-hidden">
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-[36px] p-10 text-white shadow-2xl relative overflow-hidden flex flex-col">
                         <div class="absolute top-0 right-0 w-64 h-64 bg-[#0EA5E9]/20 rounded-full blur-[50px]"></div>
-                        <div class="text-4xl text-[#0EA5E9] mb-6 relative z-10"><i class="fas fa-shield-alt"></i></div>
-                        <h3 class="text-3xl font-black mb-6 relative z-10">Built for Website Performance and Security</h3>
-                        <div class="grid grid-cols-2 gap-6 relative z-10 mt-8">
-                            <div class="bg-white/10 backdrop-blur rounded-2xl p-4"><i class="fas fa-bolt mb-2 text-yellow-400"></i><br/>Fast Website Experience</div>
-                            <div class="bg-white/10 backdrop-blur rounded-2xl p-4"><i class="fas fa-mobile-alt mb-2 text-blue-400"></i><br/>Mobile-Friendly</div>
-                            <div class="bg-white/10 backdrop-blur rounded-2xl p-4"><i class="fas fa-lock mb-2 text-green-400"></i><br/>SSL Protection</div>
-                            <div class="bg-white/10 backdrop-blur rounded-2xl p-4"><i class="fas fa-user-shield mb-2 text-indigo-400"></i><br/>Website Security</div>
-                            <div class="bg-white/10 backdrop-blur rounded-2xl p-4"><i class="fas fa-network-wired mb-2 text-pink-400"></i><br/>Reliable Infrastructure</div>
-                            <div class="bg-white/10 backdrop-blur rounded-2xl p-4"><i class="fas fa-hdd mb-2 text-red-400"></i><br/>Website Backups</div>
+                        <h3 class="text-3xl font-black mb-4 relative z-10">Built for Website Performance and Security</h3>
+                        <p class="text-gray-300 mb-6 text-sm relative z-10">A good-looking website should also be dependable when visitors arrive. CloudCareHost combines the hosting environment with essential performance and security measures to help keep your website accessible, responsive, and protected.</p>
+                        <div class="space-y-4 relative z-10 flex-grow">
+                            <div class="flex gap-3">
+                                <i class="fas fa-bolt text-yellow-400 mt-1"></i>
+                                <div><div class="font-bold text-sm">Fast Website Experience</div><div class="text-xs text-gray-400">A well-configured hosting environment helps your pages load efficiently, giving visitors a smoother browsing experience.</div></div>
+                            </div>
+                            <div class="flex gap-3">
+                                <i class="fas fa-mobile-alt text-blue-400 mt-1"></i>
+                                <div><div class="font-bold text-sm">Mobile-Friendly Websites</div><div class="text-xs text-gray-400">Create websites that adapt to smaller screens, so visitors can browse comfortably on smartphones and tablets.</div></div>
+                            </div>
+                            <div class="flex gap-3">
+                                <i class="fas fa-lock text-green-400 mt-1"></i>
+                                <div><div class="font-bold text-sm">SSL Protection</div><div class="text-xs text-gray-400">SSL helps encrypt information exchanged between your website and its visitors while enabling secure HTTPS connections.</div></div>
+                            </div>
+                            <div class="flex gap-3">
+                                <i class="fas fa-shield-alt text-indigo-400 mt-1"></i>
+                                <div><div class="font-bold text-sm">Website Security</div><div class="text-xs text-gray-400">Use essential security measures to reduce common website risks and provide visitors with a safer environment.</div></div>
+                            </div>
+                            <div class="flex gap-3">
+                                <i class="fas fa-network-wired text-pink-400 mt-1"></i>
+                                <div><div class="font-bold text-sm">Reliable Hosting Infrastructure</div><div class="text-xs text-gray-400">Your website runs on dependable hosting infrastructure designed to keep your site available and accessible.</div></div>
+                            </div>
+                            <div class="flex gap-3">
+                                <i class="fas fa-hdd text-red-400 mt-1"></i>
+                                <div><div class="font-bold text-sm">Website Backups</div><div class="text-xs text-gray-400">Backups provide a recovery point for your website, helping you restore important data if something goes wrong.</div></div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- 13. Create SEO-friendly -->
-                <div class="clay-card p-12 text-center max-w-4xl mx-auto">
-                    <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-6">Create an SEO-Friendly Website with AI</h2>
-                    <p class="text-lg text-gray-600 mb-10">Our AI Builder constructs semantic, clean markup and automatically provides tools designed to rank you higher on search engines.</p>
+                <div class="clay-card p-12 max-w-5xl mx-auto">
+                    <div class="text-center">
+                        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-6">Create an SEO-Friendly Website with AI</h2>
+                        <p class="text-lg text-gray-600 mb-10 max-w-3xl mx-auto">AI can help create a website that is easier for search engines to understand from the beginning. Build organized pages, prepare search-focused content, and manage important on-page elements without making SEO a separate development task.</p>
+                    </div>
                     
-                    <div class="flex flex-wrap justify-center gap-4">
-                        <span class="bg-white border border-gray-200 px-5 py-2 rounded-full font-bold text-gray-700 shadow-sm">SEO-Friendly Structure</span>
-                        <span class="bg-white border border-gray-200 px-5 py-2 rounded-full font-bold text-gray-700 shadow-sm">Editable Meta Tags</span>
-                        <span class="bg-white border border-gray-200 px-5 py-2 rounded-full font-bold text-gray-700 shadow-sm">Search-Friendly Content</span>
-                        <span class="bg-white border border-gray-200 px-5 py-2 rounded-full font-bold text-gray-700 shadow-sm">Mobile-Responsive</span>
-                        <span class="bg-white border border-gray-200 px-5 py-2 rounded-full font-bold text-gray-700 shadow-sm">Image Optimization</span>
-                        <span class="bg-white border border-gray-200 px-5 py-2 rounded-full font-bold text-gray-700 shadow-sm">Clean Page Structure</span>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 border border-gray-100 p-5 rounded-2xl">
+                            <h4 class="font-bold text-gray-900 mb-1">SEO-Friendly Website Structure</h4>
+                            <p class="text-sm text-gray-600">Create logically organized pages with clear headings and sections that make your content easier to understand.</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 p-5 rounded-2xl">
+                            <h4 class="font-bold text-gray-900 mb-1">Editable Meta Titles & Descriptions</h4>
+                            <p class="text-sm text-gray-600">Customize the metadata that helps search engines and users understand what each page is about.</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 p-5 rounded-2xl">
+                            <h4 class="font-bold text-gray-900 mb-1">Search-Friendly Content</h4>
+                            <p class="text-sm text-gray-600">Create useful, relevant content around the topics your audience is searching for, then refine it to match your brand.</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 p-5 rounded-2xl">
+                            <h4 class="font-bold text-gray-900 mb-1">Mobile-Friendly Design</h4>
+                            <p class="text-sm text-gray-600">Give mobile visitors a consistent experience with layouts designed to work across different screen sizes.</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 p-5 rounded-2xl">
+                            <h4 class="font-bold text-gray-900 mb-1">Image Optimization</h4>
+                            <p class="text-sm text-gray-600">Use relevant images with descriptive text and appropriate sizing to support usability and page performance.</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 p-5 rounded-2xl">
+                            <h4 class="font-bold text-gray-900 mb-1">Clean Page Structure</h4>
+                            <p class="text-sm text-gray-600">Keep pages organized with clear content hierarchy, meaningful sections, and straightforward navigation.</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 p-5 rounded-2xl md:col-span-2">
+                            <h4 class="font-bold text-gray-900 mb-1">AI Search Visibility</h4>
+                            <p class="text-sm text-gray-600">Create clear, well-structured content that can be easier for search systems and AI-powered search experiences to interpret.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -442,12 +543,23 @@
             <div class="max-w-6xl mx-auto px-4">
                 
                 <h2 class="text-4xl text-center font-black text-gray-900 mb-16">Who Can Use an AI Website Builder?</h2>
-                <div class="flex flex-wrap justify-center gap-4 mb-32">
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-32">
                     @php
-                        $users = ['Small Business Owners', 'Entrepreneurs', 'Startups', 'Freelancers', 'Agencies', 'Bloggers and Creators', 'Professionals and Consultants', 'Ecommerce Businesses'];
+                        $users = [
+                            'Small Business Owners' => 'Create a professional website for your business, services, location, contact details, and customer information.',
+                            'Entrepreneurs & Startups' => 'Launch a website quickly to validate an idea, introduce a new business, or build an early online presence.',
+                            'Freelancers' => 'Showcase your skills, services, previous work, and contact information through a professional portfolio or personal website.',
+                            'Agencies' => 'Create websites for your own agency or use AI-assisted workflows to establish website foundations for different projects.',
+                            'Bloggers & Creators' => 'Build a home for your articles, ideas, projects, and creative work without dealing with complex development tools.',
+                            'Professionals & Consultants' => 'Present your expertise, services, experience, and professional profile in one easy-to-manage website.',
+                            'Ecommerce Businesses' => 'Create an online storefront with product-focused pages, categories, and content designed around your business.',
+                        ];
                     @endphp
-                    @foreach($users as $u)
-                        <div class="clay-pill px-8 py-4 font-bold text-gray-800 text-lg hover:bg-[#0EA5E9] hover:text-white cursor-pointer transition-colors">{{ $u }}</div>
+                    @foreach($users as $u => $desc)
+                        <div class="clay-card p-6">
+                            <h4 class="font-bold text-gray-900 mb-2">{{ $u }}</h4>
+                            <p class="text-sm text-gray-600">{{ $desc }}</p>
+                        </div>
                     @endforeach
                 </div>
 
@@ -459,44 +571,47 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-gray-50 border-b border-gray-100">
-                                <th class="p-6 text-xl font-bold text-gray-900 w-1/3">Feature / Aspect</th>
-                                <th class="p-6 text-xl font-bold text-[#0EA5E9] w-1/3">AI Website Builder</th>
-                                <th class="p-6 text-xl font-bold text-gray-500 w-1/3">Traditional Development</th>
+                                <th class="p-6 text-xl font-bold text-[#0EA5E9] w-1/2">AI Website Builder</th>
+                                <th class="p-6 text-xl font-bold text-gray-500 w-1/2">Traditional Website Development</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100 text-lg">
                             <tr>
-                                <td class="p-6 font-bold text-gray-800">Time to Launch</td>
-                                <td class="p-6 text-green-600 font-medium">Minutes to Hours</td>
-                                <td class="p-6 text-red-500 font-medium">Weeks to Months</td>
+                                <td class="p-6 text-gray-800 font-medium">Faster starting point</td>
+                                <td class="p-6 text-gray-600">Requires more development time</td>
                             </tr>
                             <tr>
-                                <td class="p-6 font-bold text-gray-800">Cost</td>
-                                <td class="p-6 text-green-600 font-medium">Extremely Low (Monthly Sub)</td>
-                                <td class="p-6 text-red-500 font-medium">High Upfront Cost ($1k+)</td>
+                                <td class="p-6 text-gray-800 font-medium">No coding required</td>
+                                <td class="p-6 text-gray-600">Usually involves coding or a developer</td>
                             </tr>
                             <tr>
-                                <td class="p-6 font-bold text-gray-800">Technical Skills Needed</td>
-                                <td class="p-6 text-gray-600">None (Prompt & Edit)</td>
-                                <td class="p-6 text-gray-600">Coding (HTML/CSS/JS)</td>
+                                <td class="p-6 text-gray-800 font-medium">AI helps create layouts and content</td>
+                                <td class="p-6 text-gray-600">Design and development are handled manually</td>
                             </tr>
                             <tr>
-                                <td class="p-6 font-bold text-gray-800">Maintenance</td>
-                                <td class="p-6 text-gray-600">Automated / Managed HTML</td>
-                                <td class="p-6 text-gray-600">Manual Updates & Patches</td>
+                                <td class="p-6 text-gray-800 font-medium">Easier for beginners to manage</td>
+                                <td class="p-6 text-gray-600">Offers deeper technical control</td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 text-gray-800 font-medium">Suitable for standard business websites and common use cases</td>
+                                <td class="p-6 text-gray-600">Better suited to highly customized or complex websites</td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 text-gray-800 font-medium">Generally simpler to launch and maintain</td>
+                                <td class="p-6 text-gray-600">May require ongoing developer support</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-12">
-                    <div class="bg-blue-50 rounded-[2rem] p-8 border border-blue-100">
-                        <h3 class="text-2xl font-black text-gray-900 mb-4">When Should You Use an AI Builder?</h3>
-                        <p class="text-gray-700 leading-relaxed">If you need a professional web presence quickly, have a limited budget, want to avoid managing code, and prioritize ease of use. It's the ultimate solution for 90% of business owners and creators.</p>
+                    <div class="bg-blue-50 rounded-[2rem] p-8 border border-blue-100 text-center">
+                        <h3 class="text-2xl font-black text-gray-900 mb-4">When Should You Use an AI Website Builder?</h3>
+                        <p class="text-gray-700 leading-relaxed max-w-2xl mx-auto">Choose an AI website builder when you want to launch a website quickly, have limited technical experience, or need a practical website for a business, portfolio, blog, landing page, or similar purpose. It is particularly useful when speed and simplicity matter more than extensive custom development.</p>
                     </div>
-                    <div class="bg-gray-100 rounded-[2rem] p-8 border border-gray-200">
-                        <h3 class="text-2xl font-black text-gray-900 mb-4">When Is Custom Development Better?</h3>
-                        <p class="text-gray-700 leading-relaxed">If your project requires highly complex proprietary logic, unique database structures, bespoke software integration, or extreme scalability rules that a standard CMS cannot support.</p>
+                    <div class="bg-gray-100 rounded-[2rem] p-8 border border-gray-200 text-center">
+                        <h3 class="text-2xl font-black text-gray-900 mb-4">When Is Custom Website Development Better?</h3>
+                        <p class="text-gray-700 leading-relaxed max-w-2xl mx-auto">Custom development makes more sense when a website requires unique functionality, complex integrations, advanced user workflows, or highly specific technical requirements. A developer can build functionality beyond the standard capabilities of an AI website builder and provide greater control over the underlying code.</p>
                     </div>
                 </div>
 
@@ -509,49 +624,66 @@
             <div class="max-w-6xl mx-auto px-4 relative z-10 grid lg:grid-cols-2 gap-20">
                 
                 <div>
-                    <h2 class="text-4xl font-black mb-10">Why Choose CloudCareHost AI Website Builder?</h2>
-                    <ul class="space-y-6 text-lg">
+                    <h2 class="text-4xl font-black mb-6">Why Choose CloudCareHost AI Website Builder?</h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed max-w-xl">CloudCareHost brings AI-assisted website creation and hosting together, giving you a simpler way to move from an initial idea to a live website and continue managing it as your needs grow.</p>
+                    <ul class="space-y-6 text-sm text-gray-200">
                         <li class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-star"></i></div>
-                            <div><strong>Beginner-Friendly:</strong> Zero learning curve.</div>
+                            <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-magic"></i></div>
+                            <div><strong class="text-white text-base">AI-Powered Website Creation:</strong> Turn a basic idea into a website foundation with AI-assisted layouts, pages, and content.</div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-user-graduate"></i></div>
+                            <div><strong class="text-white text-base">Beginner-Friendly Website Building:</strong> Start without coding knowledge or complicated development tools, making website creation more approachable for first-time users.</div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-sliders-h"></i></div>
+                            <div><strong class="text-white text-base">Easy Website Customization:</strong> Adjust your website's content and visual elements so the finished site reflects your brand rather than looking like a generic template.</div>
                         </li>
                         <li class="flex items-start gap-4">
                             <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-server"></i></div>
-                            <div><strong>All-in-One:</strong> Website Hosting wrapped in one unified platform.</div>
+                            <div><strong class="text-white text-base">Website Hosting in One Platform:</strong> Create your website and host it through the same platform instead of managing separate website-building and hosting services.</div>
                         </li>
                         <li class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-rocket"></i></div>
-                            <div><strong>Performance-Focused:</strong> Lightning-fast NVMe servers.</div>
+                            <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-tachometer-alt"></i></div>
+                            <div><strong class="text-white text-base">Performance-Focused Infrastructure:</strong> Host your website on infrastructure designed to provide a reliable environment for everyday website traffic.</div>
                         </li>
                         <li class="flex items-start gap-4">
                             <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-shield-alt"></i></div>
-                            <div><strong>Total Security:</strong> Automated backups and malware scanning.</div>
+                            <div><strong class="text-white text-base">Website Security:</strong> Use essential security features such as SSL to help protect your website and provide visitors with a safer browsing experience.</div>
                         </li>
                         <li class="flex items-start gap-4">
                             <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-headset"></i></div>
-                            <div><strong>24/7 Support:</strong> Real human customer support anytime you need it.</div>
+                            <div><strong class="text-white text-base">Customer Support:</strong> Get assistance when you need help with your hosting or website-related setup and management.</div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-chart-line"></i></div>
+                            <div><strong class="text-white text-base">Scalable Hosting Options:</strong> Move to a hosting option that better matches your website's requirements as traffic, content, or business needs increase.</div>
                         </li>
                     </ul>
                 </div>
 
                 <div>
-                    <h2 class="text-4xl font-black mb-10 text-[#0EA5E9]">Grow Your Website After Launch</h2>
-                    <div class="clay-card p-10 bg-white/5 border-white/10 shadow-none backdrop-blur-sm">
-                        <div class="text-gray-300 font-medium text-lg leading-relaxed mb-8">
-                            The conceptual journey doesn't end at publishing. It becomes: <br/><br/>
-                            <div class="flex flex-wrap items-center gap-3 text-white font-bold">
-                                <span class="bg-[#0EA5E9]/20 px-3 py-1 rounded-lg">Create</span> <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
-                                <span class="bg-[#0EA5E9]/40 px-3 py-1 rounded-lg">Customize</span> <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
-                                <span class="bg-[#0EA5E9]/60 px-3 py-1 rounded-lg">Publish</span> <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
-                                <span class="bg-[#0EA5E9]/80 px-3 py-1 rounded-lg">Optimize</span> <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
-                                <span class="bg-[#0EA5E9] px-3 py-1 rounded-lg text-white">Grow</span>
+                    <h2 class="text-4xl font-black mb-6 text-[#0EA5E9]">Grow Your Website After Launch</h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed max-w-xl">Publishing your website is the beginning, not the finish line. Keep improving your online presence as your audience and business evolve.</p>
+                    <div class="clay-card p-10 shadow-none backdrop-blur-sm">
+                        <div class="text-gray-800 font-medium text-lg leading-relaxed mb-8">
+                            <div class="flex flex-wrap items-center gap-3 font-bold mb-4">
+                                <span class="bg-[#0EA5E9]/10 text-[#0EA5E9] px-3 py-1 rounded-lg">Create</span> <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                <span class="bg-[#0EA5E9]/20 text-[#0EA5E9] px-3 py-1 rounded-lg">Customize</span> <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                <span class="bg-[#0EA5E9]/30 text-[#0EA5E9] px-3 py-1 rounded-lg">Publish</span> <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                <span class="bg-[#0EA5E9]/50 text-blue-900 px-3 py-1 rounded-lg">Optimize</span> <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                <span class="bg-[#0EA5E9] text-white px-3 py-1 rounded-lg">Grow</span> <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                <span class="bg-gray-900 text-white px-3 py-1 rounded-lg">Scale</span>
                             </div>
+                            <p class="text-sm font-normal text-gray-600">Your website can evolve with your goals, from a simple first launch to a stronger online presence built for long-term growth.</p>
                         </div>
-                        <ul class="space-y-3 text-gray-400">
-                            <li><i class="fas fa-arrow-up mr-2 text-[#0EA5E9]"></i> Update your website seamlessly</li>
-                            <li><i class="fas fa-arrow-up mr-2 text-[#0EA5E9]"></i> Add unlimited new pages</li>
-                            <li><i class="fas fa-arrow-up mr-2 text-[#0EA5E9]"></i> Publish blog content</li>
-                            <li><i class="fas fa-arrow-up mr-2 text-[#0EA5E9]"></i> Scale your hosting as traffic booms</li>
+                        <ul class="space-y-4 text-sm text-gray-600">
+                            <li><strong class="text-gray-900 text-base block mb-1">Update Your Website</strong> Refresh your information, services, images, offers, and other content to keep your site relevant.</li>
+                            <li><strong class="text-gray-900 text-base block mb-1">Add New Pages</strong> Expand your website with pages for new services, products, locations, FAQs, or other useful information.</li>
+                            <li><strong class="text-gray-900 text-base block mb-1">Publish Content</strong> Add articles, guides, updates, and other content that gives visitors more reasons to return to your website.</li>
+                            <li><strong class="text-gray-900 text-base block mb-1">Improve SEO</strong> Refine your content, page structure, metadata, and other on-page elements to strengthen your search presence over time.</li>
+                            <li><strong class="text-gray-900 text-base block mb-1">Promote Your Business</strong> Use your website as a central destination for campaigns, social media, advertising, email marketing, and other promotional efforts.</li>
+                            <li><strong class="text-gray-900 text-base block mb-1">Scale Your Hosting</strong> When your website grows beyond its current requirements, choose a hosting solution with the resources needed to support the next stage.</li>
                         </ul>
                     </div>
                 </div>
@@ -586,7 +718,7 @@
             <div class="max-w-6xl mx-auto px-4">
                 <div class="text-center mb-16">
                     <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">What Our Customers Say</h2>
-                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Real Websites. Real Experiences. See how the AI builder provides a useful starting point for everyone.</p>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choosing a website builder is easier when you can see how other customers actually use it. Here are a few examples of the kind of feedback you can feature from verified CloudCareHost customers.</p>
                 </div>
                 
                 <div class="grid md:grid-cols-3 gap-8 mb-16">
@@ -607,12 +739,17 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-center gap-4 bg-white/40 rounded-full p-4 mx-auto max-w-sm clay-pill hover:scale-105 transition-transform cursor-pointer">
+                <div class="flex items-center justify-center gap-4 bg-white/40 rounded-full p-4 mx-auto max-w-sm clay-pill hover:scale-105 transition-transform cursor-pointer mb-16">
                     <div class="text-3xl font-black text-gray-900">4.8/5</div>
                     <div class="text-sm text-gray-600 leading-tight text-left">
                         <div class="text-yellow-400 flex gap-1 mb-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
                         Based on verified customer reviews
                     </div>
+                </div>
+
+                <div class="clay-card p-10 text-center max-w-4xl mx-auto bg-blue-50/50">
+                    <h2 class="text-3xl font-black text-gray-900 mb-4">Real Websites. Real Experiences.</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Feature verified customer stories that show what was built, why the customer chose CloudCareHost, and how they use their website today. Keep each story specific and factual rather than relying on broad claims.</p>
                 </div>
             </div>
         </section>
@@ -663,7 +800,8 @@
         <section class="py-32 relative text-center z-10 overflow-hidden">
             <div class="absolute inset-0 bg-[#0EA5E9]/5"></div>
             <div class="max-w-4xl mx-auto px-4 relative z-10">
-                <h2 class="text-5xl md:text-6xl font-black text-gray-900 mb-8 tracking-tight">Build Your Website <br/> with AI Today</h2>
+                <h2 class="text-5xl md:text-6xl font-black text-gray-900 mb-6 tracking-tight">Build Your Website <br/> with AI Today</h2>
+                <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Turn your idea into a professional website without starting from scratch. Create with AI, customize it to fit your needs, and get your website online with CloudCareHost.</p>
                 <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
                     <a href="#plans" class="clay-btn px-12 py-5 text-xl text-white">Start Building with AI</a>
                     <a href="#plans" class="px-8 py-5 text-lg font-bold text-[#0EA5E9] hover:text-blue-800 transition-colors">View Plans <i class="fas fa-arrow-right"></i></a>
