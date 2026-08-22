@@ -23,10 +23,10 @@
 
     <main class="min-h-[70vh] flex flex-col justify-center items-center py-12 px-4 bg-gradient-to-br from-sky-50 via-white to-white">
         <div class="w-full sm:max-w-md mt-6 px-8 py-8 shadow-xl border border-sky-100 rounded-3xl bg-white">
-            <div class="flex flex-col items-center mb-6">
-                <a href="/">
-                    <img src="{{ asset('images/cloudcare-logo.png') }}" alt="CloudCareHost Logo" class="h-12 w-auto mb-2"
-                        onerror="this.src='/images/cloudcare-logo.png'; this.onerror=null;">
+            <div class="flex flex-col items-center justify-center mb-8 w-full text-center">
+                <a href="/" class="flex justify-center items-center w-full">
+                    <img src="{{ asset('images/cloudcarehost-logo.jpeg') }}" alt="CloudCareHost Logo" class="h-20 md:h-24 w-auto mb-4 object-contain mx-auto"
+                        onerror="this.src='/images/cloudcarehost-logo.jpeg'; this.onerror=null;">
                 </a>
                 <h2 class="text-xl font-bold font-poppins text-gray-800">Welcome back</h2>
                 <p class="text-sm text-gray-500 mt-1">Please enter your credentials to access your account</p>

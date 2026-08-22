@@ -117,7 +117,7 @@
           "@@type": "Organization",
           "name": "CloudCareHost",
           "url": "{{ url('/') }}",
-          "logo": "{{ asset('images/logo.png') }}",
+          "logo": "{{ asset('images/cloudcarehost-logo.jpeg') }}",
           "description": "CloudCareHost is a next-generation hosting provider delivering fast, secure and affordable hosting solutions worldwide.",
           "address": {
             "@@type": "PostalAddress",

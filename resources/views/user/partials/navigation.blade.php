@@ -1,19 +1,10 @@
 <header class="site-header bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <nav class="flex items-center justify-between gap-4 py-4 min-h-[72px]">
+    <div class="w-full max-w-[1360px] mx-auto px-4 xl:px-6">
+        <nav class="flex items-center justify-between gap-4 py-1.5 md:py-2 min-h-[72px]">
 
             {{-- Logo --}}
-            <a href="{{ url('/') }}" class="flex items-center shrink-0 gap-3">
-                <div class="w-11 h-11 rounded-2xl flex items-center justify-center bg-primary shadow-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="white" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M7 18a5 5 0 010-10 6.5 6.5 0 0112.5 1.5A4.5 4.5 0 0119 18H7z" />
-                        <path d="M9 20h6M12 16v8" stroke="white" stroke-width="2" stroke-linecap="round" />
-                    </svg>
-                </div>
-                <div class="leading-tight">
-                    <div class="text-xl font-extrabold font-poppins text-primary">CloudCare</div>
-                    <div class="text-xs tracking-widest text-gray-900 font-bold font-poppins uppercase">Host</div>
-                </div>
+            <a href="{{ url('/') }}" class="flex items-center justify-center shrink-0 ml-4 md:ml-8 xl:ml-16">
+                <img src="{{ asset('images/cloudcarehost-logo.jpeg') }}" alt="CloudCareHost Logo" class="h-14 md:h-[64px] w-auto object-contain transform hover:scale-105 transition-transform duration-300 relative -top-2.5">
             </a>
 
             {{-- Desktop menu --}}
@@ -103,7 +94,7 @@
             </ul>
 
             {{-- Desktop actions --}}
-            <div class="hidden xl:flex items-center gap-3 shrink-0">
+            <div class="hidden xl:flex items-center gap-3 shrink-0 mr-4 md:mr-8 xl:mr-16">
                 <div class="relative nav-item group">
                     <button type="button" class="nav-link nav-link-btn px-2">
                         <span id="current-currency-symbol">$</span>

@@ -955,7 +955,7 @@
 
             // Dynamic Pricing
             const billingBtns = document.querySelectorAll('.billing-btn');
-            const planCards = document.querySelectorAll('.pricing-card');
+            const planCards = document.querySelectorAll('.plan-card');
 
             function updatePrices(period) {
                 billingBtns.forEach(btn => {
@@ -980,15 +980,21 @@
                     
                     const monthlyPrice = parseFloat(priceEl.dataset.monthly);
                     const periodPriceStr = priceEl.dataset[period];
-                    
-                    if (!periodPriceStr || periodPriceStr === "") return;
-                    
-                    const periodPrice = parseFloat(periodPriceStr);
-                    const curr = priceEl.dataset.curr;
-                    const descEl = card.querySelector('.plan-total-desc');
+                    const descEl = card.querySelector('.plan-total');
                     const origEl = card.querySelector('.original-price');
                     const discountBadge = card.querySelector('.discount-badge');
-                    const discountVal = card.querySelector('.discount-val');
+                    const discountVal = card.querySelector('.discount-percent');
+
+                    if (!periodPriceStr || periodPriceStr === "" || periodPriceStr === "0") {
+                        priceEl.textContent = 'N/A';
+                        if(descEl) descEl.textContent = 'Not offered';
+                        if(origEl) origEl.classList.add('hidden');
+                        if(discountBadge) discountBadge.classList.add('hidden');
+                        return;
+                    }
+
+                    const periodPrice = parseFloat(periodPriceStr);
+                    const curr = priceEl.dataset.curr;
                     
                     let displayPrice = 0;
                     let savings = 0;
@@ -1013,7 +1019,7 @@
                         descEl.textContent = `Billed ${curr}${periodPrice.toFixed(2)} every ${months} months`;
                         
                         if (savings > 0.01) {
-                            origEl.textContent = `${curr}${monthlyPrice.toFixed(2)}`;
+                            origEl.textContent = `${curr}${normalTotal.toFixed(2)}`;
                             origEl.classList.remove('hidden');
                             discountVal.textContent = Math.round(savings);
                             discountBadge.classList.remove('hidden');
@@ -1023,7 +1029,7 @@
                         }
                     }
                     
-                    priceEl.textContent = displayPrice.toFixed(2);
+                    priceEl.textContent = curr + displayPrice.toFixed(2);
                 });
             }
 
