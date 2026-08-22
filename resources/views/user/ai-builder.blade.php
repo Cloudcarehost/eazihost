@@ -559,7 +559,79 @@
             </div>
         </section>
 
-        <!-- 22. FAQ Section -->
+                <!-- Data Center Section -->
+        <section class="py-24 px-4 bg-white/40 backdrop-blur-lg border-y border-white/50 relative z-10">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-2/3">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Choose Your Data Center</h2>
+                    <h3 class="text-xl font-bold text-[#0EA5E9] mb-4">Global Data Centers for Faster Performance</h3>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Host your website closer to your audience with data centers in <span class="font-bold text-gray-800">New York (USA)</span>, <span class="font-bold text-gray-800">London (UK)</span>, <span class="font-bold text-gray-800">Singapore</span>, and <span class="font-bold text-gray-800">Mumbai (India)</span>. A nearby location can help reduce latency and improve website responsiveness.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">New York, USA</span>
+                        <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">London, UK</span>
+                        <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">Singapore</span>
+                        <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">Mumbai, India</span>
+                    </div>
+                </div>
+                <div class="md:w-1/3 flex justify-center text-[#0EA5E9] opacity-20 relative z-10">
+                    <i class="fas fa-globe-americas text-[12rem]"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 relative z-10">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">What Our Customers Say</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Real Websites. Real Experiences. See how the AI builder provides a useful starting point for everyone.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="clay-card p-8 flex flex-col relative group">
+                        <div class="text-yellow-400 mb-4 text-sm flex gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-gray-600 italic mb-6 leading-relaxed flex-grow">“I wanted a basic website for my business and didn't want to spend time learning how to code. The AI builder gave me a useful starting point, and I could make the changes I needed myself.”</p>
+                        <div class="font-bold text-gray-900">Alex <span class="font-normal text-sm text-gray-500 block">Small Business Owner</span></div>
+                    </div>
+                    <div class="clay-card p-8 flex flex-col relative group">
+                        <div class="text-yellow-400 mb-4 text-sm flex gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-gray-600 italic mb-6 leading-relaxed flex-grow">“The main advantage for me was having the website and hosting together. I could make updates without having to manage several different services.”</p>
+                        <div class="font-bold text-gray-900">Priya <span class="font-normal text-sm text-gray-500 block">Freelancer</span></div>
+                    </div>
+                    <div class="clay-card p-8 flex flex-col relative group">
+                        <div class="text-yellow-400 mb-4 text-sm flex gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-gray-600 italic mb-6 leading-relaxed flex-grow">“I used the builder to put together a simple portfolio site. The first version wasn't exactly what I wanted, but being able to edit the pages made it easy to adjust.”</p>
+                        <div class="font-bold text-gray-900">Asim <span class="font-normal text-sm text-gray-500 block">Designer</span></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-4 bg-white/40 rounded-full p-4 mx-auto max-w-sm clay-pill hover:scale-105 transition-transform cursor-pointer">
+                    <div class="text-3xl font-black text-gray-900">4.8/5</div>
+                    <div class="text-sm text-gray-600 leading-tight text-left">
+                        <div class="text-yellow-400 flex gap-1 mb-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        Based on verified customer reviews
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support & Contact Us -->
+        <section class="py-24 bg-white/30 backdrop-blur-md relative z-10 border-t border-white/50">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Contact Our Team</h2>
+                <p class="text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
+                    Every project has unique requirements, and our team is here to help you choose the right solution. Whether you need hosting advice or migration assistance, we'll guide you every step of the way.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="mailto:support@cloudcarehost.com" class="clay-pill px-8 py-4 font-bold text-gray-800 text-lg flex items-center justify-center gap-3 hover:bg-white transition-colors"><i class="fas fa-envelope text-[#0EA5E9]"></i> support@cloudcarehost.com</a>
+                    <button onclick="window.Tawk_API ? Tawk_API.toggle() : false" class="clay-btn px-8 py-4 text-lg flex items-center justify-center gap-3 hover:translate-y-[-2px] transition-transform"><i class="fas fa-comments"></i> 24/7 Live Chat</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
         <section class="py-24 relative z-10">
             <div class="max-w-4xl mx-auto px-4">
                 <h2 class="text-4xl font-black text-center text-gray-900 mb-16">Frequently Asked Questions</h2>
@@ -567,21 +639,16 @@
                 <div class="space-y-6">
                     @php
                         $faqs = [
-                            'What is an AI website builder?' => 'It is a platform that uses artificial intelligence to generate a complete design and content framework for a website based on simple text inputs.',
-                            'How does an AI website builder work?' => 'You provide a prompt or complete a questionnaire about your business, and the AI algorithm generates layouts, colors, fonts, and text automatically.',
-                            'Can I create a website without coding?' => 'Absolutely. The AI handles all the code generation behind the scenes. You simply use a visual interface to make any final adjustments.',
-                            'Can AI create an entire website?' => 'Yes! The AI can build multi-page sites with navigation, contact forms, content sections, and proper formatting.',
-                            'Can I edit an AI-generated website?' => 'Yes, our platform includes a full visual editor allowing you to drag-and-drop, change colors, and rewrite text as you please.',
-                            'What types of websites can I build with AI?' => 'Blogs, corporate sites, portfolios, service pages, dropshipping stores, and more. Our engine adapts to any niche.',
-                            'Can I create an ecommerce website with AI?' => 'Yes, you can generate complete storefronts including product layouts. You just plug in your payment gateways afterward.',
-                            'Can I use my own domain?' => 'Yes, you can register a new domain with CloudCareHost or point an existing domain you already own.',
-                            'Does CloudCareHost provide hosting with its AI Website Builder?' => 'Yes, high-performance, secure NVMe hosting is fully included with the builder.',
-                            'Are AI-generated websites mobile-friendly?' => 'Yes, every layout generated is 100% responsive and scales perfectly to smartphones and tablets.',
-                            'Can I update my website after publishing?' => 'Yes, you can log in at any time to add pages, revise content, or completely regenerate sections using AI.'
+                            'What is an AI website builder?' => 'An AI website builder uses artificial intelligence to create a website from information about your business, idea, or project. It can generate the structure, design, content, and pages for you to customize.',
+                            'How does an AI website builder work?' => 'You describe the website you want to create, and AI generates a starting point based on your requirements. You can then review, edit, customize, and publish the website.',
+                            'Can I create a website without coding?' => 'Yes. You can create and customize a website without writing HTML, CSS, JavaScript, or other code. The builder handles the technical foundation while you control the content and design.',
+                            'Can I edit an AI-generated website?' => 'Yes. You can modify the generated content, images, sections, colors, fonts, and pages to match your brand and preferences.',
+                            'What types of websites can I build with AI?' => 'You can create business websites, portfolios, landing pages, blogs, agency websites, service websites, personal websites, and online stores with an AI website builder.',
+                            'Does CloudCareHost provide hosting with its AI Website Builder?' => 'Yes. CloudCareHost combines AI website creation with hosting, allowing you to build, publish, and manage your website through the same platform.'
                         ];
                     @endphp
                     @foreach($faqs as $q => $a)
-                    <details class="clay-card p-6 bg-white cursor-pointer group">
+                    <details class="clay-card p-6 bg-white cursor-pointer group hover:border-[#0EA5E9] transition-colors">
                         <summary class="font-bold text-lg text-gray-900 list-none flex justify-between items-center outline-none">
                             {{ $q }}
                             <i class="fas fa-plus text-[#0EA5E9] group-open:rotate-45 transition-transform"></i>
@@ -592,7 +659,6 @@
                 </div>
             </div>
         </section>
-
         <!-- 23. Final CTA -->
         <section class="py-32 relative text-center z-10 overflow-hidden">
             <div class="absolute inset-0 bg-[#0EA5E9]/5"></div>
