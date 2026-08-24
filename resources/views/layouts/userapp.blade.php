@@ -13,7 +13,7 @@
     <meta name="author" content="@yield('meta_author', 'Cloud Care Host')">
     <meta name="title" content="@yield('meta_title', 'Cloud Care Host')">
 
-    <link rel="icon" href="{{ asset('images/Favicon.jpeg') }}" type="image/jpeg">
+    <link rel="icon" href="{{ asset('images/cloudcare-favicon.png') }}?v={{ time() }}" type="image/png">
 
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">

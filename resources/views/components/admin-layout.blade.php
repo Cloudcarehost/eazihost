@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" href="{{ asset('images/Favicon.jpeg') }}" type="image/jpeg">
+    <link rel="icon" href="{{ asset('images/cloudcare-favicon.png') }}?v={{ time() }}" type="image/png">
     <title>Admin - {{ config('app.name', 'Laravel') }}</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
