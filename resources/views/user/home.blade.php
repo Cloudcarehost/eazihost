@@ -226,49 +226,44 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             @foreach($data as $plan)
-            <div class="plan-card" data-plan="{{ $plan->slug2 }}">
-                <!-- Glassmorphic Plan Card inside Claymorphic outer shell for extreme 3D depth -->
-                <div class="clay-card p-2 h-full flex flex-col relative overflow-hidden group">
-                    @if($loop->index == 1)
-                        <div class="absolute top-0 right-0 left-0 h-1.5 bg-gradient-to-r from-sky-500 to-sky-300 z-20"></div>
-                        <div class="absolute top-6 right-6 z-20">
-                            <span class="px-3 py-1 bg-gradient-to-r from-sky-500 to-sky-300 text-white text-xs font-bold rounded-full shadow-lg">MOST POPULAR</span>
-                        </div>
-                    @endif
-                    <div class="glass-panel rounded-[2rem] p-8 flex-grow flex flex-col h-full bg-white/60 relative z-10">
-                        <h3 class="text-2xl font-bold text-gray-900 font-poppins mb-2">{{ $plan->name }}</h3>
-                        
-                        <div class="mb-8 mt-4 relative">
-                            <div class="discount-badge absolute -top-8 left-0 hidden bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded-md mb-2">
-                                Save <span class="discount-percent">{{ $plan->usd_discounted_annually }}</span>%
-                            </div>
-                            <div class="flex items-end gap-1">
-                                <span class="text-4xl font-extrabold text-gray-900 plan-price tracking-tighter" data-monthly="{{ $plan->usd_monthly }}" data-annually="{{ $plan->usd_annually }}" data-biennially="{{ $plan->usd_biennially }}" data-triennially="{{ $plan->usd_triennially }}" data-curr="{{ $plan->usd_prefix }}">{{ $plan->usd_prefix }}{{ $plan->usd_monthly }}</span>
-                                <span class="text-neutral-500 font-medium mb-1.5">/mo</span>
-                            </div>
-                            <p class="text-xs text-neutral-400 mt-2 font-medium plan-total" data-monthly="Billed monthly" data-annually="{{ $plan->usd_prefix }}{{ $plan->usd_annually }} billed yearly" data-biennially="{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} billed every 2 years" data-triennially="{{ $plan->usd_prefix }}{{ $plan->usd_triennially }} billed every 3 years">Billed monthly</p>
-                            <p class="text-xs text-neutral-400 line-through mt-0.5 original-price h-4" data-monthly="" data-annually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 12, 2) }}" data-biennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 24, 2) }}" data-triennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 36, 2) }}"></p>
-                        </div>
-                        
-                        <a href="{{ $plan->product_url }}{{ $plan->url_curr_id }}" class="w-full py-4 text-center rounded-xl {{ $loop->index == 1 ? 'bg-primary text-white hover:bg-primary-hover shadow-xl hover:bg-primary' : 'bg-blue-50 text-blue-700 hover:bg-primary hover:text-white' }} font-bold transition-colors mb-8">
-                            Select Plan
-                        </a>
-                        
-                        <ul class="space-y-4 flex-grow">
-                            @php $features = json_decode($plan->features_json); @endphp
-                            @foreach(array_slice($features, 0, 8) as $feature)
-                            <li class="flex items-start gap-3">
-                                <div class="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
-                                    <i class="fas fa-check text-emerald-600 text-[10px]"></i>
-                                </div>
-                                <span class="text-sm text-gray-700 font-medium">{{ $feature }}</span>
-                            </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
-            </div>
+<div class="plan-card p-6 md:p-8 lg:p-10 flex flex-col transform transition-all duration-300 {{ $loop->index == 1 ? 'lg:scale-105 z-10 scale-100' : '' }} relative h-full bg-[#f3f6fa] rounded-[24px] lg:rounded-[36px]" style="border: 2px solid #0EA5E9; box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.4), -12px -12px 24px rgba(255, 255, 255, 0.8), inset 4px 4px 10px rgba(255, 255, 255, 0.7), inset -4px -4px 10px rgba(163, 177, 198, 0.1);" data-plan="{{ $plan->slug2 ?? '' }}">
+    @if($loop->index == 1)
+    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">Most Popular</span></div>
+    @endif
+    <h3 class="text-2xl font-bold text-gray-900 mb-2 text-center">{{ $plan->name }}</h3>
+    
+    <!-- Discount Badge -->
+    <div class="text-center h-[28px] mb-2">
+        <div class="bg-[#0EA5E9] text-white text-xs font-bold px-3 py-1 rounded-full inline-block discount-badge hidden shadow-md">
+            Save <span class="discount-percent">{{ $plan->usd_discounted_annually ?? 0 }}</span>%
+        </div>
+    </div>
+
+    <!-- Pricing Area -->
+    <div class="text-center mb-6 h-[80px]">
+        <div class="text-4xl font-black text-[#0EA5E9] mb-1 flex items-center justify-center">
+            <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="text-xl text-gray-500 font-medium">/mo</span>
+        </div>
+        <p class="text-sm text-gray-500 plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+        <div class="text-xs text-gray-500 line-through mt-0.5 original-price font-medium" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
+    </div>
+
+    <ul class="text-left space-y-4 mb-8 flex-1 mt-2">
+        @php
+            $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
+        @endphp
+        @if(is_array($features))
+            @foreach($features as $feature)
+            <li><i class="fas fa-check text-[#10B981] mr-2 text-lg"></i> <span class="text-gray-700 font-medium text-sm">{{ $feature }}</span></li>
             @endforeach
+        @endif
+    </ul>
+    
+    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full mt-auto py-4 text-white hover:text-white visited:text-white text-center rounded-full font-bold shadow-[8px_8px_16px_rgba(14,165,233,0.3),-8px_-8px_16px_rgba(255,255,255,0.8),inset_4px_4px_8px_rgba(255,255,255,0.2),inset_-4px_-4px_8px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 hover:shadow-[10px_10px_20px_rgba(14,165,233,0.4),-10px_-10px_20px_rgba(255,255,255,0.9),inset_4px_4px_8px_rgba(255,255,255,0.3),inset_-4px_-4px_8px_rgba(0,0,0,0.1)] transition-all bg-[#0EA5E9] block border-none outline-none">
+        Select Plan
+    </a>
+</div>
+@endforeach
         </div>
     </div>
 </section>
