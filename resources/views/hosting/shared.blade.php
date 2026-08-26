@@ -201,11 +201,11 @@
 
                     <div class="text-center mb-8 h-[90px]">
                         <div class="text-4xl font-extrabold text-sky-600 mb-1 flex items-center justify-center">
-                            <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{{ $plan->usd_prefix ?? '$' }}">{{ $plan->usd_prefix ?? '$' }}{{ $plan->usd_monthly ?? 0 }}</span>
+                            <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span>
                             <span class="text-lg text-slate-500 font-medium ml-1 mt-2">/mo</span>
                         </div>
-                        <p class="text-xs text-slate-500 font-medium plan-total" data-monthly="Billed monthly" data-annually="{{ $plan->usd_prefix ?? '$' }}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{{ $plan->usd_prefix ?? '$' }}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{{ $plan->usd_prefix ?? '$' }}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
-                        <div class="text-xs text-slate-400 line-through mt-1 original-price font-semibold" data-monthly="" data-annually="Originally {{ $plan->usd_prefix ?? '$' }}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {{ $plan->usd_prefix ?? '$' }}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {{ $plan->usd_prefix ?? '$' }}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
+                        <p class="text-xs text-slate-500 font-medium plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+                        <div class="text-xs text-slate-400 line-through mt-1 original-price font-semibold" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
                     </div>
 
                     <ul class="text-left space-y-4 mb-8 flex-1">
@@ -502,7 +502,8 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    (function () {
+        const initSharedPage = function () {
         // Billing Toggle Logic
         const billingButtons = document.querySelectorAll('.billing-btn');
         const defaultPeriod = 'monthly';
@@ -584,7 +585,14 @@
                 }
             });
         });
-    });
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSharedPage);
+        } else {
+            initSharedPage();
+        }
+    })();
 </script>
 
 @push('schema')
