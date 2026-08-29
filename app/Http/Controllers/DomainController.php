@@ -67,13 +67,13 @@ class DomainController extends Controller
         $response = Http::asForm()->timeout(30)->post($url, $payload);
 
         if (! $response->successful()) {
-            return back()->withErrors(['api' => 'Failed to fetch TLD pricing.']);
+            return view('domains.index', ['tldPricing' => []])->withErrors(['api' => 'Failed to fetch TLD pricing.']);
         }
 
         $data = $response->json();
 
         if (! isset($data['pricing']) || ! is_array($data['pricing'])) {
-            return back()->withErrors(['api' => 'Unexpected API response.']);
+            return view('domains.index', ['tldPricing' => []])->withErrors(['api' => 'Unexpected API response.']);
         }
         // Build simplified array for Blade
         $tldPricing = [];
@@ -98,10 +98,10 @@ class DomainController extends Controller
 
         }
 
-        return view('user.domain-name', compact('tldPricing'));
+        return view('domains.index', compact('tldPricing'));
 
     } catch (\Throwable $e) {
-        return back()->withErrors(['api' => 'Error calling TLD API: ' . $e->getMessage()]);
+        return view('domains.index', ['tldPricing' => []])->withErrors(['api' => 'Error calling TLD API: ' . $e->getMessage()]);
     }
 }
 

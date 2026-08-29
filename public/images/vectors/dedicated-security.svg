@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="Dedicated server isolation and security">
+  <rect width="480" height="360" fill="#F0F9FF"/>
+  <circle cx="240" cy="170" r="118" fill="#E0F2FE"/>
+  <circle cx="240" cy="170" r="84" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3"/>
+  <circle cx="240" cy="170" r="52" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="3"/>
+  <rect x="216" y="148" width="48" height="56" rx="10" fill="#0EA5E9"/>
+  <path d="M228 166h24v4h-24v-4zm0 10h16v4h-16v-4z" fill="#FFFFFF"/>
+  <rect x="70" y="268" width="340" height="52" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="240" y="288" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#64748B">Physical isolation</text>
+  <text x="240" y="306" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="#0EA5E9">Firewall · DDoS · Access control</text>
+</svg>

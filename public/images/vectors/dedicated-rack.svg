@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="Single physical dedicated server">
+  <rect width="480" height="360" fill="#F0F9FF"/>
+  <circle cx="240" cy="180" r="140" fill="#E0F2FE" opacity="0.5"/>
+  <rect x="90" y="48" width="300" height="264" rx="24" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="240" y="82" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" fill="#0EA5E9">ONE PHYSICAL SERVER</text>
+  <text x="240" y="102" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#64748B">Not shared with other customers</text>
+  <rect x="118" y="122" width="244" height="44" rx="12" fill="#F8FAFC"/>
+  <text x="136" y="149" font-family="Poppins,Arial,sans-serif" font-size="13" fill="#334155">Dedicated CPU</text>
+  <text x="346" y="149" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" fill="#0EA5E9">Yours</text>
+  <rect x="118" y="176" width="244" height="44" rx="12" fill="#F8FAFC"/>
+  <text x="136" y="203" font-family="Poppins,Arial,sans-serif" font-size="13" fill="#334155">Dedicated RAM</text>
+  <text x="346" y="203" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" fill="#0EA5E9">Yours</text>
+  <rect x="118" y="230" width="244" height="44" rx="12" fill="#F8FAFC"/>
+  <text x="136" y="257" font-family="Poppins,Arial,sans-serif" font-size="13" fill="#334155">Storage &amp; bandwidth</text>
+  <text x="346" y="257" text-anchor="end" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" fill="#0EA5E9">Yours</text>
+</svg>

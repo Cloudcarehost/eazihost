@@ -157,7 +157,8 @@ Route::get('/single-articles/{slug}', function ($slug) {
 Route::get('/knowledge-base', [KbController::class, 'publicIndex'])->name('knowledge-base');
 Route::get('/knowledge-base/{slug}', [KbController::class, 'publicShow'])->name('single-kb');
 
-Route::get('/domain-name', [DomainController::class, 'getDomainName'])->name('domain-name');
+Route::get('/domains', [DomainController::class, 'getDomainName'])->name('domain-name');
+Route::redirect('/domain-name', '/domains', 301);
 Route::post('/domain-search', [DomainController::class, 'searchDomain'])->name('domain.search');
 Route::post('/domain-suggestions/next', [DomainController::class, 'popNextSuggestion'])->name('domain.suggestions.next');
 

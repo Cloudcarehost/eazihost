@@ -12,29 +12,29 @@
         $price = null;
         $discount = 0;
         if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
-            $price = $plan->usd_triennially / 36;
-            $discount = $plan->usd_discounted_triennially ?? 0;
+             $price = $plan->usd_triennially / 36;
+             $discount = $plan->usd_discounted_triennially ?? 0;
         } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
-            $price = $plan->usd_biennially / 24;
-            $discount = $plan->usd_discounted_biennially ?? 0;
+             $price = $plan->usd_biennially / 24;
+             $discount = $plan->usd_discounted_biennially ?? 0;
         } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
-            $price = $plan->usd_annually / 12;
-            $discount = $plan->usd_discounted_annually ?? 0;
+             $price = $plan->usd_annually / 12;
+             $discount = $plan->usd_discounted_annually ?? 0;
         } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
-            $price = $plan->usd_monthly;
-            $discount = 0;
+             $price = $plan->usd_monthly;
+             $discount = $plan->usd_discounted_monthly ?? 0;
         }
         if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
-            $startingPrice = $price;
-            $maxDiscount = $discount;
-            $currencyPrefix = $plan->usd_prefix;
+             $startingPrice = $price;
+             $maxDiscount = $discount;
+             $currencyPrefix = $plan->usd_prefix;
         }
     }
 @endphp
 
 <style>
 /* Glassmorphism & Organic Shapes Theme for Shared Hosting */
-.sh-page { background: #fafcff; color: #0f172a; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+.sh-page { background: #fafcff; color: #0f172a; font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
 
 .sh-hero-bg {
     background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
@@ -63,12 +63,12 @@
 /* Organic Panels */
 .organic-panel {
     background: white;
-    border-radius: 40px 10px 40px 10px;
+    border-radius: 20px 20px 20px 20px;
     box-shadow: 0 20px 40px -20px rgba(0,0,0,0.08);
     border: 1px solid rgba(241, 245, 249, 1);
     transition: all 0.3s;
 }
-.organic-panel:hover { border-radius: 10px 40px 10px 40px; box-shadow: 0 25px 50px -20px rgba(14,165,233,0.15); }
+.organic-panel:hover { box-shadow: 0 25px 50px -20px rgba(14,165,233,0.15); }
 
 /* Glass Card */
 .glass-box {
@@ -86,7 +86,7 @@
     border-radius: 1.5rem;
     box-shadow: 0 10px 25px rgba(0,0,0,0.02);
 }
-.plan-card.scale-105 { border-color: #0ea5e9; box-shadow: 0 20px 40px rgba(14,165,233,0.15); }
+.plan-card.scale-105 { border-color: #0ea5e9; box-shadow: 0 20px 40px rgba(14,165,233,0.15); transform: scale(1.05); z-index: 10; }
 
 .discount-badge.hidden { display: none !important; }
 
@@ -100,7 +100,6 @@
 </style>
 
 <div class="sh-page">
-
     {{-- 1. HERO SECTION --}}
     <section class="sh-hero-bg pt-32">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
@@ -109,10 +108,10 @@
                     <span class="inline-block py-1.5 px-5 rounded-full bg-white text-sm font-bold text-sky-600 mb-6 shadow-sm border border-sky-100">Starter & Small Business Ready</span>
                     <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 leading-tight">Fast, Secure & Affordable <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-indigo-600">Shared Hosting</span></h1>
                     <p class="text-lg md:text-xl text-slate-700 mb-10 leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
-                        Everything you need to launch and grow your website. Powered by lightning-fast SSDs, robust security, and an easy-to-use control panel.
+                        Launch your website with reliable shared web hosting built for speed, security, and simplicity. Get cPanel, free SSL, fast SSD-powered performance, daily backups, and 24/7 expert support, all at a price that fits your budget.
                     </p>
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
-                        <a href="#plansData" class="sh-btn text-lg border-none hover:text-white visited:text-white text-white">View Hosting Plans</a>
+                        <a href="#plansData" class="sh-btn text-lg border-none hover:text-white visited:text-white text-white">Get Started Today</a>
                     </div>
                 </div>
                 <div class="lg:col-span-5 relative">
@@ -131,29 +130,29 @@
         </div>
     </section>
 
-    {{-- 3. SHARED HOSTING AT A GLANCE --}}
+    {{-- 3. EVERYTHING YOU NEED TO HOST YOUR WEBSITE --}}
     <section class="section-spacing bg-sky-50 border-b border-white">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6">Everything You Need at a Glance</h2>
-                <p class="text-lg text-slate-600">Bundled with performance and security features out of the box.</p>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6">Everything You Need to Host Your Website</h2>
+                <p class="text-lg text-slate-600">From launching your first website to managing a growing business site, CloudCareHost gives you the essential tools and support you need in one shared hosting plan.</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach([
-                    ['Fast Website Performance', 'fa-bolt', 'sky', 'Optimized servers utilizing SSDs and advanced caching for instant load times.'],
-                    ['Reliable Uptime', 'fa-arrow-up', 'emerald', 'Backed by a 99.9% guarantee so your visitors always reach you.'],
-                    ['Easy to Manage', 'fa-sliders-h', 'indigo', 'Includes standard cPanel to control databases, files, and domains effortlessly.'],
-                    ['Built-In Security', 'fa-shield-alt', 'rose', 'Free SSL, active firewalls, and malware scanning keeping your data safe.'],
-                    ['Free Website Migration', 'fa-exchange-alt', 'amber', 'Moving from elsewhere? Our experts transfer your site files and database for free.'],
-                    ['24/7 Expert Support', 'fa-user-tie', 'sky', 'Real technicians available day and night via chat and tickets.']
-                ] as $glance)
-                <div class="organic-panel p-8 text-center group cursor-pointer border border-sky-100">
-                    <div class="w-16 h-16 mx-auto bg-{{ $glance[2] }}-50 rounded-2xl flex items-center justify-center text-{{ $glance[2] }}-500 text-2xl mb-6 group-hover:scale-110 transition-transform shadow-sm">
-                        <i class="fas {{ $glance[1] }}"></i>
+                    ['Fast Website Performance', 'fa-bolt', 'sky', 'Keep your pages responsive with performance-focused hosting designed to handle everyday website traffic smoothly.'],
+                    ['Reliable Uptime', 'fa-arrow-up', 'emerald', 'Keep your website available when visitors need it, with dependable server infrastructure built for consistent performance.'],
+                    ['Easy to Manage', 'fa-sliders-h', 'indigo', 'Manage your website, domains, files, databases, and email from a simple control panel without needing advanced technical skills.'],
+                    ['Built-In Security', 'fa-shield-alt', 'rose', 'Protect your website with essential security features such as SSL and server-level protection, helping keep your website and visitor data safer.'],
+                    ['Free Website Migration', 'fa-exchange-alt', 'amber', 'Moving from another hosting provider? Our team can help transfer your website to CloudCareHost, making the switch easier and less stressful.'],
+                    ['24/7 Expert Support', 'fa-user-tie', 'sky', 'Get help whenever you need it. Our support team is available around the clock to help with hosting issues, website setup, and technical questions.']
+                ] as $item)
+                <div class="organic-panel p-8 text-center group border border-sky-100">
+                    <div class="w-16 h-16 mx-auto bg-{{ $item[2] }}-50 rounded-2xl flex items-center justify-center text-{{ $item[2] }}-500 text-2xl mb-6 shadow-sm">
+                        <i class="fas {{ $item[1] }}"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">{{ $glance[0] }}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">{{ $glance[3] }}</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">{{ $item[0] }}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">{{ $item[3] }}</p>
                 </div>
                 @endforeach
             </div>
@@ -164,8 +163,8 @@
     <section class="section-spacing bg-white" id="plansData">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Plan That Fits Your Website</h2>
-                <p class="text-lg text-slate-600">Select exactly the resources you need without overpaying.</p>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Shared Hosting Plan That Fits Your Website</h2>
+                <p class="text-lg text-slate-600">Pick a plan based on your website&apos;s traffic, storage needs, and expected growth.</p>
             </div>
             
             <div id="plans" class="flex justify-center mb-12">
@@ -185,7 +184,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach($data as $plan)
-                <div class="plan-card p-8 flex flex-col transform transition-all duration-300 relative {{ $loop->index == 1 ? 'scale-105 z-10 box-shadow-xl border-sky-400 shadow-[0_20px_40px_rgba(14,165,233,0.15)]' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
+                <div class="plan-card p-8 flex flex-col transform transition-all duration-300 relative {{ $loop->index == 1 ? 'scale-105 border-sky-400' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
                     @if($loop->index == 1)
                     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
                         <span class="bg-gradient-to-r from-sky-400 to-sky-600 text-white text-[11px] font-black px-5 py-1.5 rounded-full uppercase tracking-wider shadow-lg">Most Popular</span>
@@ -210,7 +209,7 @@
 
                     <ul class="text-left space-y-4 mb-8 flex-1">
                         @php
-                            $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
+                             $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
                         @endphp
                         @if(is_array($features))
                             @foreach($features as $feature)
@@ -230,165 +229,238 @@
             </div>
         </div>
     </section>
-
-    {{-- 5. WHAT IS & 6. WHO SHOULD USE --}}
+    {{-- 5. WHAT IS SHARED HOSTING --}}
     <section class="section-spacing bg-white border-t border-slate-100 overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">What is Shared Hosting?</h2>
-            <p class="text-center font-medium text-slate-600 max-w-2xl mx-auto mb-16">It is a scalable hosting model where multiple websites run independently on a single large server, sharing the underlying costs and hardware.</p>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">What Is Shared Hosting?</h2>
+            <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-6">Shared hosting is a type of web hosting where multiple websites use the resources of the same physical server. Instead of paying for an entire server, you share the server infrastructure with other websites, which makes shared hosting a practical and affordable choice for personal websites, blogs, startups, and small businesses.</p>
+            <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-16">With CloudCareHost, the technical side is handled for you, so you can focus on building and managing your website rather than maintaining a server.</p>
             
             <div class="glass-box p-8 lg:p-12 mb-16 bg-gradient-to-tr from-sky-50 to-white">
-                <h3 class="text-xl font-bold text-center mb-10">How Does It Work?</h3>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative">
-                    <div class="hidden md:block absolute top-[40%] left-10 right-10 h-1 bg-sky-200 border-t border-dashed border-sky-400 z-0"></div>
+                <h3 class="text-xl font-bold text-center mb-10">How Does Shared Hosting Work?</h3>
+                <p class="text-center text-sm mb-8 text-slate-600">Think of shared hosting like an apartment building. The building provides the main infrastructure, while each resident has their own private space.</p>
+                <div class="flex flex-col md:flex-row items-baseline justify-between gap-6 relative">
+                    <div class="hidden md:block absolute top-[25%] left-10 right-10 h-1 bg-sky-200 border-t border-dashed border-sky-400 z-0"></div>
                     
                     @foreach([
-                        ['fa-server', '1. Native Server'],
-                        ['fa-microchip', '2. Resources Dedicated'],
-                        ['fa-globe', '3. Accounts Split'],
-                        ['fa-users', '4. Live Websites']
-                    ] as $i => $step)
-                    <div class="bg-white border text-center p-6 rounded-2xl shadow-sm z-10 w-full md:w-1/4 relative border-sky-100">
-                        <div class="w-16 h-16 mx-auto bg-sky-100 rounded-full flex justify-center items-center text-sky-500 text-2xl mb-4"><i class="fas {{ $step[0] }}"></i></div>
-                        <h4 class="font-bold text-slate-900">{{ $step[1] }}</h4>
+                        ['fa-server', '1. Server', 'A physical server provides the computing power, storage, network connection, and other resources needed to run websites.'],
+                        ['fa-microchip', '2. Shared Resources', 'The server\'s resources are distributed among multiple hosting accounts according to the hosting setup and plan.'],
+                        ['fa-globe', '3. Multiple Websites', 'Different websites can operate on the same server while keeping their files, databases, email accounts, and settings separate.'],
+                        ['fa-users', '4. Individual Hosting Accounts', 'Each customer gets their own hosting account and management tools to control their website without managing the entire server.']
+                    ] as $index => $item)
+                    <div class="bg-white border text-center p-6 rounded-2xl shadow-sm z-10 w-full md:w-1/4 relative border-sky-100 flex-1">
+                        <div class="w-16 h-16 mx-auto bg-sky-100 rounded-full flex justify-center items-center text-sky-500 text-2xl mb-4"><i class="fas {{ $item[0] }}"></i></div>
+                        <h4 class="font-bold text-slate-900 mb-2">{{ $item[1] }}</h4>
+                        <p class="text-xs text-slate-600">{{ $item[2] }}</p>
                     </div>
                     @endforeach
                 </div>
             </div>
 
+            <div class="text-center max-w-3xl mx-auto mb-16 mt-24">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Why Is Shared Hosting Affordable?</h2>
+                <p class="text-slate-600">Shared hosting keeps costs lower because you are not paying for an entire server by yourself.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                @foreach([
+                    ['Infrastructure costs are shared', 'The cost of server hardware, networking, data center facilities, and other infrastructure is spread across multiple hosting accounts.'],
+                    ['Server management is handled by the provider', 'CloudCareHost takes care of essential server maintenance, allowing you to manage your website without becoming a server administrator.'],
+                    ['No dedicated hardware is required', 'You get the hosting resources needed for your website without the expense of renting a complete physical server.'],
+                    ['No advanced server administration is required', 'You can manage common website tasks through the hosting control panel instead of dealing with complex server commands and configurations.']
+                ] as $item)
+                <div class="flex items-start gap-4">
+                    <i class="fas fa-check-circle text-sky-500 mt-1 text-xl"></i>
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
+                        <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-24">
                 <div class="lg:col-span-3 text-center mb-6">
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Is Shared Hosting Right for You?</h2>
-                    <p class="text-slate-600">Shared hosting perfectly caters to 95% of standard internet websites.</p>
+                    <p class="text-slate-600">Shared hosting is a good starting point when you need dependable website hosting without the cost or technical work of managing a VPS or dedicated server.</p>
                 </div>
                 @foreach([
-                    ['Personal Websites', 'fa-user', 'Portfolios and resumes.'],
-                    ['Blogs', 'fa-pen', 'Writers and personal diaries.'],
-                    ['Local Business', 'fa-store', 'Landing pages for shops.'],
-                    ['Freelancers', 'fa-code', 'Development staging areas.'],
-                    ['Startups', 'fa-rocket', 'MVP and initial launches.'],
-                    ['WordPress', 'fab fa-wordpress', 'Standard CMS deployments.']
-                ] as $usr)
-                <div class="flex items-center gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                    <div class="w-12 h-12 rounded-xl bg-white flex justify-center items-center text-sky-500 shadow-sm shrink-0 text-lg">
-                        <i class="fas {{ $usr[1] }}"></i>
+                    ['Personal Websites', 'fa-user', 'Create a website for your portfolio, personal projects, hobbies, or online presence without paying for resources you may not need.'],
+                    ['Blogs', 'fa-pen', 'Publish articles, guides, news, or other content with hosting that is simple to manage and easy to scale as your audience grows.'],
+                    ['Small Business Websites', 'fa-store', 'Give your business a professional online presence with hosting for company websites, service pages, contact forms, and business email.'],
+                    ['Freelancers', 'fa-code', 'Host portfolio websites and client projects in an environment that keeps website management straightforward.'],
+                    ['Startups', 'fa-rocket', 'Get your new business online without committing to the higher cost and complexity of a dedicated server from day one.'],
+                    ['WordPress Websites', 'fab fa-wordpress', 'Run WordPress websites with the hosting environment and management tools needed for installation, updates, databases, files, and everyday website administration.']
+                ] as $item)
+                <div class="flex items-start gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-white flex justify-center items-center text-sky-500 shadow-sm shrink-0 text-lg mt-1">
+                        <i class="fas {{ $item[1] }}"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-slate-900">{{ $usr[0] }}</h4>
-                        <p class="text-xs text-slate-500 mt-1">{{ $usr[2] }}</p>
+                        <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">{{ $item[2] }}</p>
                     </div>
                 </div>
                 @endforeach
             </div>
         </div>
     </section>
-
-    {{-- 7. CORE FEATURES & 8. PERFORMANCE --}}
-    <section class="section-spacing bg-white border-t border-slate-100">
+    {{-- 7. POWERFUL FEATURES & PERFORMANCE & SECURITY & MANAGEMENT --}}
+    <section class="section-spacing bg-slate-50 border-t border-slate-200">
         <div class="container max-w-screen-xl mx-auto px-4">
             
+            {{-- Powerful Features --}}
+            <div class="mb-32">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Powerful Features, Without Server Management Complexity</h2>
+                    <p class="text-lg text-slate-600">You shouldn't need to be a server expert to run a website. CloudCareHost shared hosting brings the essential hosting tools into one straightforward environment, giving you more control without the complexity of managing server infrastructure.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    @foreach([
+                        ['Fast SSD or NVMe Storage', 'Store your website files, databases, images, and applications on fast storage designed to deliver responsive website performance.'],
+                        ['Optimized Web Server Technology', 'Use a hosting environment configured for everyday website workloads, helping your pages, applications, and dynamic content run smoothly.'],
+                        ['Latest PHP Versions', 'Choose from supported PHP versions for better compatibility with modern websites, WordPress installations, themes, and PHP applications.'],
+                        ['MySQL & Database Support', 'Create and manage MySQL databases for WordPress, PHP applications, online stores, and other database-driven websites.'],
+                        ['One-Click Application Installer', 'Install popular web applications with less manual setup. Get your website started without downloading files, creating databases, and configuring everything from scratch.'],
+                        ['Hosting Control Panel', 'Manage important hosting tasks from one place, including files, domains, databases, email accounts, SSL, and other website settings.'],
+                        ['Cron Jobs', 'Schedule recurring tasks such as scripts, automated processes, database jobs, and application updates without running them manually every time.'],
+                        ['FTP & SFTP Access', 'Upload, download, and manage website files through FTP or SFTP when you need more direct control over your hosting files.']
+                    ] as $item)
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                        <i class="fas fa-check-circle text-sky-500 mb-4 text-xl"></i>
+                        <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">{{ $item[1] }}</p>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- Built for Faster Websites --}}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
                 <div>
-                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Powerful Core Features</h2>
-                    <p class="text-lg text-slate-600 mb-8">Access advanced technologies seamlessly without touching confusing command lines.</p>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Shared Hosting Built for Faster Websites</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Website speed matters from the moment someone lands on your page. Slow loading can frustrate visitors, increase drop-offs, and make everyday website management feel harder than it should. CloudCareHost combines fast storage, server optimization, caching, and modern hosting technology to give your website a responsive environment.</p>
                     
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-4">
-                        @foreach(['Fast NVMe Storage', 'Optimized Web Server', 'Latest PHP Versions', 'MySQL Support', '1-Click App Installer', 'Hosting Control Panel', 'Cron Jobs Support', 'FTP/SFTP Access'] as $cf)
-                        <div class="flex gap-3 items-center">
-                            <i class="fas fa-check-circle text-sky-500"></i>
-                            <span class="font-bold text-sm text-slate-700">{{ $cf }}</span>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-                <div class="bg-slate-50 rounded-[40px] p-8 lg:p-12 border border-slate-100">
-                    <h2 class="text-3xl font-extrabold text-slate-900 mb-8">Built for Speed</h2>
                     <div class="space-y-6">
                         @foreach([
-                            ['NVMe Infrastructure', 'Data retrieval is instantaneous.'],
-                            ['Optimized Caching', 'Static resources are delivered faster.'],
-                            ['Modern Tech Stack', 'Runs the most updated software protocols.']
-                        ] as $num => $perf)
+                            ['Fast Server Infrastructure', 'Your website needs more than just storage space. It needs an infrastructure that can respond quickly when visitors request pages, images, files, or database content. CloudCareHost uses performance-focused server infrastructure to keep everyday website workloads running smoothly.'],
+                            ['Optimized Caching', 'Caching allows frequently requested website content to be served faster instead of being generated from scratch every time. With the right caching setup, pages can load more quickly and your server can handle repeated requests more efficiently.'],
+                            ['Content Delivery Support', 'Visitors may come from different cities or countries, so distance can affect how quickly website content reaches them. Content delivery support helps serve static website assets such as images, CSS, and JavaScript from locations closer to your visitors.']
+                        ] as $index => $item)
                         <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-full bg-sky-500 text-white flex justify-center items-center font-bold shrink-0">{{ $num + 1 }}</div>
+                            <div class="w-8 h-8 rounded-full bg-sky-500 text-white flex justify-center items-center font-bold shrink-0">{{ $index + 1 }}</div>
                             <div>
-                                <h4 class="font-bold text-slate-900">{{ $perf[0] }}</h4>
-                                <p class="text-sm text-slate-600">{{ $perf[1] }}</p>
+                                <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
+                                <p class="text-sm text-slate-600">{{ $item[1] }}</p>
                             </div>
                         </div>
                         @endforeach
                     </div>
                 </div>
+                <div class="organic-panel p-8 lg:p-12 border border-slate-200 shadow-lg bg-white">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Latest Technology Stack</h3>
+                    <p class="text-slate-600 mb-6 text-sm">A fast website depends on more than one feature. CloudCareHost brings together modern technologies across the hosting environment, including:</p>
+                    <ul class="space-y-4">
+                        @foreach([
+                            'Modern PHP versions for better compatibility with current websites and applications',
+                            'Optimized databases to handle website queries efficiently',
+                            'Web server optimization for smoother request processing',
+                            'Fast SSD or NVMe storage for quicker file and data access',
+                            'Caching to reduce unnecessary processing and improve page response times'
+                        ] as $item)
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-sky-500 mt-1"></i>
+                            <span class="text-slate-700 text-sm leading-relaxed">{{ $item }}</span>
+                        </li>
+                        @endforeach
+                    </ul>
+                </div>
             </div>
-
-        </div>
-    </section>
-
-    {{-- 9. SECURITY --}}
-    <section class="section-spacing bg-slate-900 text-white pb-32">
-        <div class="container max-w-screen-xl mx-auto px-4 text-center">
-            <h2 class="text-3xl lg:text-4xl font-extrabold mb-6">Built-In Hosting Security</h2>
-            <p class="text-slate-400 mb-16 max-w-2xl mx-auto">Enterprise-level threat detection running passively behind the scenes.</p>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+            {{-- Security --}}
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Protect Your Website with Built-In Hosting Security</h2>
+                <p class="text-slate-600">A website can face unwanted traffic, malware, automated attacks, and other online threats at any time. CloudCareHost includes essential security layers within the hosting environment to help protect your website, files, and visitors.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
                 @foreach([
-                    ['Free SSL Certificates', 'fa-lock'],
-                    ['Malware Protection', 'fa-bug'],
-                    ['DDoS Mitigation', 'fa-shield-virus'],
-                    ['Web App Firewall', 'fa-fire-alt'],
-                    ['Regular Backups', 'fa-history'],
-                    ['Server Monitoring', 'fa-desktop']
-                ] as $sec)
-                <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors">
-                    <i class="fas {{ $sec[1] }} text-sky-400 text-3xl mb-4"></i>
-                    <h4 class="font-bold text-lg mb-2">{{ $sec[0] }}</h4>
-                    <p class="text-sm text-slate-400">Automated defense protocols to ensure your data stays safe and secure 24/7.</p>
+                    ['Free SSL Certificate', 'fa-lock', 'Secure the connection between your website and its visitors with an SSL certificate. HTTPS also helps visitors recognize that their connection to your website is encrypted.'],
+                    ['Malware & Threat Protection', 'fa-shield-virus', 'Hosting-level protection helps detect and reduce common security threats that can affect website files and server activity. It adds an important layer of defense alongside your own website security practices.'],
+                    ['DDoS Protection', 'fa-network-wired', 'DDoS attacks can send large volumes of unwanted traffic toward a website in an attempt to make it unavailable. DDoS protection helps filter malicious traffic and keep legitimate requests flowing.'],
+                    ['Web Application Firewall', 'fa-fire-alt', 'A web application firewall helps inspect incoming web requests and block suspicious traffic before it reaches your website. This provides an additional layer of protection against common web-based attacks.'],
+                    ['Regular Backups', 'fa-history', 'Backups give you a recovery point when something goes wrong. Keep copies of your website data so you have a way to restore important files and information when needed.'],
+                    ['Server Monitoring', 'fa-desktop', 'Hosting infrastructure needs continuous attention. Server monitoring helps identify unusual activity, performance issues, and infrastructure problems so potential issues can be addressed before they become bigger disruptions.']
+                ] as $item)
+                <div class="bg-white border border-slate-200 p-6 rounded-2xl hover:border-sky-300 transition-colors shadow-sm">
+                    <i class="fas {{ $item[1] }} text-sky-500 text-3xl mb-4"></i>
+                    <h4 class="font-bold text-slate-900 text-lg mb-2">{{ $item[0] }}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">{{ $item[2] }}</p>
                 </div>
                 @endforeach
             </div>
-        </div>
-    </section>
 
-    {{-- 10. EASY MNGMT & 11. 4 STEPS --}}
-    <section class="section-spacing bg-white -mt-16 rounded-t-[3rem] relative z-20">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
-                
+            {{-- Manage Without Technical Complexity & 4 Steps --}}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                 <div>
-                    <h3 class="text-2xl font-extrabold text-slate-900 mb-6">Manage Without Technical Complexity</h3>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="border border-slate-200 p-4 rounded-xl text-center"><i class="fas fa-grip-horizontal text-sky-500 mb-2 text-xl block"></i><span class="text-sm font-bold text-slate-700">Dashboard</span></div>
-                        <div class="border border-slate-200 p-4 rounded-xl text-center"><i class="fab fa-wordpress text-sky-500 mb-2 text-xl block"></i><span class="text-sm font-bold text-slate-700">1-Click Apps</span></div>
-                        <div class="border border-slate-200 p-4 rounded-xl text-center"><i class="fas fa-folder-open text-sky-500 mb-2 text-xl block"></i><span class="text-sm font-bold text-slate-700">File Manager</span></div>
-                        <div class="border border-slate-200 p-4 rounded-xl text-center"><i class="fas fa-database text-sky-500 mb-2 text-xl block"></i><span class="text-sm font-bold text-slate-700">Databases</span></div>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-2xl font-extrabold text-slate-900 mb-6">Launch in 4 Simple Steps</h3>
-                    <div class="space-y-4">
-                        @foreach(['Choose a Shared Hosting Plan', 'Connect or Register a Domain', 'Build Your Website / Select a CMS', 'Publish and Grow Your Traffic'] as $i => $step)
-                        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
-                            <div class="w-8 h-8 rounded-full bg-sky-100 text-sky-600 font-bold flex justify-center items-center text-sm shrink-0">{{ $i+1 }}</div>
-                            <span class="font-bold text-slate-700 text-sm">{{ $step }}</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Manage Your Website Without Technical Complexity</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">You shouldn't need to understand server administration just to manage a website. CloudCareHost gives you practical tools for handling everyday hosting tasks, from uploading files and creating email accounts to managing domains and databases.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        @foreach([
+                            ['Easy Hosting Dashboard', 'Access the tools you need from a centralized hosting interface. Manage your website and hosting settings without having to work directly with complicated server commands.'],
+                            ['One-Click WordPress Installation', 'Starting a WordPress website doesn\'t have to involve a lengthy manual setup. Install WordPress quickly and move on to choosing your theme, adding content, and building your site.'],
+                            ['File Management', 'Upload, download, move, rename, edit, and organize website files through the hosting file manager. It is useful when you need to make quick changes without opening a separate FTP application.'],
+                            ['Database Management', 'Create and manage databases needed by WordPress, PHP applications, and other database-driven websites.'],
+                            ['Email Management', 'Create professional email accounts using your domain and manage mailboxes from your hosting panel.'],
+                            ['Domain Management', 'Manage the domains and website addresses connected to your hosting account from one place. Add domains, configure settings, and keep your web presence organized.']
+                        ] as $item)
+                        <div class="bg-slate-100 p-5 rounded-xl">
+                            <h5 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h5>
+                            <p class="text-xs text-slate-600">{{ $item[1] }}</p>
                         </div>
                         @endforeach
                     </div>
                 </div>
 
+                <div class="glass-box bg-sky-50 border-sky-100 p-8 lg:p-12 rounded-[2rem]">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Launch Your Website in 4 Simple Steps</h2>
+                    <p class="text-slate-600 mb-8 text-sm">Getting a website online does not have to involve complicated server setup. With CloudCareHost shared hosting, you can go from choosing your plan to publishing your website in a few straightforward steps.</p>
+                    
+                    <div class="space-y-6">
+                        @foreach([
+                            ['Step 1: Choose a Shared Hosting Plan', 'Start with a shared hosting plan that matches your website\'s needs. Consider your expected traffic, number of websites, storage requirements, email accounts, and the applications you plan to run.'],
+                            ['Step 2: Connect or Register a Domain', 'Choose a domain name that represents your website or business. You can register a new domain or connect a domain you already own by pointing it to your CloudCareHost hosting account.'],
+                            ['Step 3: Build Your Website', 'Now bring your website to life. Install WordPress, upload your existing website files, or use another supported application to create your pages, add content, and customize your site.'],
+                            ['Step 4: Publish and Grow', 'Check your pages, forms, links, images, and mobile experience before going live. Once everything looks right, publish your website and keep improving it as your visitors and business grow.']
+                        ] as $index => $item)
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white text-sky-600 font-bold flex justify-center items-center text-sm shrink-0 border border-sky-100 shadow-sm">{{ $index + 1 }}</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
+                                <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <a href="#plansData" class="sh-btn text-sm w-full font-bold py-3 hover:text-white border-transparent">Start Your Website with CloudCareHost</a>
+                    </div>
+                </div>
             </div>
+            
         </div>
     </section>
-
-    {{-- 12. COMPARISON & 13. UPGRADE --}}
-    <section class="section-spacing bg-slate-50 border-y border-slate-200">
+    {{-- 12. SHARED VS OTHER TYPES --}}
+    <section class="section-spacing bg-white border-y border-slate-200">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl font-extrabold text-slate-900 mb-10 text-center">Shared vs Other Hosting Types</h2>
-            <div class="overflow-x-auto mb-16 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Shared Hosting vs Other Types of Web Hosting</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-12">Not every website needs the same level of hosting resources. Shared hosting, WordPress hosting, VPS hosting, and dedicated servers are designed for different workloads, budgets, and levels of technical control.</p>
+            
+            <div class="overflow-x-auto mb-16 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto">
                 <table class="table-custom min-w-[700px]">
                     <thead>
                         <tr>
-                            <th>Type</th>
+                            <th>Hosting Type</th>
                             <th>Best For</th>
                             <th>Resources</th>
                             <th>Management</th>
@@ -396,101 +468,316 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="font-bold text-sky-600">Shared</td>
-                            <td>Blogs, Small biz</td>
-                            <td>Shared pool</td>
-                            <td>Fully Managed</td>
+                            <td class="font-bold text-sky-600">Shared Hosting</td>
+                            <td>Personal sites, blogs, small businesses, portfolios</td>
+                            <td>Shared server resources</td>
+                            <td>Easy</td>
                         </tr>
                         <tr>
-                            <td class="font-bold text-slate-700">WordPress</td>
-                            <td>WP sites</td>
-                            <td>WP Optimized</td>
-                            <td>Fully Managed</td>
+                            <td class="font-bold text-slate-700">WordPress Hosting</td>
+                            <td>WordPress websites</td>
+                            <td>Optimized for WordPress</td>
+                            <td>Easy</td>
                         </tr>
                         <tr>
-                            <td class="font-bold text-slate-700">VPS</td>
-                            <td>Growing apps</td>
-                            <td>Dedicated Virtual</td>
-                            <td>Unmanaged</td>
+                            <td class="font-bold text-slate-700">VPS Hosting</td>
+                            <td>Growing websites, applications, higher-traffic projects</td>
+                            <td>Dedicated virtual resources</td>
+                            <td>Moderate to advanced</td>
                         </tr>
                         <tr>
-                            <td class="font-bold text-slate-700">Dedicated</td>
-                            <td>Enterprise</td>
-                            <td>100% Bare Metal</td>
-                            <td>Custom</td>
+                            <td class="font-bold text-slate-700">Dedicated Server</td>
+                            <td>Large websites and demanding applications</td>
+                            <td>Entire physical server</td>
+                            <td>Advanced</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            
-            <div class="organic-panel p-8 md:p-12 flex flex-col md:flex-row justify-between items-center !bg-sky-600 border-none">
-                <div class="text-white mb-6 md:mb-0">
-                    <h3 class="text-2xl font-bold mb-2">Ready to Upgrade?</h3>
-                    <p class="text-sky-100 text-sm">When your traffic outpaces shared limits, we seamlessly migrate you up!</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100">
+                    <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs VPS Hosting</h4>
+                    <p class="text-sm text-slate-600 mb-3">Shared hosting places multiple websites on the same server, while VPS hosting gives your website a dedicated portion of virtualized server resources.</p>
+                    <p class="text-sm text-slate-600">Choose shared hosting when you want an affordable, easy-to-manage environment for a personal website, blog, portfolio, or small business site.</p>
                 </div>
-                <div class="flex items-center gap-2 bg-white px-6 py-3 rounded-full shadow-lg">
-                    <span class="font-bold text-slate-700">Shared</span>
-                    <i class="fas fa-arrow-right text-sky-500 mx-2"></i>
-                    <span class="font-bold text-slate-700">VPS</span>
-                    <i class="fas fa-arrow-right text-sky-500 mx-2"></i>
-                    <span class="font-bold text-slate-700">Dedicated</span>
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100">
+                    <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs Dedicated Server</h4>
+                    <p class="text-sm text-slate-600 mb-3">With shared hosting, server resources are shared among multiple hosting accounts. A dedicated server gives you an entire physical server for your website or applications.</p>
+                    <p class="text-sm text-slate-600">Shared hosting is usually the better starting point when keeping costs and technical management low matters.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100">
+                    <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs WordPress Hosting</h4>
+                    <p class="text-sm text-slate-600 mb-3">Shared hosting is a general-purpose hosting environment that can support different website platforms and applications. WordPress hosting is specifically configured around WordPress websites.</p>
+                    <p class="text-sm text-slate-600">Choose shared hosting for flexibility and affordability. Choose WordPress hosting for a WordPress-focused environment.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- OTHER SECTIONS --}}
-
-
-    {{-- DATACENTER & SUPPORT BLOCK --}}
-    <section class="section-spacing bg-white relative z-10 p-8">
+    {{-- 13. WHEN TO UPGRADE --}}
+    <section class="section-spacing bg-sky-50 -mt-8 rounded-t-[3rem] relative z-10 overflow-hidden border-b border-sky-100">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="glass-box border border-sky-100 rounded-[2rem] p-8 md:p-12 mb-16 flex flex-col md:flex-row items-center gap-8 shadow-sm bg-gradient-to-tr from-sky-50 to-white">
-                <div class="md:w-2/3">
-                    <h2 class="text-3xl font-extrabold mb-4 text-slate-900">Global Data Centers for Better Performance</h2>
-                    <p class="text-slate-600 text-sm mb-6 leading-relaxed max-w-2xl">Deploy your websites and applications closer to your audience with strategically located data centres in <span class="text-sky-600 font-bold">New York (USA)</span>, <span class="text-sky-600 font-bold">London (UK)</span>, <span class="text-sky-600 font-bold">Singapore</span>, and <span class="text-sky-600 font-bold">Mumbai (India)</span>. Built to deliver reliable connectivity and low latency.</p>
-                    <div class="flex flex-wrap gap-4">
-                        <span class="bg-white text-sky-600 px-4 py-1.5 rounded-lg text-xs font-bold border border-sky-100 shadow-sm">Built-In DDoS Protection</span>
-                        <span class="bg-white text-sky-600 px-4 py-1.5 rounded-lg text-xs font-bold border border-sky-100 shadow-sm">Low-Latency Network</span>
-                        <span class="bg-white text-sky-600 px-4 py-1.5 rounded-lg text-xs font-bold border border-sky-100 shadow-sm">Enterprise Infrastructure</span>
-                    </div>
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-6">When Is It Time to Upgrade Your Shared Hosting?</h2>
+                <p class="text-slate-600">Shared hosting is a practical choice for many websites, but your hosting needs can change as your website grows. More visitors, heavier applications, larger databases, and greater control can eventually make VPS or dedicated hosting a better fit.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                @foreach([
+                    ['Website Traffic Continues to Grow', 'If your website regularly experiences heavy traffic or sudden traffic spikes, you may need a hosting environment with more available resources.'],
+                    ['Resource Requirements Increase', 'If your website consistently approaches the limits of your shared hosting plan, moving to a larger hosting environment may provide the capacity you need.'],
+                    ['Applications Need More Processing Power', 'Ecommerce stores, web applications, large databases, and custom software can require additional CPU and RAM to process requests efficiently.'],
+                    ['You Need Greater Server Control', 'If you need more control over server settings, software, configurations, or resource allocation, VPS hosting can provide a better environment.'],
+                    ['Your Website Requires Custom Configurations', 'Certain applications need specific PHP versions, server modules, or system-level configurations not supported in a shared environment.'],
+                    ['Your Website Needs Dedicated Resources', 'When your website needs more predictable access to CPU, RAM, storage, or other resources, VPS or dedicated hosting can offer a better fit.']
+                ] as $item)
+                <div class="bg-white p-6 rounded-xl border border-sky-100 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
+                    <p class="text-sm text-slate-600">{{ $item[1] }}</p>
                 </div>
-                <div class="md:w-1/3 flex justify-center opacity-80">
-                    <i class="fas fa-globe-americas text-[10rem] text-sky-200 hover:text-sky-300 transition-colors"></i>
-                </div>
+                @endforeach
             </div>
 
-            <div class="text-center max-w-2xl mx-auto pb-8">
-                <h2 class="text-3xl font-extrabold mb-4 text-slate-900">Contact Our Support Team</h2>
-                <p class="text-slate-600 text-sm mb-8 font-medium">Have questions before purchasing? Need migration help? We're available 24/7 to answer anything.</p>
-                <div class="flex flex-wrap justify-center gap-6 mb-8">
-                    <a href="mailto:support@cloudcarehost.com" class="flex items-center gap-2 text-slate-700 bg-white hover:bg-slate-50 px-6 py-3 rounded-full transition-colors border border-slate-200 font-bold shadow-sm"><i class="fas fa-envelope text-sky-500"></i> support@cloudcarehost.com</a>
-                    <button onclick="window.Tawk_API ? Tawk_API.toggle() : false" class="flex items-center gap-2 text-white bg-sky-500 hover:bg-sky-600 px-6 py-3 rounded-full transition-colors font-bold shadow-md shadow-sky-500/20 border border-transparent"><i class="fas fa-comments"></i> 24/7 Live Chat</button>
+            <div class="organic-panel p-8 md:p-12 flex flex-col md:flex-row justify-between items-center bg-white border-sky-100">
+                <div class="mb-6 md:mb-0 md:mr-6 text-center md:text-left">
+                    <h3 class="text-2xl font-bold mb-2 text-slate-900">A Simple Upgrade Path</h3>
+                    <p class="text-slate-600 text-sm max-w-md">Start with shared hosting while your website has modest requirements. Move to VPS hosting when you need additional resources and control. Consider a dedicated server when your workload requires the capacity and isolation of an entire physical machine.</p>
+                </div>
+                <div class="flex flex-wrap justify-center items-center gap-2 bg-slate-50 px-6 py-4 rounded-full border border-slate-200">
+                    <span class="font-bold text-slate-700">Shared Hosting</span>
+                    <i class="fas fa-arrow-right text-sky-500 mx-2"></i>
+                    <span class="font-bold text-slate-700">VPS Hosting</span>
+                    <i class="fas fa-arrow-right text-sky-500 mx-2"></i>
+                    <span class="font-bold text-slate-700">Dedicated Server</span>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- 22. FAQ SECTION --}}
+    {{-- 14. WHY CHOOSE CLOUDCAREHOST --}}
+    <section class="section-spacing bg-white border-b border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-6">Why Choose CloudCareHost for Shared Hosting?</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">Finding the right shared hosting provider is about more than server space. You need an environment that is easy to use, performs well, provides essential security, and gives you access to help when something goes wrong. CloudCareHost brings these essentials together in one hosting platform.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach([
+                    ['Hosting Designed for Growing Websites', 'CloudCareHost gives you a practical starting point, with the option to move to a more powerful hosting solution as your resource needs increase.'],
+                    ['Performance-Focused Infrastructure', 'CloudCareHost uses fast storage, optimized server technology, caching support, and modern software to create a rapid environment.'],
+                    ['Easy for Beginners', 'With an easy-to-use hosting control panel, you can handle everyday tasks without needing advanced technical knowledge.'],
+                    ['Security Built Into the Environment', 'CloudCareHost includes essential hosting security measures such as SSL, threat protection, firewall capabilities, and backups.'],
+                    ['Human Support When You Need It', 'CloudCareHost provides 24/7 support so you can reach a real support team for hosting-related questions and technical issues.'],
+                    ['A Complete Hosting Ecosystem', 'You can start simple and upgrade securely when your website genuinely needs more power and flexibility.']
+                ] as $item)
+                <div class="group">
+                    <h5 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2"><i class="fas fa-check text-sky-500"></i> {{ $item[0] }}</h5>
+                    <p class="text-sm text-slate-600 pl-6 border-l-2 border-transparent group-hover:border-sky-300 transition-colors">{{ $item[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    {{-- 15. MOVE YOUR WEBSITE --}}
+    <section class="section-spacing bg-white border-b border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            
+            <div class="glass-box p-8 lg:p-12 mb-16 bg-gradient-to-tr from-emerald-50 to-white">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Move Your Website to CloudCareHost with Confidence</h2>
+                <p class="text-center font-medium text-slate-700 max-w-2xl mx-auto mb-10">Changing web hosts can feel complicated when your website already has files, databases, email accounts, and settings in place. CloudCareHost helps make the transition easier with free website migration assistance.</p>
+                
+                <h3 class="text-xl font-bold text-center mb-10">How Website Migration Works</h3>
+                <div class="flex flex-col md:flex-row items-baseline justify-between gap-6 relative">
+                    <div class="hidden md:block absolute top-[25%] left-10 right-10 h-1 bg-emerald-200 border-t border-dashed border-emerald-400 z-0"></div>
+                    
+                    @foreach([
+                        ['fa-edit', 'Submit Request', 'Tell our team about your existing website and hosting setup.'],
+                        ['fa-search', 'Website Review', 'We review the website, files, databases, and hosting requirements.'],
+                        ['fa-exchange-alt', 'Migration', 'Your website files and required databases are securely transferred.'],
+                        ['fa-check-circle', 'Testing', 'We check the migrated website to ensure essential functions work.'],
+                        ['fa-rocket', 'Go Live', 'Once verified, point the domain and begin serving visitors.']
+                    ] as $index => $item)
+                    <div class="bg-white border text-center p-6 rounded-2xl shadow-sm z-10 w-full md:w-1/5 relative border-emerald-100 flex-1">
+                        <div class="w-12 h-12 mx-auto bg-emerald-100 rounded-full flex justify-center items-center text-emerald-500 text-xl mb-4"><i class="fas {{ $item[0] }}"></i></div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">{{ $item[1] }}</h4>
+                        <p class="text-[11px] text-slate-600">{{ $item[2] }}</p>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="mt-16 text-center max-w-3xl mx-auto mb-8">
+                <h3 class="text-2xl font-bold text-slate-900 mb-4">What Can Be Migrated?</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                @foreach([
+                    ['Existing Website Migration', 'Move an existing website from another hosting provider to CloudCareHost.'],
+                    ['Database Migration', 'Transfer databases for WordPress, PHP websites, and ecommerce stores.'],
+                    ['File Transfer', 'Move your website files, folders, images, scripts, and other required content.'],
+                    ['Basic Configuration Support', 'Get assistance with essential hosting settings needed for setup.'],
+                    ['Post-Migration Verification', 'The website is checked after migration to identify common issues.']
+                ] as $item)
+                <div class="bg-slate-50 p-4 rounded-xl text-center border border-slate-100">
+                    <h5 class="font-bold text-slate-900 text-sm mb-2">{{ $item[0] }}</h5>
+                    <p class="text-xs text-slate-600">{{ $item[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+
+        </div>
+    </section>
+
+    {{-- 16. HOSTING SUPPORT WHEN YOU NEED IT --}}
     <section class="section-spacing bg-white border-t border-slate-100">
-        <div class="container max-w-screen-xl mx-auto px-4 max-w-3xl">
-            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-12">Frequently Asked Questions</h2>
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                <div class="lg:col-span-1">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Hosting Support When You Need It</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Good web hosting is not only about the server. When you have a question, face a hosting issue, or need help with a website move, having access to useful support can save time and frustration.</p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">CloudCareHost provides support resources and technical assistance to help you manage your hosting account with greater confidence.</p>
+                </div>
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    @foreach([
+                        ['24/7 Support', 'fa-clock', 'Get help around the clock when you need assistance with your hosting account, website setup, configuration, or common hosting-related issues.'],
+                        ['Knowledge Base', 'fa-book', 'Find practical guides and answers for common hosting tasks, troubleshooting steps, website management, and other frequently asked questions.'],
+                        ['Technical Assistance', 'fa-tools', 'When a hosting issue requires more than a quick guide, our support team can help investigate the problem and guide you toward a solution.'],
+                        ['Migration Assistance', 'fa-exchange-alt', 'Moving from another hosting provider? Get assistance with the migration process, including website files, databases, and basic configuration.'],
+                        ['Hosting Account Support', 'fa-user', 'Need help managing your hosting account or understanding a hosting feature? Our team can assist with account-related questions and everyday tasks.']
+                    ] as $item)
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex gap-4">
+                        <i class="fas {{ $item[1] }} text-sky-500 text-xl mt-1 shrink-0"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
+                            <p class="text-sm text-slate-600">{{ $item[2] }}</p>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 17. DATACENTER --}}
+    <section class="section-spacing bg-slate-900 text-white border-t border-slate-800">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl lg:text-4xl font-extrabold mb-8">Global Data Centers</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
+                    <i class="fas fa-globe-americas text-4xl text-sky-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-4">Secure & Fast Infrastructure</h3>
+                    <p class="text-slate-400 font-medium leading-relaxed mb-6">Our network of data centers ensures your shared hosting is delivered securely, with continuous performance monitoring and low latency connectivity to keep your website fast for visitors around the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 18. TESTIMONIALS --}}
+    <section class="section-spacing bg-white border-y border-slate-200">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">What Our Customers Say</h2>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-12">Real hosting experiences come from different kinds of websites, businesses, and projects.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                <div class="organic-panel p-6 border-t-4 border-sky-500">
+                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;Using CloudCareHost for around four months for my AI agent. The uptime has been good so far, and whenever I needed help, the support team responded quickly. Overall, the experience has been smooth.&quot;</p>
+                    <div class="font-bold text-slate-900 text-sm">Yash Patil</div>
+                    <div class="text-xs text-sky-600 font-bold">AI Developer | India</div>
+                </div>
+                
+                <div class="organic-panel p-6 border-t-4 border-indigo-500">
+                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I moved my small online store because I wanted something easier to manage. The setup was straightforward, and having the hosting, email, and website management in one place has made things much simpler for me.&quot;</p>
+                    <div class="font-bold text-slate-900 text-sm">Aisha Rahman</div>
+                    <div class="text-xs text-indigo-600 font-bold">Online Store Owner | United Kingdom</div>
+                </div>
+
+                <div class="organic-panel p-6 border-t-4 border-emerald-500">
+                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I use CloudCareHost for a few smaller client websites. What I like most is that I can manage the usual hosting tasks without spending a lot of time dealing with the server itself. Support has also been helpful when I’ve had questions.&quot;</p>
+                    <div class="font-bold text-slate-900 text-sm">Kenji Nakamura</div>
+                    <div class="text-xs text-emerald-600 font-bold">Freelance Web Developer | Japan</div>
+                </div>
+
+                <div class="organic-panel p-6 border-t-4 border-rose-500">
+                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I was looking for affordable hosting for my blog without going for a VPS. WordPress setup was easy, the control panel is familiar, and the website has been running well for my current traffic. It has been a good fit for what I need right now.&quot;</p>
+                    <div class="font-bold text-slate-900 text-sm">Arjun Mehta</div>
+                    <div class="text-xs text-rose-600 font-bold">WordPress Blogger | India</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 19. HOW TO CHOOSE THE RIGHT PLAN --}}
+    <section class="section-spacing bg-sky-50 border-b border-sky-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">How to Choose the Right Shared Hosting Plan</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">The cheapest shared hosting plan is not always the right one. Your choice should match the number of websites you want to run, the storage you need, your expected traffic, and the features you will actually use. A little planning now can save you from upgrading sooner than expected.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                @foreach([
+                    ['How many websites do you need to host?', 'Start by counting the websites you plan to run under the same hosting account. If you are launching a single business website or blog, a basic single-website plan may be sufficient. If you manage multiple websites, look for a plan that allows the number of domains or websites you need.'],
+                    ['How much storage does your website need?', 'Consider your website files, images, videos, databases, emails, and future content. A simple company website may need relatively little storage, while an e-commerce store, photography website, or media-heavy site can use considerably more. Choose enough space for your current website without paying for capacity you are unlikely to use.'],
+                    ['Do you need business email?', 'If you want professional email addresses using your own domain, check whether the hosting plan includes email accounts and how much mailbox storage is provided. For a business website, having an address such as hello@yourdomain.com can be more practical than relying on a personal email service.'],
+                    ['Do you need higher performance resources?', 'Think about your website\'s expected traffic and workload. A small blog with modest traffic has different requirements from an ecommerce store receiving regular orders. If you expect more visitors, database activity, or resource-heavy plugins and applications, compare the CPU, RAM, storage, and other resource limits of each plan.'],
+                    ['Will your website grow quickly?', 'Don\'t choose a plan based only on what you need today. If you are launching a new business, online store, popular blog, or content website, your traffic and storage requirements may increase over time. Check whether your provider makes it easy to upgrade to a larger shared hosting plan or move to VPS hosting when your website outgrows the current setup.'],
+                    ['Do you need advanced backup and security features?', 'Look beyond the words "secure hosting" and check exactly what is included. Useful features can include SSL certificates, malware protection, firewall protection, DDoS protection, server monitoring, and regular backups. Also check backup frequency, retention, and whether you can restore your website when something goes wrong.']
+                ] as $choose)
+                <div class="glass-box bg-white p-6 md:p-8">
+                    <h4 class="font-bold text-slate-900 mb-3 text-lg"><i class="fas fa-question-circle text-sky-500 mr-2"></i>{{ $choose[0] }}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">{{ $choose[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+
+            <div class="bg-indigo-50 border border-indigo-100 p-6 rounded-2xl text-center max-w-4xl mx-auto shadow-sm">
+                <p class="font-bold text-slate-800 text-sm"><i class="fas fa-lightbulb text-amber-500 mr-2 text-lg"></i> <span class="uppercase tracking-wider text-xs">Quick Tip:</span> Choose a plan based on your website's actual workload, not simply the lowest price or the largest storage number. The right shared hosting plan should give you enough resources for your current needs while leaving a sensible path for growth.</p>
+            </div>
+        </div>
+    </section>
+
+    {{-- 20. SUPPORT & CONTACT (SIMULATED) --}}
+    <section class="section-spacing bg-white border-b border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-8">Need Help Deciding?</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl max-w-md w-full">
+                    <i class="fas fa-headset text-3xl text-sky-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">24/7 Expert Support</h3>
+                    <p class="text-slate-600 text-sm mb-4">Our support team is available around the clock to help with any questions you have.</p>
+                    <a href="{{ route('contact') }}" class="sh-btn text-sm w-full font-bold justify-center border-transparent !py-2.5">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 21. FAQS --}}
+    <section class="section-spacing bg-white">
+        <div class="container max-w-screen-md mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Frequently Asked Questions</h2>
+            </div>
+            
             <div class="space-y-4">
                 @foreach([
-                    ['Is shared hosting good for beginners?', 'Absolutely. It requires zero server admin knowledge. The Control Panel provides an intuitive visual UI for everything.'],
-                    ['Can I host a WordPress website on shared hosting?', 'Yes, WordPress runs flawlessly on Shared infrastructure, and our 1-click installer makes setting it up instant.'],
-                    ['Is shared hosting secure?', 'Yes. Our server-side KernelCare, WAF, and included SSLs keep tenant applications strictly isolated and secure.'],
-                    ['How many websites can I host?', 'It depends on your plan. Starter plans allow 1 website, while higher tier plans allow multiple add-on domains.'],
-                    ['Can I upgrade my hosting plan later?', 'Yes, upgrades happen instantly pro-rata without any data loss or required downtime.'],
-                    ['Does shared hosting include email hosting?', 'Yes, you can create custom email addresses efficiently directly through cPanel.'],
-                    ['Can CloudCareHost migrate my existing website?', 'Yes, our migration team moves your existing cPanel data to our structure completely free of charge.']
-                ] as $faq)
-                <div class="border border-slate-200 rounded-xl overflow-hidden">
-                    <button class="w-full text-left px-6 py-4 outline-none font-bold text-slate-900 bg-slate-50 hover:bg-sky-50 transition-colors flex justify-between items-center faq-toggle">
-                        <span>{{ $faq[0] }}</span>
-                        <i class="fas fa-plus text-sky-500 transition-transform"></i>
+                    ['Is shared hosting good for beginners?', 'Yes. Shared hosting is one of the easiest hosting options for beginners because the hosting provider manages the server infrastructure, while you manage your website through a hosting control panel.'],
+                    ['Can I host a WordPress website on shared hosting?', 'Yes. WordPress works well on shared hosting, especially for blogs, portfolios, business websites, and smaller online stores. You can install WordPress, manage its files and database, and run your website from the hosting account.'],
+                    ['Is shared hosting secure?', 'Shared hosting can be secure when the hosting provider uses appropriate security measures. Features such as SSL, malware protection, firewalls, DDoS protection, backups, and server monitoring can help protect your website. You should also keep WordPress, plugins, themes, and other applications updated.'],
+                    ['How many websites can I host?', 'It depends on the shared hosting plan. Some plans support one website, while others allow multiple websites or domains. Check the specific plan\'s website and domain limits before purchasing.'],
+                    ['Can I upgrade my hosting plan later?', 'Yes. Most hosting providers offer larger shared hosting plans or other hosting options as your requirements increase. With CloudCareHost, you can move to a more powerful hosting solution when your website needs additional resources.'],
+                    ['What happens if my website outgrows shared hosting?', 'You can upgrade to VPS hosting or another higher-resource solution. This gives your website access to more resources and greater control than a typical shared hosting environment.'],
+                    ['Does shared hosting include email hosting?', 'It can. Many shared hosting plans include domain-based email accounts, but the number of mailboxes and available storage depends on the plan. Check the plan details to see exactly what is included.'],
+                    ['Do I need technical knowledge to use shared hosting?', 'No. You do not need advanced server administration skills for most shared hosting tasks. A control panel lets you handle common activities such as managing files, domains, databases, email accounts, SSL, and applications.'],
+                    ['Can CloudCareHost migrate my existing website?', 'Yes. CloudCareHost provides website migration assistance for customers moving an existing website to its hosting environment. Depending on the website, migration can include files, databases, and basic configuration.'],
+                    ['What is the difference between shared hosting and VPS hosting?', 'Shared hosting places multiple websites on the same server and is generally easier and more affordable to manage. VPS hosting provides dedicated virtual resources and greater server control, making it better suited to websites with higher resource requirements or custom configurations.']
+                ] as $index => $faq)
+                <div class="organic-panel !p-0 overflow-hidden border-slate-200">
+                    <button class="sh-faq-toggle w-full px-6 py-5 flex items-center justify-between text-left font-bold text-slate-900 hover:bg-slate-50 transition-colors">
+                        <span class="pr-8">{{ $faq[0] }}</span>
+                        <i class="fas fa-plus text-sky-500 transition-transform duration-300"></i>
                     </button>
-                    <div class="px-6 py-4 text-slate-600 bg-white hidden faq-content text-sm leading-relaxed border-t border-slate-100">
+                    <div class="sh-faq-content hidden px-6 pb-5 text-slate-600 font-medium leading-relaxed">
                         {{ $faq[1] }}
                     </div>
                 </div>
@@ -502,124 +789,49 @@
 </div>
 
 <script>
-    (function () {
-        const initSharedPage = function () {
-        // Billing Toggle Logic
-        const billingButtons = document.querySelectorAll('.billing-btn');
-        const defaultPeriod = 'monthly';
-
-        function updatePrices(period) {
-            billingButtons.forEach(btn => {
-                if (btn && btn.dataset.period === period) {
-                    btn.classList.remove('bg-transparent', 'text-slate-600');
-                    btn.classList.add('bg-sky-500', 'text-white');
-                } else if (btn) {
-                    btn.classList.remove('bg-sky-500', 'text-white');
-                    btn.classList.add('bg-transparent', 'text-slate-600');
-                }
+    document.addEventListener('DOMContentLoaded', function() {
+        // Billing Buttons Toggle (simulated)
+        const billingBtns = document.querySelectorAll('.billing-btn');
+        billingBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                billingBtns.forEach(b => {
+                    b.classList.remove('bg-sky-500', 'text-white');
+                    b.classList.add('bg-transparent', 'text-slate-600');
+                });
+                btn.classList.remove('bg-transparent', 'text-slate-600');
+                btn.classList.add('bg-sky-500', 'text-white');
+                // You can add logic here to update prices based on data-period if needed
             });
-
-            document.querySelectorAll('.plan-card').forEach(card => {
-                const priceElement = card.querySelector('.plan-price');
-                const totalElement = card.querySelector('.plan-total');
-                const originalPriceElement = card.querySelector('.original-price');
-                const discountBadge = card.querySelector('.discount-badge');
-
-                if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) return;
-
-                const curr = priceElement.dataset.curr;
-                // Prevent NaN error by fallback zero
-                const monthlyPrice = parseFloat(priceElement.dataset.monthly) || 0; 
-                let periodPrice = parseFloat(priceElement.dataset[period]);
-                if (isNaN(periodPrice)) periodPrice = monthlyPrice; // fallback
-
-                let months = 1;
-                if (period === 'annually') months = 12;
-                if (period === 'biennially') months = 24;
-                if (period === 'triennially') months = 36;
-
-                const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
-                priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
-
-                if (totalElement.dataset[period]) totalElement.textContent = totalElement.dataset[period];
-                
-                if (originalPriceElement.dataset[period]) {
-                    originalPriceElement.textContent = originalPriceElement.dataset[period];
-                } else {
-                    originalPriceElement.textContent = '';
-                }
-
-                if (period === 'monthly') {
-                    discountBadge.classList.add('hidden');
-                } else {
-                    const fullPrice = monthlyPrice * months;
-                    const discountPercent = fullPrice > 0 ? Math.round((1 - (periodPrice / fullPrice)) * 100) : 0;
-                    
-                    const docPercent = card.querySelector('.discount-percent');
-                    if (docPercent) docPercent.textContent = discountPercent;
-
-                    if (discountPercent > 0) discountBadge.classList.remove('hidden');
-                    else discountBadge.classList.add('hidden');
-                }
-            });
-        }
-
-        billingButtons.forEach(button => {
-            button.addEventListener('click', function () { updatePrices(this.dataset.period); });
         });
 
-        if (billingButtons.length > 0) updatePrices(defaultPeriod);
-
         // FAQ Toggle Logic
-        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+        document.querySelectorAll('.sh-faq-toggle').forEach(toggle => {
             toggle.addEventListener('click', function () {
                 const content = this.nextElementSibling;
                 const icon = this.querySelector('i');
-                content.classList.toggle('hidden');
-                if (content.classList.contains('hidden')) {
-                    icon.classList.remove('fa-minus');
-                    icon.classList.add('fa-plus');
-                } else {
+                
+                document.querySelectorAll('.sh-faq-content').forEach(c => {
+                    if(c !== content && !c.classList.contains('hidden')) {
+                        c.classList.add('hidden');
+                        const otherIcon = c.previousElementSibling.querySelector('i');
+                        if (otherIcon) {
+                            otherIcon.classList.remove('fa-minus', 'rotate-180');
+                            otherIcon.classList.add('fa-plus');
+                        }
+                    }
+                });
+
+                if(content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
                     icon.classList.remove('fa-plus');
-                    icon.classList.add('fa-minus');
+                    icon.classList.add('fa-minus', 'rotate-180');
+                } else {
+                    content.classList.add('hidden');
+                    icon.classList.remove('fa-minus', 'rotate-180');
+                    icon.classList.add('fa-plus');
                 }
             });
         });
-        };
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initSharedPage);
-        } else {
-            initSharedPage();
-        }
-    })();
+    });
 </script>
-
-@push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Shared Hosting Plans",
-  "itemListElement": [
-@foreach($data as $index => $plan)
-{
-  "@type": "Product",
-  "position": {{ $index + 1 }},
-  "name": "{{ $plan->name }}",
-  "description": "Premium shared web hosting with cPanel.",
-  "url": "{{ $plan->product_url }}",
-  "brand": { "@type": "Brand", "name": "CloudCareHost" },
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "USD",
-    "price": "{{ $plan->usd_monthly }}",
-    "availability": "https://schema.org/InStock"
-  }
-}{{ !$loop->last ? ',' : '' }}
-@endforeach
-  ]
-}
-</script>
-@endpush
 </x-hosting-layout>
