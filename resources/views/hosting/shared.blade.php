@@ -33,70 +33,102 @@
 @endphp
 
 <style>
-/* Glassmorphism & Organic Shapes Theme for Shared Hosting */
-.sh-page { background: #fafcff; color: #0f172a; font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
-
-.sh-hero-bg {
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+/* ---------------------------------------------------------
+   Crisp Premium Neumorphic Light Theme 
+   --------------------------------------------------------- */
+.sh-page {
+    background-color: #ffffff;
+    color: #0f172a !important;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
     position: relative;
-    border-bottom-left-radius: 4rem;
-    border-bottom-right-radius: 4rem;
-    padding-bottom: 5rem;
-}
-.sh-hero-bg::after {
-    content: '';
-    position: absolute; width: 100%; height: 100%; top: 0; left: 0;
-    background-image: radial-gradient(#bae6fd 1px, transparent 1px);
-    background-size: 32px 32px;
-    opacity: 0.4; pointer-events: none;
 }
 
+/* Crisp Ambient Background Details */
+.sh-page::before {
+    content: ''; position: absolute; top: -5%; left: 0%; width: 100%; height: 80vh;
+    background: linear-gradient(180deg, #f0f9ff 0%, rgba(255,255,255,0) 100%);
+    z-index: 0; pointer-events: none;
+}
+
+/* Ensure Text Stays Dark & Readable */
+.sh-page h1, .sh-page h2, .sh-page h3, .sh-page h4, .sh-page h5, .sh-page h6 { color: #0f172a !important; }
+.sh-page p, .sh-page span, .sh-page li, .sh-page td { color: #475569 !important; }
+.sh-page strong, .sh-page th { color: #1e293b !important; }
+.sh-page .text-white { color: #ffffff !important; } /* Except Buttons/Badges */
+
+/* Hero Section */
+.sh-hero-bg {
+    position: relative;
+    padding-bottom: 6rem;
+    z-index: 10;
+}
+
+/* Beautiful Neumorphic Buttons */
 .sh-btn {
     display: inline-flex; align-items: center; justify-content: center;
-    background: var(--color-primary, #0ea5e9); color: white;
-    font-weight: 700; padding: 1rem 2.5rem; border-radius: 999px;
-    box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.4);
+    background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
+    color: #ffffff !important; font-weight: 800; padding: 1.2rem 3rem; border-radius: 99px;
+    box-shadow: 0 10px 20px -5px rgba(14, 165, 233, 0.4), 0 4px 6px -2px rgba(99, 102, 241, 0.3) !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
 }
-.sh-btn:hover { background: #0284c7; transform: translateY(-3px); box-shadow: 0 15px 35px -5px rgba(14, 165, 233, 0.5); }
+.sh-btn:hover { 
+    transform: translateY(-3px) scale(1.02); 
+    box-shadow: 0 15px 30px -5px rgba(14, 165, 233, 0.5) !important; 
+}
 
-/* Organic Panels */
+/* Soft Neumorphic Panels */
 .organic-panel {
-    background: white;
-    border-radius: 20px 20px 20px 20px;
-    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.08);
-    border: 1px solid rgba(241, 245, 249, 1);
-    transition: all 0.3s;
+    background: #ffffff !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: 0 15px 35px -5px rgba(226, 232, 240, 0.5), 0 5px 15px rgba(0,0,0,0.02) !important;
+    transition: all 0.4s ease;
+    position: relative; z-index: 10;
 }
-.organic-panel:hover { box-shadow: 0 25px 50px -20px rgba(14,165,233,0.15); }
+.organic-panel:hover {
+    border-color: rgba(14,165,233,0.3) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 25px 45px -5px rgba(14,165,233,0.15) !important;
+}
 
-/* Glass Card */
+/* Wide Glass Bento Boxes */
 .glass-box {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.4);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    border-radius: 20px;
+    background: rgba(248, 250, 252, 0.7) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 32px !important;
+    position: relative; z-index: 10;
 }
 
-/* Pricing Elements (reusing unified classes) */
+/* Standardizing the Colors for Light Background */
+.bg-sky-100, .bg-sky-50, .bg-emerald-100, .bg-emerald-50, .bg-indigo-100, .bg-indigo-50, .bg-rose-100, .bg-rose-50, .bg-amber-100, .bg-amber-50 {
+    background: #f8fafc !important;
+    border: 1px solid #f1f5f9;
+}
+
+/* Bento Plan Cards / Pricing */
 .plan-card {
-    background: #ffffff;
-    border: 2px solid #e2e8f0;
-    border-radius: 1.5rem;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 24px !important;
+    box-shadow: 0 10px 25px -5px rgba(226,232,240,0.5) !important;
 }
-.plan-card.scale-105 { border-color: #0ea5e9; box-shadow: 0 20px 40px rgba(14,165,233,0.15); transform: scale(1.05); z-index: 10; }
+.plan-card.scale-105 {
+    border-color: #0ea5e9 !important;
+    background: #ffffff !important;
+    box-shadow: 0 20px 40px rgba(14,165,233,0.15) !important;
+    transform: scale(1.05); z-index: 20;
+}
 
-.discount-badge.hidden { display: none !important; }
+/* Custom Table Adjustments */
+.table-custom th { background: #f8fafc !important; color: #0f172a !important; border-bottom: 2px solid #e2e8f0; }
+.table-custom td { background: #ffffff !important; border-bottom: 1px solid #f1f5f9 !important; }
 
-.table-custom { border-collapse: separate; border-spacing: 0 8px; width: 100%; }
-.table-custom th { background: #f8fafc; padding: 1.25rem; text-align: left; font-weight: 700; color: #0f172a; }
-.table-custom td { background: white; padding: 1.25rem; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
-.table-custom tr td:first-child { border-left: 1px solid #f1f5f9; border-radius: 12px 0 0 12px; }
-.table-custom tr td:last-child { border-right: 1px solid #f1f5f9; border-radius: 0 12px 12px 0; }
+/* Global Section Spacing */
+.section-spacing { padding: 6rem 0; position: relative; z-index: 10; border: none !important; background: transparent !important; }
 
-.section-spacing { padding: 6rem 0; }
 </style>
 
 <div class="sh-page">
@@ -309,29 +341,32 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             
             {{-- Powerful Features --}}
-            <div class="mb-32">
-                <div class="text-center max-w-3xl mx-auto mb-16">
-                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Powerful Features, Without Server Management Complexity</h2>
-                    <p class="text-lg text-slate-600">You shouldn't need to be a server expert to run a website. CloudCareHost shared hosting brings the essential hosting tools into one straightforward environment, giving you more control without the complexity of managing server infrastructure.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+                <div class="order-2 lg:order-1 flex justify-center p-8 bg-sky-50 rounded-[3rem] border border-sky-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[radial-gradient(#bae6fd_1px,transparent_1px)] [background-size:20px_20px] opacity-30"></div>
+                    <img src="{{ asset('images/vectors/cloud-hosting.svg') }}?v={{ time() }}" alt="Powerful Features" class="w-full max-w-md relative z-10 drop-shadow-xl animate-float">
                 </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    @foreach([
-                        ['Fast SSD or NVMe Storage', 'Store your website files, databases, images, and applications on fast storage designed to deliver responsive website performance.'],
-                        ['Optimized Web Server Technology', 'Use a hosting environment configured for everyday website workloads, helping your pages, applications, and dynamic content run smoothly.'],
-                        ['Latest PHP Versions', 'Choose from supported PHP versions for better compatibility with modern websites, WordPress installations, themes, and PHP applications.'],
-                        ['MySQL & Database Support', 'Create and manage MySQL databases for WordPress, PHP applications, online stores, and other database-driven websites.'],
-                        ['One-Click Application Installer', 'Install popular web applications with less manual setup. Get your website started without downloading files, creating databases, and configuring everything from scratch.'],
-                        ['Hosting Control Panel', 'Manage important hosting tasks from one place, including files, domains, databases, email accounts, SSL, and other website settings.'],
-                        ['Cron Jobs', 'Schedule recurring tasks such as scripts, automated processes, database jobs, and application updates without running them manually every time.'],
-                        ['FTP & SFTP Access', 'Upload, download, and manage website files through FTP or SFTP when you need more direct control over your hosting files.']
-                    ] as $item)
-                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-                        <i class="fas fa-check-circle text-sky-500 mb-4 text-xl"></i>
-                        <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">{{ $item[1] }}</p>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Powerful Features, Fast Resources</h2>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">You shouldn't need to be a server expert to run a website. CloudCareHost shared hosting brings the essential hosting tools into one straightforward environment, giving you more control without the complexity.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                        @foreach([
+                            'Fast SSD or NVMe Storage',
+                            'Optimized Web Server Tech',
+                            'Latest PHP Versions',
+                            'MySQL & Database Support',
+                            'One-Click Application Install',
+                            'Intuitive Control Panel',
+                            'Cron Jobs',
+                            'FTP & SFTP Access'
+                        ] as $item)
+                        <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                            <i class="fas fa-check-circle text-sky-500 shrink-0"></i>
+                            <span class="text-slate-700 font-bold text-sm">{{ $item }}</span>
+                        </div>
+                        @endforeach
                     </div>
-                    @endforeach
                 </div>
             </div>
 
@@ -378,25 +413,33 @@
             </div>
             
             {{-- Security --}}
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Protect Your Website with Built-In Hosting Security</h2>
-                <p class="text-slate-600">A website can face unwanted traffic, malware, automated attacks, and other online threats at any time. CloudCareHost includes essential security layers within the hosting environment to help protect your website, files, and visitors.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
-                @foreach([
-                    ['Free SSL Certificate', 'fa-lock', 'Secure the connection between your website and its visitors with an SSL certificate. HTTPS also helps visitors recognize that their connection to your website is encrypted.'],
-                    ['Malware & Threat Protection', 'fa-shield-virus', 'Hosting-level protection helps detect and reduce common security threats that can affect website files and server activity. It adds an important layer of defense alongside your own website security practices.'],
-                    ['DDoS Protection', 'fa-network-wired', 'DDoS attacks can send large volumes of unwanted traffic toward a website in an attempt to make it unavailable. DDoS protection helps filter malicious traffic and keep legitimate requests flowing.'],
-                    ['Web Application Firewall', 'fa-fire-alt', 'A web application firewall helps inspect incoming web requests and block suspicious traffic before it reaches your website. This provides an additional layer of protection against common web-based attacks.'],
-                    ['Regular Backups', 'fa-history', 'Backups give you a recovery point when something goes wrong. Keep copies of your website data so you have a way to restore important files and information when needed.'],
-                    ['Server Monitoring', 'fa-desktop', 'Hosting infrastructure needs continuous attention. Server monitoring helps identify unusual activity, performance issues, and infrastructure problems so potential issues can be addressed before they become bigger disruptions.']
-                ] as $item)
-                <div class="bg-white border border-slate-200 p-6 rounded-2xl hover:border-sky-300 transition-colors shadow-sm">
-                    <i class="fas {{ $item[1] }} text-sky-500 text-3xl mb-4"></i>
-                    <h4 class="font-bold text-slate-900 text-lg mb-2">{{ $item[0] }}</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">{{ $item[2] }}</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32 bg-white rounded-3xl p-8 lg:p-12 border border-slate-100 shadow-sm">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Protect Your Website with Built-In Hosting Security</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">A website can face unwanted traffic, malware, automated attacks, and other online threats at any time. CloudCareHost includes essential security layers natively.</p>
+                    
+                    <div class="space-y-4">
+                        @foreach([
+                            ['Free SSL Certificate', 'fa-lock', 'Secure connections between your website and its visitors.'],
+                            ['Malware & Threat Protection', 'fa-shield-virus', 'Detect and reduce common security threats affecting files.'],
+                            ['DDoS Protection', 'fa-network-wired', 'Filter malicious traffic and keep legitimate requests flowing.'],
+                            ['Regular Backups', 'fa-history', 'Keep copies of your website data to restore when needed.']
+                        ] as $item)
+                        <div class="flex gap-4 p-4 organic-panel border-none shadow-none hover:bg-slate-50 transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-500 flex justify-center items-center shrink-0 border border-emerald-100">
+                                <i class="fas {{ $item[1] }} text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
+                                <p class="text-sm text-slate-600">{{ $item[2] }}</p>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
                 </div>
-                @endforeach
+                <div class="flex justify-center w-full">
+                    <img src="{{ asset('images/vectors/ssl-security.svg') }}?v={{ time() }}" alt="Hosting Security" class="w-full max-w-md drop-shadow-2xl">
+                </div>
             </div>
 
             {{-- Manage Without Technical Complexity & 4 Steps --}}
@@ -518,38 +561,42 @@
     {{-- 13. WHEN TO UPGRADE --}}
     <section class="section-spacing bg-sky-50 -mt-8 rounded-t-[3rem] relative z-10 overflow-hidden border-b border-sky-100">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-extrabold text-slate-900 mb-6">When Is It Time to Upgrade Your Shared Hosting?</h2>
-                <p class="text-slate-600">Shared hosting is a practical choice for many websites, but your hosting needs can change as your website grows. More visitors, heavier applications, larger databases, and greater control can eventually make VPS or dedicated hosting a better fit.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-                @foreach([
-                    ['Website Traffic Continues to Grow', 'If your website regularly experiences heavy traffic or sudden traffic spikes, you may need a hosting environment with more available resources.'],
-                    ['Resource Requirements Increase', 'If your website consistently approaches the limits of your shared hosting plan, moving to a larger hosting environment may provide the capacity you need.'],
-                    ['Applications Need More Processing Power', 'Ecommerce stores, web applications, large databases, and custom software can require additional CPU and RAM to process requests efficiently.'],
-                    ['You Need Greater Server Control', 'If you need more control over server settings, software, configurations, or resource allocation, VPS hosting can provide a better environment.'],
-                    ['Your Website Requires Custom Configurations', 'Certain applications need specific PHP versions, server modules, or system-level configurations not supported in a shared environment.'],
-                    ['Your Website Needs Dedicated Resources', 'When your website needs more predictable access to CPU, RAM, storage, or other resources, VPS or dedicated hosting can offer a better fit.']
-                ] as $item)
-                <div class="bg-white p-6 rounded-xl border border-sky-100 shadow-sm">
-                    <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
-                    <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">When Is It Time to Upgrade Your Shared Hosting?</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Shared hosting is a practical choice for many websites, but your hosting needs can change as your website grows. More visitors, heavier applications, larger databases, and greater control can eventually make VPS or dedicated hosting a better fit.</p>
+                    
+                    <ul class="space-y-4">
+                        @foreach([
+                            'Website Traffic Continues to Grow',
+                            'Resource Requirements Increase',
+                            'Applications Need More Processing Power',
+                            'You Need Greater Server Control',
+                            'Your Website Requires Custom Configurations'
+                        ] as $item)
+                        <li class="flex items-center gap-4 bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-100 hover:border-sky-300 transition-colors">
+                            <div class="w-8 h-8 rounded-full bg-sky-50 flex items-center justify-center text-sky-500"><i class="fas fa-arrow-up"></i></div>
+                            <span class="text-slate-800 font-bold text-sm">{{ $item }}</span>
+                        </li>
+                        @endforeach
+                    </ul>
                 </div>
-                @endforeach
+                <div class="flex justify-center p-8 bg-sky-100 rounded-full bg-opacity-40 border-8 border-white/50 shadow-inner">
+                    <img src="{{ asset('images/vectors/vps-hosting.svg') }}?v={{ time() }}" alt="Upgrade Hosting" class="w-full max-w-lg drop-shadow-xl animate-float">
+                </div>
             </div>
 
-            <div class="organic-panel p-8 md:p-12 flex flex-col md:flex-row justify-between items-center bg-white border-sky-100">
+            <div class="organic-panel p-8 md:p-12 flex flex-col md:flex-row justify-between items-center bg-white border-sky-100 shadow-md">
                 <div class="mb-6 md:mb-0 md:mr-6 text-center md:text-left">
                     <h3 class="text-2xl font-bold mb-2 text-slate-900">A Simple Upgrade Path</h3>
-                    <p class="text-slate-600 text-sm max-w-md">Start with shared hosting while your website has modest requirements. Move to VPS hosting when you need additional resources and control. Consider a dedicated server when your workload requires the capacity and isolation of an entire physical machine.</p>
+                    <p class="text-slate-600 text-sm max-w-md">Start with shared hosting while your website has modest requirements. Move to VPS hosting when you need additional resources and control. Consider a dedicated server for maximum capacity.</p>
                 </div>
-                <div class="flex flex-wrap justify-center items-center gap-2 bg-slate-50 px-6 py-4 rounded-full border border-slate-200">
-                    <span class="font-bold text-slate-700">Shared Hosting</span>
-                    <i class="fas fa-arrow-right text-sky-500 mx-2"></i>
-                    <span class="font-bold text-slate-700">VPS Hosting</span>
-                    <i class="fas fa-arrow-right text-sky-500 mx-2"></i>
-                    <span class="font-bold text-slate-700">Dedicated Server</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 bg-slate-50 px-6 md:px-8 py-4 rounded-full border border-slate-200">
+                    <span class="font-bold text-slate-800 text-sm md:text-base">Shared</span>
+                    <i class="fas fa-chevron-right text-sky-500"></i>
+                    <span class="font-bold text-sky-600 text-sm md:text-base">VPS</span>
+                    <i class="fas fa-chevron-right text-sky-500"></i>
+                    <span class="font-bold text-slate-800 text-sm md:text-base">Dedicated</span>
                 </div>
             </div>
         </div>
