@@ -1,6 +1,7 @@
 <x-user-layout>
     @section('title', 'CloudCareHost: Fast, Secure & Reliable Web Hosting')
-    @section('meta_description', 'Choose reliable web hosting with fast performance, strong security, free SSL,
+    @section('meta_description',
+        'Choose reliable web hosting with fast performance, strong security, free SSL,
         migration assistance, 24/7 support, and flexible hosting solutions for every website.')
 
         <style>
@@ -275,21 +276,21 @@
                 </div>
 
                 <!--
-                FRONTEND CHANGE:
-                The existing visual card design is preserved.
-                The plan data can now be replaced by /api/plans?currency=...
-                without changing the surrounding UI.
-            -->
+                    FRONTEND CHANGE:
+                    The existing visual card design is preserved.
+                    The plan data can now be replaced by /api/plans?currency=...
+                    without changing the surrounding UI.
+                -->
                 <div id="homepage-plan-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     @foreach ($data as $plan)
-                        <div class="plan-card p-6 md:p-8 lg:p-10 flex flex-col transform transition-all duration-300 {{ $loop->index == 1 ? 'lg:scale-105 z-10 scale-100' : '' }} relative h-full bg-[#f3f6fa] rounded-[24px] lg:rounded-[36px]"
+                        <div class="plan-card p-6 md:p-8 lg:p-10 flex flex-col transform transition-all duration-300 {{ !empty($plan->is_featured) ? 'lg:scale-105 z-10 scale-100' : '' }} relative h-full bg-[#f3f6fa] rounded-[24px] lg:rounded-[36px]"
                             style="border: 2px solid #0EA5E9; box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.4), -12px -12px 24px rgba(255, 255, 255, 0.8), inset 4px 4px 10px rgba(255, 255, 255, 0.7), inset -4px -4px 10px rgba(163, 177, 198, 0.1);"
                             data-plan="{{ $plan->slug2 ?? ($plan->slug ?? '') }}">
-                            @if ($loop->index == 1)
+                            <!-- FRONTEND CHANGE: Most Popular is now driven by the plan's DB flag/text. -->
+                            @if (!empty($plan->is_featured) && !empty($plan->badge_text))
                                 <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
                                     <span
-                                        class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">Most
-                                        Popular</span>
+                                        class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span>
                                 </div>
                             @endif
 
@@ -1487,8 +1488,8 @@
                 let currentPlans = [];
 
                 let currentCurrency = {
-                    code: null,
-                    symbol: ''
+                    code: 'USD',
+                    symbol: '$'
                 };
 
                 let currentPeriod = 'monthly';
@@ -1589,10 +1590,18 @@
                     const discounts =
                         plan.discounts || {};
 
+                    const saveLabels =
+                        plan.save_labels || {};
+
+                    const monthlyEquivalents =
+                        plan.monthly_equivalents || {};
+
+                    const standardPeriodPrices =
+                        plan.standard_period_prices || {};
+
                     const features =
                         Array.isArray(plan.features) ?
-                        plan.features :
-                        [];
+                        plan.features : [];
 
                     const monthly =
                         isAvailable(prices.monthly) ?
@@ -1602,8 +1611,12 @@
                     const slug =
                         plan.slug || '';
 
+                    // FRONTEND CHANGE: featured/badge state comes from the database/API, not card position.
                     const mostPopular =
-                        index === 1;
+                        Boolean(plan.is_featured);
+
+                    const badgeText =
+                        String(plan.badge_text || '');
 
                     const scaleClass =
                         mostPopular ?
@@ -1656,13 +1669,14 @@
                  style="border: 2px solid #0EA5E9; box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.4), -12px -12px 24px rgba(255, 255, 255, 0.8), inset 4px 4px 10px rgba(255, 255, 255, 0.7), inset -4px -4px 10px rgba(163, 177, 198, 0.1);"
                  data-plan="${escapeHtml(slug)}">
 
-                ${mostPopular ? `
-                            <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
-                                <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">
-                                    Most Popular
-                                </span>
-                            </div>
-                        ` : ''}
+                ${mostPopular && badgeText ? `
+                                    <!-- FRONTEND CHANGE: Render admin-controlled badge text without changing its existing UI styling. -->
+                                    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
+                                        <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">
+                                            ${escapeHtml(badgeText)}
+                                        </span>
+                                    </div>
+                                ` : ''}
 
                 <h3 class="text-2xl font-bold text-gray-900 mb-2 text-center">
                     ${escapeHtml(plan.name || '')}
@@ -1670,10 +1684,8 @@
 
                 <div class="text-center h-[28px] mb-2">
                     <div class="bg-[#0EA5E9] text-white text-xs font-bold px-3 py-1 rounded-full inline-block discount-badge hidden shadow-md">
-                        Save
-                        <span class="discount-percent">
-                            ${annualDiscount}
-                        </span>%
+                        <span class="save-prefix">Save </span>
+                        <span class="discount-percent">${annualDiscount}%</span>
                     </div>
                 </div>
 
@@ -1688,6 +1700,30 @@
                               data-annually="${prices.annually ?? ''}"
                               data-biennially="${prices.biennially ?? ''}"
                               data-triennially="${prices.triennially ?? ''}"
+                              data-equivalent-monthly="${monthlyEquivalents.monthly ?? ''}"
+                              data-equivalent-quarterly="${monthlyEquivalents.quarterly ?? ''}"
+                              data-equivalent-semiannually="${monthlyEquivalents.semiannually ?? ''}"
+                              data-equivalent-annually="${monthlyEquivalents.annually ?? ''}"
+                              data-equivalent-biennially="${monthlyEquivalents.biennially ?? ''}"
+                              data-equivalent-triennially="${monthlyEquivalents.triennially ?? ''}"
+                              data-standard-monthly="${standardPeriodPrices.monthly ?? ''}"
+                              data-standard-quarterly="${standardPeriodPrices.quarterly ?? ''}"
+                              data-standard-semiannually="${standardPeriodPrices.semiannually ?? ''}"
+                              data-standard-annually="${standardPeriodPrices.annually ?? ''}"
+                              data-standard-biennially="${standardPeriodPrices.biennially ?? ''}"
+                              data-standard-triennially="${standardPeriodPrices.triennially ?? ''}"
+                              data-discount-monthly="${discounts.monthly ?? ''}"
+                              data-discount-quarterly="${discounts.quarterly ?? ''}"
+                              data-discount-semiannually="${discounts.semiannually ?? ''}"
+                              data-discount-annually="${discounts.annually ?? ''}"
+                              data-discount-biennially="${discounts.biennially ?? ''}"
+                              data-discount-triennially="${discounts.triennially ?? ''}"
+                              data-save-label-monthly="${escapeHtml(saveLabels.monthly || '')}"
+                              data-save-label-quarterly="${escapeHtml(saveLabels.quarterly || '')}"
+                              data-save-label-semiannually="${escapeHtml(saveLabels.semiannually || '')}"
+                              data-save-label-annually="${escapeHtml(saveLabels.annually || '')}"
+                              data-save-label-biennially="${escapeHtml(saveLabels.biennially || '')}"
+                              data-save-label-triennially="${escapeHtml(saveLabels.triennially || '')}"
                               data-curr="${escapeHtml(currentCurrency.symbol || '')}">
 
                             ${escapeHtml(currentCurrency.symbol || '')}${monthlyDisplay}
@@ -1710,9 +1746,9 @@
 
                     <div class="text-xs text-gray-500 line-through mt-0.5 original-price font-medium"
                          data-monthly=""
-                         data-annually="${makeOriginalText(prices.monthly, 12)}"
-                         data-biennially="${makeOriginalText(prices.monthly, 24)}"
-                         data-triennially="${makeOriginalText(prices.monthly, 36)}">
+                         data-annually="${makeOriginalText(standardPeriodPrices.annually)}"
+                         data-biennially="${makeOriginalText(standardPeriodPrices.biennially)}"
+                         data-triennially="${makeOriginalText(standardPeriodPrices.triennially)}">
                     </div>
 
                 </div>
@@ -1744,19 +1780,13 @@
                 }
 
 
-                function makeOriginalText(
-                    monthly,
-                    months
-                ) {
+                function makeOriginalText(standardPeriodPrice) {
 
-                    if (!isAvailable(monthly)) {
+                    if (!isAvailable(standardPeriodPrice)) {
                         return '';
                     }
 
-                    const original =
-                        Number(monthly) * months;
-
-                    return `Originally ${escapeHtml(currentCurrency.symbol || '')}${formatMoney(original)}`;
+                    return `Originally ${escapeHtml(currentCurrency.symbol || '')}${formatMoney(standardPeriodPrice)}`;
                 }
 
 
@@ -1786,6 +1816,12 @@
                  */
                 function updatePrices(period) {
 
+                    // FRONTEND CHANGE: wait for normalized API data before applying prices.
+                    // This keeps the existing server-rendered cards visible during the initial load.
+                    if (currentPlans.length === 0) {
+                        return;
+                    }
+
                     currentPeriod = period;
 
                     setActiveBillingButton(period);
@@ -1813,22 +1849,58 @@
                                 return;
                             }
 
-                            const monthlyPrice =
-                                parseFloat(
-                                    priceElement.dataset.monthly
-                                );
-
                             const periodPrice =
                                 parseFloat(
                                     priceElement.dataset[period]
                                 );
 
                             /*
-                             * Missing / unavailable billing cycles.
+                             * HTML data-* attributes containing hyphens are exposed
+                             * through getAttribute(), not dataset["key-with-hyphens"].
+                             *
+                             * The previous code used:
+                             *     dataset["equivalent-monthly"]
+                             * which returns undefined because the real DOM property
+                             * is camel-cased. That made effectiveMonthly = NaN and
+                             * every plan display N/A even though the API returned
+                             * valid INR/USD prices.
+                             */
+                            const effectiveMonthly =
+                                parseFloat(
+                                    priceElement.getAttribute(
+                                        `data-equivalent-${period}`
+                                    )
+                                );
+
+                            const standardPeriodPrice =
+                                parseFloat(
+                                    priceElement.getAttribute(
+                                        `data-standard-${period}`
+                                    )
+                                );
+
+                            const discountValue =
+                                parseFloat(
+                                    priceElement.getAttribute(
+                                        `data-discount-${period}`
+                                    )
+                                );
+
+                            const saveLabel =
+                                priceElement.getAttribute(
+                                    `data-save-label-${period}`
+                                ) || '';
+
+                            /*
+                             * FRONTEND CHANGE:
+                             * Billing-cycle savings and equivalent prices are already
+                             * calculated in the backend sync. The browser only formats
+                             * and displays those stored values.
                              */
                             if (
                                 Number.isNaN(periodPrice) ||
-                                periodPrice < 0
+                                periodPrice < 0 ||
+                                Number.isNaN(effectiveMonthly)
                             ) {
 
                                 priceElement.textContent =
@@ -1847,12 +1919,6 @@
                                 return;
                             }
 
-                            const months =
-                                periodMonths(period);
-
-                            const effectiveMonthly =
-                                periodPrice / months;
-
                             priceElement.textContent =
                                 `${currentCurrency.symbol || ''}${effectiveMonthly.toFixed(2)}`;
 
@@ -1860,68 +1926,40 @@
                                 totalElement.dataset[period] ||
                                 '';
 
-
-                            if (period === 'monthly') {
-
-                                if (discountBadge) {
-                                    discountBadge.classList.add('hidden');
-                                }
-
-                                originalPriceElement.textContent =
-                                    '';
-
-                                return;
-                            }
-
-
-                            if (
-                                Number.isNaN(monthlyPrice) ||
-                                monthlyPrice <= 0
-                            ) {
-
-                                originalPriceElement.textContent =
-                                    '';
-
-                                if (discountBadge) {
-                                    discountBadge.classList.add('hidden');
-                                }
-
-                                return;
-                            }
-
-
-                            const regularTotal =
-                                monthlyPrice * months;
-
                             originalPriceElement.textContent =
-                                `Originally ${currentCurrency.symbol || ''}${regularTotal.toFixed(2)}`;
-
+                                period === 'monthly' || Number.isNaN(standardPeriodPrice) ?
+                                '' :
+                                `Originally ${currentCurrency.symbol || ''}${standardPeriodPrice.toFixed(2)}`;
 
                             if (discountBadge) {
+                                if (
+                                    period !== 'monthly' &&
+                                    !Number.isNaN(discountValue) &&
+                                    discountValue > 0
+                                ) {
+                                    const discountPercentElement =
+                                        discountBadge.querySelector('.discount-percent');
 
-                                const diff =
-                                    (
-                                        (regularTotal - periodPrice) /
-                                        regularTotal
-                                    ) * 100;
+                                    if (discountPercentElement) {
+                                        discountPercentElement.textContent =
+                                            saveLabel || Math.round(discountValue);
+                                    }
 
-                                const discountPercentElement =
-                                    discountBadge.querySelector(
-                                        '.discount-percent'
-                                    );
+                                    const savePrefixElement =
+                                        discountBadge.querySelector('.save-prefix');
 
-                                if (discountPercentElement) {
+                                    if (savePrefixElement) {
+                                        savePrefixElement.textContent = saveLabel ? '' : 'Save ';
+                                    }
 
-                                    discountPercentElement.textContent =
-                                        Math.max(
-                                            0,
-                                            Math.round(diff)
-                                        );
+                                    if (saveLabel) {
+                                        discountPercentElement.textContent = saveLabel;
+                                    }
+
+                                    discountBadge.classList.remove('hidden');
+                                } else {
+                                    discountBadge.classList.add('hidden');
                                 }
-
-                                discountBadge.classList.remove(
-                                    'hidden'
-                                );
                             }
                         });
                 }
@@ -1948,10 +1986,10 @@
 
                     currentCurrency = {
                         code: response.currency?.code ||
-                            null,
+                            'USD',
 
                         symbol: response.currency?.symbol ||
-                            ''
+                            '$'
                     };
 
 
@@ -1970,11 +2008,15 @@
                         currentPlans.length > 0
                     ) {
 
-                        yearlySave.textContent =
+                        const yearlyLabel =
                             currentPlans[0]
-                            ?.discounts
-                            ?.annually ||
-                            0;
+                            ?.save_labels
+                            ?.annually;
+
+                        yearlySave.textContent =
+                            yearlyLabel ?
+                            String(yearlyLabel).replace(/^Save\s+/i, '').replace(/%$/, '') :
+                            (currentPlans[0]?.discounts?.annually || 0);
                     }
 
 
@@ -2010,13 +2052,9 @@
                 async function loadPlans(currencyCode) {
 
                     const code =
-                        currencyCode ?
-                        String(currencyCode).toUpperCase() :
-                        null;
-
-                    if (!code) {
-                        return;
-                    }
+                        String(
+                            currencyCode || 'USD'
+                        ).toUpperCase();
 
                     try {
 
@@ -2082,153 +2120,68 @@
                  * Therefore homepage and navigation use the same currency
                  * decision and countries.dev is not called twice.
                  */
-                /*
-                 * ============================================================
-                 * INITIALIZE HOMEPAGE CURRENCY
-                 * ============================================================
-                 *
-                 * FRONTEND CHANGE:
-                 *
-                 * Priority:
-                 * 1. Existing localStorage preference -> load immediately.
-                 * 2. Otherwise wait for navigation currency detection.
-                 * 3. If detection cannot complete, use USD.
-                 *
-                 * This prevents the homepage from depending on a race between
-                 * two DOMContentLoaded handlers.
-                 */
                 function initializeHomepageCurrency() {
 
-                    const storedCurrency =
-                        localStorage.getItem('cch_currency');
-
-                    if (storedCurrency) {
-                        loadPlans(storedCurrency);
-                        return;
-                    }
-
-                    let resolved = false;
-
-                    /*
-                     * Navigation dispatches this after local/automatic
-                     * currency resolution is complete.
-                     */
-                    const onCurrencyReady = event => {
-
-                        if (resolved) {
-                            return;
-                        }
-
-                        resolved = true;
-
-                        window.removeEventListener(
-                            'cch:currency-ready',
-                            onCurrencyReady
-                        );
-
-                        const code =
-                            event.detail?.code ||
-                            localStorage.getItem('cch_currency') ||
-                            event.detail?.code ||
-                            null;
-
-                        loadPlans(code);
-                    };
-
-                    window.addEventListener(
-                        'cch:currency-ready',
-                        onCurrencyReady, {
-                            once: true
-                        }
-                    );
-
-                    /*
-                     * Shared promise fallback for pages where the navigation
-                     * script has already initialized it.
-                     */
                     if (
                         window.cchCurrencyReady &&
-                        typeof window.cchCurrencyReady.then === 'function'
+                        typeof window.cchCurrencyReady.then ===
+                        'function'
                     ) {
 
                         window.cchCurrencyReady
                             .then(code => {
 
-                                if (resolved) {
-                                    return;
-                                }
-
-                                resolved = true;
-
-                                window.removeEventListener(
-                                    'cch:currency-ready',
-                                    onCurrencyReady
-                                );
-
                                 loadPlans(
                                     code ||
                                     localStorage.getItem(
                                         'cch_currency'
-                                    ) || null
+                                    ) ||
+                                    'USD'
                                 );
                             })
                             .catch(() => {
-                                /*
-                                 * Event listener remains available.
-                                 */
+
+                                loadPlans(
+                                    localStorage.getItem(
+                                        'cch_currency'
+                                    ) ||
+                                    'USD'
+                                );
                             });
+
+                        return;
                     }
 
+
                     /*
-                     * Safety fallback.
-                     *
-                     * We do not call countries.dev here.
-                     * Navigation remains the only component responsible for
-                     * automatic country detection.
+                     * Safe fallback if the navigation script has not exposed
+                     * the promise for some reason.
                      */
-                    setTimeout(() => {
-
-                        if (resolved) {
-                            return;
-                        }
-
-                        resolved = true;
-
-                        window.removeEventListener(
-                            'cch:currency-ready',
-                            onCurrencyReady
+                    const storedCurrency =
+                        localStorage.getItem(
+                            'cch_currency'
                         );
 
-                        const stored =
-                            localStorage.getItem(
-                                'cch_currency'
-                            );
+                    if (storedCurrency) {
 
-                        if (stored) {
-                            loadPlans(stored);
-                            return;
-                        }
+                        loadPlans(storedCurrency);
+
+                    } else {
 
                         /*
-                         * No hardcoded currency fallback. Use the backend's
-                         * database-configured current/default currency.
+                         * Wait briefly for the navigation's currency detection.
                          */
-                        fetch('{{ route('api.currency.current') }}', {
-                                headers: {
-                                    'Accept': 'application/json'
-                                }
-                            })
-                            .then(response => response.json())
-                            .then(data => {
-                                if (data.success && data.code) {
-                                    loadPlans(data.code);
-                                }
-                            })
-                            .catch(() => {
-                                /* Keep the server-rendered default cards visible. */
-                            });
+                        setTimeout(() => {
 
-                    }, 2500);
+                            loadPlans(
+                                localStorage.getItem(
+                                    'cch_currency'
+                                ) ||
+                                'USD'
+                            );
+
+                        }, 250);
+                    }
                 }
 
 

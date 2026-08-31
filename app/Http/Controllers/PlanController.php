@@ -84,26 +84,7 @@ class PlanController extends Controller
         }
 
         /*
-         * LANDING PAGE CHANGE:
-         *
-         * Use the WHMCS product IDs that currently power the homepage.
-         * This keeps the four existing cards stable even when another
-         * plan uses the same slug in another product group.
-         *
-         * 1  = Shared Starter
-         * 5  = CloudCare Micro
-         * 6  = CloudCare Turbo
-         * 8  = CloudCare Boost
-         */
-        $homepageProductIds = [
-            1,
-            5,
-            6,
-            8,
-        ];
-
-        /*
-         * One query for all four plans and all billing cycles for the
+         * One query for all homepage plans and all billing cycles for the
          * requested currency.
          */
         $plans = DB::table('plans as p')
@@ -126,14 +107,18 @@ class PlanController extends Controller
                 '=',
                 'pp.billing_cycle_id'
             )
-            ->whereIn('p.whmcs_pid', $homepageProductIds)
             ->where('p.is_active', 1)
+            ->where('p.show_on_homepage', 1)
+            ->where('pg.is_active', 1)
             ->select(
                 'p.id',
                 'p.name',
                 'p.slug',
                 'p.product_url',
                 'p.pay_type',
+                'p.is_featured',
+                'p.badge_text',
+                'p.sort_order',
                 'pg.slug as group_slug',
                 'pg.name as group_name'
             )
@@ -161,21 +146,141 @@ class PlanController extends Controller
                 'MAX(CASE WHEN bc.code = ? THEN pp.price END) AS triennially',
                 ['triennially']
             )
+
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.monthly_equivalent END) AS monthly_equivalent',
+                ['monthly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.monthly_equivalent END) AS quarterly_equivalent',
+                ['quarterly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.monthly_equivalent END) AS semiannually_equivalent',
+                ['semiannually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.monthly_equivalent END) AS annually_equivalent',
+                ['annually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.monthly_equivalent END) AS biennially_equivalent',
+                ['biennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.monthly_equivalent END) AS triennially_equivalent',
+                ['triennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.standard_period_price END) AS monthly_standard_price',
+                ['monthly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.standard_period_price END) AS quarterly_standard_price',
+                ['quarterly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.standard_period_price END) AS semiannually_standard_price',
+                ['semiannually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.standard_period_price END) AS annually_standard_price',
+                ['annually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.standard_period_price END) AS biennially_standard_price',
+                ['biennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.standard_period_price END) AS triennially_standard_price',
+                ['triennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS monthly_save',
+                ['monthly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS quarterly_save',
+                ['quarterly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS semiannually_save',
+                ['semiannually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS annually_save',
+                ['annually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS biennially_save',
+                ['biennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS triennially_save',
+                ['triennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_label END) AS monthly_save_label',
+                ['monthly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_label END) AS quarterly_save_label',
+                ['quarterly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_label END) AS semiannually_save_label',
+                ['semiannually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_label END) AS annually_save_label',
+                ['annually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_label END) AS biennially_save_label',
+                ['biennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_label END) AS triennially_save_label',
+                ['triennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.final_price END) AS monthly_final_price',
+                ['monthly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.final_price END) AS quarterly_final_price',
+                ['quarterly']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.final_price END) AS semiannually_final_price',
+                ['semiannually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.final_price END) AS annually_final_price',
+                ['annually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.final_price END) AS biennially_final_price',
+                ['biennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.final_price END) AS triennially_final_price',
+                ['triennially']
+            )
             ->groupBy(
                 'p.id',
                 'p.name',
                 'p.slug',
                 'p.product_url',
                 'p.pay_type',
+                'p.is_featured',
+                'p.badge_text',
+                'p.sort_order',
                 'pg.slug',
                 'pg.name'
             )
-            /*
-             * Preserve the exact current homepage card order.
-             */
-            ->orderByRaw(
-                "FIELD(p.whmcs_pid, 1, 5, 6, 8)"
-            )
+            ->orderBy('p.sort_order')
+            ->orderBy('p.id')
             ->get();
 
         $planIds = $plans->pluck('id')->all();
@@ -206,6 +311,20 @@ class PlanController extends Controller
             $biennially = $this->nullablePrice($plan->biennially);
             $triennially = $this->nullablePrice($plan->triennially);
 
+            $monthlyEquivalent = $this->nullablePrice($plan->monthly_equivalent);
+            $quarterlyEquivalent = $this->nullablePrice($plan->quarterly_equivalent);
+            $semiannuallyEquivalent = $this->nullablePrice($plan->semiannually_equivalent);
+            $annuallyEquivalent = $this->nullablePrice($plan->annually_equivalent);
+            $bienniallyEquivalent = $this->nullablePrice($plan->biennially_equivalent);
+            $trienniallyEquivalent = $this->nullablePrice($plan->triennially_equivalent);
+
+            $monthlyStandardPrice = $this->nullablePrice($plan->monthly_standard_price);
+            $quarterlyStandardPrice = $this->nullablePrice($plan->quarterly_standard_price);
+            $semiannuallyStandardPrice = $this->nullablePrice($plan->semiannually_standard_price);
+            $annuallyStandardPrice = $this->nullablePrice($plan->annually_standard_price);
+            $bienniallyStandardPrice = $this->nullablePrice($plan->biennially_standard_price);
+            $trienniallyStandardPrice = $this->nullablePrice($plan->triennially_standard_price);
+
             $planFeatures = collect($features->get($plan->id, []))
                 ->map(function ($feature) {
                     $text = trim((string) ($feature->name ?? ''));
@@ -233,6 +352,8 @@ class PlanController extends Controller
                 'group_name' => $plan->group_name,
                 'product_url' => $plan->product_url,
                 'pay_type' => $plan->pay_type,
+                'is_featured' => (bool) $plan->is_featured,
+                'badge_text' => $plan->badge_text,
 
                 'currency' => [
                     'id' => $currency->id,
@@ -251,13 +372,50 @@ class PlanController extends Controller
                     'triennially' => $triennially,
                 ],
 
+                /* Pre-calculated server-side; no pricing math is required in the browser. */
+                'monthly_equivalents' => [
+                    'monthly' => $monthlyEquivalent,
+                    'quarterly' => $quarterlyEquivalent,
+                    'semiannually' => $semiannuallyEquivalent,
+                    'annually' => $annuallyEquivalent,
+                    'biennially' => $bienniallyEquivalent,
+                    'triennially' => $trienniallyEquivalent,
+                ],
+
+                'standard_period_prices' => [
+                    'monthly' => $monthlyStandardPrice,
+                    'quarterly' => $quarterlyStandardPrice,
+                    'semiannually' => $semiannuallyStandardPrice,
+                    'annually' => $annuallyStandardPrice,
+                    'biennially' => $bienniallyStandardPrice,
+                    'triennially' => $trienniallyStandardPrice,
+                ],
+
                 'discounts' => [
-                    'monthly' => 0,
-                    'quarterly' => $this->getDiscountPercentage($monthly, $quarterly, 3),
-                    'semiannually' => $this->getDiscountPercentage($monthly, $semiannually, 6),
-                    'annually' => $this->getDiscountPercentage($monthly, $annually, 12),
-                    'biennially' => $this->getDiscountPercentage($monthly, $biennially, 24),
-                    'triennially' => $this->getDiscountPercentage($monthly, $triennially, 36),
+                    'monthly' => (float) ($plan->monthly_save ?? 0),
+                    'quarterly' => (float) ($plan->quarterly_save ?? 0),
+                    'semiannually' => (float) ($plan->semiannually_save ?? 0),
+                    'annually' => (float) ($plan->annually_save ?? 0),
+                    'biennially' => (float) ($plan->biennially_save ?? 0),
+                    'triennially' => (float) ($plan->triennially_save ?? 0),
+                ],
+
+                'save_labels' => [
+                    'monthly' => $this->nullableText($plan->monthly_save_label ?? null),
+                    'quarterly' => $this->nullableText($plan->quarterly_save_label ?? null),
+                    'semiannually' => $this->nullableText($plan->semiannually_save_label ?? null),
+                    'annually' => $this->nullableText($plan->annually_save_label ?? null),
+                    'biennially' => $this->nullableText($plan->biennially_save_label ?? null),
+                    'triennially' => $this->nullableText($plan->triennially_save_label ?? null),
+                ],
+
+                'final_prices' => [
+                    'monthly' => $this->nullablePrice($plan->monthly_final_price),
+                    'quarterly' => $this->nullablePrice($plan->quarterly_final_price),
+                    'semiannually' => $this->nullablePrice($plan->semiannually_final_price),
+                    'annually' => $this->nullablePrice($plan->annually_final_price),
+                    'biennially' => $this->nullablePrice($plan->biennially_final_price),
+                    'triennially' => $this->nullablePrice($plan->triennially_final_price),
                 ],
 
                 'features' => $planFeatures,
@@ -289,29 +447,11 @@ class PlanController extends Controller
         return $price >= 0 ? $price : null;
     }
 
-    private function getDiscountPercentage(
-        ?float $monthly,
-        ?float $periodPrice,
-        int $months
-    ): int {
-        if (
-            $monthly === null ||
-            $periodPrice === null ||
-            $monthly <= 0 ||
-            $periodPrice < 0 ||
-            $months <= 0
-        ) {
-            return 0;
-        }
+    private function nullableText($value): ?string
+    {
+        $value = trim((string) ($value ?? ''));
 
-        $regularTotal = $monthly * $months;
-
-        if ($regularTotal <= 0) {
-            return 0;
-        }
-
-        $discount = (($regularTotal - $periodPrice) / $regularTotal) * 100;
-
-        return max(0, (int) round($discount));
+        return $value !== '' ? $value : null;
     }
+
 }

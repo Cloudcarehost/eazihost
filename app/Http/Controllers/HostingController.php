@@ -806,21 +806,7 @@ class HostingController extends Controller
         }
 
         /*
-         * LANDING PAGE CHANGE:
-         *
-         * Use the exact existing homepage WHMCS product IDs.
-         * This avoids selecting another product that happens to share
-         * the same slug.
-         */
-        $homepageProductIds = [
-            1,
-            5,
-            6,
-            8,
-        ];
-
-        /*
-         * One query loads all four plans and all pricing rows for the
+         * One query loads all homepage plans and all pricing rows for the
          * selected currency. No query is performed per plan/cycle.
          */
         $plans = DB::table('plans as p')
@@ -843,19 +829,18 @@ class HostingController extends Controller
                 '=',
                 'pp.billing_cycle_id'
             )
-            /*
-             * IMPORTANT:
-             * Homepage products intentionally belong to different
-             * WHMCS product groups, so do NOT filter by one gid here.
-             */
-            ->whereIn('p.whmcs_pid', $homepageProductIds)
             ->where('p.is_active', 1)
+            ->where('p.show_on_homepage', 1)
+            ->where('pg.is_active', 1)
             ->select(
                 'p.id',
                 'p.name',
                 'p.slug',
                 'p.product_url',
                 'p.pay_type',
+                'p.is_featured',
+                'p.badge_text',
+                'p.sort_order',
                 'pg.slug as group_slug',
                 'pg.name as group_name'
             )
@@ -883,21 +868,32 @@ class HostingController extends Controller
                 'MAX(CASE WHEN bc.code = ? THEN pp.price END) AS triennially',
                 ['triennially']
             )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS annually_save',
+                ['annually']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS biennially_save',
+                ['biennially']
+            )
+            ->selectRaw(
+                'MAX(CASE WHEN bc.code = ? THEN pp.save_percentage END) AS triennially_save',
+                ['triennially']
+            )
             ->groupBy(
                 'p.id',
                 'p.name',
                 'p.slug',
                 'p.product_url',
                 'p.pay_type',
+                'p.is_featured',
+                'p.badge_text',
+                'p.sort_order',
                 'pg.slug',
                 'pg.name'
             )
-            /*
-             * Preserve the exact current homepage card order.
-             */
-            ->orderByRaw(
-                "FIELD(p.whmcs_pid, 1, 5, 6, 8)"
-            )
+            ->orderBy('p.sort_order')
+            ->orderBy('p.id')
             ->get();
 
         if ($plans->isEmpty()) {
@@ -957,6 +953,8 @@ class HostingController extends Controller
                 'group_name' => $plan->group_name,
                 'product_url' => $plan->product_url,
                 'pay_type' => $plan->pay_type,
+                'is_featured' => (bool) $plan->is_featured,
+                'badge_text' => $plan->badge_text,
 
                 'currency_code' => $currency->code,
                 'currency_symbol' => $currency->symbol,
@@ -976,9 +974,9 @@ class HostingController extends Controller
                 'usd_discounted_monthly' => 0,
                 'usd_discounted_quaterly' => $this->getDiscountPercentage($monthly, $quarterly, 3),
                 'usd_discounted_semiannually' => $this->getDiscountPercentage($monthly, $semiannually, 6),
-                'usd_discounted_annually' => $this->getDiscountPercentage($monthly, $annually, 12),
-                'usd_discounted_biennially' => $this->getDiscountPercentage($monthly, $biennially, 24),
-                'usd_discounted_triennially' => $this->getDiscountPercentage($monthly, $triennially, 36),
+                'usd_discounted_annually' => (float) ($plan->annually_save ?? 0),
+                'usd_discounted_biennially' => (float) ($plan->biennially_save ?? 0),
+                'usd_discounted_triennially' => (float) ($plan->triennially_save ?? 0),
 
                 /*
                  * Compatibility for the current Blade.

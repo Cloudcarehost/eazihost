@@ -253,8 +253,7 @@
                 mobileMenuButton ?
                 mobileMenuButton.querySelectorAll(
                     'span'
-                ) :
-                [];
+                ) : [];
 
 
             /*
@@ -805,14 +804,21 @@
 
 
             /*
-             * Also keep the Laravel session in sync for the old
-             * server-rendered pages during this migration.
+             * FRONTEND CHANGE:
              *
-             * This is NOT used by the homepage to choose its currency;
-             * localStorage remains the frontend source of truth.
+             * First-visit currency uses the stable page-reload flow.
+             *
+             * 1. Save detected currency in localStorage.
+             * 2. Synchronize Laravel session.
+             * 3. Reload the page once.
+             *
+             * The homepage will then render/load using the saved currency.
+             * On subsequent visits countries.dev is skipped because
+             * cch_currency already exists in localStorage.
              */
             syncCurrencyWithServer(
-                supportedCurrency.code
+                supportedCurrency.code,
+                true
             );
 
 

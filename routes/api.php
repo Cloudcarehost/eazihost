@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CurrencyController;
-use App\Http\Controllers\WhmcsSyncController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PlanController;
 
 Route::middleware('web')->group(function () {
@@ -39,8 +39,8 @@ Route::get(
  */
 Route::post(
     '/admin/whmcs/sync-currencies',
-    [WhmcsSyncController::class, 'syncCurrencies']
-);
+    [AdminController::class, 'syncCurrencies']
+)->middleware(['web', 'auth'])->name('admin.whmcs.sync-currencies');
 
 /*
  * WHMCS product/catalog synchronization.
@@ -48,5 +48,5 @@ Route::post(
  */
 Route::post(
     '/admin/whmcs/sync-plans',
-    [WhmcsSyncController::class, 'syncPlans']
-);
+    [AdminController::class, 'syncPlans']
+)->middleware(['web', 'auth'])->name('admin.whmcs.sync-plans');
