@@ -216,10 +216,10 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach($data as $plan)
-                <div class="plan-card p-8 flex flex-col transform transition-all duration-300 relative {{ $loop->index == 1 ? 'scale-105 border-sky-400' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
-                    @if($loop->index == 1)
+                <div class="plan-card p-8 flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'scale-105 border-sky-400' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
+                    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
                     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
-                        <span class="bg-gradient-to-r from-sky-400 to-sky-600 text-white text-[11px] font-black px-5 py-1.5 rounded-full uppercase tracking-wider shadow-lg">Most Popular</span>
+                        <span class="bg-gradient-to-r from-sky-400 to-sky-600 text-white text-[11px] font-black px-5 py-1.5 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
                     </div>
                     @endif
                     <h3 class="text-2xl font-black text-slate-900 mb-2 text-center">{{ $plan->name }}</h3>
@@ -881,4 +881,5 @@
         });
     });
 </script>
+@include('hosting.partials.collection-plans')
 </x-hosting-layout>

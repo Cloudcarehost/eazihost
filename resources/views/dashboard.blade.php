@@ -1,6 +1,6 @@
-<x-admin-layout> <x-slot name="header"> {{ __('Dashboard') }} </x-slot> <div class="py-6"> <div class="w-full mx-auto"> <!-- Pricing Plans Section --> <div class="p-4 dark: overflow-hidden shadow-sm sm:rounded-lg"> <div class="p-6 text-gray-900 "> <div class="flex justify-between items-center mb-6"> <h2 class="text-2xl font-semibold">Reset Plans Pricing --</h2> <div class="flex justify-between items-center mb-6"> <!-- <h2 class="text-2xl font-semibold">Reset Plans Pricing</h2> --> <a href="{{ route('plans.getPlansData') }}" class="bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md transition duration-300 flex items-center"> Reset </a> </div> </div> </div> </div> <!-- Pricing Plans Section --> <div class="p-4 dark: overflow-hidden shadow-sm sm:rounded-lg"> <div class="p-6 text-gray-900 "> <div class="flex justify-between items-center mb-6"> <h2 class="text-2xl font-semibold">Reset Plans Pricing</h2> <button id="resetPlansBtn" class="inline-flex items-center bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md transition duration-300" type="button"> <svg id="resetSpinner" class="animate-spin -ml-1 mr-2 h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"> <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+<x-admin-layout> <x-slot name="header"> {{ __('Dashboard') }} </x-slot> <div class="py-6"> <div class="w-full mx-auto"> <!-- Pricing Plans Section --> <div class="p-4 dark: overflow-hidden shadow-sm sm:rounded-lg {{ request()->has('type') ? 'hidden' : '' }}"> <div class="p-6 text-gray-900 "> <div class="flex justify-between items-center mb-6"> <h2 class="text-2xl font-semibold">Sync WHMCS Plans to Database</h2> <div class="flex justify-between items-center mb-6"> <!-- <h2 class="text-2xl font-semibold">Reset Plans Pricing</h2> --> <a id="syncPlansBtn" href="{{ route('admin.whmcs.sync-plans') }}" class="bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md transition duration-300 flex items-center"> <svg id="plansSpinner" class="animate-spin -ml-1 mr-2 h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"> <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle> <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 10-8 10z"></path> </svg> <span id="plansBtnText">Sync Plans</span> </a> </div> </div> </div> </div> <!-- Pricing Plans Section --> <div class="p-4 dark: overflow-hidden shadow-sm sm:rounded-lg {{ request()->has('type') ? 'hidden' : '' }}"> <div class="p-6 text-gray-900 "> <div class="flex justify-between items-center mb-6"> <h2 class="text-2xl font-semibold">Sync WHMCS Currencies to Database</h2> <button id="syncCurrenciesBtn" data-sync-url="{{ route('admin.whmcs.sync-currencies') }}" class="inline-flex items-center bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md transition duration-300" type="button"> <svg id="currenciesSpinner" class="animate-spin -ml-1 mr-2 h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"> <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
 </circle> <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 10-8 10z">
-</path> </svg> <span id="resetBtnText">Reset</span> </button> </div> </div> </div> <!-- Result Modal --> <div id="plansResultModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4"> <div class="absolute inset-0 bg-white opacity-50">
+</path> </svg> <span id="resetBtnText">Sync Currencies</span> </button> </div> </div> </div> <!-- Result Modal --> <div id="plansResultModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4"> <div class="absolute inset-0 bg-white opacity-50">
 </div> <div class="dark: rounded-lg shadow-xl max-w-lg w-full z-10 p-6"> <div class="flex items-start justify-between"> <h3 id="modalTitle" class="text-lg font-semibold text-gray-900 ">Sync Result</h3> <button id="closeModal" class="text-gray-500 hover:text-gray-700 ">&times;</button> </div> <div class="mt-4 text-sm text-gray-700 "> <p id="modalMessage">Processing...</p> <div id="modalCounts" class="mt-4 hidden"> <ul class="space-y-1"> <li>
 <strong>Inserted:</strong> <span id="countInserted">0</span>
 </li> <li>
@@ -131,11 +131,29 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const currentContentType = @json(request('type'));
+    const filterForm = document.querySelector('form[action="{{ route('dashboard') }}"][method="GET"]');
+    if (filterForm && ['blog', 'kb'].includes(currentContentType)) {
+        const typeInput = document.createElement('input');
+        typeInput.type = 'hidden';
+        typeInput.name = 'type';
+        typeInput.value = currentContentType;
+        filterForm.appendChild(typeInput);
+    }
+    document.querySelectorAll('a[href="{{ route('dashboard') }}"]').forEach(link => {
+        if (link.textContent.trim() === 'Clear Filters' && currentContentType) {
+            link.href = `{{ route('dashboard') }}?type=${encodeURIComponent(currentContentType)}`;
+        }
+    });
+
     /* Elements */
-    const btn = document.getElementById('resetPlansBtn');
-    if (!btn) return;
-    const spinner = document.getElementById('resetSpinner');
-    const btnText = document.getElementById('resetBtnText');
+    const plansBtn = document.getElementById('syncPlansBtn');
+    const currenciesBtn = document.getElementById('syncCurrenciesBtn');
+    if (!plansBtn || !currenciesBtn) return;
+    const plansSpinner = document.getElementById('plansSpinner');
+    const currenciesSpinner = document.getElementById('currenciesSpinner');
+    const plansBtnText = document.getElementById('plansBtnText');
+    const currenciesBtnText = document.getElementById('resetBtnText');
     const modal = document.getElementById('plansResultModal');
     const modalTitle = document.getElementById('modalTitle');
     const modalMessage = document.getElementById('modalMessage');
@@ -145,24 +163,44 @@ document.addEventListener('DOMContentLoaded', function () {
     const countTotal = document.getElementById('countTotal');
     const modalOkBtn = document.getElementById('modalOkBtn');
     const closeModal = document.getElementById('closeModal');
-    const route = "{{ route('plans.getplansdata') }}";
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
 
     function openModal(){ modal.classList.remove('hidden'); modal.classList.add('flex'); }
     function closeModalFn(){ modal.classList.remove('flex'); modal.classList.add('hidden'); }
 
-    /* Reset click */
-    btn.addEventListener('click', async (e) => {
-        e.preventDefault(); spinner.classList.remove('hidden'); btn.setAttribute('disabled','disabled'); btnText.textContent = 'Resetting...'; modalMessage.textContent = 'Processing...'; modalCounts.classList.add('hidden');
+    async function runSync(e, type) {
+        e.preventDefault();
+        const btn = e.currentTarget;
+        if (btn.dataset.syncing === 'true') return;
+        btn.dataset.syncing = 'true';
+        const route = type === 'plans' ? btn.href : btn.dataset.syncUrl;
+        const spinner = type === 'plans' ? plansSpinner : currenciesSpinner;
+        const btnText = type === 'plans' ? plansBtnText : currenciesBtnText;
+        const idleText = type === 'plans' ? 'Sync Plans' : 'Sync Currencies';
+        spinner.classList.remove('hidden');
+        btn.setAttribute('disabled','disabled');
+        btn.setAttribute('aria-disabled','true');
+        btnText.textContent = 'Syncing...';
+        modalMessage.textContent = 'Processing...';
+        modalCounts.classList.add('hidden');
         try {
             const res = await fetch(route, { method: 'POST', headers: { 'X-CSRF-TOKEN': token, 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
             let json = null; try { json = await res.json(); } catch(e){}
             if (!res.ok) { modalTitle.textContent = 'Failed'; modalMessage.textContent = json?.message || `Sync failed (HTTP ${res.status})`; }
-            else if (json?.ok) { modalTitle.textContent = 'Success'; modalMessage.textContent = 'Plans synced successfully.'; countInserted.textContent = json.inserted ?? 0; countUpdated.textContent = json.updated ?? 0; countTotal.textContent = json.total_processed ?? ((json.inserted ?? 0) + (json.updated ?? 0)); modalCounts.classList.remove('hidden'); }
+            else if (json?.ok) {
+                const summary = json.summary ?? {};
+                const inserted = type === 'plans' ? summary.plans_created : summary.currencies_created;
+                const updated = type === 'plans' ? summary.plans_updated : summary.currencies_updated;
+                const total = type === 'plans' ? summary.products_received : summary.currencies_received;
+                modalTitle.textContent = 'Success'; modalMessage.textContent = json.message || 'Synchronization completed successfully.'; countInserted.textContent = inserted ?? 0; countUpdated.textContent = updated ?? 0; countTotal.textContent = total ?? ((inserted ?? 0) + (updated ?? 0)); modalCounts.classList.remove('hidden');
+            }
             else { modalTitle.textContent = 'Failed'; modalMessage.textContent = json?.message || 'Unknown response from server.'; }
         } catch (err) { console.error(err); modalTitle.textContent = 'Failed'; modalMessage.textContent = 'Network error or request blocked.'; }
-        finally { spinner.classList.add('hidden'); btn.removeAttribute('disabled'); btnText.textContent = 'Reset'; openModal(); }
-    });
+        finally { spinner.classList.add('hidden'); btn.removeAttribute('disabled'); btn.removeAttribute('aria-disabled'); delete btn.dataset.syncing; btnText.textContent = idleText; openModal(); }
+    }
+
+    plansBtn.addEventListener('click', (e) => runSync(e, 'plans'));
+    currenciesBtn.addEventListener('click', (e) => runSync(e, 'currencies'));
 
     /* Modal controls */
     modalOkBtn.addEventListener('click', closeModalFn); closeModal.addEventListener('click', closeModalFn); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalFn(); });

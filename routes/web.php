@@ -6,11 +6,12 @@ use App\Http\Controllers\HostingController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\PlanController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\SSLController;
 use App\Http\Controllers\DomainController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\HostingPageController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -74,13 +75,13 @@ Route::post('/api/currency/set', function (Illuminate\Http\Request $request) {
 })->name('api.currency.set');
 
 // Hosting Routes
-Route::get('/shared-hosting', [HostingController::class, 'shared'])->name('hosting.shared');
-Route::get('/managed-wordpress-hosting', [HostingController::class, 'wordpress'])->name('hosting.wordpress');
-Route::get('/woocommerce-hosting', [HostingController::class, 'woocommerce'])->name('hosting.woocommerce');
-Route::get('/vps-hosting', [HostingController::class, 'vps'])->name('hosting.vps');
-Route::get('/dedicated-server', [HostingController::class, 'dedicated'])->name('hosting.dedicated');
-Route::get('/nodejs-hosting', [HostingController::class, 'nodejs'])->name('hosting.nodejs');
-Route::get('/reseller-hosting', [HostingController::class, 'reseller'])->name('hosting.reseller');
+Route::get('/shared-hosting', fn (HostingPageController $controller) => $controller->show('shared'))->name('hosting.shared');
+Route::get('/managed-wordpress-hosting', fn (HostingPageController $controller) => $controller->show('wordpress'))->name('hosting.wordpress');
+Route::get('/woocommerce-hosting', fn (HostingPageController $controller) => $controller->show('woocommerce'))->name('hosting.woocommerce');
+Route::get('/vps-hosting', fn (HostingPageController $controller) => $controller->show('vps'))->name('hosting.vps');
+Route::get('/dedicated-server', fn (HostingPageController $controller) => $controller->show('dedicated'))->name('hosting.dedicated');
+Route::get('/nodejs-hosting', fn (HostingPageController $controller) => $controller->show('nodejs'))->name('hosting.nodejs');
+Route::get('/reseller-hosting', fn (HostingPageController $controller) => $controller->show('reseller'))->name('hosting.reseller');
 Route::get('/compare-hosting', [HostingController::class, 'compare'])->name('hosting.compare');
 Route::get('/ai-website-builder', function () {
     return view('user.ai-builder');
@@ -111,10 +112,6 @@ Route::get('/guides', function () {
     return view('user.guides');
 })->name('guides');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -122,7 +119,8 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [BlogController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+    Route::put('/admin/plans', [AdminController::class, 'updatePlans'])->name('admin.plans.update');
     Route::get('/get-plans-data', [PlanController::class, 'getPlansData'])->name('plans.getPlansData');
 
     // Blog Routes
@@ -166,7 +164,7 @@ Route::get('/refund-policy', function () {
     return view('user.refund-policy');
 })->name('refund-policy');
 
-Route::get('/ssl', [SSLController::class, 'ssl'])->name('ssl');
+Route::get('/ssl', fn (HostingPageController $controller) => $controller->show('ssl'))->name('ssl');
 
 Route::get('/website-migration', function () {
     return view('user.website-migration');
