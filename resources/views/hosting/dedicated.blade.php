@@ -286,6 +286,9 @@
                                 <td>
                                     <div class="font-extrabold text-slate-900 text-lg mb-1">{{ $plan->name }}</div>
                                     <div class="text-xs font-bold text-sky-600 uppercase tracking-wider">{{ $catText }}</div>
+                                    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+                                        <div class="text-xs font-bold text-sky-600 uppercase tracking-wider">{{ $plan->badge_text }}</div>
+                                    @endif
                                 </td>
                                 <td class="font-semibold text-slate-700">{{ $features[0] ?? '-' }}</td>
                                 <td class="font-semibold text-slate-700">{{ $features[1] ?? '-' }}</td>
@@ -901,4 +904,5 @@
 }
 </script>
 @endpush
+@include('hosting.partials.collection-plans')
 </x-hosting-layout>

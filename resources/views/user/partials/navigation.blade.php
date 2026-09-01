@@ -744,9 +744,28 @@
                 data.country?.alpha2Code ||
                 null;
 
-            const detectedCurrency =
+            let detectedCurrency =
                 data.country?.currencies?.[0]?.code ||
                 null;
+
+            /*
+             * FRONTEND CHANGE:
+             *
+             * For now, visitors from the Europe region should use EUR,
+             * regardless of the country's primary currency returned by
+             * countries.dev.
+             *
+             * All other regions keep the existing currency detection logic.
+             */
+            const region =
+                data.country?.region || '';
+
+            if (
+                String(region).toLowerCase() ===
+                'europe'
+            ) {
+                detectedCurrency = 'EUR';
+            }
 
 
             if (countryCode) {

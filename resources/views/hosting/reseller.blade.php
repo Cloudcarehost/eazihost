@@ -185,9 +185,9 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($data as $plan)
-            <div class="plan-card bg-white rounded-2xl border {{ $loop->index == 1 ? 'border-sky-500 ring-4 ring-sky-100' : 'border-slate-200' }} p-7 flex flex-col relative" data-plan="{{ $plan->slug2 ?? '' }}">
-                @if($loop->index == 1)
-                <span class="absolute -top-3 left-6 bg-sky-500 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Most Popular</span>
+            <div class="plan-card bg-white rounded-2xl border {{ !empty($plan->is_featured) ? 'border-sky-500 ring-4 ring-sky-100' : 'border-slate-200' }} p-7 flex flex-col relative" data-plan="{{ $plan->slug2 ?? '' }}">
+                @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+                <span class="absolute -top-3 left-6 bg-sky-500 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">{{ $plan->badge_text }}</span>
                 @endif
                 <h3 class="text-xl font-extrabold text-gray-900 mb-1">{{ $plan->name }}</h3>
                 <div class="h-6 mb-2">
@@ -869,4 +869,5 @@
 { "@@context": "https://schema.org", "@@type": "FAQPage", "mainEntity": [ { "@@type": "Question", "name": "What is reseller hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "Reseller hosting lets you buy a pool of hosting resources and split it into separate accounts that you sell under your own brand." } }, { "@@type": "Question", "name": "Can I sell hosting under my own brand?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. White-label reseller hosting is built so clients see your packages, pricing, nameservers, and support." } }, { "@@type": "Question", "name": "Do I need technical knowledge to use reseller hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "You should be comfortable with domains and cPanel-level tasks. You do not need to administer physical servers." } }, { "@@type": "Question", "name": "What is WHM?", "acceptedAnswer": { "@@type": "Answer", "text": "WHM is the reseller control panel used to create packages, add accounts, and allocate resources." } }, { "@@type": "Question", "name": "Can I migrate from another reseller hosting provider?", "acceptedAnswer": { "@@type": "Answer", "text": "Often yes. Share your current setup with the CloudCareHost migration team to review eligible accounts." } } ] }
 </script>
 @endpush
+@include('hosting.partials.collection-plans')
 </x-hosting-layout>

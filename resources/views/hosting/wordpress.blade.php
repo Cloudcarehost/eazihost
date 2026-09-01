@@ -162,9 +162,9 @@
     </div>
 </section>
 <!-- 3. Plans Section -->-> <section id="plansData" class="bg-white py-10 lg:py-20 relative z-10"> <div class="container max-w-screen-xl mx-auto px-4"> <div class="text-center mb-12"> <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-gray-900">Choose the Right Managed WordPress Hosting Plan</h2> <p class="text-gray-600 max-w-3xl mx-auto text-lg">Whether you’re launching a new website or managing an established business, there’s a plan to match your needs. Pick the resources you need today and scale comfortably as your website grows.</p> </div> <div class="flex justify-center mb-12"> <div class="bg-blue-50 p-1.5 rounded-xl border border-gray-200 border-primary/20 inline-flex flex-wrap justify-center gap-1 shadow-lg backdrop-blur-md"> <button data-period="monthly" class="billing-btn bg-primary text-gray-900 px-6 py-2.5 rounded-lg font-medium transition-all">1 Month</button> <button data-period="annually" class="billing-btn text-gray-600 hover:text-gray-900 px-6 py-2.5 rounded-lg font-medium transition-all relative"> 12 Months <span class="absolute -top-3 -right-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">SAVE</span> </button> <button data-period="biennially" class="billing-btn text-gray-600 hover:text-gray-900 px-6 py-2.5 rounded-lg font-medium transition-all">24 Months</button> <button data-period="triennially" class="billing-btn text-gray-600 hover:text-gray-900 px-6 py-2.5 rounded-lg font-medium transition-all">36 Months</button> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
-<div class="plan-card p-6 md:p-8 lg:p-10 flex flex-col transform transition-all duration-300 {{ $loop->index == 1 ? 'lg:scale-105 z-10 scale-100' : '' }} relative h-full bg-[#f3f6fa] rounded-[24px] lg:rounded-[36px]" style="border: 2px solid #0EA5E9; box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.4), -12px -12px 24px rgba(255, 255, 255, 0.8), inset 4px 4px 10px rgba(255, 255, 255, 0.7), inset -4px -4px 10px rgba(163, 177, 198, 0.1);" data-plan="{{ $plan->slug2 ?? '' }}">
-    @if($loop->index == 1)
-    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">Most Popular</span></div>
+<div class="plan-card p-6 md:p-8 lg:p-10 flex flex-col transform transition-all duration-300 {{ !empty($plan->is_featured) ? 'lg:scale-105 z-10 scale-100' : '' }} relative h-full bg-[#f3f6fa] rounded-[24px] lg:rounded-[36px]" style="border: 2px solid #0EA5E9; box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.4), -12px -12px 24px rgba(255, 255, 255, 0.8), inset 4px 4px 10px rgba(255, 255, 255, 0.7), inset -4px -4px 10px rgba(163, 177, 198, 0.1);" data-plan="{{ $plan->slug2 ?? '' }}">
+    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span></div>
     @endif
     <h3 class="text-2xl font-bold text-gray-900 mb-2 text-center">{{ $plan->name }}</h3>
     
@@ -1042,9 +1042,8 @@
                         document.querySelectorAll('.group').forEach(el => { el.addEventListener('click', function() { this.classList.toggle('is-active'); }); });
         updatePrices('annually');
     </script>
+@include('hosting.partials.collection-plans')
 </x-hosting-layout>
-
-
 
 
 

@@ -13,113 +13,337 @@
         </div>
     @endif
 
-    <div class="dark: overflow-hidden shadow-sm sm:rounded-lg">
-        <div class="p-6 text-gray-900 ">
-            <div class="flex justify-between items-center mb-6">
-                <div>
-                    <h2 class="text-2xl font-semibold">Plans Management</h2>
-                    <p class="text-sm text-gray-500 mt-1">
-                        WHMCS fields are view-only. Local display settings remain unchanged during synchronization.
-                    </p>
+    <form method="POST" action="{{ route('admin.plans.update') }}">
+        @csrf
+        @method('PUT')
+
+        <div class="dark: overflow-hidden shadow-sm sm:rounded-lg mb-6">
+            <div class="p-6 text-gray-900 ">
+                <div class="mb-6 flex items-start justify-between">
+                    <div>
+                        <h2 class="text-2xl font-semibold">Global Plan Status</h2>
+                        <p class="text-sm text-gray-500 mt-1">
+                            WHMCS fields are view-only. Disabling a plan here hides it from every page.
+                        </p>
+                    </div>
+                    <button type="button" data-collapse-target="global-plan-status-content" aria-expanded="true"
+                        class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
+                        <span data-collapse-icon class="text-sm font-bold">&minus;</span>
+                    </button>
                 </div>
-            </div>
 
-            <form method="POST" action="{{ route('admin.plans.update') }}">
-                @csrf
-                @method('PUT')
-
-                <div class="overflow-x-auto">
+                <div id="global-plan-status-content" class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 ">
                         <thead class="bg-white ">
                             <tr>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Plan</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Group</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">WHMCS ID</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product URL</th>
-                                <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Active</th>
-                                <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Homepage</th>
-                                <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Most Popular</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Badge Text</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sort Order</th>
+                                <th
+                                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Plan</th>
+                                <th
+                                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    WHMCS Group</th>
+                                <th
+                                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    WHMCS ID</th>
+                                <th
+                                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Product URL</th>
+                                <th
+                                    class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Active</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200 ">
-                            @forelse ($plans as $index => $plan)
-                                <tr data-plan-row="{{ $plan->id }}">
+                            @foreach ($plans as $planIndex => $plan)
+                                <tr>
                                     <td class="px-4 py-4 whitespace-nowrap">
-                                        <input type="hidden" name="plans[{{ $index }}][id]" value="{{ $plan->id }}">
+                                        <input type="hidden" name="plans[{{ $planIndex }}][id]"
+                                            value="{{ $plan->id }}">
                                         <div class="text-sm font-medium text-gray-900">{{ $plan->name }}</div>
                                     </td>
-                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $plan->group_name }}</td>
-                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $plan->whmcs_pid }}</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        {{ $plan->group_name }}</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $plan->whmcs_pid }}
+                                    </td>
                                     <td class="px-4 py-4 text-sm text-gray-500">
                                         @if ($plan->product_url)
-                                            <a href="{{ $plan->product_url }}" target="_blank" rel="noopener noreferrer" class="text-primary-hover hover:text-orange-800">
+                                            <a href="{{ $plan->product_url }}" target="_blank" rel="noopener noreferrer"
+                                                class="text-primary-hover hover:text-orange-800">
                                                 {{ $plan->product_url }}
                                             </a>
                                         @else
-                                            —
+                                            &mdash;
                                         @endif
                                     </td>
                                     <td class="px-4 py-4 text-center">
-                                        <input type="hidden" name="plans[{{ $index }}][is_active]" value="0">
-                                        <input type="checkbox" name="plans[{{ $index }}][is_active]" value="1" data-plan-active
-                                            {{ old("plans.$index.is_active", $plan->is_active) ? 'checked' : '' }}>
-                                    </td>
-                                    <td class="px-4 py-4 text-center">
-                                        <input type="hidden" name="plans[{{ $index }}][show_on_homepage]" value="0">
-                                        <input type="checkbox" name="plans[{{ $index }}][show_on_homepage]" value="1" data-plan-homepage
-                                            {{ old("plans.$index.show_on_homepage", $plan->show_on_homepage) ? 'checked' : '' }}>
-                                    </td>
-                                    <td class="px-4 py-4 text-center">
-                                        <input type="radio" name="featured_plan_id" value="{{ $plan->id }}" data-featured-plan
-                                            {{ (string) old('featured_plan_id', $plans->firstWhere('is_featured', 1)?->id) === (string) $plan->id ? 'checked' : '' }}>
-                                    </td>
-                                    <td class="px-4 py-4">
-                                        <input type="text" name="plans[{{ $index }}][badge_text]"
-                                            value="{{ old("plans.$index.badge_text", $plan->badge_text) }}" maxlength="100"
-                                            class="w-40 rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
-                                    </td>
-                                    <td class="px-4 py-4">
-                                        <input type="number" name="plans[{{ $index }}][sort_order]"
-                                            value="{{ old("plans.$index.sort_order", $plan->sort_order) }}" min="0" max="4294967295" required
-                                            class="w-24 rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
+                                        <input type="hidden" name="plans[{{ $planIndex }}][is_active]"
+                                            value="0">
+                                        <input type="checkbox" name="plans[{{ $planIndex }}][is_active]"
+                                            value="1" data-global-active="{{ $plan->id }}"
+                                            {{ old("plans.$planIndex.is_active", $plan->is_active) ? 'checked' : '' }}>
                                     </td>
                                 </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="9" class="px-6 py-4 text-center text-sm text-gray-500">No plans found. Run WHMCS Plan Sync first.</td>
-                                </tr>
-                            @endforelse
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
-
-                @if ($plans->isNotEmpty())
-                    <div class="mt-4 flex items-center justify-between">
-                        <label class="inline-flex items-center text-sm text-gray-600">
-                            <input type="radio" name="featured_plan_id" value="" {{ old('featured_plan_id', $plans->firstWhere('is_featured', 1)?->id) === null ? 'checked' : '' }}>
-                            <span class="ml-2">No Most Popular plan</span>
-                        </label>
-
-                        <button type="submit" class="bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md">
-                            Save Plan Settings
-                        </button>
-                    </div>
-                @endif
-            </form>
+            </div>
         </div>
-    </div>
+
+        <div class="dark: overflow-hidden shadow-sm sm:rounded-lg mb-6">
+            <div class="p-6 text-gray-900">
+                <div class="mb-6 flex items-start justify-between">
+                    <div>
+                        <h2 class="text-2xl font-semibold">Page-Specific Plan Display</h2>
+                        <p class="text-sm text-gray-500 mt-1">
+                            Manage Homepage and hosting-page visibility, featured plans, badges, and ordering.
+                        </p>
+                    </div>
+                    <button type="button" data-collapse-target="page-specific-plan-display-content"
+                        aria-expanded="true"
+                        class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
+                        <span data-collapse-icon class="text-sm font-bold">&minus;</span>
+                    </button>
+                </div>
+
+                <div id="page-specific-plan-display-content">
+                    @foreach ($collections as $collectionIndex => $collection)
+                        @php
+                            $items = $collectionItems->get($collection->id, collect());
+                            $currentFeaturedItemId = $items->firstWhere('is_featured', 1)?->id;
+                        @endphp
+
+                        <div class="dark: overflow-hidden shadow-sm sm:rounded-lg mb-6"
+                            data-collection="{{ $collection->id }}">
+                            <div class="p-6 text-gray-900 ">
+                                <input type="hidden" name="collections[{{ $collectionIndex }}][id]"
+                                    value="{{ $collection->id }}">
+
+                                <div class="mb-6 flex items-start justify-between">
+                                    <div>
+                                        <h2 class="text-2xl font-semibold">{{ $collection->name }}</h2>
+                                        <p class="text-sm text-gray-500 mt-1">
+                                            Visibility, Most Popular, badge text, and ordering apply only to this page.
+                                        </p>
+                                    </div>
+                                    <button type="button"
+                                        data-collapse-target="plan-collection-content-{{ $collection->id }}"
+                                        aria-expanded="true"
+                                        class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
+                                        <span data-collapse-icon class="text-sm font-bold">&minus;</span>
+                                    </button>
+                                </div>
+
+                                <div id="plan-collection-content-{{ $collection->id }}">
+                                    <div class="overflow-x-auto">
+                                        <table class="min-w-full divide-y divide-gray-200 ">
+                                            <thead class="bg-white ">
+                                                <tr>
+                                                    <th
+                                                        class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Plan</th>
+                                                    <th
+                                                        class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        WHMCS Group</th>
+                                                    <th
+                                                        class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        WHMCS ID</th>
+                                                    <th
+                                                        class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Visible</th>
+                                                    <th
+                                                        class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Most Popular</th>
+                                                    <th
+                                                        class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Badge Text</th>
+                                                    <th
+                                                        class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        Sort Order</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="bg-white divide-y divide-gray-200 ">
+                                                @forelse ($items as $itemIndex => $item)
+                                                    <tr data-collection-item>
+                                                        <td class="px-4 py-4 whitespace-nowrap">
+                                                            <input type="hidden"
+                                                                name="collections[{{ $collectionIndex }}][items][{{ $itemIndex }}][id]"
+                                                                value="{{ $item->id }}">
+                                                            <input type="hidden"
+                                                                name="collections[{{ $collectionIndex }}][items][{{ $itemIndex }}][plan_id]"
+                                                                value="{{ $item->plan_id }}">
+                                                            <div class="text-sm font-medium text-gray-900">
+                                                                {{ $item->name }}</div>
+                                                        </td>
+                                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                            {{ $item->group_name }}</td>
+                                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                            {{ $item->whmcs_pid }}</td>
+                                                        <td class="px-4 py-4 text-center">
+                                                            <input type="hidden"
+                                                                name="collections[{{ $collectionIndex }}][items][{{ $itemIndex }}][is_visible]"
+                                                                value="0">
+                                                            <input type="checkbox"
+                                                                name="collections[{{ $collectionIndex }}][items][{{ $itemIndex }}][is_visible]"
+                                                                value="1" data-item-visible
+                                                                {{ old("collections.$collectionIndex.items.$itemIndex.is_visible", $item->is_visible) ? 'checked' : '' }}>
+                                                        </td>
+                                                        <td class="px-4 py-4 text-center">
+                                                            <input type="radio"
+                                                                name="collections[{{ $collectionIndex }}][featured_item_id]"
+                                                                value="{{ $item->id }}" data-featured-item
+                                                                {{ (string) old("collections.$collectionIndex.featured_item_id", $currentFeaturedItemId) === (string) $item->id ? 'checked' : '' }}>
+                                                        </td>
+                                                        <td class="px-4 py-4">
+                                                            <input type="text"
+                                                                name="collections[{{ $collectionIndex }}][items][{{ $itemIndex }}][badge_text]"
+                                                                value="{{ old("collections.$collectionIndex.items.$itemIndex.badge_text", $item->badge_text) }}"
+                                                                maxlength="100"
+                                                                class="w-40 rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
+                                                        </td>
+                                                        <td class="px-4 py-4">
+                                                            <input type="number"
+                                                                name="collections[{{ $collectionIndex }}][items][{{ $itemIndex }}][sort_order]"
+                                                                value="{{ old("collections.$collectionIndex.items.$itemIndex.sort_order", $item->sort_order) }}"
+                                                                min="0" max="4294967295" required
+                                                                class="w-24 rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="7"
+                                                            class="px-6 py-4 text-center text-sm text-gray-500">No
+                                                            plans are assigned to this collection.</td>
+                                                    </tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    @if ($items->isNotEmpty())
+                                        <div class="mt-4">
+                                            <label class="inline-flex items-center text-sm text-gray-600">
+                                                <input type="radio"
+                                                    name="collections[{{ $collectionIndex }}][featured_item_id]"
+                                                    value=""
+                                                    {{ old("collections.$collectionIndex.featured_item_id", $currentFeaturedItemId) === null ? 'checked' : '' }}>
+                                                <span class="ml-2">No Most Popular plan for
+                                                    {{ $collection->name }}</span>
+                                            </label>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <div class="dark: overflow-hidden shadow-sm sm:rounded-lg mb-6">
+            <div class="p-6 text-gray-900">
+                <div class="mb-6 flex items-start justify-between">
+                    <div>
+                        <h2 class="text-2xl font-semibold">Billing Cycle Availability</h2>
+                        <p class="text-sm text-gray-500 mt-1">
+                            Choose which available WHMCS billing cycles are shown for every plan in each group.
+                        </p>
+                    </div>
+                    <button type="button" data-collapse-target="billing-cycle-availability-content"
+                        aria-expanded="true"
+                        class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
+                        <span data-collapse-icon class="text-sm font-bold">&minus;</span>
+                    </button>
+                </div>
+
+                <div id="billing-cycle-availability-content">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-white">
+                                <tr>
+                                    <th
+                                        class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        WHMCS Group</th>
+                                    @foreach ($billingCycles as $cycle)
+                                        <th
+                                            class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            {{ $cycle->name }}
+                                        </th>
+                                    @endforeach
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                @foreach ($billingGroups as $group)
+                                    <tr>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            {{ $group->name }}</td>
+                                        @foreach ($billingCycles as $cycle)
+                                            @php
+                                                $key = $group->id . ':' . $cycle->id;
+                                                $setting = $billingSettings->get($key);
+                                                $hasPrice = $pricedCycleKeys->has($key);
+                                            @endphp
+                                            <td class="px-4 py-4 text-center">
+                                                @if ($setting && $hasPrice)
+                                                    <input type="hidden"
+                                                        name="group_billing_settings[{{ $setting->id }}]"
+                                                        value="0">
+                                                    <input type="checkbox"
+                                                        name="group_billing_settings[{{ $setting->id }}]"
+                                                        value="1"
+                                                        {{ old("group_billing_settings.{$setting->id}", $setting->is_enabled) ? 'checked' : '' }}>
+                                                @else
+                                                    <span class="text-gray-400"
+                                                        title="No WHMCS price available">&mdash;</span>
+                                                @endif
+                                            </td>
+                                        @endforeach
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="submit"
+                class="bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md">
+                Save Plan Settings
+            </button>
+        </div>
+    </form>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            document.querySelectorAll('[data-featured-plan]').forEach(radio => {
-                radio.addEventListener('change', function () {
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('[data-collapse-target]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const content = document.getElementById(this.dataset.collapseTarget);
+                    if (!content) return;
+
+                    const willCollapse = !content.classList.contains('hidden');
+                    content.classList.toggle('hidden');
+                    this.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
+
+                    const icon = this.querySelector('[data-collapse-icon]');
+                    if (icon) icon.textContent = willCollapse ? '+' : '\u2212';
+                });
+            });
+
+            document.querySelectorAll('[data-featured-item]').forEach(radio => {
+                radio.addEventListener('change', function() {
                     if (!this.checked) return;
 
-                    const row = this.closest('[data-plan-row]');
-                    row?.querySelector('[data-plan-active]')?.setAttribute('checked', 'checked');
-                    row?.querySelector('[data-plan-homepage]')?.setAttribute('checked', 'checked');
+                    const row = this.closest('[data-collection-item]');
+                    const visible = row?.querySelector('[data-item-visible]');
+                    const planId = row?.querySelector('input[name$="[plan_id]"]')?.value;
+                    const globalActive = planId ?
+                        document.querySelector(`[data-global-active="${planId}"]`) :
+                        null;
+
+                    if (visible) visible.checked = true;
+                    if (globalActive) globalActive.checked = true;
                 });
             });
         });

@@ -816,6 +816,12 @@ class HostingController extends Controller
                 '=',
                 'p.plan_group_id'
             )
+            ->join('plan_collection_items as pci', 'pci.plan_id', '=', 'p.id')
+            ->join('plan_collections as pc', function ($join) {
+                $join->on('pc.id', '=', 'pci.plan_collection_id')
+                    ->where('pc.slug', '=', 'homepage')
+                    ->where('pc.is_active', '=', 1);
+            })
             ->leftJoin(
                 'plan_prices as pp',
                 function ($join) use ($currency) {
@@ -830,7 +836,7 @@ class HostingController extends Controller
                 'pp.billing_cycle_id'
             )
             ->where('p.is_active', 1)
-            ->where('p.show_on_homepage', 1)
+            ->where('pci.is_visible', 1)
             ->where('pg.is_active', 1)
             ->select(
                 'p.id',
@@ -838,9 +844,9 @@ class HostingController extends Controller
                 'p.slug',
                 'p.product_url',
                 'p.pay_type',
-                'p.is_featured',
-                'p.badge_text',
-                'p.sort_order',
+                'pci.is_featured',
+                'pci.badge_text',
+                'pci.sort_order',
                 'pg.slug as group_slug',
                 'pg.name as group_name'
             )
@@ -886,13 +892,13 @@ class HostingController extends Controller
                 'p.slug',
                 'p.product_url',
                 'p.pay_type',
-                'p.is_featured',
-                'p.badge_text',
-                'p.sort_order',
+                'pci.is_featured',
+                'pci.badge_text',
+                'pci.sort_order',
                 'pg.slug',
                 'pg.name'
             )
-            ->orderBy('p.sort_order')
+            ->orderBy('pci.sort_order')
             ->orderBy('p.id')
             ->get();
 

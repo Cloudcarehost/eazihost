@@ -478,6 +478,108 @@ class WhmcsSyncController extends Controller
                 $planIds = $plans->pluck('id')->all();
 
                 /*
+                 * Ensure newly synchronized products are available in the
+                 * appropriate admin display collections. Homepage entries
+                 * start hidden; WHMCS-group collections start visible.
+                 * Existing collection settings are never overwritten.
+                 */
+                $collectionGroups = DB::table('plan_groups')
+                    ->get([
+                        'id',
+                        'name',
+                        'slug',
+                        'is_active',
+                    ]);
+
+                foreach ($collectionGroups as $group) {
+                    DB::table('plan_collections')->insertOrIgnore([
+                        'plan_group_id' => $group->id,
+                        'name' => $group->name,
+                        'slug' => $group->slug,
+                        'is_active' => $group->is_active,
+                        'created_at' => $timestamp,
+                        'updated_at' => $timestamp,
+                    ]);
+
+                    DB::table('plan_collections')
+                        ->where('slug', $group->slug)
+                        ->whereNull('plan_group_id')
+                        ->update([
+                            'plan_group_id' => $group->id,
+                            'updated_at' => $timestamp,
+                        ]);
+                }
+
+                $collections = DB::table('plan_collections')
+                    ->get([
+                        'id',
+                        'plan_group_id',
+                        'slug',
+                    ]);
+                $plansForCollections = DB::table('plans')
+                    ->whereIn('id', $planIds)
+                    ->get([
+                        'id',
+                        'whmcs_pid',
+                        'plan_group_id',
+                    ]);
+                $collectionRows = [];
+
+                foreach ($collections as $collection) {
+                    foreach ($plansForCollections as $plan) {
+                        $isHomepage = $collection->slug === 'homepage';
+                        $belongsToMappedGroup = $collection->plan_group_id !== null
+                            && (int) $collection->plan_group_id === (int) $plan->plan_group_id;
+
+                        if (!$isHomepage && !$belongsToMappedGroup) {
+                            continue;
+                        }
+
+                        $collectionRows[] = [
+                            'plan_collection_id' => $collection->id,
+                            'plan_id' => $plan->id,
+                            'is_visible' => $belongsToMappedGroup,
+                            'is_featured' => false,
+                            'badge_text' => null,
+                            'sort_order' => (int) $plan->whmcs_pid,
+                            'created_at' => $timestamp,
+                            'updated_at' => $timestamp,
+                        ];
+                    }
+                }
+
+                if (!empty($collectionRows)) {
+                    DB::table('plan_collection_items')->insertOrIgnore($collectionRows);
+                }
+
+                /*
+                 * Ensure every synchronized WHMCS group has billing-cycle
+                 * visibility settings. insertOrIgnore preserves admin choices.
+                 */
+                $groupBillingRows = [];
+                $syncedGroupIds = $plansForCollections
+                    ->pluck('plan_group_id')
+                    ->unique()
+                    ->filter();
+
+                foreach ($syncedGroupIds as $groupId) {
+                    foreach ($billingCycleCodes as $cycleCode) {
+                        $groupBillingRows[] = [
+                            'plan_group_id' => $groupId,
+                            'billing_cycle_id' => $billingCycles[$cycleCode]->id,
+                            'is_enabled' => 1,
+                            'created_at' => $timestamp,
+                            'updated_at' => $timestamp,
+                        ];
+                    }
+                }
+
+                if ($groupBillingRows) {
+                    DB::table('plan_group_billing_cycle_settings')
+                        ->insertOrIgnore($groupBillingRows);
+                }
+
+                /*
                  * --------------------------------------------------------
                  * 6D. Ensure every plan has local billing-cycle settings.
                  *
