@@ -26,6 +26,7 @@ class Blog extends Model
         'published_at',
         'meta_title',
         'meta_description',
+        'type',
     ];
 
     /**
@@ -101,6 +102,11 @@ class Blog extends Model
         return $this->belongsToMany(Tag::class);
     }
 
+    public function media()
+    {
+        return $this->hasMany(ContentMedia::class);
+    }
+
     /**
      * Scope a query to only include draft posts.
      *
@@ -131,7 +137,7 @@ class Blog extends Model
      */
     public function getThumbnailUrlAttribute()
     {
-        return $this->thumbnail ? asset('storage/' . $this->thumbnail) : null;
+        return $this->thumbnail ? asset($this->thumbnail) : null;
     }
 
     /**

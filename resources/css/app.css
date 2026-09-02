@@ -4,3 +4,45 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .blog-editor-shell { @apply overflow-hidden rounded-md border border-gray-300 bg-white shadow-sm; }
+    .blog-editor-toolbar { @apply flex flex-wrap items-center gap-1 border-b border-gray-200 bg-gray-50 p-2; }
+    .blog-editor-toolbar button, .blog-editor-file-button { @apply cursor-pointer rounded border border-gray-300 bg-white px-2 py-1 text-xs text-gray-700 hover:bg-gray-100; }
+    .blog-editor-select { @apply rounded border-gray-300 py-1 pl-2 pr-8 text-xs; }
+    .blog-editor-content { @apply min-h-[32rem] max-w-none p-5 text-base leading-7 outline-none; }
+    .blog-editor-content h2 { @apply my-5 text-2xl font-bold; }
+    .blog-editor-content h3 { @apply my-4 text-xl font-bold; }
+    .blog-editor-content h4 { @apply my-3 text-lg font-semibold; }
+    .blog-editor-content ul { @apply my-3 list-disc pl-7; }
+    .blog-editor-content ol { @apply my-3 list-decimal pl-7; }
+    .blog-editor-content blockquote { @apply my-4 border-l-4 border-gray-300 pl-4 italic; }
+    .blog-editor-content pre { @apply my-4 overflow-auto rounded bg-gray-900 p-4 text-white; }
+    .blog-editor-content img { @apply my-5 h-auto max-w-full rounded; }
+    .blog-editor-content table { @apply my-4 w-full border-collapse; }
+    .blog-editor-content th, .blog-editor-content td { @apply border border-gray-300 p-2 align-top; }
+    .blog-editor-content [data-text-align="center"] { text-align: center; }
+    .blog-editor-content [data-text-align="right"] { text-align: right; }
+    .blog-editor-content [data-text-align="left"] { text-align: left; }
+    .blog-editor-source { @apply min-h-[32rem] w-full border-0 p-5 font-mono text-sm outline-none focus:ring-0; }
+}
+
+[data-text-align="center"] { text-align: center; }
+[data-text-align="right"] { text-align: right; }
+[data-text-align="left"] { text-align: left; }
+figure[data-blog-image] figcaption { margin-top: 0.5rem; text-align: center; color: #6b7280; font-size: 0.875rem; }
+
+.blog-article-content p { margin: 0 0 1.25rem; }
+.blog-article-content p:empty { min-height: 1.25rem; }
+.blog-article-content h2,
+.blog-article-content h3,
+.blog-article-content h4 { margin-top: 2rem; margin-bottom: 1rem; }
+.blog-article-content ul,
+.blog-article-content ol { margin: 1rem 0 1.25rem; padding-left: 1.75rem; }
+.blog-article-content ul { list-style: disc; }
+.blog-article-content ol { list-style: decimal; }
+.blog-article-content li { margin: 0.4rem 0; }
+.blog-article-content blockquote,
+.blog-article-content pre,
+.blog-article-content table,
+.blog-article-content figure { margin-top: 1.5rem; margin-bottom: 1.5rem; }

@@ -99,7 +99,7 @@
                 </div>
 
                 <!-- Article Body -->
-                <article class="prose prose-lg max-w-none text-gray-700 bg-white prose-headings:text-gray-900 prose-headings:font-bold prose-headings:-tracking-wider prose-h2:text-3xl prose-h2:mt-12 prose-h2:border-b prose-h2:border-gray-100 prose-h2:pb-4 prose-h3:text-2xl prose-a:text-primary hover:prose-a:text-primary-hover prose-img:rounded-2xl prose-img:shadow-md prose-blockquote:bg-blue-50 prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:py-2 prose-blockquote:font-serif prose-blockquote:text-gray-800 prose-blockquote:rounded-r-lg lg:flex-1 w-full" style="font-family: 'Inter', sans-serif; font-size: 1.125rem; line-height: 1.8;">
+                <article class="blog-article-content prose prose-lg max-w-none text-gray-700 bg-white prose-headings:text-gray-900 prose-headings:font-bold prose-headings:-tracking-wider prose-h2:text-3xl prose-h2:mt-12 prose-h2:border-b prose-h2:border-gray-100 prose-h2:pb-4 prose-h3:text-2xl prose-a:text-primary hover:prose-a:text-primary-hover prose-img:rounded-2xl prose-img:shadow-md prose-blockquote:bg-blue-50 prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:py-2 prose-blockquote:font-serif prose-blockquote:text-gray-800 prose-blockquote:rounded-r-lg lg:flex-1 w-full" style="font-family: 'Inter', sans-serif; font-size: 1.125rem; line-height: 1.8;">
                     {!! $blog->content !!}
                 </article>
             </div>
