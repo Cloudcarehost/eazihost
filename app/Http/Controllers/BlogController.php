@@ -4,8 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\Category;
+use App\Services\BlogContentService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class BlogController extends Controller
 {
@@ -67,50 +71,69 @@ class BlogController extends Controller
     /**
      * Store new blog/kb (admin).
      */
-    public function store(Request $request)
+    public function store(Request $request, BlogContentService $contentService)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
-            'data' => 'required|string',
-            'thumbnail' => 'nullable|file',
+            'data' => 'required|string|max:2000000',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'published_at' => 'nullable|date',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:255',
             'type' => 'nullable|in:blog,kb',
             'tags' => 'nullable|array',
-            'tags.*' => 'exists:tags,id'
+            'tags.*' => 'exists:tags,id',
+            'inline_images' => 'nullable|array|max:100',
+            'inline_images.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-        $blog = new Blog();
-        $blog->title = $request->title;
-        $blog->slug = Str::slug($request->title);
-        $blog->category_id = $request->category_id;
-        $blog->content = $request->data;
-        $blog->user_id = auth()->id();
-        $blog->published_at = $request->published_at;
-        $blog->meta_title = $request->meta_title;
-        $blog->meta_description = $request->meta_description;
-        $blog->type = $request->input('type', 'blog');
+        $blog = null;
 
-        $blog->save(); // Save to get ID
+        try {
+            DB::transaction(function () use ($request, $validated, $contentService, &$blog) {
+                $blog = new Blog();
+                $blog->title = $validated['title'];
+                $blog->slug = Str::slug($validated['title']);
+                $blog->category_id = $validated['category_id'];
+                $blog->content = '<p></p>';
+                $blog->user_id = auth()->id();
+                $blog->published_at = $validated['published_at'] ?? null;
+                $blog->meta_title = $validated['meta_title'] ?? null;
+                $blog->meta_description = $validated['meta_description'] ?? null;
+                $blog->type = $validated['type'] ?? 'blog';
+                $blog->save();
 
-        if ($request->hasFile('thumbnail')) {
-            $image = $request->file('thumbnail');
-            $filename = $blog->id . '.jpg';
-            $path = public_path('images/blog');
+                if ($blog->type === 'blog') {
+                    $blog->content = $contentService->prepare(
+                        $blog,
+                        $validated['data'],
+                        $request->file('inline_images', [])
+                    );
+                    $this->ensureContentIsNotEmpty($blog->content);
 
-            if (! file_exists($path)) {
-                mkdir($path, 0755, true);
+                    if ($request->hasFile('thumbnail')) {
+                        $blog->thumbnail = $contentService->storeThumbnail($blog, $request->file('thumbnail'));
+                    }
+                } else {
+                    $blog->content = $validated['data'];
+                    $this->storeLegacyThumbnail($request, $blog);
+                }
+
+                $blog->save();
+                $blog->tags()->sync($validated['tags'] ?? []);
+
+            });
+        } catch (\Throwable $exception) {
+            if ($blog && $blog->type === 'blog') {
+                $contentService->deleteBlogFiles($blog);
             }
 
-            $image->move($path, $filename);
-            $blog->thumbnail = 'images/blog/' . $filename;
-            $blog->save();
+            throw $exception;
         }
 
-        if ($request->has('tags')) {
-            $blog->tags()->sync($request->tags);
+        if ($blog->type === 'blog') {
+            $contentService->cleanupUnusedMedia($blog);
         }
 
         return redirect()->route('dashboard')->with('success', ucfirst($blog->type) . ' created successfully!');
@@ -119,53 +142,68 @@ class BlogController extends Controller
     /**
      * Update existing blog/kb (admin).
      */
-    public function update(Request $request, Blog $blog)
+    public function update(Request $request, Blog $blog, BlogContentService $contentService)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
-            'data' => 'required|string',
-            'thumbnail' => 'nullable|file',
+            'data' => 'required|string|max:2000000',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'published_at' => 'nullable|date',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:255',
             'type' => 'nullable|in:blog,kb',
             'tags' => 'nullable|array',
-            'tags.*' => 'exists:tags,id'
+            'tags.*' => 'exists:tags,id',
+            'inline_images' => 'nullable|array|max:100',
+            'inline_images.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-        $blog->title = $request->title;
-        $blog->slug = Str::slug($request->title);
-        $blog->category_id = $request->category_id;
-        $blog->content = $request->data;
-        $blog->published_at = $request->published_at;
-        $blog->meta_title = $request->meta_title;
-        $blog->meta_description = $request->meta_description;
-        $blog->type = $request->input('type', $blog->type);
+        try {
+            DB::transaction(function () use ($request, $validated, $blog, $contentService) {
+                $blog->title = $validated['title'];
+                $blog->slug = Str::slug($validated['title']);
+                $blog->category_id = $validated['category_id'];
+                $blog->published_at = $validated['published_at'] ?? null;
+                $blog->meta_title = $validated['meta_title'] ?? null;
+                $blog->meta_description = $validated['meta_description'] ?? null;
+                $blog->type = $validated['type'] ?? $blog->type;
 
-        if ($request->hasFile('thumbnail')) {
-            $image = $request->file('thumbnail');
-            $filename = $blog->id . '.jpg';
-            $path = public_path('images/blog');
+                if ($blog->type === 'blog') {
+                    $blog->content = $contentService->prepare(
+                        $blog,
+                        $validated['data'],
+                        $request->file('inline_images', [])
+                    );
+                    $this->ensureContentIsNotEmpty($blog->content);
 
-            if (! file_exists($path)) {
-                mkdir($path, 0755, true);
+                    if ($request->hasFile('thumbnail')) {
+                        $oldThumbnail = $blog->thumbnail;
+                        $blog->thumbnail = $contentService->storeThumbnail($blog, $request->file('thumbnail'));
+
+                        if ($oldThumbnail && $oldThumbnail !== $blog->thumbnail) {
+                            File::delete(public_path($oldThumbnail));
+                        }
+                    }
+                } else {
+                    $blog->content = $validated['data'];
+                    $this->storeLegacyThumbnail($request, $blog);
+                }
+
+                $blog->save();
+                $blog->tags()->sync($validated['tags'] ?? []);
+            });
+        } catch (\Throwable $exception) {
+            if (($blog->type ?? 'blog') === 'blog') {
+                $blog->refresh();
+                $contentService->cleanupUntrackedFiles($blog);
             }
 
-            if ($blog->thumbnail && file_exists(public_path($blog->thumbnail))) {
-                @unlink(public_path($blog->thumbnail));
-            }
-
-            $image->move($path, $filename);
-            $blog->thumbnail = 'images/blog/' . $filename;
+            throw $exception;
         }
 
-        $blog->save();
-
-        if ($request->has('tags')) {
-            $blog->tags()->sync($request->tags);
-        } else {
-            $blog->tags()->detach();
+        if ($blog->type === 'blog') {
+            $contentService->cleanupUnusedMedia($blog);
         }
 
         return redirect()->route('dashboard')->with('success', ucfirst($blog->type) . ' updated successfully!');
@@ -195,15 +233,47 @@ class BlogController extends Controller
     /**
      * Delete blog/kb (admin).
      */
-    public function destroy(Blog $blog)
+    public function destroy(Blog $blog, BlogContentService $contentService)
     {
-        if ($blog->thumbnail && file_exists(public_path($blog->thumbnail))) {
-            @unlink(public_path($blog->thumbnail));
+        if (($blog->type ?? 'blog') === 'blog') {
+            $contentService->deleteBlogFiles($blog);
+        } elseif ($blog->thumbnail) {
+            File::delete(public_path($blog->thumbnail));
         }
 
         $blog->delete();
 
         return redirect()->route('dashboard')->with('success', ucfirst($blog->type) . ' deleted successfully!');
+    }
+
+    private function ensureContentIsNotEmpty(string $content): void
+    {
+        $plainText = trim(html_entity_decode(strip_tags($content), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+        if ($plainText === '' && ! str_contains($content, '<img')) {
+            throw ValidationException::withMessages([
+                'data' => 'The content field is required.',
+            ]);
+        }
+    }
+
+    private function storeLegacyThumbnail(Request $request, Blog $blog): void
+    {
+        if (! $request->hasFile('thumbnail')) {
+            return;
+        }
+
+        $image = $request->file('thumbnail');
+        $filename = $blog->id.'.jpg';
+        $path = public_path('images/blog');
+        File::ensureDirectoryExists($path, 0755, true);
+
+        if ($blog->thumbnail) {
+            File::delete(public_path($blog->thumbnail));
+        }
+
+        $image->move($path, $filename);
+        $blog->thumbnail = 'images/blog/'.$filename;
     }
 
     /**

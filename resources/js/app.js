@@ -1,15 +1,17 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import { initializeBlogEditor } from './blog-editor';
 
 document.addEventListener('DOMContentLoaded', function() {
-    const editorElement = document.querySelector('#editor');
-    if (editorElement) {
-        ClassicEditor
-            .create(editorElement)
-            .catch(error => {
-                console.error(error);
-            });
+    try {
+        initializeBlogEditor();
+    } catch (error) {
+        const status = document.querySelector('[data-blog-editor-status]');
+        if (status) {
+            status.textContent = `Editor failed to initialize: ${error.message}`;
+            status.classList.add('text-red-600');
+        }
+        console.error(error);
     }
 });
 window.Alpine = Alpine;
