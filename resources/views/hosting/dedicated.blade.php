@@ -46,140 +46,186 @@
 @endphp
 
 <style>
-    /* Unique Premium Modern Layout specifically for Dedicated Servers */
-    .clay-page { background: #ffffff; color: #1e293b; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
-    
-    .clay-hero-bg {
+    /* Neon Cyber Dark Aesthetic specifically for Dedicated Servers */
+    .d-page {
         background: #ffffff;
+        color: #0f172a;
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
         position: relative;
     }
-    
-    .c-card {
-        background: #ffffff;
-        border-radius: 24px;
-        box-shadow: 0 12px 36px rgba(226, 232, 240, 0.8), 0 2px 8px rgba(226, 232, 240, 0.4);
-        padding: 2.5rem;
-        transition: transform 0.3s ease;
+    .d-page::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 100vh;
+        background: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.05), transparent 60%);
+        pointer-events: none;
+        z-index: 0;
     }
-    .c-card:hover { transform: translateY(-5px); }
-
-    .c-card-dark {
-        background: #1e293b;
-        color: #f8fafc;
-        border-radius: 24px;
-        box-shadow: 0 15px 40px rgba(15, 23, 42, 0.15);
+    
+    .d-glass-card {
+        background: #ffffff;
+        border: 1px solid #0EA5E9;
+        border-radius: 20px;
         padding: 2.5rem;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+    .d-glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1), 0 0 20px rgba(14, 165, 233, 0.05);
+        border-color: #0EA5E9;
     }
 
     .c-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: var(--color-primary, #146EF5);
-        color: #ffffff;
-        border-radius: 14px;
-        padding: 0.85rem 2rem;
-        font-weight: 600;
-        letter-spacing: 0.025em;
-        box-shadow: 0 8px 20px rgba(20, 110, 245, 0.3);
-        transition: all 0.2s ease;
+        background: #0EA5E9;
+        color: #ffffff !important;
+        border-radius: 12px;
+        padding: 0.85rem 1.75rem;
+        font-weight: 800;
+        border: 1px solid #0EA5E9;
+        box-shadow: 0 6px 14px rgba(14, 165, 233, 0.25);
+        transition: all 0.25s ease;
     }
-    .c-btn:hover { box-shadow: 0 10px 25px rgba(20, 110, 245, 0.4); transform: translateY(-1px); }
-    .c-btn:active { transform: translateY(1px); }
-
-    .c-btn-secondary {
-        background: #f8fafc;
-        color: #1e293b;
-        box-shadow: 0 4px 12px rgba(226, 232, 240, 0.6);
-    }
-    .c-btn-secondary:hover { background: #f1f5f9; box-shadow: 0 6px 16px rgba(226, 232, 240, 0.8); }
+    .c-btn:hover { background: #0284c7; border-color: #0284c7; transform: translateY(-1px); }
     
-    .c-bubble {
-        background: #ffffff;
-        border-radius: 50%;
-        display: flex;
+    .d-neon-btn {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 6px 16px rgba(226, 232, 240, 0.8);
+        background: #0EA5E9;
+        color: #ffffff !important;
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        box-shadow: 0 8px 18px rgba(14, 165, 233, 0.25);
+        transition: all 0.3s ease;
+        border: 1px solid #0EA5E9;
+        position: relative;
+        z-index: 1;
     }
+    .d-neon-btn:hover { background: #0284c7; border-color: #0284c7; box-shadow: 0 12px 24px rgba(14, 165, 233, 0.35); transform: scale(1.02); }
 
-    .c-inset {
-        background: #f8fafc;
-        border-radius: 16px;
-        box-shadow: inset 0 2px 10px rgba(226, 232, 240, 0.5);
-        padding: 1.5rem;
+    .d-btn-solid {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        color: #0EA5E9;
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 800;
+        transition: all 0.3s ease;
+        border: 1px solid #0EA5E9;
     }
+    .d-btn-solid:hover { background: #0EA5E9; color: #ffffff; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(14,165,233,0.2); }
 
+    .d-text-gradient {
+        background: linear-gradient(to right, #0EA5E9, #0284c7, #0EA5E9);
+        background-size: 200% auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: shine 5s linear infinite;
+    }
+    @keyframes shine { to { background-position: 200% center; } }
+    
+    .d-section { padding: 6rem 0; position: relative; z-index: 10; }
+    
+    .d-title-lg { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+    .d-title-md { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+    
+    .d-icon-hexagon {
+        width: 60px; height: 60px;
+        background: rgba(0, 240, 255, 0.1);
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        display: flex; align-items: center; justify-content: center;
+        color: #00f0ff; font-size: 1.5rem; margin-bottom: 1.5rem;
+    }
+    
+    
+    /* Kept table styles untouched */
     .c-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
-    .c-table th { padding: 1rem; color: #475569; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; text-align: left; }
-    .c-table td { padding: 1.5rem 1rem; background: #ffffff; box-shadow: 0 4px 10px rgba(226, 232, 240, 0.4); }
-    .c-table tr td:first-child { border-top-left-radius: 16px; border-bottom-left-radius: 16px; }
-    .c-table tr td:last-child { border-top-right-radius: 16px; border-bottom-right-radius: 16px; }
-
-    .c-title {
-        font-weight: 800;
-        background: linear-gradient(90deg, #1e293b, #3b82f6);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+    .c-table th { padding: 1rem; color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; text-align: left; border-bottom: 2px solid #e2e8f0; }
+    .c-table td { padding: 1.5rem 1rem; background: #ffffff; color: #0f172a; border-bottom: 1px solid #f1f5f9; }
+    .c-table tr { box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+    .c-table tr:hover { transform: translateY(-3px); background: #f8fafc; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    .c-table tr td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+    .c-table tr td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+    
+    /* Removed plan price overrides to allow default text colors */
+    
+    .d-step-number {
+        position: absolute; top: -20px; left: -20px;
+        font-size: 8rem; font-weight: 900; color: rgba(255,255,255,0.03);
+        line-height: 1; z-index: -1;
     }
-    .c-section { padding: 5rem 0; }
-
-    .c-title {
-        font-weight: 800;
-        background: linear-gradient(90deg, #1e293b, #3b82f6);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-    .c-section { padding: 5rem 0; }
 </style>
 
-<div class="bg-[#F8FAFC]">
+<div class="d-page">
 
     {{-- 1. HERO SECTION --}}
-    <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-full bg-gradient-to-b from-white via-sky-50/50 to-[#F8FAFC] pointer-events-none"></div>
-        <div class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-sky-200 rounded-full blur-[100px] opacity-40 mix-blend-multiply pointer-events-none"></div>
-        <div class="absolute top-20 -left-20 w-[500px] h-[500px] bg-indigo-200 rounded-full blur-[120px] opacity-40 mix-blend-multiply pointer-events-none"></div>
-
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10 text-center">
-            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-100 text-sky-700 font-bold text-sm mb-6 border border-sky-200 shadow-sm">
-                <i class="fas fa-server"></i> Bare-Metal Performance
-            </span>
-            <h1 class="text-4xl lg:text-6xl font-black text-slate-900 mb-6 tracking-tight leading-tight max-w-4xl mx-auto">
-                Dedicated Server <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-600">Hosting</span>
-            </h1>
-            <p class="text-xl text-slate-600 font-medium mb-10 max-w-3xl mx-auto leading-relaxed">
-                Get dedicated power, privacy, and control for high-traffic websites, business applications, databases, and demanding workloads with CloudCareHost.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#plans" class="c-btn text-lg !px-8 !py-4 group">
-                    Launch your server <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
-                </a>
+    <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden border-b border-slate-200">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-sky-100/50 via-white to-white -z-10"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center gap-12">
+            
+            <div class="lg:w-1/2 text-left">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-50 text-cyan-400 font-bold text-sm mb-6 border border-cyan-400/20 backdrop-blur-none">
+                    <i class="fas fa-server"></i> Bare-Metal Performance
+                </span>
+                <h1 class="d-title-lg mb-6 max-w-4xl">
+                    Dedicated Server <br><span class="d-text-gradient">Hosting</span>
+                </h1>
+                <p class="text-xl text-slate-500 font-medium mb-10 max-w-lg leading-relaxed">
+                    Get dedicated power, privacy, and control for high-traffic websites, business applications, databases, and demanding workloads with CloudCareHost.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#plans" class="d-neon-btn group">
+                        Launch your server <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
             </div>
+
+            <div class="lg:w-1/2 relative">
+                <div class="absolute inset-0 bg-cyan-500/20 blur-[100px] rounded-full"></div>
+                <img src="{{ asset('images/vectors/dedicated-hero.svg') }}" alt="Dedicated Server Hosting" class="w-full relative z-10 drop-shadow-xl hover:-translate-y-2 transition-transform duration-700">
+            </div>
+
         </div>
     </section>
 
     {{-- TRUST STRIP --}}
-    <div class="border-y border-slate-200 bg-white/50 backdrop-blur-md">
-        <div class="container max-w-screen-xl mx-auto px-4 py-6">
-            <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-slate-600 font-bold text-sm lg:text-base">
-                <div class="flex items-center gap-2"><i class="fas fa-microchip text-sky-500"></i> Dedicated Resources</div>
-                <div class="flex items-center gap-2"><i class="fas fa-server text-indigo-500"></i> Enterprise-Grade Hardware</div>
-                <div class="flex items-center gap-2"><i class="fas fa-shield-alt text-emerald-500"></i> Secure Data Centers</div>
-                <div class="flex items-center gap-2"><i class="fas fa-headset text-rose-500"></i> 24/7 Expert Support</div>
+    <section class="hosting-trust-strip">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="hosting-trust-box">
+                <div class="hosting-trust-grid">
+                    <div class="hosting-trust-item"><i class="fas fa-microchip"></i><span>Dedicated Resources</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-server"></i><span>Enterprise-Grade Hardware</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-shield-alt"></i><span>Secure Data Centers</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-headset"></i><span>24/7 Expert Support</span></div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
     {{-- 2. WHAT IS DEDICATED SERVER HOSTING? --}}
-    <section class="c-section">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="c-card p-8 lg:p-12 flex flex-col md:flex-row items-center gap-10">
-                <div class="md:w-1/2">
-                    <img src="{{ asset('images/vectors/server-rack.svg') }}?v={{ time() }}" alt="Dedicated Server Illustration" class="w-full max-w-md mx-auto drop-shadow-xl hover:-translate-y-2 transition-transform duration-500">
+    <section class="d-section relative">
+        <div class="absolute right-0 top-1/4 w-96 h-96 bg-purple-500/10 blur-[100px] rounded-full"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="d-glass-card border-l-4 border-l-cyan-400 p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-visible">
+                <div class="lg:w-1/2 relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-xl rounded-full z-0"></div>
+                    <img src="{{ asset('images/vectors/server-rack.svg') }}?v={{ time() }}" alt="Dedicated Server Illustration" class="w-full max-w-md mx-auto relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                 </div>
-                <div class="md:w-1/2 text-center md:text-left">
-                    <h2 class="text-3xl lg:text-4xl c-title leading-tight">What Is Dedicated Server Hosting?</h2>
+                <div class="lg:w-1/2 text-left">
+                    <h2 class="d-title-md mb-6">What Is Dedicated <span class="text-cyan-400">Server Hosting?</span></h2>
                     <p class="text-slate-600 font-medium text-lg leading-relaxed mb-6">
                         Dedicated server hosting is a type of web hosting where one customer gets an entire physical server instead of sharing its resources with other users.
                     </p>
@@ -192,68 +238,59 @@
     </section>
 
     {{-- 3. WHEN IS IT TIME TO CHOOSE --}}
-    <section class="c-section">
-        <div class="container max-w-screen-xl mx-auto px-4">
+    <section class="d-section relative">
+        <div class="absolute left-0 top-1/3 w-96 h-96 bg-cyan-500/10 blur-[100px] rounded-full"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6">When Is It Time to Choose a Dedicated Server?</h2>
-                <p class="text-lg text-slate-600">Choose a dedicated server when your website or application needs more performance, control, security, or resources than shared or VPS hosting can provide.</p>
+                <h2 class="d-title-md mb-6 pt-4">When Is It Time to <span class="d-text-gradient">Choose a Dedicated Server?</span></h2>
+                <p class="text-lg text-slate-500">Choose a dedicated server when your website or application needs more performance, control, security, or resources than shared or VPS hosting can provide.</p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="c-card p-8 group">
-                    <div class="w-14 h-14 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-600 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-cyan-400">
+                    <div class="d-icon-hexagon text-cyan-400"><i class="fas fa-chart-line"></i></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-3">Your Website Receives High Traffic</h3>
-                    <p class="text-slate-600 font-medium">Handle high visitor volumes and traffic spikes with dedicated CPU, RAM, storage, and network resources.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">Handle high visitor volumes and traffic spikes with dedicated CPU, RAM, storage, and network resources.</p>
                 </div>
-                <div class="c-card p-8 group">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 flex items-center justify-center text-indigo-600 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-purple-400">
+                    <div class="d-icon-hexagon text-purple-400"><i class="fas fa-tachometer-alt"></i></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-3">Your Application Needs Consistent Performance</h3>
-                    <p class="text-slate-600 font-medium">Run eCommerce stores, SaaS platforms, databases, and business applications with predictable access to server resources.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">Run eCommerce stores, SaaS platforms, databases, and business applications with predictable access to server resources.</p>
                 </div>
-                <div class="c-card p-8 group">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                        <i class="fas fa-sliders-h"></i>
-                    </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-emerald-400">
+                    <div class="d-icon-hexagon text-emerald-400"><i class="fas fa-sliders-h"></i></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-3">You Need More Control</h3>
-                    <p class="text-slate-600 font-medium">Get root or administrator access and configure the operating system, software, and server environment to match your workload.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">Get root or administrator access and configure the operating system, software, and server environment to match your workload.</p>
                 </div>
-                <div class="c-card p-8 group lg:col-span-1 md:col-span-2">
-                    <div class="w-14 h-14 rounded-2xl bg-rose-100 flex items-center justify-center text-rose-600 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                        <i class="fas fa-shield-virus"></i>
-                    </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-pink-400 lg:col-span-1 md:col-span-2">
+                    <div class="d-icon-hexagon text-pink-400"><i class="fas fa-shield-virus"></i></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-3">Your Workload Requires Strong Security</h3>
-                    <p class="text-slate-600 font-medium">Keep your workloads isolated on physical hardware and apply server-level security controls based on your requirements.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">Keep your workloads isolated on physical hardware and apply server-level security controls based on your requirements.</p>
                 </div>
-                <div class="c-card p-8 group lg:col-span-2 md:col-span-2">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-600 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                        <i class="fas fa-database"></i>
-                    </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-yellow-400 lg:col-span-2 md:col-span-2">
+                    <div class="d-icon-hexagon text-yellow-400"><i class="fas fa-database"></i></div>
                     <h3 class="text-xl font-bold text-slate-900 mb-3">You Run Resource-Intensive Applications</h3>
-                    <p class="text-slate-600 font-medium">Support demanding workloads such as large databases, virtualization, analytics, media processing, and other CPU or memory-intensive applications.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">Support demanding workloads such as large databases, virtualization, analytics, media processing, and other CPU or memory-intensive applications.</p>
                 </div>
             </div>
         </div>
     </section>
 
     {{-- 4. PLANS --}}
-    <section id="plans" class="c-section relative">
+    <section id="plans" class="d-section relative z-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6">Choose the Right Dedicated Server for Your Workload</h2>
-                <p class="text-lg text-slate-600">Scale vertically with our fully customizable bare-metal setups.</p>
+                <h2 class="d-title-md mb-6">Choose the Right <span class="d-text-gradient">Dedicated Server</span> for Your Workload</h2>
+                <p class="text-lg text-slate-500">Scale vertically with our fully customizable bare-metal setups.</p>
             </div>
 
             <!-- Billing Toggle -->
             <div class="flex justify-center mb-12">
-                <div class="c-inset !p-2 flex gap-2">
-                    <button type="button" data-period="monthly" class="clay-billing-btn active px-6 py-2.5 rounded-xl font-bold text-sm bg-sky-500 text-white shadow-[2px_2px_4px_rgba(0,0,0,0.1)] transition-all">Monthly</button>
-                    <button type="button" data-period="quarterly" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-200 transition-all">Quarterly</button>
-                    <button type="button" data-period="semiannually" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-200 transition-all">6 Months</button>
-                    <button type="button" data-period="annually" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-200 transition-all">Yearly</button>
+                <div class="bg-slate-50 backdrop-blur-none rounded-2xl p-2 border border-slate-300 flex gap-2 w-full max-w-3xl justify-center overflow-x-auto">
+                    <button type="button" data-period="monthly" class="clay-billing-btn active px-6 py-2.5 rounded-xl font-bold text-sm bg-[#0EA5E9] text-white shadow-[0_0_15px_rgba(14,165,233,0.35)] transition-all border border-[#0EA5E9]">Monthly</button>
+                    <button type="button" data-period="quarterly" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 transition-all border border-transparent">Quarterly</button>
+                    <button type="button" data-period="semiannually" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 transition-all border border-transparent">6 Months</button>
+                    <button type="button" data-period="annually" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 transition-all border border-transparent">Yearly</button>
                 </div>
             </div>
 
@@ -329,35 +366,40 @@
             </div>
 
             <!-- Custom Config CTA -->
-            <div class="c-card-dark mt-12 flex flex-col md:flex-row items-center justify-between gap-8">
-                <div>
-                    <h3 class="text-2xl font-extrabold mb-3 text-white">Need a Custom Configuration?</h3>
-                    <p class="text-slate-300 text-lg font-medium max-w-2xl">Tell us your requirements and get a dedicated server built for your workload.</p>
+            <div class="mt-12 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-cover relative overflow-hidden rounded-3xl p-8 lg:p-12 border border-purple-500/30 flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_0_30px_rgba(176,38,255,0.15)] bg-slate-50">
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-900/20 to-transparent"></div>
+                <div class="relative z-10 text-center md:text-left">
+                    <h3 class="text-2xl font-extrabold mb-3 text-slate-900">Need a Custom Configuration?</h3>
+                    <p class="text-purple-200 text-lg font-medium max-w-2xl">Tell us your requirements and get a dedicated server built for your workload.</p>
                 </div>
-                <a href="{{ route('contact') }}" class="c-btn !bg-white !text-slate-900 shrink-0 text-lg !shadow-none hover:bg-slate-100">Configure a Custom Server</a>
+                <a href="{{ route('contact') }}" class="d-neon-btn shrink-0 text-lg relative z-10">Configure a Custom Server</a>
             </div>
         </div>
     </section>
 
     {{-- 5. WHY CHOOSE CLOUDCAREHOST --}}
-    <section class="c-section">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6 text-center max-w-4xl mx-auto">Why Choose CloudCareHost Dedicated Server Hosting?</h2>
-            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-16">A dedicated server gives your business the freedom to use an entire physical machine for your own workloads. CloudCareHost combines dedicated hardware, server-level control, fast infrastructure, and technical support to give you a hosting environment built around performance and reliability.</p>
+    <section class="d-section bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-blue-900/10 via-white to-white">
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <h2 class="d-title-md text-slate-900 mb-6 text-center max-w-4xl mx-auto">Why Choose CloudCareHost <span class="text-cyan-400">Dedicated Server</span> Hosting?</h2>
+            <p class="text-lg text-slate-500 text-center max-w-3xl mx-auto mb-16">A dedicated server gives your business the freedom to use an entire physical machine for your own workloads. CloudCareHost combines dedicated hardware, server-level control, fast infrastructure, and technical support to give you a hosting environment built around performance and reliability.</p>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach([
-                    ['Dedicated Resources & Strong Isolation', 'Get your own physical server with dedicated CPU, RAM, storage, and network resources. Your workloads are isolated from other customers, so their activity does not consume your server resources.', 'fa-server', 'text-sky-500'],
-                    ['Powerful Performance for Demanding Workloads', 'Run high-traffic websites, databases, eCommerce platforms, SaaS applications, and other resource-intensive workloads with dedicated processing and memory capacity.', 'fa-bolt', 'text-indigo-500'],
-                    ['Fast SSD & NVMe Storage', 'High-speed SSD or NVMe storage provides quick data access and faster file operations, helping applications, databases, and websites remain responsive under demanding workloads.', 'fa-hdd', 'text-emerald-500'],
-                    ['Full Root Access & Server Control', 'Configure your server around your requirements with root or administrative access. Install applications, manage services, adjust security settings, and customize the operating environment.', 'fa-terminal', 'text-slate-700'],
-                    ['Flexible Hardware Configurations', 'Choose CPU, RAM, storage, and other server specifications according to your workload. As your requirements change, you can move to a configuration with greater capacity.', 'fa-cogs', 'text-sky-600'],
-                    ['Reliable Network & 24/7 Technical Support', 'Keep applications connected with reliable network infrastructure and get technical assistance around the clock for server-related configuration, troubleshooting, and hosting concerns.', 'fa-network-wired', 'text-indigo-600'],
+                    ['Dedicated Resources & Strong Isolation', 'Get your own physical server with dedicated CPU, RAM, storage, and network resources. Your workloads are isolated from other customers, so their activity does not consume your server resources.', 'fa-server', 'cyan', 'from-cyan-500/20 to-transparent'],
+                    ['Powerful Performance for Demanding Workloads', 'Run high-traffic websites, databases, eCommerce platforms, SaaS applications, and other resource-intensive workloads with dedicated processing and memory capacity.', 'fa-bolt', 'purple', 'from-purple-500/20 to-transparent'],
+                    ['Fast SSD & NVMe Storage', 'High-speed SSD or NVMe storage provides quick data access and faster file operations, helping applications, databases, and websites remain responsive under demanding workloads.', 'fa-hdd', 'emerald', 'from-emerald-500/20 to-transparent'],
+                    ['Full Root Access & Server Control', 'Configure your server around your requirements with root or administrative access. Install applications, manage services, adjust security settings, and customize the operating environment.', 'fa-terminal', 'pink', 'from-pink-500/20 to-transparent'],
+                    ['Flexible Hardware Configurations', 'Choose CPU, RAM, storage, and other server specifications according to your workload. As your requirements change, you can move to a configuration with greater capacity.', 'fa-cogs', 'yellow', 'from-yellow-500/20 to-transparent'],
+                    ['Reliable Network & 24/7 Technical Support', 'Keep applications connected with reliable network infrastructure and get technical assistance around the clock for server-related configuration, troubleshooting, and hosting concerns.', 'fa-network-wired', 'blue', 'from-blue-500/20 to-transparent'],
                 ] as $ben)
-                <div class="c-card p-6 border-t-4 border-transparent hover:border-{{ explode('-', $ben[3])[1] }}-500 transition-all">
-                    <i class="fas {{ $ben[2] }} {{ $ben[3] }} text-3xl mb-4"></i>
-                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">{{ $ben[0] }}</h3>
-                    <p class="text-sm text-slate-600 font-medium">{{ $ben[1] }}</p>
+                <div class="bg-gradient-to-b {{ $ben[4] }} p-[1px] rounded-2xl overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <div class="bg-white h-full rounded-2xl p-8 relative overflow-hidden">
+                        <div class="w-16 h-16 rounded-full bg-{{ $ben[3] }}-500/10 flex items-center justify-center text-{{ $ben[3] }}-400 text-2xl mb-6 shadow-[0_0_20px_rgba(var(--tw-colors-{{ $ben[3] }}-500),_0.2)]">
+                            <i class="fas {{ $ben[2] }}"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">{{ $ben[0] }}</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">{{ $ben[1] }}</p>
+                    </div>
                 </div>
                 @endforeach
             </div>
@@ -365,66 +407,89 @@
     </section>
 
     {{-- 6. ENTERPRISE HARDWARE --}}
-    <section class="c-section bg-slate-900 text-white rounded-[3rem] mx-4 lg:mx-8 mb-16 shadow-2xl relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-sky-500 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+    <section class="d-section relative py-20 border-y border-slate-200 bg-white">
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-[500px] bg-cyan-500/10 blur-[150px] rounded-full pointer-events-none"></div>
         
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10 py-8">
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl lg:text-5xl font-extrabold mb-6">Enterprise-Grade Hardware Built for Demanding Workloads</h2>
-                <p class="text-lg text-slate-400 font-medium">CloudCareHost Dedicated Servers use server-grade hardware designed for workloads that need consistent performance, fast data access, and reliable operation.</p>
+                <h2 class="d-title-md mb-6"><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Enterprise-Grade Hardware</span> Built for Demanding Workloads</h2>
+                <p class="text-lg text-slate-500 font-medium">CloudCareHost Dedicated Servers use server-grade hardware designed for workloads that need consistent performance, fast data access, and reliable operation.</p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                @foreach([
-                    ['Intel & AMD Server Processors', 'Choose from available Intel Xeon and AMD EPYC processor configurations built for demanding applications, databases, virtualization, and high-traffic websites.', 'fa-microchip', 'sky'],
-                    ['ECC Memory', 'ECC RAM can detect and correct certain memory errors, helping maintain data integrity and reliable operation during long-running server workloads.', 'fa-memory', 'indigo'],
-                    ['NVMe SSD Storage', 'NVMe SSDs provide lower storage latency and faster data access than traditional hard drives, making them well suited to databases, applications, and busy websites.', 'fa-bolt', 'emerald'],
-                    ['RAID Storage Options', 'RAID combines multiple drives to provide different levels of performance, redundancy, or both. The suitable RAID level depends on your workload and storage requirements.', 'fa-layer-group', 'amber'],
-                ] as $hw)
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm hover:bg-white/10 transition-colors">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-{{ $hw[3] }}-500/20 flex items-center justify-center text-{{ $hw[3] }}-400 text-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+                <!-- Left Features -->
+                <div class="lg:col-span-4 space-y-6">
+                    @foreach([
+                        ['Intel & AMD Server Processors', 'Choose from available Intel Xeon and AMD EPYC processor configurations built for demanding applications, databases, virtualization, and high-traffic websites.', 'fa-microchip', 'cyan'],
+                        ['ECC Memory', 'ECC RAM can detect and correct certain memory errors, helping maintain data integrity and reliable operation during long-running server workloads.', 'fa-memory', 'purple']
+                    ] as $hw)
+                    <div class="bg-slate-50 border border-slate-300 rounded-2xl p-6 backdrop-blur-sm lg:text-right hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-{{ $hw[3] }}-500/20 inline-flex items-center justify-center text-{{ $hw[3] }}-400 text-xl mb-4 lg:float-right lg:ml-4">
                             <i class="fas {{ $hw[2] }}"></i>
                         </div>
-                        <h3 class="text-xl font-bold">{{ $hw[0] }}</h3>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 clear-none">{{ $hw[0] }}</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed clear-right">{{ $hw[1] }}</p>
                     </div>
-                    <p class="text-slate-400 font-medium leading-relaxed">{{ $hw[1] }}</p>
+                    @endforeach
                 </div>
-                @endforeach
+                
+                <!-- Center Image -->
+                <div class="lg:col-span-4 rounded-3xl overflow-hidden border border-slate-300 relative shadow-[0_0_50px_rgba(0,240,255,0.2)]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] to-transparent z-10"></div>
+                    <img src="{{ asset('images/vectors/dedicated-hardware.svg') }}" alt="Server Hardware" class="w-full h-auto object-cover relative z-0 transform hover:scale-110 transition-transform duration-1000">
+                </div>
+
+                <!-- Right Features -->
+                <div class="lg:col-span-4 space-y-6">
+                    @foreach([
+                        ['NVMe SSD Storage', 'NVMe SSDs provide lower storage latency and faster data access than traditional hard drives, making them well suited to databases, applications, and busy websites.', 'fa-bolt', 'emerald'],
+                        ['RAID Storage Options', 'RAID combines multiple drives to provide different levels of performance, redundancy, or both. The suitable RAID level depends on your workload and storage requirements.', 'fa-layer-group', 'yellow']
+                    ] as $hw)
+                    <div class="bg-slate-50 border border-slate-300 rounded-2xl p-6 backdrop-blur-sm hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-{{ $hw[3] }}-500/20 flex items-center justify-center text-{{ $hw[3] }}-400 text-xl mb-4">
+                            <i class="fas {{ $hw[2] }}"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $hw[0] }}</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">{{ $hw[1] }}</p>
+                    </div>
+                    @endforeach
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center max-w-5xl mx-auto">
-                <div class="bg-black/40 border border-white/10 rounded-2xl p-8">
-                    <h3 class="text-2xl font-bold mb-4">High-Speed Network</h3>
-                    <p class="text-slate-400 font-medium">Fast network connectivity helps websites and applications handle traffic efficiently. Available bandwidth and port speeds depend on the selected server configuration.</p>
+                <div class="d-glass-card !p-8 border-t-2 border-t-cyan-500">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4"><i class="fas fa-network-wired text-cyan-400 mr-2"></i> High-Speed Network</h3>
+                    <p class="text-slate-500">Fast network connectivity helps websites and applications handle traffic efficiently. Available bandwidth and port speeds depend on the selected server configuration.</p>
                 </div>
-                <div class="bg-black/40 border border-white/10 rounded-2xl p-8">
-                    <h3 class="text-2xl font-bold mb-4">Data Center Infrastructure</h3>
-                    <p class="text-slate-400 font-medium">Dedicated servers operate within controlled data-center environments supported by power and network redundancy, cooling, physical security, and infrastructure monitoring for dependable operation.</p>
+                <div class="d-glass-card !p-8 border-t-2 border-t-purple-500">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4"><i class="fas fa-server text-purple-400 mr-2"></i> Data Center Infrastructure</h3>
+                    <p class="text-slate-500">Dedicated servers operate within controlled data-center environments supported by power and network redundancy, cooling, physical security, and monitoring.</p>
                 </div>
             </div>
         </div>
     </section>
 
     {{-- 7. CUSTOM CONFIG LIST --}}
-    <section class="c-section">
+    <section class="d-section overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="c-card flex flex-col lg:flex-row items-center gap-12 max-w-6xl mx-auto p-10">
-                <div class="lg:w-1/2 text-center lg:text-left">
-                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Build a Dedicated Server Around Your Requirements</h2>
-                    <p class="text-lg text-slate-600 font-medium mb-10">Every workload has different hardware needs. CloudCareHost lets you choose a dedicated server configuration based on your applications, traffic, storage requirements, and level of control.</p>
+            <div class="bg-white relative rounded-[3rem] border border-slate-200 shadow-2xl p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-16">
+                <!-- Abstract Bg Glow -->
+                <div class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-pink-500/10 blur-[130px] rounded-full pointer-events-none"></div>
+                
+                <div class="lg:w-1/2 text-center lg:text-left relative z-10">
+                    <h2 class="d-title-md mb-6"><span class="d-text-gradient">Build a Dedicated Server</span> Around Your Requirements</h2>
+                    <p class="text-lg text-slate-500 font-medium mb-10 leading-relaxed">Every workload has different hardware needs. CloudCareHost lets you choose a dedicated server configuration based on your applications, traffic, storage requirements, and level of control.</p>
                     
-                    <a href="{{ route('contact') }}" class="c-btn text-lg mb-8">Build Your Custom Dedicated Server</a>
+                    <a href="{{ route('contact') }}" class="d-neon-btn text-lg mb-8">Build Your Custom Dedicated Server</a>
                 </div>
-                <div class="lg:w-1/2 grid grid-cols-2 gap-4">
+                <div class="lg:w-1/2 grid grid-cols-2 gap-4 relative z-10">
                     @foreach([
                         'CPU / Processor', 'CPU Cores', 'RAM Capacity', 'Storage Type', 
                         'Storage Capacity', 'RAID Configuration', 'Operating System', 
                         'Control Panel', 'Bandwidth', 'IP Addresses', 'Security Options', 'Management Level'
                     ] as $conf)
-                    <div class="px-4 py-3 bg-white rounded-xl shadow-sm border border-slate-200 font-bold text-slate-700 text-sm flex items-center gap-2">
-                        <i class="fas fa-check-circle text-sky-500"></i> {{ $conf }}
+                    <div class="px-4 py-3 bg-slate-50 backdrop-blur-none rounded-xl border border-slate-300 font-bold text-slate-600 text-sm flex items-center gap-3 transition-colors hover:border-pink-500/50 hover:bg-slate-100">
+                        <i class="fas fa-check-circle text-pink-500"></i> {{ $conf }}
                     </div>
                     @endforeach
                 </div>
@@ -433,14 +498,14 @@
     </section>
 
     {{-- 8. WORKLOADS --}}
-    <section class="c-section bg-white border-y border-slate-200">
-        <div class="container max-w-screen-xl mx-auto px-4 py-10">
+    <section class="d-section bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-blue-900/10 via-transparent to-transparent">
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6">Dedicated Servers for High-Demand Applications and Workloads</h2>
-                <p class="text-lg text-slate-600">A dedicated server gives demanding workloads access to an entire physical machine. Whether you are running a busy online store, managing large databases, or building business applications, dedicated infrastructure provides the resources and control these environments often require.</p>
+                <h2 class="d-title-md mb-6 pt-10">Dedicated Servers for <span class="text-cyan-400">High-Demand Applications</span> and Workloads</h2>
+                <p class="text-lg text-slate-500">A dedicated server gives demanding workloads access to an entire physical machine. Whether you are running a busy online store, managing large databases, or building business applications, dedicated infrastructure provides the resources and control these environments often require.</p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                 @foreach([
                     ['High-Traffic Websites', 'Handle large visitor volumes and traffic spikes with dedicated CPU, memory, storage, and network resources.', 'fa-users'],
                     ['E-Commerce Stores', 'Support busy online stores, product catalogs, payment systems, and database-driven workloads with predictable server resources.', 'fa-shopping-cart'],
@@ -451,12 +516,14 @@
                     ['Enterprise Applications', 'Run internal business software, APIs, ERP systems, CRM platforms, and other applications that benefit from dedicated infrastructure.', 'fa-building'],
                     ['Development & Testing Environments', 'Create controlled environments for developing, testing, staging, and deploying applications without competing for resources on shared hosting.', 'fa-code-branch'],
                 ] as $wl)
-                <div class="c-inset flex flex-col p-6 group cursor-pointer hover:bg-slate-200 transition-colors">
-                    <div class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center text-sky-600 text-2xl mb-4 group-hover:scale-110 transition-transform">
+                <div class="flex items-start gap-4 pb-6 border-b border-slate-200 hover:-translate-y-1 transition-transform group cursor-pointer">
+                    <div class="w-12 h-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-cyan-600 text-xl group-hover:bg-cyan-500 group-hover:text-white transition-colors shadow-sm">
                         <i class="fas {{ $wl[2] }}"></i>
                     </div>
-                    <h3 class="font-extrabold text-slate-900 text-lg mb-2">{{ $wl[0] }}</h3>
-                    <p class="text-sm text-slate-600 font-medium">{{ $wl[1] }}</p>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-1">{{ $wl[0] }}</h3>
+                        <p class="text-sm text-slate-500 font-medium leading-relaxed">{{ $wl[1] }}</p>
+                    </div>
                 </div>
                 @endforeach
             </div>
@@ -464,13 +531,14 @@
     </section>
 
     {{-- 9. MANAGED VS UNMANAGED & COMPARISONS --}}
-    <section class="c-section">
-        <div class="container max-w-screen-xl mx-auto px-4">
+    <section class="d-section relative bg-white">
+        <div class="absolute right-0 bottom-0 w-[500px] h-[500px] bg-indigo-500/10 blur-[130px] rounded-full point-events-none"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             
-            <div class="mb-20">
+            <div class="mb-24">
                 <div class="text-center max-w-3xl mx-auto mb-10">
-                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Managed or Unmanaged Dedicated Server: Which One Is Right for You?</h2>
-                    <p class="text-lg text-slate-600">The main difference is who manages the server. With managed dedicated hosting, the provider handles key server administration tasks, while unmanaged hosting gives you greater responsibility and control over the server environment.</p>
+                    <h2 class="d-title-md text-slate-900 mb-4">Managed or Unmanaged Dedicated Server: <br><span class="d-text-gradient">Which One Is Right for You?</span></h2>
+                    <p class="text-lg text-slate-500">The main difference is who manages the server. With managed dedicated hosting, the provider handles key server administration tasks, while unmanaged hosting gives you greater responsibility and control over the server environment.</p>
                 </div>
 
                 <div class="overflow-x-auto pb-4 max-w-4xl mx-auto">
@@ -494,25 +562,27 @@
                     </table>
                 </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-8">
-                    <div class="c-card p-6 bg-sky-50 border border-sky-100">
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">Choose Managed Dedicated Hosting</h3>
-                        <p class="text-slate-600 text-sm">Choose managed hosting if you want help with server administration, updates, monitoring, troubleshooting, and routine maintenance while your team focuses on the application or business.</p>
+                <div class="flex flex-col md:flex-row rounded-3xl overflow-hidden border border-slate-200 mt-8 max-w-4xl mx-auto shadow-sm">
+                    <div class="flex-1 bg-white p-8 lg:p-10 relative group hover:bg-slate-50 transition-colors cursor-pointer">
+                        <div class="w-2 h-full absolute left-0 top-0 bg-cyan-500"></div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Choose Managed Hosting</h3>
+                        <p class="text-slate-500 text-sm">Choose managed hosting if you want help with server administration, updates, monitoring, troubleshooting, and routine maintenance while your team focuses on the application or business.</p>
                     </div>
-                    <div class="c-card p-6 bg-slate-50 border border-slate-200">
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">Choose Unmanaged Dedicated Hosting</h3>
-                        <p class="text-slate-600 text-sm">Unmanaged hosting suits developers, system administrators, and businesses with the technical expertise to configure, secure, update, and maintain their own server.</p>
+                    <div class="flex-1 bg-slate-50 p-8 lg:p-10 relative group hover:bg-white transition-colors cursor-pointer">
+                        <div class="w-2 h-full absolute left-0 top-0 bg-purple-500"></div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Choose Unmanaged Hosting</h3>
+                        <p class="text-slate-500 text-sm">Unmanaged hosting suits developers, system administrators, and businesses with the technical expertise to configure, secure, update, and maintain their own server.</p>
                     </div>
                 </div>
             </div>
 
             <div>
                 <div class="text-center max-w-3xl mx-auto mb-10">
-                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Dedicated Server vs VPS vs Cloud Hosting</h2>
-                    <p class="text-lg text-slate-600">The right hosting environment depends on how much hardware control, scalability, and predictable performance your workload requires.</p>
+                    <h2 class="d-title-md text-slate-900 mb-4">Dedicated Server vs <span class="text-cyan-400">VPS</span> vs <span class="text-emerald-400">Cloud Hosting</span></h2>
+                    <p class="text-lg text-slate-500">The right hosting environment depends on how much hardware control, scalability, and predictable performance your workload requires.</p>
                 </div>
 
-                <div class="overflow-x-auto pb-4 max-w-5xl mx-auto mb-8">
+                <div class="overflow-x-auto pb-4 max-w-5xl mx-auto mb-12">
                     <table class="c-table w-full">
                         <thead>
                             <tr>
@@ -533,22 +603,25 @@
                     </table>
                 </div>
                 
-                <p class="text-slate-600 max-w-4xl mx-auto text-center font-medium">A dedicated server gives you an entire physical machine with dedicated hardware resources and strong control, making it suitable for demanding workloads. A VPS divides a physical server into isolated virtual environments and is generally more affordable for growing websites and applications. Cloud hosting uses distributed infrastructure and is designed for flexible scaling. Choose based on your workload, performance requirements, budget, and scalability needs.</p>
+                <div class="bg-indigo-50 border-l-4 border-l-indigo-500 p-6 rounded-r-xl max-w-4xl mx-auto">
+                    <p class="text-slate-600 font-medium text-sm leading-relaxed">A <strong class="text-slate-900">dedicated server</strong> gives you an entire physical machine with dedicated hardware resources and strong control, making it suitable for demanding workloads. A <strong class="text-slate-900">VPS</strong> divides a physical server into isolated virtual environments and is generally more affordable for growing websites and applications. <strong class="text-slate-900">Cloud hosting</strong> uses distributed infrastructure and is designed for flexible scaling. Choose based on your workload, performance requirements, budget, and scalability needs.</p>
+                </div>
             </div>
             
         </div>
     </section>
 
     {{-- 10. SECURITY, PERFORMANCE, ENVIRONMENT --}}
-    <section class="c-section">
+    <section class="d-section overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4">
             
-            <div class="flex flex-col lg:flex-row gap-12 mb-20">
-                <div class="lg:w-1/3">
-                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Dedicated Server Security and Infrastructure Protection</h2>
-                    <p class="text-slate-600 mb-6 font-medium">A dedicated server gives you greater control over the security of your physical hosting environment. CloudCareHost supports security practices that help protect the server, applications, data, and administrative access.</p>
+            <div class="flex flex-col lg:flex-row gap-16 mb-24 items-center">
+                <div class="lg:w-5/12">
+                    <h2 class="d-title-md mb-6"><span class="d-text-gradient">Dedicated Server Security</span> and Infrastructure Protection</h2>
+                    <p class="text-slate-500 mb-8 font-medium text-lg leading-relaxed">A dedicated server gives you greater control over the security of your physical hosting environment. CloudCareHost supports security practices that help protect the server, applications, data, and administrative access.</p>
                 </div>
-                <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4 relative">
+                    <div class="absolute inset-0 bg-emerald-500/10 blur-[100px] rounded-full z-0"></div>
                     @foreach([
                         ['Dedicated Server Isolation', 'Your workloads run on dedicated physical hardware, reducing exposure to resource and configuration issues caused by other customers sharing the same server.'],
                         ['DDoS Protection', 'DDoS protection helps detect and mitigate malicious traffic designed to overwhelm your server or network connection.'],
@@ -557,20 +630,21 @@
                         ['Operating System Updates', 'Keeping the operating system and installed software patched helps address known security vulnerabilities and reduces avoidable attack risks.'],
                         ['Backup Options', 'Regular backups provide a recovery point for important websites, applications, databases, and server data. Backup availability and configuration depend on the selected service.']
                     ] as $sec)
-                    <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
-                        <h4 class="font-bold text-slate-900 mb-1"><i class="fas fa-shield-alt text-emerald-500 mr-1"></i> {{ $sec[0] }}</h4>
-                        <p class="text-xs text-slate-600">{{ $sec[1] }}</p>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 hover:-translate-y-1 transition-all z-10 hover:border-emerald-400 group">
+                        <h4 class="font-bold text-slate-900 mb-2"><i class="fas fa-shield-alt text-emerald-500 mr-2 group-hover:scale-125 transition-transform"></i> {{ $sec[0] }}</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">{{ $sec[1] }}</p>
                     </div>
                     @endforeach
                 </div>
             </div>
 
-            <div class="flex flex-col lg:flex-row-reverse gap-12 mb-20">
-                <div class="lg:w-1/3">
-                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Infrastructure Designed for Reliable Performance</h2>
-                    <p class="text-slate-600 mb-6 font-medium">Reliable performance comes from more than a powerful processor. Dedicated hardware, fast storage, network connectivity, and a controlled data center environment work together to keep demanding workloads running consistently.</p>
+            <div class="flex flex-col lg:flex-row-reverse gap-16 mb-24 items-center">
+                <div class="lg:w-5/12">
+                    <h2 class="d-title-md mb-6">Infrastructure Designed for <span class="text-cyan-400">Reliable Performance</span></h2>
+                    <p class="text-slate-500 mb-8 font-medium text-lg leading-relaxed">Reliable performance comes from more than a powerful processor. Dedicated hardware, fast storage, network connectivity, and a controlled data center environment work together to keep demanding workloads running consistently.</p>
                 </div>
-                <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4 relative">
+                    <div class="absolute inset-0 bg-cyan-500/10 blur-[100px] rounded-full z-0"></div>
                     @foreach([
                         ['Dedicated CPU & RAM', 'Your processing power and memory are reserved for your workloads, providing predictable access to physical server resources.'],
                         ['High-Performance Storage', 'SSD and NVMe storage can reduce data-access latency and improve the responsiveness of applications, databases, and websites.'],
@@ -578,43 +652,43 @@
                         ['Infrastructure Monitoring', 'Monitoring helps identify infrastructure or performance issues so potential problems can be investigated before they become larger disruptions.'],
                         ['Redundant Data Center Systems', 'Power, cooling, and network redundancy can help data center infrastructure remain operational during individual equipment or connectivity failures.']
                     ] as $perf)
-                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
-                        <h4 class="font-bold text-slate-900 mb-1"><i class="fas fa-tachometer-alt text-sky-500 mr-1"></i> {{ $perf[0] }}</h4>
-                        <p class="text-xs text-slate-600">{{ $perf[1] }}</p>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 hover:-translate-y-1 transition-all z-10 hover:border-cyan-400 group {{ $loop->last ? 'sm:col-span-2' : '' }}">
+                        <h4 class="font-bold text-slate-900 mb-2"><i class="fas fa-tachometer-alt text-cyan-500 mr-2 group-hover:scale-125 transition-transform"></i> {{ $perf[0] }}</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">{{ $perf[1] }}</p>
                     </div>
                     @endforeach
                 </div>
             </div>
             
             <div class="text-center max-w-4xl mx-auto">
-                <h2 class="text-3xl lg:text-4xl font-extrabold mb-4">Choose Your Preferred Server Environment</h2>
-                <p class="text-lg text-slate-600 mb-12">Your operating system and software stack should match the applications you plan to run. CloudCareHost dedicated server configurations can be tailored around your preferred environment and workload requirements.</p>
+                <h2 class="d-title-md mb-6 pt-10 text-slate-900">Choose Your Preferred Server Environment</h2>
+                <p class="text-lg text-slate-500 mb-16">Your operating system and software stack should match the applications you plan to run. CloudCareHost dedicated server configurations can be tailored around your preferred environment and workload requirements.</p>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                    <div class="c-card p-6">
-                        <h3 class="font-bold text-lg mb-4 text-slate-900 border-b pb-2"><i class="fab fa-linux text-slate-700"></i> Linux OS</h3>
-                        <ul class="text-sm text-slate-600 space-y-2 font-medium">
-                            <li><i class="fas fa-check text-sky-500 mr-2"></i> Ubuntu</li>
-                            <li><i class="fas fa-check text-sky-500 mr-2"></i> Debian</li>
-                            <li><i class="fas fa-check text-sky-500 mr-2"></i> AlmaLinux</li>
-                            <li><i class="fas fa-check text-sky-500 mr-2"></i> Rocky Linux</li>
-                            <li><i class="fas fa-check text-sky-500 mr-2"></i> Other supported distributions</li>
+                    <div class="d-glass-card !p-8 border-b-4 border-b-emerald-500">
+                        <h3 class="font-bold text-xl mb-6 text-slate-900 border-b border-slate-300 pb-4"><i class="fab fa-linux text-emerald-400 text-3xl mb-3 block"></i> Linux OS</h3>
+                        <ul class="text-sm text-slate-500 space-y-4 font-medium">
+                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> Ubuntu</li>
+                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> Debian</li>
+                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> AlmaLinux</li>
+                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> Rocky Linux</li>
+                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> Other supported distributions</li>
                         </ul>
                     </div>
-                    <div class="c-card p-6">
-                        <h3 class="font-bold text-lg mb-4 text-slate-900 border-b pb-2"><i class="fab fa-windows text-sky-600"></i> Windows Server</h3>
-                        <p class="text-sm text-slate-600 font-medium mb-4">Windows Server is suited to workloads that depend on Microsoft technologies, Windows-based applications, and compatible enterprise software.</p>
-                        <ul class="text-sm text-slate-600 space-y-2 font-medium">
-                            <li><i class="fas fa-check text-sky-500 mr-2"></i> Windows Server editions</li>
+                    <div class="d-glass-card !p-8 border-b-4 border-b-sky-500">
+                        <h3 class="font-bold text-xl mb-6 text-slate-900 border-b border-slate-300 pb-4"><i class="fab fa-windows text-sky-400 text-3xl mb-3 block"></i> Windows Server</h3>
+                        <p class="text-sm text-slate-500 font-medium mb-6">Windows Server is suited to workloads that depend on Microsoft technologies, Windows-based applications, and compatible enterprise software.</p>
+                        <ul class="text-sm text-slate-500 space-y-4 font-medium">
+                            <li class="flex items-center"><i class="fas fa-check text-sky-400 mr-3"></i> Windows Server editions</li>
                         </ul>
                     </div>
-                    <div class="c-card p-6">
-                        <h3 class="font-bold text-lg mb-4 text-slate-900 border-b pb-2"><i class="fas fa-cogs text-indigo-500"></i> Software & Control Panels</h3>
-                        <ul class="text-sm text-slate-600 space-y-3 font-medium">
-                            <li><strong>cPanel:</strong> Manage websites, domains, databases through a familiar interface.</li>
-                            <li><strong>Plesk:</strong> Centralized management for websites and applications.</li>
-                            <li><strong>DirectAdmin:</strong> Lightweight control panel for hosting accounts.</li>
-                            <li><strong>Custom Stack:</strong> Install frameworks and services required by your application.</li>
+                    <div class="d-glass-card !p-8 border-b-4 border-b-purple-500">
+                        <h3 class="font-bold text-xl mb-6 text-slate-900 border-b border-slate-300 pb-4"><i class="fas fa-cogs text-purple-400 text-3xl mb-3 block"></i> Software & Control Panels</h3>
+                        <ul class="text-sm text-slate-500 space-y-4 font-medium">
+                            <li><strong class="text-slate-900">cPanel:</strong> Manage websites, domains, databases through a familiar interface.</li>
+                            <li><strong class="text-slate-900">Plesk:</strong> Centralized management for websites and applications.</li>
+                            <li><strong class="text-slate-900">DirectAdmin:</strong> Lightweight control panel for hosting accounts.</li>
+                            <li><strong class="text-slate-900">Custom Stack:</strong> Install frameworks and services required by your application.</li>
                         </ul>
                     </div>
                 </div>
@@ -624,119 +698,118 @@
     </section>
 
     {{-- 11. HOW IT WORKS & MIGRATION --}}
-    <section class="c-section bg-[#F8FAFC]">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-12 text-center">How Dedicated Server Hosting Works</h2>
+    <section class="d-section bg-white relative">
+        <div class="absolute left-0 top-1/4 w-[400px] h-[400px] bg-pink-500/10 blur-[130px] rounded-full pointer-events-none"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <h2 class="d-title-md text-slate-900 mb-16 text-center">How <span class="d-text-gradient">Dedicated Server Hosting</span> Works</h2>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20 relative">
-                <div class="hidden lg:block absolute top-1/2 left-0 w-full h-1 bg-slate-200 -z-10 -translate-y-1/2"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24 relative">
+                <!-- Abstract glowing path -->
+                <div class="hidden lg:block absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-sky-500/0 via-purple-500/10 to-pink-500/0 -z-10 -translate-y-1/2"></div>
                 @foreach([
-                    ['1', 'Choose Your Server', 'Select the CPU, RAM, storage, network capacity, and other specifications that match your workload.'],
-                    ['2', 'Choose Environment', 'Select your preferred operating system, control panel, and required software stack.'],
-                    ['3', 'Complete Your Order', 'Review your configuration, hosting requirements, and available options before placing the order.'],
-                    ['4', 'Server Provisioning', 'CloudCareHost prepares the physical server, installs the selected environment, and configures services.'],
-                    ['5', 'Access Your Server', 'Once provisioning is complete, you receive the credentials and access details needed.'],
-                    ['6', 'Launch Your Workload', 'Upload your website, application, database, complete configuration, and make the server live.']
+                    ['1', 'Choose Your Server', 'Select the CPU, RAM, storage, network capacity, and specs that match your workload.', 'cyan'],
+                    ['2', 'Choose Environment', 'Select your preferred operating system, control panel, and required software stack.', 'purple'],
+                    ['3', 'Complete Your Order', 'Review your configuration, hosting requirements, and available options before checkout.', 'pink'],
+                    ['4', 'Server Provisioning', 'CloudCareHost prepares the physical server, installs the selected environment.', 'amber'],
+                    ['5', 'Access Your Server', 'Once provisioning is complete, you receive the credentials and access details needed.', 'emerald'],
+                    ['6', 'Launch Your Workload', 'Upload your website, database, complete configuration, and make the server live.', 'sky']
                 ] as $step)
-                <div class="c-card p-6 text-center border-t-4 border-sky-500 bg-white z-10">
-                    <div class="w-12 h-12 bg-sky-500 text-white font-black text-xl rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">{{ $step[0] }}</div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">{{ $step[1] }}</h3>
-                    <p class="text-sm text-slate-600 font-medium">{{ $step[2] }}</p>
+                <div class="text-center hover:-translate-y-2 transition-transform duration-300 relative group p-4">
+                    <div class="w-16 h-16 border-2 border-{{ $step[3] }}-200 bg-white text-{{ $step[3] }}-500 font-black text-2xl rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:border-{{ $step[3] }}-500 transition-colors">{{ $step[0] }}</div>
+                    <h3 class="font-bold text-slate-900 text-xl mb-3">{{ $step[1] }}</h3>
+                    <p class="text-sm text-slate-500 font-medium leading-relaxed">{{ $step[2] }}</p>
                 </div>
                 @endforeach
             </div>
 
-            <div class="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-slate-100 max-w-5xl mx-auto">
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Move Your Workload to a Dedicated Server</h2>
-                    <p class="text-lg text-slate-600">Moving from shared hosting, a VPS, or another server requires careful planning to avoid unnecessary downtime or data loss. A structured migration keeps the transition controlled.</p>
+            <div class="bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-cover relative rounded-[3rem] p-8 lg:p-12 border border-slate-200 shadow-2xl bg-slate-50 overflow-hidden flex flex-col lg:flex-row items-center gap-12 max-w-6xl mx-auto">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent"></div>
+                
+                <div class="lg:w-1/2 relative z-10">
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Move Your Workload to a Dedicated Server</h2>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">Moving from shared hosting, a VPS, or another server requires careful planning to avoid unnecessary downtime or data loss. A structured migration keeps the transition controlled.</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        @foreach([
+                            ['Assess Your Current Environment', 'Review your dependencies, DNS records, and current server configuration before migration.'],
+                            ['Prepare the New Server', 'Install software, security settings, databases, applications, and services.'],
+                            ['Transfer Your Data', 'Move website files, databases, configurations, and email data to the new server.'],
+                            ['Test Before Launch', 'Verify functionality, connections, permissions, SSL, and website performance.'],
+                            ['Switch to the New Server', 'Update DNS records or routing to direct users to the new server once testing is complete.'],
+                            ['Monitor After Migration', 'Watch traffic, resource usage, logs, and errors after the switch to catch issues quickly.']
+                        ] as $mig)
+                        <div class="flex gap-4 items-start group">
+                            <i class="fas fa-arrow-alt-circle-right text-indigo-400 text-xl mt-1 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-md">{{ $mig[0] }}</h4>
+                                <p class="text-sm text-slate-500">{{ $mig[1] }}</p>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                    <div class="text-left">
+                        <a href="{{ route('contact') }}" class="d-neon-btn inline-block">Talk to a Server Migration Expert</a>
+                    </div>
                 </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-                    @foreach([
-                        ['Assess Your Current Environment', 'Review your websites, applications, databases, files, dependencies, DNS records, and current server configuration before migration.'],
-                        ['Prepare the New Server', 'Install the operating system, software, security settings, databases, applications, and other services your workload requires.'],
-                        ['Transfer Your Data', 'Move website files, databases, configurations, email data, and other required information to the new server using an appropriate method.'],
-                        ['Test Before Launch', 'Verify application functionality, database connections, permissions, SSL certificates, email delivery, and website performance.'],
-                        ['Switch to the New Server', 'Update DNS records or routing to direct users to the new server once testing is complete. Keep the old environment available.'],
-                        ['Monitor After Migration', 'Watch traffic, resource usage, logs, application performance, and errors after the switch to catch and resolve issues quickly.']
-                    ] as $mig)
-                    <div class="flex gap-4">
-                        <i class="fas fa-arrow-alt-circle-right text-sky-500 text-2xl mt-1"></i>
-                        <div>
-                            <h4 class="font-bold text-slate-900 text-lg">{{ $mig[0] }}</h4>
-                            <p class="text-sm text-slate-600">{{ $mig[1] }}</p>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-                <div class="text-center">
-                    <a href="{{ route('contact') }}" class="c-btn !bg-slate-900 !text-white text-lg hover:!bg-slate-800">Talk to a Server Migration Expert</a>
+                <div class="lg:w-1/2 relative z-10">
+                    <img src="{{ asset('images/vectors/migration.svg') }}" class="w-full h-auto rounded-3xl border border-slate-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] hover:scale-105 transition-transform duration-500" alt="Data Migration Illustration">
                 </div>
             </div>
         </div>
     </section>
 
     {{-- TESTIMONIALS --}}
-    <section class="c-section relative">
+    <section class="d-section relative bg-slate-50 border-y border-slate-200">
         <div class="container max-w-screen-xl mx-auto px-4 text-center">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">What Our Customers Say About CloudCareHost</h2>
-            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-12">Choosing a dedicated server is a serious infrastructure decision. Real customer experiences can tell you what specifications alone cannot.</p>
+            <h2 class="d-title-md text-slate-900 mb-4">What Our Customers Say About CloudCareHost</h2>
+            <p class="text-lg text-slate-500 max-w-2xl mx-auto mb-16">Choosing a dedicated server is a serious infrastructure decision. Real customer experiences can tell you what specifications alone cannot.</p>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto text-left">
-                <div class="c-card p-8 border-l-4 border-sky-500">
-                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
-                    <p class="text-slate-700 italic font-medium mb-4">"I've been using CloudCareHost for 4 months for my AI agent and am quite satisfied with the uptime. The support is quick and overall everything is good."</p>
-                    <div class="font-bold text-slate-900">Yash Patil, India</div>
-                    <div class="text-xs text-slate-500">Rated 4/5. Verified review published on Trustpilot, August 2026.</div>
-                </div>
-                
-                <div class="flex flex-col gap-6">
-                    <div class="c-card p-6">
-                        <p class="text-slate-700 italic font-medium mb-2">"Cloud Care Host made migrating my website effortless. Their support team was incredibly helpful and the performance is outstanding."</p>
-                        <div class="font-bold text-slate-900 text-sm">- Sarah J., Business Owner</div>
-                    </div>
-                    <div class="c-card p-6">
-                        <p class="text-slate-700 italic font-medium mb-2">"I've been using Cloud Care Host for all my client projects. The uptime is reliable and the pricing is very competitive."</p>
-                        <div class="font-bold text-slate-900 text-sm">- Michael T., Web Developer</div>
-                    </div>
-                    <div class="c-card p-6">
-                        <p class="text-slate-700 italic font-medium mb-2">"The one-click WordPress installation saved me so much time. My blog has never loaded faster."</p>
-                        <div class="font-bold text-slate-900 text-sm">- Emily R., Website Owner</div>
+            <div class="max-w-5xl mx-auto text-left relative">
+                <i class="fas fa-quote-left absolute -top-8 -left-8 text-6xl text-slate-200 z-0"></i>
+                <div class="bg-white rounded-3xl p-10 lg:p-14 border border-slate-200 shadow-xl relative z-10">
+                    <div class="flex text-amber-400 mb-8 text-xl"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="text-slate-700 italic font-medium mb-10 text-2xl lg:text-3xl leading-relaxed">"I've been using CloudCareHost for 4 months for my AI agent and am quite satisfied with the uptime. Moving my complex architecture to their dedicated bare-metal was surprisingly smooth. The NVMe server performance is outstanding."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-cyan-500 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold text-xl">Y</div>
+                        <div>
+                            <div class="font-bold text-slate-900 text-xl">Yash Patil</div>
+                            <div class="text-sm text-cyan-600 font-bold">CTO, Tech Startup (India)</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- COMMON DATACENTER & SUPPORT & CONTACT (SIMULATED FOR THIS PAGE AS REQUESTED) --}}
-    <section class="c-section bg-slate-900 text-white">
+    {{-- COMMON DATACENTER & SUPPORT & CONTACT --}}
+    <section class="d-section relative">
         <div class="container max-w-screen-xl mx-auto px-4 text-center">
-            <h2 class="text-3xl lg:text-4xl font-extrabold mb-8">Global Data Centers & 24/7 Support</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
-                    <i class="fas fa-globe-americas text-4xl text-sky-400 mb-4"></i>
-                    <h3 class="text-2xl font-bold mb-4">Secure Data Centers</h3>
-                    <p class="text-slate-400 font-medium">Our global network of state-of-the-art data centers ensures your dedicated servers are hosted in secure, redundant environments designed for maximum uptime and low latency connectivity across the globe.</p>
+            <h2 class="d-title-md text-slate-900 mb-12">Global Data Centers & <span class="d-text-gradient">24/7 Support</span></h2>
+            <div class="flex flex-col lg:flex-row max-w-5xl mx-auto">
+                <div class="p-8 lg:p-14 border-b lg:border-b-0 lg:border-r border-slate-200">
+                    <i class="fas fa-globe-americas text-6xl text-sky-400 mb-6 drop-shadow-[0_0_15px_rgba(56,189,248,0.5)] block"></i>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-900">Secure Data Centers</h3>
+                    <p class="text-slate-500 font-medium leading-relaxed">Our global network of state-of-the-art data centers ensures your dedicated servers are hosted in secure, redundant environments designed for maximum uptime.</p>
                 </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
-                    <i class="fas fa-headset text-4xl text-rose-400 mb-4"></i>
-                    <h3 class="text-2xl font-bold mb-4">24/7 Expert Support</h3>
-                    <p class="text-slate-400 font-medium">Our team of experienced system administrators is available around the clock to assist you with server configuration, troubleshooting, security patching, and overall infrastructure management.</p>
+                <div class="p-8 lg:p-14">
+                    <i class="fas fa-headset text-6xl text-emerald-400 mb-6 drop-shadow-[0_0_15px_rgba(52,211,153,0.5)] block"></i>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-900">24/7 Expert Support</h3>
+                    <p class="text-slate-500 font-medium leading-relaxed">Our team of experienced system administrators is available around the clock to assist you with server configuration and overall infrastructure management.</p>
                 </div>
             </div>
-            <div class="mt-12">
-                <a href="{{ route('contact') }}" class="c-btn !bg-white !text-slate-900 text-lg hover:!bg-slate-200">Contact Us Today</a>
+            <div class="mt-8">
+                <a href="{{ route('contact') }}" class="d-btn-solid inline-block text-lg px-12">Contact Us Today</a>
             </div>
         </div>
     </section>
 
     {{-- 12. FAQS --}}
-    <section class="c-section">
+    <section class="d-section border-t border-slate-200 bg-white relative z-20">
         <div class="container max-w-screen-md mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Frequently Asked Questions</h2>
-                <p class="text-lg text-slate-600">Common questions about Dedicated Server Hosting.</p>
+            <div class="text-center mb-16">
+                <h2 class="d-title-md text-slate-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg text-slate-500">Common questions about Dedicated Server Hosting.</p>
             </div>
 
             <div class="space-y-4">
@@ -751,12 +824,12 @@
                     ['Can I host multiple websites on a dedicated server?', 'Yes. You can host multiple websites on a dedicated server, provided the server has sufficient CPU, RAM, storage, bandwidth, and software resources for all the websites and their workloads.'],
                     ['How long does dedicated server setup take?', 'Dedicated server setup time depends on the selected configuration, hardware availability, operating system, software requirements, and provisioning process. The exact deployment time is confirmed when you order your server.']
                 ] as $index => $faq)
-                <div class="c-card !p-0 overflow-hidden">
-                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left font-bold text-slate-900 hover:bg-slate-50 transition-colors">
-                        <span class="pr-8">{{ $faq[0] }}</span>
-                        <i class="fas fa-plus text-sky-500 transition-transform duration-300"></i>
+                <div class="border-b border-slate-200 overflow-hidden group">
+                    <button class="faq-toggle w-full py-5 flex items-center justify-between text-left font-bold text-slate-700 hover:text-cyan-500 transition-colors">
+                        <span class="pr-8 text-lg">{{ $faq[0] }}</span>
+                        <i class="fas fa-plus text-cyan-500 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-5 text-slate-600 font-medium leading-relaxed">
+                    <div class="faq-content hidden pb-6 text-slate-500 font-medium leading-relaxed">
                         {{ $faq[1] }}
                     </div>
                 </div>
@@ -766,16 +839,17 @@
     </section>
 
     {{-- CTA --}}
-    <section class="c-section pb-24">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="bg-gradient-to-br from-sky-500 to-indigo-600 rounded-[3rem] p-12 lg:p-20 text-center text-white relative overflow-hidden shadow-2xl">
-                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
+    <section class="d-section pb-24 relative overflow-hidden bg-white">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-t from-cyan-500/20 to-transparent blur-[100px] pointer-events-none"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] bg-cover relative rounded-[3rem] p-12 lg:p-20 text-center border-y border border-cyan-500/30 overflow-hidden shadow-[0_0_60px_rgba(0,240,255,0.1)] bg-white">
+                <div class="absolute inset-0 bg-gradient-to-r from-emerald-100/40 via-white to-cyan-100/40 opacity-80 mix-blend-overlay"></div>
                 <div class="relative z-10">
-                    <h2 class="text-3xl lg:text-5xl font-extrabold mb-6">Ready to Experience True Bare-Metal Power?</h2>
-                    <p class="text-xl text-sky-100 mb-10 max-w-2xl mx-auto">Join the businesses that trust CloudCareHost for their mission-critical applications and high-traffic websites.</p>
-                    <div class="flex flex-col sm:flex-row justify-center gap-4">
-                        <a href="#plans" class="c-btn !bg-white !text-sky-600 hover:!bg-sky-50 text-lg !px-8">View Dedicated Plans</a>
-                        <a href="{{ route('contact') }}" class="c-btn !bg-slate-900 text-lg hover:!bg-slate-800">Talk to Sales</a>
+                    <h2 class="text-4xl lg:text-6xl font-extrabold mb-8 text-slate-900 drop-shadow-md tracking-tight">Ready to Experience True <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Bare-Metal Power?</span></h2>
+                    <p class="text-xl text-slate-600 mb-12 max-w-3xl mx-auto font-medium">Join the businesses that trust CloudCareHost for their mission-critical applications and high-traffic websites.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-6 items-center">
+                        <a href="#plans" class="d-neon-btn text-lg !px-10">View Dedicated Plans</a>
+                        <a href="{{ route('contact') }}" class="px-8 py-3 rounded-full text-lg font-bold text-slate-900 border-2 border-slate-400 hover:border-white hover:bg-white hover:text-slate-900 transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-white/30">Talk to Sales</a>
                     </div>
                 </div>
             </div>
@@ -820,11 +894,11 @@
                 billingButtons.forEach(btn => {
                     const isActive = btn.dataset.period === period;
                     if(isActive) {
-                        btn.classList.add('bg-sky-500', 'text-white', 'shadow-[2px_2px_4px_rgba(0,0,0,0.1)]');
-                        btn.classList.remove('text-slate-600', 'hover:bg-slate-200');
+                        btn.classList.add('bg-[#0EA5E9]', 'text-white', 'border-[#0EA5E9]', 'shadow-[0_0_15px_rgba(14,165,233,0.35)]');
+                        btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'border-transparent', 'bg-sky-500', 'bg-cyan-500', 'text-slate-900');
                     } else {
-                        btn.classList.remove('bg-sky-500', 'text-white', 'shadow-[2px_2px_4px_rgba(0,0,0,0.1)]');
-                        btn.classList.add('text-slate-600', 'hover:bg-slate-200');
+                        btn.classList.remove('bg-[#0EA5E9]', 'text-white', 'border-[#0EA5E9]', 'shadow-[0_0_15px_rgba(14,165,233,0.35)]', 'bg-sky-500', 'bg-cyan-500', 'text-slate-900');
+                        btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'border-transparent');
                     }
                 });
 

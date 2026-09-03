@@ -64,31 +64,33 @@
     z-index: 10;
 }
 
-/* Beautiful Neumorphic Buttons */
+/* Accent buttons — solid #0EA5E9 */
 .sh-btn {
     display: inline-flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
+    background: #0EA5E9 !important;
     color: #ffffff !important; font-weight: 800; padding: 1.2rem 3rem; border-radius: 99px;
-    box-shadow: 0 10px 20px -5px rgba(14, 165, 233, 0.4), 0 4px 6px -2px rgba(99, 102, 241, 0.3) !important;
+    box-shadow: 0 8px 18px -4px rgba(14, 165, 233, 0.35) !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: none;
+    border: 1px solid #0EA5E9 !important;
 }
 .sh-btn:hover { 
-    transform: translateY(-3px) scale(1.02); 
-    box-shadow: 0 15px 30px -5px rgba(14, 165, 233, 0.5) !important; 
+    transform: translateY(-3px) scale(1.02);
+    background: #0284c7 !important;
+    border-color: #0284c7 !important;
+    box-shadow: 0 12px 24px -4px rgba(14, 165, 233, 0.45) !important; 
 }
 
 /* Soft Neumorphic Panels */
 .organic-panel {
     background: #ffffff !important;
     border-radius: 24px !important;
-    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border: 1px solid #0EA5E9 !important;
     box-shadow: 0 15px 35px -5px rgba(226, 232, 240, 0.5), 0 5px 15px rgba(0,0,0,0.02) !important;
     transition: all 0.4s ease;
     position: relative; z-index: 10;
 }
 .organic-panel:hover {
-    border-color: rgba(14,165,233,0.3) !important;
+    border-color: #0EA5E9 !important;
     transform: translateY(-5px);
     box-shadow: 0 25px 45px -5px rgba(14,165,233,0.15) !important;
 }
@@ -97,7 +99,7 @@
 .glass-box {
     background: rgba(248, 250, 252, 0.7) !important;
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border: 1px solid #0EA5E9 !important;
     border-radius: 32px !important;
     position: relative; z-index: 10;
 }
@@ -111,7 +113,7 @@
 /* Bento Plan Cards / Pricing */
 .plan-card {
     background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #0EA5E9 !important;
     border-radius: 24px !important;
     box-shadow: 0 10px 25px -5px rgba(226,232,240,0.5) !important;
 }
@@ -154,11 +156,15 @@
     </section>
 
     {{-- 2. TRUST STRIP --}}
-    <section class="py-8 bg-white border-b border-slate-100">
-        <div class="container max-w-screen-xl mx-auto px-4 flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 hover:opacity-100 transition-opacity duration-300">
-            <div class="font-bold text-slate-600 text-lg flex items-center gap-2"><i class="fas fa-server text-sky-500 text-xl"></i> 99.9% Uptime</div>
-            <div class="font-bold text-slate-600 text-lg flex items-center gap-2"><i class="fas fa-lock text-emerald-500 text-xl"></i> Secure Infrastructure</div>
-            <div class="font-bold text-slate-600 text-lg flex items-center gap-2"><i class="fas fa-headset text-indigo-500 text-xl"></i> 24/7 Support</div>
+    <section class="hosting-trust-strip">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="hosting-trust-box">
+                <div class="hosting-trust-grid">
+                    <div class="hosting-trust-item"><i class="fas fa-server"></i><span>99.9% Uptime</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-lock"></i><span>Secure Infrastructure</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-headset"></i><span>24/7 Support</span></div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -201,7 +207,7 @@
             
             <div id="plans" class="flex justify-center mb-12">
                 <div class="flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full bg-slate-50 shadow-sm border border-slate-200">
-                    <button data-period="monthly" class="px-6 py-2.5 rounded-xl font-bold billing-btn bg-sky-500 text-white transition-colors">Monthly</button>
+                    <button data-period="monthly" class="px-6 py-2.5 rounded-xl font-bold billing-btn bg-[#0EA5E9] text-white transition-colors border border-[#0EA5E9]">Monthly</button>
                     <button data-period="annually" class="px-6 py-2.5 rounded-xl font-bold billing-btn bg-transparent text-slate-600 transition-colors cursor-pointer">
                         Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) <span class="text-xs ml-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md relative -top-0.5">Save {{ $data[0]->usd_discounted_annually }}%</span> @endif
                     </button>
@@ -253,7 +259,7 @@
                         @endif
                     </ul>
                     
-                    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="block w-full py-3.5 text-center bg-sky-50 text-sky-600 hover:bg-sky-500 hover:text-white rounded-xl font-bold transition-all border border-sky-100 shadow-sm visited:text-sky-600">
+                    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="block w-full py-3.5 text-center bg-[#0EA5E9] text-white hover:bg-[#0284c7] rounded-xl font-bold transition-all border border-[#0EA5E9] shadow-sm visited:text-white">
                         Select Plan
                     </a>
                 </div>
@@ -842,11 +848,11 @@
         billingBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 billingBtns.forEach(b => {
-                    b.classList.remove('bg-sky-500', 'text-white');
+                    b.classList.remove('bg-[#0EA5E9]', 'bg-sky-500', 'text-white');
                     b.classList.add('bg-transparent', 'text-slate-600');
                 });
                 btn.classList.remove('bg-transparent', 'text-slate-600');
-                btn.classList.add('bg-sky-500', 'text-white');
+                btn.classList.add('bg-[#0EA5E9]', 'text-white');
                 // You can add logic here to update prices based on data-period if needed
             });
         });

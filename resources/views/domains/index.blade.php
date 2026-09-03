@@ -74,20 +74,20 @@
             backdrop-filter: blur(10px);
             transition: border-color 0.3s;
         }
-        .search-input:focus { outline: none; border-color: #38bdf8 !important; }
+        .search-input:focus { outline: none; border-color: #0EA5E9 !important; }
         .search-btn {
             position: absolute;
             right: 8px; top: 8px; bottom: 8px;
-            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            background: #0EA5E9;
             color: #fff !important;
             border-radius: 99px;
             padding: 0 1.5rem;
             font-weight: bold;
-            border: none;
+            border: 1px solid #0EA5E9;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
         }
-        .search-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+        .search-btn:hover { transform: scale(1.05); background: #0284c7; border-color: #0284c7; box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); }
 
         @media (max-width: 768px) {
             .search-wrap form { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -104,10 +104,10 @@
         }
         .node-circle {
             width: 4rem; height: 4rem; flex-shrink: 0;
-            background: rgba(56, 189, 248, 0.1);
-            border: 2px solid rgba(56, 189, 248, 0.3);
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid #0EA5E9;
             border-radius: 50%; display: flex; justify-content: center; align-items: center;
-            color: #38bdf8 !important; font-size: 1.5rem;
+            color: #0EA5E9 !important; font-size: 1.5rem;
         }
 
         /* Abstract Bento Grid (Section 6 & 13) */
@@ -380,7 +380,7 @@
                         ['04', 'Step 4: Manage Your Domain', 'Once your registration is complete, access your domain through your CloudCareHost account. From there, you can manage relevant domain settings, DNS records, renewals, transfers, and other available controls.']
                     ] as $step)
                     <div class="text-center px-4 h-full">
-                        <div class="w-16 h-16 shrink-0 rounded-full bg-slate-800 border-2 border-sky-400 mx-auto flex items-center justify-center font-black text-2xl !text-white mb-6">{{ $step[0] }}</div>
+                        <div class="w-16 h-16 shrink-0 rounded-full bg-slate-800 border border-[#0EA5E9] mx-auto flex items-center justify-center font-black text-2xl !text-white mb-6">{{ $step[0] }}</div>
                         <h3 class="font-bold text-lg leading-tight !text-slate-200 mb-3">{{ $step[1] }}</h3>
                         <p class="text-sm text-slate-400">{{ $step[2] }}</p>
                     </div>
@@ -803,7 +803,7 @@
                     const statusColor = isAvail ? 'text-emerald-400' : 'text-red-400';
                     const price = isAvail && data.suggestion.price ? `$${data.suggestion.price}` : '';
                     const actionBtn = isAvail 
-                        ? `<button type="button" class="text-sky-400 border-2 border-sky-400/30 font-bold hover:bg-sky-500 hover:border-sky-500 hover:text-white px-5 py-2 rounded-lg transition-all w-full sm:w-auto text-center">Select</button>`
+                        ? `<button type="button" class="text-[#0EA5E9] border border-[#0EA5E9] font-bold hover:bg-[#0EA5E9] hover:text-white px-5 py-2 rounded-lg transition-all w-full sm:w-auto text-center">Select</button>`
                         : `<button type="button" disabled class="text-slate-500 border-2 border-slate-700 font-bold bg-slate-800 px-5 py-2 rounded-lg cursor-not-allowed w-full sm:w-auto text-center">Taken</button>`;
 
                     const html = `

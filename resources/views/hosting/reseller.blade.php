@@ -98,9 +98,8 @@
                 <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
                     Build and grow your own hosting brand with reliable reseller hosting from CloudCareHost. Get the resources, control, and hosting infrastructure you need to offer professional web hosting plans to your customers under your own brand.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-8">
+                <div class="flex justify-center lg:justify-start mb-8">
                     <a href="#plansData" class="cch-btn cch-btn-lg">Start Reselling Hosting</a>
-                    <a href="{{ route('contact') }}" class="cch-btn cch-btn-lg cch-btn-outline">Talk to Sales</a>
                 </div>
                 @if($startingPrice !== null)
                 <p class="text-sm text-gray-500">
@@ -145,19 +144,17 @@
     </div>
 </section>
 
-{{-- 2. TRUST STRIP — ticker, not icon boxes --}}
-<section class="border-y border-sky-100 bg-white">
-    <div class="container max-w-screen-xl mx-auto px-4 py-4">
-        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-gray-700">
-            <span class="text-sky-600">WHM + cPanel included</span>
-            <span class="hidden sm:inline text-sky-200">|</span>
-            <span>100% white-label branding</span>
-            <span class="hidden sm:inline text-sky-200">|</span>
-            <span>99.9% uptime target</span>
-            <span class="hidden md:inline text-sky-200">|</span>
-            <span class="hidden md:inline">Private name servers</span>
-            <span class="hidden lg:inline text-sky-200">|</span>
-            <span class="hidden lg:inline">24/7 human support</span>
+{{-- 2. TRUST STRIP --}}
+<section class="hosting-trust-strip">
+    <div class="container max-w-screen-xl mx-auto px-4">
+        <div class="hosting-trust-box">
+            <div class="hosting-trust-grid">
+                <div class="hosting-trust-item"><i class="fas fa-cogs"></i><span>WHM + cPanel included</span></div>
+                <div class="hosting-trust-item"><i class="fas fa-tag"></i><span>100% white-label branding</span></div>
+                <div class="hosting-trust-item"><i class="fas fa-server"></i><span>99.9% uptime target</span></div>
+                <div class="hosting-trust-item"><i class="fas fa-globe"></i><span>Private name servers</span></div>
+                <div class="hosting-trust-item"><i class="fas fa-headset"></i><span>24/7 human support</span></div>
+            </div>
         </div>
     </div>
 </section>
@@ -171,7 +168,7 @@
         </div>
         <div class="flex justify-center mb-10">
             <div class="inline-flex flex-wrap justify-center rounded-full bg-white border border-sky-100 p-1.5 gap-1 shadow-sm">
-                <button data-period="monthly" class="billing-btn px-5 py-2 rounded-full font-medium bg-sky-500 text-white">Monthly</button>
+                <button data-period="monthly" class="billing-btn px-5 py-2 rounded-full font-medium bg-[#0EA5E9] text-white border border-[#0EA5E9]">Monthly</button>
                 <button data-period="annually" class="billing-btn px-5 py-2 rounded-full font-medium bg-transparent text-slate-600">
                     Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
                 </button>
@@ -674,7 +671,7 @@
                 </li>
                 @endforeach
             </ol>
-            <a href="{{ route('website-migration') }}" class="inline-block bg-sky-500 hover:bg-sky-600 text-white font-bold px-8 py-3.5 rounded-xl">Talk to Our Migration Team</a>
+            <a href="{{ route('website-migration') }}" class="inline-block bg-[#0EA5E9] hover:bg-[#0284c7] text-white font-bold px-8 py-3.5 rounded-xl border border-[#0EA5E9]">Talk to Our Migration Team</a>
         </div>
     </div>
 </section>
@@ -795,9 +792,9 @@
             billingButtons.forEach(btn => {
                 if (btn.dataset.period === period) {
                     btn.classList.remove('bg-transparent', 'text-slate-600');
-                    btn.classList.add('bg-sky-500', 'text-white');
+                    btn.classList.add('bg-[#0EA5E9]', 'text-white');
                 } else {
-                    btn.classList.remove('bg-sky-500', 'text-white');
+                    btn.classList.remove('bg-[#0EA5E9]', 'bg-sky-500', 'text-white');
                     btn.classList.add('bg-transparent', 'text-slate-600');
                 }
             });

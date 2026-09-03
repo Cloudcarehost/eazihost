@@ -307,10 +307,10 @@
 
   /* Plan cards */
   --plan-card-bg:        #f3f6fa;
-  --plan-card-border:    2px solid #0EA5E9;
+  --plan-card-border:    1px solid #0EA5E9;
   --plan-card-radius:    36px;
   --plan-card-shadow:    20px 20px 40px rgba(163, 177, 198, 0.4), -20px -20px 40px rgba(255, 255, 255, 0.8), inset 6px 6px 15px rgba(255, 255, 255, 0.7), inset -6px -6px 15px rgba(163, 177, 198, 0.1);
-  --plan-card-hover-border: 2px solid #0EA5E9;
+  --plan-card-hover-border: 1px solid #0EA5E9;
   --plan-card-hover-shadow: var(--plan-card-shadow);
   --plan-card-hover-transform: translateY(-2px);
   --plan-card-transition: all 0.3s ease;

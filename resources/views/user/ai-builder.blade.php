@@ -97,12 +97,9 @@
                     Build a professional website in minutes with CloudCareHost’s AI Website Builder. Describe your idea, let AI create the layout and content, then customize your site without coding or design skills.
                 </p>
                 
-                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <div class="flex justify-center items-center">
                     <a href="#plans" class="clay-btn px-10 py-5 text-lg flex items-center gap-3">
                         Build Your Website with AI <i class="fas fa-magic"></i>
-                    </a>
-                    <a href="#features" class="font-bold text-gray-600 hover:text-[#0EA5E9] transition-colors flex items-center gap-2">
-                        Explore Features <i class="fas fa-arrow-down"></i>
                     </a>
                 </div>
             </div>

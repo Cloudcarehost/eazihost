@@ -186,9 +186,8 @@
                             designed to keep websites performing smoothly from day one.
                         </p>
 
-                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <div class="flex justify-center lg:justify-start">
                             <a href="#plans" class="cch-btn cch-btn-lg">Get Started</a>
-                            <a href="#solutions" class="cch-btn cch-btn-lg cch-btn-outline">Explore Solutions</a>
                         </div>
                     </div>
 
