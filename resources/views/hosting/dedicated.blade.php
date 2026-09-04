@@ -286,11 +286,11 @@
 
             <!-- Billing Toggle -->
             <div class="flex justify-center mb-12">
-                <div class="bg-slate-50 backdrop-blur-none rounded-2xl p-2 border border-slate-300 flex gap-2 w-full max-w-3xl justify-center overflow-x-auto">
-                    <button type="button" data-period="monthly" class="clay-billing-btn active px-6 py-2.5 rounded-xl font-bold text-sm bg-[#0EA5E9] text-white shadow-[0_0_15px_rgba(14,165,233,0.35)] transition-all border border-[#0EA5E9]">Monthly</button>
-                    <button type="button" data-period="quarterly" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 transition-all border border-transparent">Quarterly</button>
-                    <button type="button" data-period="semiannually" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 transition-all border border-transparent">6 Months</button>
-                    <button type="button" data-period="annually" class="clay-billing-btn px-6 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 transition-all border border-transparent">Yearly</button>
+                <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
+                    <button type="button" data-period="monthly" class="clay-billing-btn active px-4 py-2 rounded-md font-medium bg-primary-hover text-white">Monthly</button>
+                    <button type="button" data-period="quarterly" class="clay-billing-btn px-4 py-2 rounded-md font-medium bg-transparent text-gray-600">Quarterly @if(($data[0]->usd_discounted_quarterly ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_quarterly) }}%) @endif</button>
+                    <button type="button" data-period="semiannually" class="clay-billing-btn px-4 py-2 rounded-md font-medium bg-transparent text-gray-600">6 Months @if(($data[0]->usd_discounted_semiannually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_semiannually) }}%) @endif</button>
+                    <button type="button" data-period="annually" class="clay-billing-btn px-4 py-2 rounded-md font-medium bg-transparent text-gray-600">Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif</button>
                 </div>
             </div>
 
@@ -894,11 +894,11 @@
                 billingButtons.forEach(btn => {
                     const isActive = btn.dataset.period === period;
                     if(isActive) {
-                        btn.classList.add('bg-[#0EA5E9]', 'text-white', 'border-[#0EA5E9]', 'shadow-[0_0_15px_rgba(14,165,233,0.35)]');
-                        btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'border-transparent', 'bg-sky-500', 'bg-cyan-500', 'text-slate-900');
+                        btn.classList.add('active', 'bg-primary-hover', 'text-white');
+                        btn.classList.remove('bg-transparent', 'text-gray-600', 'text-slate-600', 'hover:bg-slate-100', 'border-transparent', 'bg-[#0EA5E9]', 'bg-sky-500', 'bg-cyan-500', 'text-slate-900');
                     } else {
-                        btn.classList.remove('bg-[#0EA5E9]', 'text-white', 'border-[#0EA5E9]', 'shadow-[0_0_15px_rgba(14,165,233,0.35)]', 'bg-sky-500', 'bg-cyan-500', 'text-slate-900');
-                        btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'border-transparent');
+                        btn.classList.remove('active', 'bg-primary-hover', 'text-white', 'bg-[#0EA5E9]', 'bg-sky-500', 'bg-cyan-500', 'text-slate-900');
+                        btn.classList.add('bg-transparent', 'text-gray-600');
                     }
                 });
 

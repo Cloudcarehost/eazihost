@@ -44,7 +44,14 @@
 
             if (discountBadge) {
                 const discountText = discountBadge.querySelector('.discount-percent');
-                if (discountText) discountText.textContent = saveLabel || Math.round(discount);
+                const rounded = Math.round(discount);
+                let label = String(saveLabel || '').replace(/^Save\s+/i, '').replace(/%$/, '').trim();
+                const labelNum = Number(label);
+                if (discountText) {
+                    discountText.textContent = Number.isFinite(labelNum) && labelNum > 0
+                        ? Math.round(labelNum)
+                        : (rounded > 0 ? rounded : (label || rounded));
+                }
                 discountBadge.classList.toggle('hidden', period === 'monthly' || discount <= 0);
             }
 
@@ -82,6 +89,17 @@
             document.querySelectorAll('.billing-btn[data-period], .clay-billing-btn[data-period]').forEach(button => {
                 const period = button.dataset.period;
                 button.classList.toggle('hidden', !plans.some(plan => number(plan.prices?.[period]) !== null));
+
+                if (period === 'monthly' || !plans.length) return;
+                const first = plans[0];
+                const discount = number(first.discounts?.[period]) ?? 0;
+                const rawLabel = String(first.save_labels?.[period] ?? '').replace(/^Save\s+/i, '').replace(/%$/, '').trim();
+                const labelNum = Number(rawLabel);
+                const rounded = Number.isFinite(labelNum) && labelNum > 0
+                    ? Math.round(labelNum)
+                    : Math.round(discount);
+                const base = button.textContent.replace(/\s*\(Save\s+[\d.]+%\)\s*$/i, '').trim();
+                button.textContent = rounded > 0 ? `${base} (Save ${rounded}%)` : base;
             });
 
             applyPeriod(activePeriod);

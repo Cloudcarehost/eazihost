@@ -110,18 +110,10 @@
     border: 1px solid #f1f5f9;
 }
 
-/* Bento Plan Cards / Pricing */
-.plan-card {
-    background: #ffffff !important;
-    border: 1px solid #0EA5E9 !important;
-    border-radius: 24px !important;
-    box-shadow: 0 10px 25px -5px rgba(226,232,240,0.5) !important;
-}
+/* Bento Plan Cards / Pricing — styled globally via site-components (.plan-card = AI Builder clay) */
 .plan-card.scale-105 {
-    border-color: #0ea5e9 !important;
-    background: #ffffff !important;
-    box-shadow: 0 20px 40px rgba(14,165,233,0.15) !important;
-    transform: scale(1.05); z-index: 20;
+    transform: scale(1.05);
+    z-index: 20;
 }
 
 /* Custom Table Adjustments */
@@ -129,7 +121,7 @@
 .table-custom td { background: #ffffff !important; border-bottom: 1px solid #f1f5f9 !important; }
 
 /* Global Section Spacing */
-.section-spacing { padding: 6rem 0; position: relative; z-index: 10; border: none !important; background: transparent !important; }
+.section-spacing { padding: 6rem 0; position: relative; z-index: 10; border: none !important; }
 
 </style>
 
@@ -198,7 +190,7 @@
     </section>
 
     {{-- 4. PLANS & PRICING --}}
-    <section class="section-spacing bg-white" id="plansData">
+    <section class="section-spacing" id="plansData" style="background-color:#f3f6fa;">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Shared Hosting Plan That Fits Your Website</h2>
@@ -206,64 +198,48 @@
             </div>
             
             <div id="plans" class="flex justify-center mb-12">
-                <div class="flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full bg-slate-50 shadow-sm border border-slate-200">
-                    <button data-period="monthly" class="px-6 py-2.5 rounded-xl font-bold billing-btn bg-[#0EA5E9] text-white transition-colors border border-[#0EA5E9]">Monthly</button>
-                    <button data-period="annually" class="px-6 py-2.5 rounded-xl font-bold billing-btn bg-transparent text-slate-600 transition-colors cursor-pointer">
-                        Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) <span class="text-xs ml-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md relative -top-0.5">Save {{ $data[0]->usd_discounted_annually }}%</span> @endif
+                <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
+                    <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">Monthly</button>
+                    <button data-period="annually" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
+                        Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif
                     </button>
-                    <button data-period="biennially" class="px-6 py-2.5 rounded-xl font-bold billing-btn bg-transparent text-slate-600 transition-colors cursor-pointer">
-                        2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) <span class="text-xs ml-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md relative -top-0.5">Save {{ $data[0]->usd_discounted_biennially }}%</span> @endif
+                    <button data-period="biennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
+                        2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif
                     </button>
-                    <button data-period="triennially" class="px-6 py-2.5 rounded-xl font-bold billing-btn bg-transparent text-slate-600 transition-colors cursor-pointer">
-                        3 Years @if(($data[0]->usd_discounted_triennially ?? 0) > 0) <span class="text-xs ml-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md relative -top-0.5">Save {{ $data[0]->usd_discounted_triennially }}%</span> @endif
+                    <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
+                        3 Years @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif
                     </button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 @foreach($data as $plan)
-                <div class="plan-card p-8 flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'scale-105 border-sky-400' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
+                <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'scale-105' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
                     @if(!empty($plan->is_featured) && !empty($plan->badge_text))
                     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
-                        <span class="bg-gradient-to-r from-sky-400 to-sky-600 text-white text-[11px] font-black px-5 py-1.5 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
+                        <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
                     </div>
                     @endif
-                    <h3 class="text-2xl font-black text-slate-900 mb-2 text-center">{{ $plan->name }}</h3>
-                    
-                    <div class="text-center h-[28px] mb-4">
-                        <div class="bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1 rounded-full inline-block discount-badge hidden">
-                            Save <span class="discount-percent">{{ $plan->usd_discounted_annually ?? 0 }}</span>%
-                        </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
+                    <div class="plan-price-row">
+                        <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
                     </div>
-
-                    <div class="text-center mb-8 h-[90px]">
-                        <div class="text-4xl font-extrabold text-sky-600 mb-1 flex items-center justify-center">
-                            <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span>
-                            <span class="text-lg text-slate-500 font-medium ml-1 mt-2">/mo</span>
-                        </div>
-                        <p class="text-xs text-slate-500 font-medium plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
-                        <div class="text-xs text-slate-400 line-through mt-1 original-price font-semibold" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
-                    </div>
-
+                    <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
+                    <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+                    <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
                     <ul class="text-left space-y-4 mb-8 flex-1">
                         @php
                              $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
                         @endphp
                         @if(is_array($features))
                             @foreach($features as $feature)
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
-                                <span class="text-slate-700 font-medium text-[13px]">{{ $feature }}</span>
-                            </li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> {{ $feature }}</li>
                             @endforeach
                         @endif
                     </ul>
-                    
-                    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="block w-full py-3.5 text-center bg-[#0EA5E9] text-white hover:bg-[#0284c7] rounded-xl font-bold transition-all border border-[#0EA5E9] shadow-sm visited:text-white">
-                        Select Plan
-                    </a>
+                    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">Select Plan</a>
                 </div>
-                @endforeach 
+                @endforeach
             </div>
         </div>
     </section>
@@ -848,11 +824,11 @@
         billingBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 billingBtns.forEach(b => {
-                    b.classList.remove('bg-[#0EA5E9]', 'bg-sky-500', 'text-white');
-                    b.classList.add('bg-transparent', 'text-slate-600');
+                    b.classList.remove('bg-[#0EA5E9]', 'bg-sky-500', 'bg-primary-hover', 'text-white');
+                    b.classList.add('bg-transparent', 'text-slate-600', 'text-gray-600');
                 });
-                btn.classList.remove('bg-transparent', 'text-slate-600');
-                btn.classList.add('bg-[#0EA5E9]', 'text-white');
+                btn.classList.remove('bg-transparent', 'text-slate-600', 'text-gray-600');
+                btn.classList.add('bg-primary-hover', 'text-white');
                 // You can add logic here to update prices based on data-period if needed
             });
         });
