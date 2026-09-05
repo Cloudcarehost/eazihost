@@ -741,7 +741,9 @@
                 const isAvail = data.searched.status === 'available';
                 const statusColor = isAvail ? 'text-emerald-400' : 'text-red-400';
                 const statusIcon = isAvail ? 'fa-check-circle' : 'fa-times-circle';
-                const statusText = isAvail ? 'Available!' : 'Taken';
+                const statusText = data.searched.status === 'unknown'
+                    ? 'Temporarily unavailable'
+                    : (isAvail ? 'Available!' : 'Taken');
                 
                 let priceHtml = '';
                 let actionBtn = '';
@@ -753,7 +755,7 @@
                     }
                     actionBtn = `<button type="button" class="bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-emerald-950 shadow-lg shadow-emerald-500/20 font-black py-3 px-8 rounded-xl transition-all whitespace-nowrap">Add to Cart</button>`;
                 } else {
-                    actionBtn = `<button type="button" disabled class="bg-slate-800 text-slate-500 border border-slate-700 font-bold py-3 px-8 rounded-xl cursor-not-allowed whitespace-nowrap">Unavailable</button>`;
+                    actionBtn = `<button type="button" disabled class="bg-slate-800 text-slate-500 border border-slate-700 font-bold py-3 px-8 rounded-xl cursor-not-allowed whitespace-nowrap">${data.searched.status === 'unknown' ? 'Try again' : 'Unavailable'}</button>`;
                 }
 
                 mainResult.innerHTML = `
@@ -802,9 +804,9 @@
                     const isAvail = data.suggestion.status === 'available';
                     const statusColor = isAvail ? 'text-emerald-400' : 'text-red-400';
                     const price = isAvail && data.suggestion.price ? `$${data.suggestion.price}` : '';
-                    const actionBtn = isAvail 
+                    const actionBtn = isAvail
                         ? `<button type="button" class="text-[#0EA5E9] border border-[#0EA5E9] font-bold hover:bg-[#0EA5E9] hover:text-white px-5 py-2 rounded-lg transition-all w-full sm:w-auto text-center">Select</button>`
-                        : `<button type="button" disabled class="text-slate-500 border-2 border-slate-700 font-bold bg-slate-800 px-5 py-2 rounded-lg cursor-not-allowed w-full sm:w-auto text-center">Taken</button>`;
+                        : `<button type="button" disabled class="text-slate-500 border-2 border-slate-700 font-bold bg-slate-800 px-5 py-2 rounded-lg cursor-not-allowed w-full sm:w-auto text-center">${data.suggestion.status === 'unknown' ? 'Try again' : 'Taken'}</button>`;
 
                     const html = `
                         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/50 hover:bg-sky-900/10 transition-all gap-4">
@@ -821,7 +823,7 @@
                 }
                 
                 if (data.remaining > 0) {
-                    setTimeout(() => fetchNextSuggestion(token, base, csrf), 200);
+                    setTimeout(() => fetchNextSuggestion(token, base, csrf), data.pending ? 1000 : 250);
                 }
                 
             } catch(e) {

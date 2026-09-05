@@ -2,371 +2,226 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\CheckDomainSuggestion;
+use App\Services\DomainAvailabilityService;
+use App\Services\DomainTldPricingService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Cache;
-
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class DomainController extends Controller
 {
-    private function getCurrenciesAssoc(): array
-{
-    // Cache key
-    return Cache::remember('whmcs_currencies_assoc', 60 * 24, function () {
-        $url = 'https://clients.cloudcarehost.com/includes/api.php';
-        $payload = [
-            'identifier'   => env('SYSTEM_API_ID'),
-            'secret'       => env('SYSTEM_API_SECRET'),
-            'responsetype' => 'json',
-            'action'       => 'GetCurrencies',
-        ];
+    public function __construct(
+        private readonly DomainTldPricingService $pricing,
+        private readonly DomainAvailabilityService $availability,
+    ) {}
 
-        $response = Http::asForm()->timeout(20)->post($url, $payload);
-        if (! $response->successful()) {
-            return [];
-        }
-
-        $data = $response->json();
-        if (! isset($data['currencies']['currency']) || ! is_array($data['currencies']['currency'])) {
-            return [];
-        }
-
-        // Normalize result to array of { code, prefix, suffix, rate }
-        $out = [];
-        foreach ($data['currencies']['currency'] as $c) {
-            $code = $c['code'] ?? null;
-            $rate = isset($c['rate']) ? (float) $c['rate'] : null;
-            if (! $code || $rate === null) continue;
-            $out[$code] = [
-                'id' => $c['id'] ?? null,
-                'code' => $code,
-                'prefix' => $c['prefix'] ?? '',
-                'suffix' => $c['suffix'] ?? '',
-                'format' => $c['format'] ?? 1,
-                // store numeric rate (WHMCS returns rates relative to default currency; we assume USD rate=1)
-                'rate' => $rate,
-            ];
-        }
-
-        return $out;
-    });
-}
-  public function getDomainName(Request $request)
-{
-
-    $url = 'https://clients.cloudcarehost.com/includes/api.php';
-    $payload = [
-        'identifier'   => env('DOMAIN_API_ID'),
-        'secret'       => env('DOMAIN_API_SECRET'),
-        'responsetype' => 'json',
-        'action'       => 'GetTLDPricing',
-    ];
-
-    try {
-        $response = Http::asForm()->timeout(30)->post($url, $payload);
-
-        if (! $response->successful()) {
-            return view('domains.index', ['tldPricing' => []])->withErrors(['api' => 'Failed to fetch TLD pricing.']);
-        }
-
-        $data = $response->json();
-
-        if (! isset($data['pricing']) || ! is_array($data['pricing'])) {
-            return view('domains.index', ['tldPricing' => []])->withErrors(['api' => 'Unexpected API response.']);
-        }
-        // Build simplified array for Blade
-        $tldPricing = [];
-        foreach ($data['pricing'] as $tld => $meta) {
-            $price = null;
-
-            if (isset($meta['register']) && is_array($meta['register'])) {
-                if (isset($meta['register']['1'])) {
-                    $price = $meta['register']['1']; // 1-year price
-                } else {
-                    foreach ($meta['register'] as $val) {
-                        $price = $val;
-                        break;
-                    }
-                }
-            }
-
-            $tldPricing[] = (object)[
-                'tld'   => $tld,
-                'price' => $price,
-            ];
-
-        }
+    public function getDomainName(): View
+    {
+        $tldPricing = collect($this->pricing->all())
+            ->map(fn (string $price, string $tld) => (object) compact('tld', 'price'))
+            ->values()
+            ->all();
 
         return view('domains.index', compact('tldPricing'));
-
-    } catch (\Throwable $e) {
-        return view('domains.index', ['tldPricing' => []])->withErrors(['api' => 'Error calling TLD API: ' . $e->getMessage()]);
-    }
-}
-
-    /**
-     * Fetch TLD pricing as an associative array: [ 'com' => '14.00', 'in' => '7.00', ... ]
-     * Cached for 24 hours.
-     */
-    private function getTldPricingAssoc(): array
-    {
-        return Cache::remember('tld_pricing_assoc_v2', 60 * 24, function () {
-            $url = 'https://clients.cloudcarehost.com/includes/api.php';
-            $payload = [
-                'identifier'   => env('DOMAIN_API_ID'),
-                'secret'       => env('DOMAIN_API_SECRET'),
-                'responsetype' => 'json',
-                'action'       => 'GetTLDPricing',
-            ];
-
-            $assoc = [];
-            
-            try {
-                $response = Http::asForm()->timeout(15)->post($url, $payload);
-                if ($response->successful()) {
-                    $data = $response->json();
-                    if (isset($data['pricing']) && is_array($data['pricing'])) {
-                        foreach ($data['pricing'] as $tld => $meta) {
-                            $price = null;
-                            if (isset($meta['register']) && is_array($meta['register'])) {
-                                if (isset($meta['register']['1'])) {
-                                    $price = $meta['register']['1'];
-                                } else {
-                                    foreach ($meta['register'] as $val) {
-                                        $price = $val; break;
-                                    }
-                                }
-                            }
-                            $assoc[$tld] = $price;
-                        }
-                    }
-                }
-            } catch (\Exception $e) {
-                // proceed to fallback
-            }
-
-            if (empty($assoc)) {
-                // Resilient Fallback for local dev or if API credentials fail
-                $assoc = [
-                    'com' => '14.00', 'net' => '15.00', 'org' => '16.00', 'in' => '7.00',
-                    'io'  => '35.00', 'co'  => '25.00', 'me'  => '10.00', 'shop' => '3.00',
-                    'online' => '2.00', 'tech' => '5.00', 'dev' => '15.00', 'blog' => '9.00'
-                ];
-            }
-
-            return $assoc;
-        });
     }
 
-    /**
-     * Check domain availability via WHMCS DomainCheck API
-     * We cache the result for a short time (60s) to avoid hammering external API for quick repeated requests.
-     */
-    private function checkDomainAvailability(string $domain): array
+    public function searchDomain(Request $request): JsonResponse
     {
-        $cacheKey = 'domain_check_' . sha1($domain) . '_v4';
+        $validated = $request->validate(['domain' => ['required', 'string', 'max:253']]);
+        $input = $this->normalizeInput($validated['domain']);
 
-        return Cache::remember($cacheKey, 60, function () use ($domain) {
-            $url = 'https://clients.cloudcarehost.com/includes/api.php';
-            $payload = [
-                'identifier'   => env('DOMAIN_API_ID'),
-                'secret'       => env('DOMAIN_API_SECRET'),
-                'responsetype' => 'json',
-                'action'       => 'DomainWhois',
-                'domain'       => $domain,
-            ];
+        if ($input === null) {
+            return response()->json(['ok' => false, 'message' => 'Enter a valid domain name.'], 422);
+        }
 
-            $status = 'unavailable';
-            $data = [];
+        $tldPrices = $this->pricing->all();
+        if ($tldPrices === []) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Domain pricing is temporarily unavailable. Please try again shortly.',
+            ], 503);
+        }
 
-            try {
-                $response = Http::asForm()->timeout(15)->post($url, $payload);
-                if ($response->successful()) {
-                    $data = $response->json();
-                    $rawStatus = $data['status'] ?? ($data['result'] ?? 'unavailable');
-                    
-                    if (strtolower((string)$rawStatus) === 'available' || strtolower((string)$rawStatus) === 'success') {
-                        $status = 'available';
-                    } elseif (strtolower((string)$rawStatus) === 'unavailable' || $rawStatus == 211) {
-                        $status = 'unavailable';
-                    } elseif (isset($data['result']) && $data['result'] === 'error') {
-                        
-                        // User's Local IP is not whitelisted in WHMCS (e.g. Invalid IP 152.59.58.127)
-                        // Mock the response for development purposes based on realistic heuristics
-                        $base = explode('.', $domain)[0];
-                        $commonTaken = ['google', 'apple', 'amazon', 'microsoft', 'facebook', 'netflix', 'test', 'demo', 'example'];
-                        
-                        if (in_array(strtolower($base), $commonTaken)) {
-                            $status = 'unavailable';
-                        } else {
-                            $status = (strlen($base) >= 5) ? 'available' : 'unavailable';
-                        }
-                        
-                        $data['fallback_reason'] = $data['message'] ?? 'whmcs_auth_error';
-                    }
-                }
-            } catch (\Exception $e) {
-                $status = 'unavailable';
-                $data['fallback_reason'] = 'connection_error';
-            }
+        [$baseName, $matchedTld] = $this->splitDomain($input, array_keys($tldPrices));
+        $searched = $this->availability->check("{$baseName}.{$matchedTld}");
+        $searched['price'] = $tldPrices[$matchedTld] ?? null;
 
-            return [
-                'domain' => $domain,
-                'status' => $status,
-                'raw'    => $data,
-            ];
-        });
+        $suggestionTlds = collect(array_keys($tldPrices))
+            ->reject(fn (string $tld) => $tld === $matchedTld)
+            ->take((int) config('domains.suggestions.count', 6))
+            ->values();
+
+        $previousToken = $request->session()->pull('domain_suggestion_token');
+        if (is_string($previousToken) && strlen($previousToken) === 40) {
+            Cache::forget("domains:suggestions:{$previousToken}");
+        }
+
+        $token = Str::random(40);
+        $request->session()->put('domain_suggestion_token', $token);
+        Cache::put("domains:suggestions:{$token}", [
+            'owner' => hash('sha256', $request->session()->getId()),
+            'expected' => $suggestionTlds->count(),
+            'completed' => 0,
+            'delivered' => 0,
+            'done' => $suggestionTlds->isEmpty(),
+            'results' => [],
+        ], (int) config('domains.suggestions.state_seconds', 600));
+
+        foreach ($suggestionTlds as $index => $tld) {
+            CheckDomainSuggestion::dispatch(
+                $token,
+                "{$baseName}.{$tld}",
+                $tld,
+                $tldPrices[$tld] ?? null,
+            )->delay(now()->addSeconds($index));
+        }
+
+        return response()->json([
+            'ok' => true,
+            'searched' => $searched,
+            'suggestion_token' => $token,
+            'base' => $baseName,
+            'suggestions_expected' => $suggestionTlds->count(),
+            'currency' => [
+                'base' => (string) config('domains.base_currency', 'USD'),
+                'list' => $this->localCurrencies(),
+            ],
+        ]);
     }
 
-    /**
-     * Pop & return the next suggestion candidate from cache (for sequential suggestion checks).
-     * Returns null if none left.
-     */
-    public function popNextSuggestion(Request $request)
+    public function popNextSuggestion(Request $request): JsonResponse
     {
-        $request->validate([
-            'token' => 'required|string',
+        $validated = $request->validate([
+            'token' => ['required', 'string', 'size:40'],
+            'base' => ['nullable', 'string', 'max:63'],
         ]);
 
-        $token = $request->input('token');
-        $cacheKey = 'domain_suggestions_queue_' . $token;
+        $stateKey = "domains:suggestions:{$validated['token']}";
+        $deadline = microtime(true) + (int) config('domains.suggestions.poll_seconds', 6);
 
-        // Use atomic-ish get->modify->put using Cache::get + put.
-        // If using Redis you can replace this with an actual Redis list pop for atomicity.
-        $queue = Cache::get($cacheKey, []);
+        do {
+            $response = Cache::lock("{$stateKey}:lock", 10)->block(2, function () use ($request, $stateKey): ?array {
+                $state = Cache::get($stateKey);
 
-        if (empty($queue) || !is_array($queue)) {
-            // Signal completion explicitly
-            return response()->json(['ok' => true, 'done' => true, 'message' => 'No suggestions left']);
-        }
+                if (! is_array($state)) {
+                    return ['ok' => false, 'done' => true, 'message' => 'Suggestion search expired.'];
+                }
 
-        // take first element
-        $nextTld = array_shift($queue);
-        // update cache (short TTL)
-        Cache::put($cacheKey, $queue, now()->addMinutes(5));
+                $owner = hash('sha256', $request->session()->getId());
+                if (! hash_equals((string) ($state['owner'] ?? ''), $owner)) {
+                    return ['ok' => false, 'done' => true, 'message' => 'Suggestion search is not available.'];
+                }
 
-        // Build domain candidate from provided baseName
-        $base = $request->input('base');
-        if (! $base) {
-            return response()->json(['ok' => false, 'message' => 'Missing base parameter'], 422);
-        }
+                if ($state['results'] !== []) {
+                    $result = array_shift($state['results']);
+                    $state['delivered'] = (int) $state['delivered'] + 1;
+                    Cache::put($stateKey, $state, (int) config('domains.suggestions.state_seconds', 600));
 
-        $candidate = $base . '.' . $nextTld;
+                    return [
+                        'ok' => true,
+                        'done' => false,
+                        'tld' => $result['tld'],
+                        'suggestion' => $result['suggestion'],
+                        'remaining' => max(0, (int) $state['expected'] - (int) $state['delivered']),
+                    ];
+                }
 
-        // Do the availability check (cached with existing checkDomainAvailability())
-        $checked = $this->checkDomainAvailability($candidate);
-        // include price if available
-        $tldAssoc = $this->getTldPricingAssoc();
-        $checked['price'] = $tldAssoc[$nextTld] ?? null;
+                if ((bool) $state['done']) {
+                    return ['ok' => true, 'done' => true, 'remaining' => 0];
+                }
+
+                return null;
+            });
+
+            if ($response !== null) {
+                return response()->json($response, ($response['ok'] ?? false) ? 200 : 404);
+            }
+
+            usleep(250_000);
+        } while (microtime(true) < $deadline);
+
+        $state = Cache::get($stateKey, []);
 
         return response()->json([
             'ok' => true,
             'done' => false,
-            'tld' => $nextTld,
-            'suggestion' => $checked,
-            'remaining' => count($queue),
+            'pending' => true,
+            'remaining' => max(1, (int) ($state['expected'] ?? 1) - (int) ($state['delivered'] ?? 0)),
         ]);
     }
-    /**
-     * Main endpoint: receive user 'domain' input, determine TLD, price and suggestions
-     */
-    public function searchDomain(Request $request)
+
+    private function normalizeInput(string $input): ?string
     {
-        $request->validate([
-            'domain' => 'required|string',
-        ]);
+        $input = strtolower(trim($input));
+        $input = preg_replace('#^https?://#', '', $input) ?? '';
+        $input = strtok($input, '/') ?: '';
+        $input = trim($input, ". \t\n\r\0\x0B");
 
-        // normalize input: remove protocol and path, to lower
-        $input = strtolower(trim($request->input('domain')));
-        $input = preg_replace('#^https?://#', '', $input);
-        $input = strtok($input, '/'); // keep part before any slash
-        $input = trim($input);
-
-        if (empty($input)) {
-            return response()->json(['ok' => false, 'message' => 'Empty domain input'], 422);
+        if ($input === '' || strlen($input) > 253) {
+            return null;
         }
 
-        // Get pricing (assoc tld => price)
-        $tldAssoc = $this->getTldPricingAssoc();
-        if (empty($tldAssoc)) {
-            return response()->json(['ok' => false, 'message' => 'Failed to fetch TLD pricing'], 502);
+        foreach (explode('.', $input) as $label) {
+            if ($label === '' || strlen($label) > 63 || ! preg_match('/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/', $label)) {
+                return null;
+            }
         }
-        $availableTlds = array_keys($tldAssoc);
-        // split input into parts
-        $parts = array_filter(explode('.', $input), fn($p) => $p !== '');
-        $parts = array_values($parts);
-        $partsCount = count($parts);
 
-        // determine the best matching tld (try longest match up to 3 parts, e.g., co.uk / co.in)
+        return $input;
+    }
+
+    private function splitDomain(string $input, array $availableTlds): array
+    {
+        $parts = explode('.', $input);
         $matchedTld = null;
         $matchedParts = 0;
-        if ($partsCount >= 2) {
-            $maxTry = min(3, $partsCount - 1);
-            for ($i = $maxTry; $i >= 1; $i--) {
-                $candidate = implode('.', array_slice($parts, -$i));
+
+        if (count($parts) >= 2) {
+            for ($count = min(3, count($parts) - 1); $count >= 1; $count--) {
+                $candidate = implode('.', array_slice($parts, -$count));
                 if (in_array($candidate, $availableTlds, true)) {
                     $matchedTld = $candidate;
-                    $matchedParts = $i;
+                    $matchedParts = $count;
                     break;
                 }
             }
         }
-        // If no TLD matched, set fallback:
-        if (! $matchedTld) {
-            if ($partsCount === 1) {
-                $matchedTld = 'com'; // default
-                $matchedParts = 1;
-            } else {
-                // fallback to last segment as tld
-                $matchedTld = end($parts);
-                $matchedParts = 1;
-            }
+
+        if ($matchedTld === null) {
+            $matchedTld = count($parts) === 1 ? 'com' : end($parts);
+            $matchedParts = 1;
         }
 
-        // pick base name (the label to use for suggestions). Use the label immediately before the tld.
-        $baseIndex = $partsCount - $matchedParts - 1;
-        $baseName = ($baseIndex >= 0) ? $parts[$baseIndex] : $parts[0];
-
-        // form searched domain (use the chosen base + matched tld)
-        $searchedFull = $baseName . '.' . $matchedTld;
-
-        // do domain check for searched
-        $searchedCheck = $this->checkDomainAvailability($searchedFull);
-        $searchedCheck['price'] = $tldAssoc[$matchedTld] ?? null;
-
-        // Prepare suggestions queue (preserve pricing order). Exclude matchedTld
-        $maxSuggestions = 6;
-        $suggestionTlds = [];
-        foreach ($availableTlds as $tld) {
-            if ($tld === $matchedTld) continue;
-            $suggestionTlds[] = $tld;
-            if (count($suggestionTlds) >= $maxSuggestions) break;
+        if (! in_array($matchedTld, $availableTlds, true)) {
+            $matchedTld = in_array('com', $availableTlds, true) ? 'com' : $availableTlds[0];
+            $matchedParts = count($parts) === 1 ? 0 : 1;
         }
 
-        // put suggestion queue into cache with a short token
-        $token = Str::random(40);
-        $cacheKey = 'domain_suggestions_queue_' . $token;
-        // store queue as array of tlds; short TTL (5 min)
-        Cache::put($cacheKey, $suggestionTlds, now()->addMinutes(5));
+        $baseIndex = count($parts) - $matchedParts - 1;
+        $baseName = $baseIndex >= 0 ? $parts[$baseIndex] : $parts[0];
 
-        // Determine base currency (use env fallback)
-        $baseCurrency = env('BASE_TLD_CURRENCY', 'USD'); // set in .env if different
+        return [$baseName, $matchedTld];
+    }
 
-        // prepare currencies
-        $currencies = $this->getCurrenciesAssoc();
-        // return searched result immediately plus the token and baseName so frontend can fetch suggestions sequentially
-        return response()->json([
-            'ok' => true,
-            'searched' => $searchedCheck,
-            'suggestion_token' => $token,
-            'base' => $baseName,
-            'suggestions_expected' => count($suggestionTlds),
-            'currency' => [
-                'base' => $baseCurrency,
-                'list' => array_values($currencies), // array of currency objects
-            ],
-        ]);
+    private function localCurrencies(): array
+    {
+        return DB::table('currencies')
+            ->where('is_active', true)
+            ->orderByDesc('is_default')
+            ->orderBy('id')
+            ->get(['id', 'code', 'prefix', 'symbol', 'suffix', 'whmcs_format', 'exchange_rate'])
+            ->map(fn ($currency) => [
+                'id' => $currency->id,
+                'code' => $currency->code,
+                'prefix' => $currency->prefix ?: $currency->symbol,
+                'suffix' => $currency->suffix ?? '',
+                'format' => $currency->whmcs_format,
+                'rate' => (float) $currency->exchange_rate,
+            ])
+            ->all();
     }
 }
-
