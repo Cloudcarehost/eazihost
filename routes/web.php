@@ -190,6 +190,9 @@ Route::post('/domain-search', [DomainController::class, 'searchDomain'])
 Route::post('/domain-suggestions/next', [DomainController::class, 'popNextSuggestion'])
     ->middleware('throttle:domain-suggestion-poll')
     ->name('domain.suggestions.next');
+Route::post('/domain-suggestions/status', [DomainController::class, 'suggestionStatus'])
+    ->middleware('throttle:domain-suggestion-poll')
+    ->name('domain.suggestions.status');
 
 Route::get('/refund-policy', function () {
     return view('user.refund-policy');

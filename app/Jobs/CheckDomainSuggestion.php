@@ -3,18 +3,21 @@
 namespace App\Jobs;
 
 use App\Services\DomainAvailabilityService;
+use App\Services\DomainSuggestionService;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
-use Illuminate\Support\Facades\Cache;
 
-class CheckDomainSuggestion implements ShouldQueue
+class CheckDomainSuggestion implements ShouldBeUnique, ShouldQueue
 {
     use Queueable;
 
     public int $tries = 20;
 
     public int $timeout = 20;
+
+    public int $uniqueFor = 600;
 
     public function __construct(
         public readonly string $token,
@@ -34,58 +37,38 @@ class CheckDomainSuggestion implements ShouldQueue
         ];
     }
 
-    public function handle(DomainAvailabilityService $availability): void
+    public function uniqueId(): string
     {
-        $stateKey = "domains:suggestions:{$this->token}";
-        if (! Cache::has($stateKey)) {
+        return $this->token.':'.strtolower($this->domain);
+    }
+
+    public function handle(
+        DomainAvailabilityService $availability,
+        DomainSuggestionService $suggestions,
+    ): void {
+        $identity = strtolower($this->domain);
+
+        if (! $suggestions->shouldProcess($this->token, $identity)) {
             return;
         }
 
         $checked = $availability->check($this->domain);
         $checked['price'] = $this->price;
-
-        Cache::lock("{$stateKey}:lock", 10)->block(3, function () use ($stateKey, $checked): void {
-            $state = Cache::get($stateKey);
-
-            if (! is_array($state)) {
-                return;
-            }
-
-            $state['results'][] = [
-                'tld' => $this->tld,
-                'suggestion' => $checked,
-            ];
-            $state['completed'] = (int) ($state['completed'] ?? 0) + 1;
-            $state['done'] = $state['completed'] >= (int) $state['expected'];
-
-            Cache::put($stateKey, $state, (int) config('domains.suggestions.state_seconds', 600));
-        });
+        $suggestions->add($this->token, $identity, $this->tld, $checked);
     }
 
     public function failed(?\Throwable $exception): void
     {
-        $stateKey = "domains:suggestions:{$this->token}";
-
-        Cache::lock("{$stateKey}:lock", 10)->get(function () use ($stateKey): void {
-            $state = Cache::get($stateKey);
-
-            if (! is_array($state)) {
-                return;
-            }
-
-            $state['results'][] = [
-                'tld' => $this->tld,
-                'suggestion' => [
-                    'domain' => $this->domain,
-                    'status' => 'unknown',
-                    'price' => $this->price,
-                    'raw' => ['fallback_reason' => 'queue_failure'],
-                ],
-            ];
-            $state['completed'] = (int) ($state['completed'] ?? 0) + 1;
-            $state['done'] = $state['completed'] >= (int) $state['expected'];
-
-            Cache::put($stateKey, $state, (int) config('domains.suggestions.state_seconds', 600));
-        });
+        app(DomainSuggestionService::class)->add(
+            $this->token,
+            strtolower($this->domain),
+            $this->tld,
+            [
+                'domain' => $this->domain,
+                'status' => 'unknown',
+                'price' => $this->price,
+                'raw' => ['fallback_reason' => 'queue_failure'],
+            ],
+        );
     }
 }

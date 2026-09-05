@@ -23,5 +23,6 @@ return [
         'count' => (int) env('DOMAIN_SUGGESTION_COUNT', 6),
         'state_seconds' => (int) env('DOMAIN_SUGGESTION_STATE_SECONDS', 600),
         'poll_seconds' => (int) env('DOMAIN_SUGGESTION_LONG_POLL_SECONDS', 6),
+        'max_wait_seconds' => (int) env('DOMAIN_SUGGESTION_MAX_WAIT_SECONDS', 15),
     ],
 ];

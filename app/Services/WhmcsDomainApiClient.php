@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -57,8 +58,13 @@ class WhmcsDomainApiClient
             ->acceptJson()
             ->connectTimeout((int) config('domains.whmcs.connect_timeout', 3))
             ->timeout((int) config('domains.whmcs.timeout', 8))
-            ->retry(1, 250, function (\Throwable $exception): bool {
-                return $exception instanceof ConnectionException;
+            ->retry([250, 750], when: function (\Throwable $exception): bool {
+                if ($exception instanceof ConnectionException) {
+                    return true;
+                }
+
+                return $exception instanceof RequestException
+                    && in_array($exception->response->status(), [429, 502, 503, 504], true);
             }, throw: false);
     }
 }

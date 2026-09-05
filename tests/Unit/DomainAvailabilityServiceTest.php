@@ -79,3 +79,16 @@ it('stops excess unique lookups at the global upstream limit', function () {
 
     Http::assertSentCount(2);
 });
+
+it('retries a temporary upstream response and then succeeds', function () {
+    Http::fake([
+        '*' => Http::sequence()
+            ->push(['result' => 'error'], 503)
+            ->push(['result' => 'success', 'status' => 'available'], 200),
+    ]);
+
+    $service = new DomainAvailabilityService(new WhmcsDomainApiClient);
+
+    expect($service->check('temporary-failure.com')['status'])->toBe('available');
+    Http::assertSentCount(2);
+});

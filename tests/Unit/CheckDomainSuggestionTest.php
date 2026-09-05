@@ -2,6 +2,7 @@
 
 use App\Jobs\CheckDomainSuggestion;
 use App\Services\DomainAvailabilityService;
+use App\Services\DomainSuggestionService;
 use Illuminate\Support\Facades\Cache;
 
 uses(Tests\TestCase::class);
@@ -30,7 +31,10 @@ it('publishes completed queued suggestions into the token state', function () {
             'raw' => ['status' => 'available'],
         ]);
 
-    (new CheckDomainSuggestion('test-token', 'brand.net', 'net', '15.00'))->handle($availability);
+    (new CheckDomainSuggestion('test-token', 'brand.net', 'net', '15.00'))->handle(
+        $availability,
+        new DomainSuggestionService,
+    );
 
     $state = Cache::get('domains:suggestions:test-token');
 
