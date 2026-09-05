@@ -195,6 +195,12 @@
         scroll-snap-align: start;
     }
 
+    .shared-plans-track > .plan-card.is-featured,
+    .shared-plans-track > .plan-card.is-featured:hover {
+        transform: scale(1.05) !important;
+        z-index: 20;
+    }
+
     /* Leave a deliberate glimpse of the next card when more than four plans
        exist so visitors can discover horizontal scrolling without guessing. */
     .shared-plans-track.has-extra-plans > .plan-card {
@@ -206,12 +212,6 @@
     .shared-plans-track.has-extra-plans {
         padding-top: 5rem;
     }
-}
-
-/* Bento Plan Cards / Pricing — styled globally via site-components. */
-.plan-card.scale-105 {
-    transform: scale(1.05);
-    z-index: 20;
 }
 
 /* Custom Table Adjustments */
@@ -323,7 +323,7 @@
 
                 <div class="shared-plans-track grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-shared-plans-track>
                     @foreach($data as $plan)
-                    <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'scale-105' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
+                    <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'is-featured' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
                     @if(!empty($plan->is_featured) && !empty($plan->badge_text))
                     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
                         <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
