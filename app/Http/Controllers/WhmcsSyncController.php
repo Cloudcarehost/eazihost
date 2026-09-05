@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\DomainTldPricingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -10,6 +11,36 @@ use Throwable;
 
 class WhmcsSyncController extends Controller
 {
+    /**
+     * Synchronize the WHMCS TLD price catalogue into the local database.
+     */
+    public function syncDomainTldPricing(
+        Request $request,
+        DomainTldPricingService $pricingService
+    ) {
+        try {
+            $synced = $pricingService->sync();
+
+            return response()->json([
+                'ok' => true,
+                'message' => "{$synced} domain TLD prices synchronized successfully.",
+                'summary' => [
+                    'tld_prices_synced' => $synced,
+                ],
+            ]);
+        } catch (Throwable $e) {
+            Log::error('WHMCS domain TLD pricing synchronization failed.', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json([
+                'ok' => false,
+                'message' => 'WHMCS domain TLD pricing synchronization failed. Please check the application log for details.',
+            ], 502);
+        }
+    }
+
     /**
      * Synchronize the WHMCS currency catalogue into the local database.
      *

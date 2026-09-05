@@ -50,3 +50,11 @@ Route::post(
     '/admin/whmcs/sync-plans',
     [AdminController::class, 'syncPlans']
 )->middleware(['web', 'auth'])->name('admin.whmcs.sync-plans');
+
+/*
+ * WHMCS domain TLD pricing synchronization.
+ */
+Route::post(
+    '/admin/whmcs/sync-domain-tld-pricing',
+    [AdminController::class, 'syncDomainTldPricing']
+)->middleware(['web', 'auth'])->name('admin.whmcs.sync-domain-tld-pricing');

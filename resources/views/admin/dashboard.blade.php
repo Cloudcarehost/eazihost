@@ -36,6 +36,21 @@
                     </div>
                 </div>
             </div>
+
+            <div class="p-4 dark: overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900 ">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold">Sync WHMCS Domain TLD Pricing to Database</h2>
+                        <button id="syncDomainPricingBtn" data-sync-url="{{ route('admin.whmcs.sync-domain-tld-pricing') }}" class="inline-flex items-center bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md transition duration-300" type="button">
+                            <svg id="domainPricingSpinner" class="animate-spin -ml-1 mr-2 h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 10-8 10z"></path>
+                            </svg>
+                            <span id="domainPricingBtnText">Sync Domain Pricing</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -77,6 +92,12 @@
                     text: document.getElementById('currenciesBtnText'),
                     idleText: 'Sync Currencies',
                 },
+                domainPricing: {
+                    button: document.getElementById('syncDomainPricingBtn'),
+                    spinner: document.getElementById('domainPricingSpinner'),
+                    text: document.getElementById('domainPricingBtnText'),
+                    idleText: 'Sync Domain Pricing',
+                },
             };
             const modal = document.getElementById('syncResultModal');
             const modalTitle = document.getElementById('modalTitle');
@@ -112,7 +133,7 @@
                 modalMessage.textContent = 'Processing...';
                 modalCounts.classList.add('hidden');
 
-                const url = type === 'plans' ? button.href : button.dataset.syncUrl;
+                const url = button.href || button.dataset.syncUrl;
 
                 try {
                     const response = await fetch(url, {
@@ -135,16 +156,20 @@
                         modalMessage.textContent = result?.message || `Sync failed (HTTP ${response.status})`;
                     } else if (result?.ok) {
                         const summary = result.summary ?? {};
-                        const inserted = type === 'plans' ? summary.plans_created : summary.currencies_created;
-                        const updated = type === 'plans' ? summary.plans_updated : summary.currencies_updated;
-                        const total = type === 'plans' ? summary.products_received : summary.currencies_received;
 
                         modalTitle.textContent = 'Success';
                         modalMessage.textContent = result.message || 'Synchronization completed successfully.';
-                        countInserted.textContent = inserted ?? 0;
-                        countUpdated.textContent = updated ?? 0;
-                        countTotal.textContent = total ?? ((inserted ?? 0) + (updated ?? 0));
-                        modalCounts.classList.remove('hidden');
+
+                        if (type !== 'domainPricing') {
+                            const inserted = type === 'plans' ? summary.plans_created : summary.currencies_created;
+                            const updated = type === 'plans' ? summary.plans_updated : summary.currencies_updated;
+                            const total = type === 'plans' ? summary.products_received : summary.currencies_received;
+
+                            countInserted.textContent = inserted ?? 0;
+                            countUpdated.textContent = updated ?? 0;
+                            countTotal.textContent = total ?? ((inserted ?? 0) + (updated ?? 0));
+                            modalCounts.classList.remove('hidden');
+                        }
                     } else {
                         modalTitle.textContent = 'Failed';
                         modalMessage.textContent = result?.message || 'Unknown response from server.';
@@ -165,6 +190,7 @@
 
             controls.plans.button.addEventListener('click', (event) => runSync(event, 'plans'));
             controls.currencies.button.addEventListener('click', (event) => runSync(event, 'currencies'));
+            controls.domainPricing.button.addEventListener('click', (event) => runSync(event, 'domainPricing'));
             document.getElementById('modalOkBtn').addEventListener('click', closeModal);
             document.getElementById('closeModal').addEventListener('click', closeModal);
             document.addEventListener('keydown', event => {

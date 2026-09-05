@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\DomainTldPricingService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -272,5 +273,16 @@ class AdminController extends Controller
         WhmcsSyncController $whmcsSyncController
     ): JsonResponse {
         return $whmcsSyncController->syncCurrencies($request);
+    }
+
+    /**
+     * Start a WHMCS-to-local-database domain TLD pricing synchronization.
+     */
+    public function syncDomainTldPricing(
+        Request $request,
+        WhmcsSyncController $whmcsSyncController,
+        DomainTldPricingService $pricingService
+    ): JsonResponse {
+        return $whmcsSyncController->syncDomainTldPricing($request, $pricingService);
     }
 }

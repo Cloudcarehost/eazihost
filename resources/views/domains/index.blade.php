@@ -706,6 +706,33 @@
 
     <!-- Domain Search JS -->
     <script>
+        let activeDomainSearch = null;
+        let activeSuggestionTimer = null;
+        let domainSearchVersion = 0;
+        let lastDomainSubmission = { value: '', time: 0 };
+
+        function suggestionSkeletons(count = 4) {
+            return Array.from({ length: count }, () => `
+                <div class="domain-suggestion-skeleton flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 animate-pulse" aria-hidden="true">
+                    <div class="flex items-center gap-3 w-1/2">
+                        <span class="w-5 h-5 rounded-full bg-slate-700"></span>
+                        <span class="h-4 w-40 max-w-full rounded-full bg-slate-700"></span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="h-4 w-14 rounded-full bg-slate-700"></span>
+                        <span class="h-9 w-24 rounded-lg bg-slate-700"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function stopSuggestionPolling() {
+            if (activeSuggestionTimer !== null) {
+                clearTimeout(activeSuggestionTimer);
+                activeSuggestionTimer = null;
+            }
+        }
+
         document.getElementById('domainSearchForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('searchSubmitBtn');
@@ -714,26 +741,40 @@
             const resultsContainer = document.getElementById('domainResultsContainer');
             const mainResult = document.getElementById('mainResult');
             const suggestionsList = document.getElementById('suggestionsList');
-            const input = document.getElementById('domainInput').value;
+            const input = document.getElementById('domainInput').value.trim();
             const csrf = document.querySelector('input[name="_token"]').value;
+            const now = Date.now();
+
+            if (lastDomainSubmission.value === input && now - lastDomainSubmission.time < 750) return;
+            lastDomainSubmission = { value: input, time: now };
+
+            domainSearchVersion += 1;
+            const searchVersion = domainSearchVersion;
+            stopSuggestionPolling();
+            activeDomainSearch?.abort();
+            activeDomainSearch = new AbortController();
 
             btn.disabled = true;
             btnText.classList.add('hidden');
             loader.classList.remove('hidden');
             resultsContainer.classList.add('hidden');
             mainResult.innerHTML = '';
-            suggestionsList.innerHTML = '<div class="px-2 py-4 text-sky-400 font-bold"><i class="fas fa-spinner fa-spin mr-2"></i> Generating smart domain options...</div>';
+            suggestionsList.innerHTML = suggestionSkeletons();
 
             try {
                 const res = await fetch("{{ route('domain.search') }}", {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
-                    body: JSON.stringify({ domain: input })
+                    body: JSON.stringify({ domain: input }),
+                    signal: activeDomainSearch.signal
                 });
                 const data = await res.json();
+
+                if (searchVersion !== domainSearchVersion) return;
                 
-                if (!data.ok) {
+                if (!res.ok || !data.ok) {
                     alert(data.message || 'Error occurred');
+                    suggestionsList.innerHTML = '';
                     return;
                 }
 
@@ -741,7 +782,9 @@
                 const isAvail = data.searched.status === 'available';
                 const statusColor = isAvail ? 'text-emerald-400' : 'text-red-400';
                 const statusIcon = isAvail ? 'fa-check-circle' : 'fa-times-circle';
-                const statusText = isAvail ? 'Available!' : 'Taken';
+                const statusText = data.searched.status === 'unknown'
+                    ? 'Temporarily unavailable'
+                    : (isAvail ? 'Available!' : 'Taken');
                 
                 let priceHtml = '';
                 let actionBtn = '';
@@ -753,7 +796,7 @@
                     }
                     actionBtn = `<button type="button" class="bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-emerald-950 shadow-lg shadow-emerald-500/20 font-black py-3 px-8 rounded-xl transition-all whitespace-nowrap">Add to Cart</button>`;
                 } else {
-                    actionBtn = `<button type="button" disabled class="bg-slate-800 text-slate-500 border border-slate-700 font-bold py-3 px-8 rounded-xl cursor-not-allowed whitespace-nowrap">Unavailable</button>`;
+                    actionBtn = `<button type="button" disabled class="bg-slate-800 text-slate-500 border border-slate-700 font-bold py-3 px-8 rounded-xl cursor-not-allowed whitespace-nowrap">${data.searched.status === 'unknown' ? 'Try again' : 'Unavailable'}</button>`;
                 }
 
                 mainResult.innerHTML = `
@@ -771,61 +814,108 @@
                 `;
 
                 if (data.suggestion_token) {
-                    suggestionsList.innerHTML = '';
-                    fetchNextSuggestion(data.suggestion_token, data.base, csrf);
+                    const skeletonCount = Math.min(Math.max(Number(data.suggestions_expected) || 1, 1), 4);
+                    suggestionsList.innerHTML = suggestionSkeletons(skeletonCount);
+                    pollSuggestionStatus(data.suggestion_token, csrf, searchVersion, Date.now());
                 } else {
                     suggestionsList.innerHTML = '<div class="px-2 text-slate-400">No suggestions available.</div>';
                 }
 
             } catch (err) {
+                if (err.name === 'AbortError') return;
                 console.error(err);
                 alert('Connection error while searching.');
+                suggestionsList.innerHTML = '';
             } finally {
+                if (searchVersion !== domainSearchVersion) return;
                 btn.disabled = false;
                 btnText.classList.remove('hidden');
                 loader.classList.add('hidden');
             }
         });
 
-        async function fetchNextSuggestion(token, base, csrf) {
+        function renderAvailableSuggestion(suggestion) {
+            if (suggestion.status !== 'available') return false;
+
+            const price = suggestion.price ? `$${suggestion.price}` : '';
+            const html = `
+                <div class="domain-suggestion-result flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/50 hover:bg-sky-900/10 transition-all gap-4">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-emerald-400" aria-hidden="true"></i>
+                        <span class="text-lg font-bold text-slate-200 truncate">${suggestion.domain}</span>
+                    </div>
+                    <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                        <span class="font-bold text-emerald-400 text-lg">${price}</span>
+                        <button type="button" class="text-[#0EA5E9] border border-[#0EA5E9] font-bold hover:bg-[#0EA5E9] hover:text-white px-5 py-2 rounded-lg transition-all w-full sm:w-auto text-center">Select</button>
+                    </div>
+                </div>
+            `;
+
+            const firstSkeleton = document.querySelector('#suggestionsList .domain-suggestion-skeleton');
+            if (firstSkeleton) {
+                firstSkeleton.insertAdjacentHTML('beforebegin', html);
+            } else {
+                document.getElementById('suggestionsList').insertAdjacentHTML('beforeend', html);
+            }
+
+            return true;
+        }
+
+        function finishSuggestionLoading(message = '') {
+            const suggestionsList = document.getElementById('suggestionsList');
+            suggestionsList.querySelectorAll('.domain-suggestion-skeleton').forEach(item => item.remove());
+
+            if (!suggestionsList.querySelector('.domain-suggestion-result')) {
+                suggestionsList.innerHTML = `<div class="px-2 py-3 text-slate-400">${message || 'No available alternative domains were found.'}</div>`;
+            }
+        }
+
+        async function pollSuggestionStatus(token, csrf, searchVersion, startedAt) {
+            if (searchVersion !== domainSearchVersion) return;
+
+            if (Date.now() - startedAt >= 17000) {
+                finishSuggestionLoading('Alternative domains are taking longer than expected. Please try again.');
+                return;
+            }
+
             try {
-                const res = await fetch("{{ route('domain.suggestions.next') }}", {
+                const res = await fetch("{{ route('domain.suggestions.status') }}", {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
-                    body: JSON.stringify({ token: token, base: base })
+                    body: JSON.stringify({ token: token }),
+                    signal: activeDomainSearch?.signal
                 });
                 const data = await res.json();
-                
-                if (data.done || !data.ok) return;
-                
-                if (data.suggestion) {
-                    const isAvail = data.suggestion.status === 'available';
-                    const statusColor = isAvail ? 'text-emerald-400' : 'text-red-400';
-                    const price = isAvail && data.suggestion.price ? `$${data.suggestion.price}` : '';
-                    const actionBtn = isAvail 
-                        ? `<button type="button" class="text-[#0EA5E9] border border-[#0EA5E9] font-bold hover:bg-[#0EA5E9] hover:text-white px-5 py-2 rounded-lg transition-all w-full sm:w-auto text-center">Select</button>`
-                        : `<button type="button" disabled class="text-slate-500 border-2 border-slate-700 font-bold bg-slate-800 px-5 py-2 rounded-lg cursor-not-allowed w-full sm:w-auto text-center">Taken</button>`;
 
-                    const html = `
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/50 hover:bg-sky-900/10 transition-all gap-4">
-                            <div class="flex items-center gap-3">
-                                <span class="text-lg font-bold text-slate-200 truncate">${data.suggestion.domain}</span>
-                            </div>
-                            <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
-                                <span class="font-bold ${statusColor} text-lg">${price}</span>
-                                ${actionBtn}
-                            </div>
-                        </div>
-                    `;
-                    document.getElementById('suggestionsList').insertAdjacentHTML('beforeend', html);
+                if (searchVersion !== domainSearchVersion) return;
+                if (!res.ok || !data.ok) {
+                    finishSuggestionLoading('Alternative domains are temporarily unavailable.');
+                    return;
                 }
-                
-                if (data.remaining > 0) {
-                    setTimeout(() => fetchNextSuggestion(token, base, csrf), 200);
+
+                const results = Array.isArray(data.results) ? data.results : [];
+                results.forEach(result => {
+                    document.querySelector('#suggestionsList .domain-suggestion-skeleton')?.remove();
+                    if (result?.suggestion) renderAvailableSuggestion(result.suggestion);
+                });
+
+                if (data.done) {
+                    finishSuggestionLoading();
+                    return;
                 }
-                
+
+                if (!document.querySelector('#suggestionsList .domain-suggestion-skeleton')) {
+                    document.getElementById('suggestionsList').insertAdjacentHTML('beforeend', suggestionSkeletons(1));
+                }
+
+                activeSuggestionTimer = setTimeout(
+                    () => pollSuggestionStatus(token, csrf, searchVersion, startedAt),
+                    results.length > 0 ? 750 : 1250
+                );
             } catch(e) {
+                if (e.name === 'AbortError') return;
                 console.error('Error fetching suggestion', e);
+                finishSuggestionLoading('Alternative domains are temporarily unavailable.');
             }
         }
     </script>

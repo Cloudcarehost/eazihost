@@ -184,8 +184,15 @@ Route::get('/knowledge-base/{slug}', [KbController::class, 'publicShow'])->name(
 
 Route::get('/domains', [DomainController::class, 'getDomainName'])->name('domain-name');
 Route::redirect('/domain-name', '/domains', 301);
-Route::post('/domain-search', [DomainController::class, 'searchDomain'])->name('domain.search');
-Route::post('/domain-suggestions/next', [DomainController::class, 'popNextSuggestion'])->name('domain.suggestions.next');
+Route::post('/domain-search', [DomainController::class, 'searchDomain'])
+    ->middleware('throttle:domain-search')
+    ->name('domain.search');
+Route::post('/domain-suggestions/next', [DomainController::class, 'popNextSuggestion'])
+    ->middleware('throttle:domain-suggestion-poll')
+    ->name('domain.suggestions.next');
+Route::post('/domain-suggestions/status', [DomainController::class, 'suggestionStatus'])
+    ->middleware('throttle:domain-suggestion-poll')
+    ->name('domain.suggestions.status');
 
 Route::get('/refund-policy', function () {
     return view('user.refund-policy');

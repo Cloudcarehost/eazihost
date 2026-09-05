@@ -122,7 +122,7 @@
 
                 <div class="md:col-span-2">
                     <label for="search" class="mb-1 block text-sm font-medium text-gray-700">Search</label>
-                    <input id="search" name="search" type="search" value="{{ request('search') }}" placeholder="Search by name, subject or code" class="w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
+                    <input id="search" name="search" type="search" value="{{ request('search') }}" placeholder="Search by heading, subject or content" class="w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
                 </div>
 
                 <div>
