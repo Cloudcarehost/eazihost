@@ -43,8 +43,14 @@
             }
 
             if (discountBadge) {
-                const discountText = discountBadge.querySelector('.discount-percent');
-                if (discountText) discountText.textContent = saveLabel || Math.round(discount);
+                let displayedSaving = saveLabel;
+                if (!displayedSaving) {
+                    displayedSaving = `Save ${Math.round(discount)}%`;
+                } else if (!/^save\b/i.test(displayedSaving) && /^\d+(?:\.\d+)?%?$/.test(displayedSaving)) {
+                    displayedSaving = `Save ${displayedSaving.replace(/%$/, '')}%`;
+                }
+
+                discountBadge.textContent = displayedSaving;
                 discountBadge.classList.toggle('hidden', period === 'monthly' || discount <= 0);
             }
 

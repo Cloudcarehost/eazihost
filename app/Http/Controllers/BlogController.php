@@ -4,12 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\Category;
-use App\Services\BlogContentService;
+use App\Services\ContentEditorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rule;
 
 class BlogController extends Controller
 {
@@ -71,11 +71,17 @@ class BlogController extends Controller
     /**
      * Store new blog/kb (admin).
      */
-    public function store(Request $request, BlogContentService $contentService)
+    public function store(Request $request, ContentEditorService $contentService)
     {
+        $contentType = $request->input('type', 'blog');
+        $contentType = is_string($contentType) ? $contentType : '';
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => [
+                'required',
+                Rule::exists('categories', 'id')->where('type', $contentType),
+            ],
             'data' => 'required|string|max:2000000',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'published_at' => 'nullable|date',
@@ -83,7 +89,10 @@ class BlogController extends Controller
             'meta_description' => 'nullable|string|max:255',
             'type' => 'nullable|in:blog,kb',
             'tags' => 'nullable|array',
-            'tags.*' => 'exists:tags,id',
+            'tags.*' => [
+                'integer',
+                Rule::exists('tags', 'id')->where('type', $contentType),
+            ],
             'inline_images' => 'nullable|array|max:100',
             'inline_images.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
@@ -104,20 +113,15 @@ class BlogController extends Controller
                 $blog->type = $validated['type'] ?? 'blog';
                 $blog->save();
 
-                if ($blog->type === 'blog') {
-                    $blog->content = $contentService->prepare(
-                        $blog,
-                        $validated['data'],
-                        $request->file('inline_images', [])
-                    );
-                    $this->ensureContentIsNotEmpty($blog->content);
+                $blog->content = $contentService->prepare(
+                    $blog,
+                    $validated['data'],
+                    $request->file('inline_images', [])
+                );
+                $this->ensureContentIsNotEmpty($blog->content);
 
-                    if ($request->hasFile('thumbnail')) {
-                        $blog->thumbnail = $contentService->storeThumbnail($blog, $request->file('thumbnail'));
-                    }
-                } else {
-                    $blog->content = $validated['data'];
-                    $this->storeLegacyThumbnail($request, $blog);
+                if ($request->hasFile('thumbnail')) {
+                    $blog->thumbnail = $contentService->storeThumbnail($blog, $request->file('thumbnail'));
                 }
 
                 $blog->save();
@@ -125,16 +129,14 @@ class BlogController extends Controller
 
             });
         } catch (\Throwable $exception) {
-            if ($blog && $blog->type === 'blog') {
-                $contentService->deleteBlogFiles($blog);
+            if ($blog) {
+                $contentService->deleteContentFiles($blog);
             }
 
             throw $exception;
         }
 
-        if ($blog->type === 'blog') {
-            $contentService->cleanupUnusedMedia($blog);
-        }
+        $contentService->cleanupUnusedMedia($blog);
 
         return redirect()->route('dashboard')->with('success', ucfirst($blog->type) . ' created successfully!');
     }
@@ -142,11 +144,17 @@ class BlogController extends Controller
     /**
      * Update existing blog/kb (admin).
      */
-    public function update(Request $request, Blog $blog, BlogContentService $contentService)
+    public function update(Request $request, Blog $blog, ContentEditorService $contentService)
     {
+        $contentType = $request->input('type', $blog->type ?? 'blog');
+        $contentType = is_string($contentType) ? $contentType : '';
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => [
+                'required',
+                Rule::exists('categories', 'id')->where('type', $contentType),
+            ],
             'data' => 'required|string|max:2000000',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'published_at' => 'nullable|date',
@@ -154,7 +162,10 @@ class BlogController extends Controller
             'meta_description' => 'nullable|string|max:255',
             'type' => 'nullable|in:blog,kb',
             'tags' => 'nullable|array',
-            'tags.*' => 'exists:tags,id',
+            'tags.*' => [
+                'integer',
+                Rule::exists('tags', 'id')->where('type', $contentType),
+            ],
             'inline_images' => 'nullable|array|max:100',
             'inline_images.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
@@ -169,42 +180,28 @@ class BlogController extends Controller
                 $blog->meta_description = $validated['meta_description'] ?? null;
                 $blog->type = $validated['type'] ?? $blog->type;
 
-                if ($blog->type === 'blog') {
-                    $blog->content = $contentService->prepare(
-                        $blog,
-                        $validated['data'],
-                        $request->file('inline_images', [])
-                    );
-                    $this->ensureContentIsNotEmpty($blog->content);
+                $blog->content = $contentService->prepare(
+                    $blog,
+                    $validated['data'],
+                    $request->file('inline_images', [])
+                );
+                $this->ensureContentIsNotEmpty($blog->content);
 
-                    if ($request->hasFile('thumbnail')) {
-                        $oldThumbnail = $blog->thumbnail;
-                        $blog->thumbnail = $contentService->storeThumbnail($blog, $request->file('thumbnail'));
-
-                        if ($oldThumbnail && $oldThumbnail !== $blog->thumbnail) {
-                            File::delete(public_path($oldThumbnail));
-                        }
-                    }
-                } else {
-                    $blog->content = $validated['data'];
-                    $this->storeLegacyThumbnail($request, $blog);
+                if ($request->hasFile('thumbnail')) {
+                    $blog->thumbnail = $contentService->storeThumbnail($blog, $request->file('thumbnail'));
                 }
 
                 $blog->save();
                 $blog->tags()->sync($validated['tags'] ?? []);
             });
         } catch (\Throwable $exception) {
-            if (($blog->type ?? 'blog') === 'blog') {
-                $blog->refresh();
-                $contentService->cleanupUntrackedFiles($blog);
-            }
+            $blog->refresh();
+            $contentService->cleanupUntrackedFiles($blog);
 
             throw $exception;
         }
 
-        if ($blog->type === 'blog') {
-            $contentService->cleanupUnusedMedia($blog);
-        }
+        $contentService->cleanupUnusedMedia($blog);
 
         return redirect()->route('dashboard')->with('success', ucfirst($blog->type) . ' updated successfully!');
     }
@@ -233,15 +230,14 @@ class BlogController extends Controller
     /**
      * Delete blog/kb (admin).
      */
-    public function destroy(Blog $blog, BlogContentService $contentService)
+    public function destroy(Blog $blog, ContentEditorService $contentService)
     {
-        if (($blog->type ?? 'blog') === 'blog') {
-            $contentService->deleteBlogFiles($blog);
-        } elseif ($blog->thumbnail) {
-            File::delete(public_path($blog->thumbnail));
-        }
+        $contentService->deleteContentFiles($blog);
 
-        $blog->delete();
+        DB::transaction(function () use ($blog) {
+            $blog->media()->delete();
+            $blog->delete();
+        });
 
         return redirect()->route('dashboard')->with('success', ucfirst($blog->type) . ' deleted successfully!');
     }
@@ -255,25 +251,6 @@ class BlogController extends Controller
                 'data' => 'The content field is required.',
             ]);
         }
-    }
-
-    private function storeLegacyThumbnail(Request $request, Blog $blog): void
-    {
-        if (! $request->hasFile('thumbnail')) {
-            return;
-        }
-
-        $image = $request->file('thumbnail');
-        $filename = $blog->id.'.jpg';
-        $path = public_path('images/blog');
-        File::ensureDirectoryExists($path, 0755, true);
-
-        if ($blog->thumbnail) {
-            File::delete(public_path($blog->thumbnail));
-        }
-
-        $image->move($path, $filename);
-        $blog->thumbnail = 'images/blog/'.$filename;
     }
 
     /**

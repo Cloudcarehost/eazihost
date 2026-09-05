@@ -1,7 +1,9 @@
 <x-admin-layout>
+    @php($isKbContent = ($type ?? ($blog->type ?? 'blog')) === 'kb')
+
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ isset($blog) ? 'Edit Blog Post' : 'Create New Blog Post' }}
+            {{ $isKbContent ? 'Create New KB Post' : 'Create New Blog Post' }}
         </h2>
     </x-slot>
 
@@ -43,6 +45,11 @@
                                         <option value="{{ $category->id }}" {{ old('category_id', $blog->category_id ?? '') == $category->id ? 'selected' : '' }}>
                                             {{ $category->name }}
                                         </option>
+                                        @foreach($category->subcategories as $subcategory)
+                                            <option value="{{ $subcategory->id }}" {{ old('category_id', $blog->category_id ?? '') == $subcategory->id ? 'selected' : '' }}>
+                                                — {{ $subcategory->name }}
+                                            </option>
+                                        @endforeach
                                     @endforeach
                                 </select>
                                 @error('category_id')
@@ -83,15 +90,7 @@
 
                             <!-- Content -->
                             <div>
-                                @if(($type ?? 'blog') === 'blog')
-                                    @include('blogs.partials.editor')
-                                @else
-                                    <label for="editor" class="block text-sm font-medium text-gray-700">Content</label>
-                                    <textarea name="data" id="editor" rows="10" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary">{{ old('data', $blog->content ?? '') }}</textarea>
-                                    @error('data')
-                                        <p class="mt-2 text-sm text-primary">{{ $message }}</p>
-                                    @enderror
-                                @endif
+                                @include('content.partials.editor', ['contentItem' => $blog ?? null])
                             </div>
 
                             <!-- Publish Date -->
@@ -129,7 +128,7 @@
                                     Cancel
                                 </a>
                                 <button type="submit" class="bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md transition duration-300">
-                                    {{ isset($blog) ? 'Update' : 'Create' }} Blog Post
+                                    {{ $isKbContent ? 'Create KB Post' : 'Create Blog Post' }}
                                 </button>
                             </div>
                         </div>
@@ -139,42 +138,4 @@
         </div>
     </div>
     
-    @if(($type ?? 'blog') !== 'blog')
-    <script src="https://cdn.tiny.cloud/1/szy2syhkfm86l5x7ok2ozhwez35zwd69c9wevlyknarn27sd/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
-    <script>
-        tinymce.init({
-            selector: '#editor',
-            plugins: 'accordion advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table code help wordcount',
-            toolbar: 'undo redo | blocks fontfamily fontsize | accordion | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | image media | code | removeformat | help',
-            menubar: 'file edit view insert format tools table help',
-            height: 600,
-            image_title: true,
-            automatic_uploads: false,
-            images_upload_handler: (blobInfo, progress) => new Promise((resolve) => {
-                resolve('data:' + blobInfo.blob().type + ';base64,' + blobInfo.base64());
-            }),
-            file_picker_types: 'image',
-            file_picker_callback: function (cb, value, meta) {
-                var input = document.createElement('input');
-                input.setAttribute('type', 'file');
-                input.setAttribute('accept', 'image/*');
-                input.onchange = function () {
-                    var file = this.files[0];
-                    var reader = new FileReader();
-                    reader.onload = function () {
-                        var id = 'blobid' + (new Date()).getTime();
-                        var blobCache =  tinymce.activeEditor.editorUpload.blobCache;
-                        var base64 = reader.result.split(',')[1];
-                        var blobInfo = blobCache.create(id, file, base64);
-                        blobCache.add(blobInfo);
-                        cb('data:' + file.type + ';base64,' + base64, { title: file.name });
-                    };
-                    reader.readAsDataURL(file);
-                };
-                input.click();
-            },
-            content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:16px }'
-        });
-    </script>
-    @endif
 </x-admin-layout>

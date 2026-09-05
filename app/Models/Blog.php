@@ -104,7 +104,7 @@ class Blog extends Model
 
     public function media()
     {
-        return $this->hasMany(ContentMedia::class);
+        return $this->hasMany(ContentMedia::class, 'content_id');
     }
 
     /**

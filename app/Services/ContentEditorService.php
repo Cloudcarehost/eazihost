@@ -10,7 +10,7 @@ use Masterminds\HTML5;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 
-class BlogContentService
+class ContentEditorService
 {
     private const MAX_INLINE_IMAGE_BYTES = 5 * 1024 * 1024;
 
@@ -41,7 +41,7 @@ class BlogContentService
      *
      * @param  array<string, UploadedFile>  $uploads
      */
-    public function prepare(Blog $blog, string $html, array $uploads = []): string
+    public function prepare(Blog $content, string $html, array $uploads = []): string
     {
         $document = $this->loadDocument($html);
         $xpath = new \DOMXPath($document);
@@ -59,7 +59,7 @@ class BlogContentService
                 }
 
                 $media = $this->storeUploadedImage(
-                    $blog,
+                    $content,
                     $upload,
                     $image->getAttribute('alt'),
                     $image->getAttribute('data-caption')
@@ -74,7 +74,7 @@ class BlogContentService
             $source = $image->getAttribute('src');
             if (str_starts_with($source, 'data:image/')) {
                 $media = $this->storeDataImage(
-                    $blog,
+                    $content,
                     $source,
                     $image->getAttribute('alt'),
                     $image->getAttribute('data-caption')
@@ -115,21 +115,21 @@ class BlogContentService
         return $sanitizedHtml;
     }
 
-    public function cleanupUnusedMedia(Blog $blog): void
+    public function cleanupUnusedMedia(Blog $content): void
     {
-        $this->removeUnreferencedMedia($blog, (string) $blog->content);
+        $this->removeUnreferencedMedia($content, (string) $content->content);
     }
 
-    public function cleanupUntrackedFiles(Blog $blog): void
+    public function cleanupUntrackedFiles(Blog $content): void
     {
-        $directory = $this->blogDirectory($blog);
+        $directory = $this->contentDirectory($content);
         if (! File::isDirectory($directory)) {
             return;
         }
 
-        $tracked = $blog->media()->pluck('filename')->all();
-        if ($blog->thumbnail && str_starts_with($blog->thumbnail, 'images/blog/'.$blog->id.'/')) {
-            $tracked[] = basename($blog->thumbnail);
+        $tracked = $content->media()->pluck('filename')->all();
+        if ($content->thumbnail && str_starts_with($content->thumbnail, $this->relativeDirectory($content).'/')) {
+            $tracked[] = basename($content->thumbnail);
         }
 
         foreach (File::files($directory) as $file) {
@@ -139,43 +139,50 @@ class BlogContentService
         }
     }
 
-    public function storeThumbnail(Blog $blog, UploadedFile $image): string
+    public function storeThumbnail(Blog $content, UploadedFile $image): string
     {
-        $directory = $this->blogDirectory($blog);
+        $previousThumbnail = $content->thumbnail;
+        $directory = $this->contentDirectory($content);
         File::ensureDirectoryExists($directory, 0755, true);
 
         $extension = $this->extensionForMime((string) $image->getMimeType());
-        $filename = $blog->id.'.'.$extension;
-        $relativePath = 'images/blog/'.$blog->id.'/'.$filename;
+        $filename = $content->id.'.'.$extension;
+        $relativePath = $this->relativePath($content, $filename);
 
         foreach (File::files($directory) as $existingFile) {
-            if (pathinfo($existingFile->getFilename(), PATHINFO_FILENAME) === (string) $blog->id) {
+            if (pathinfo($existingFile->getFilename(), PATHINFO_FILENAME) === (string) $content->id) {
                 File::delete($existingFile->getPathname());
             }
         }
 
         $image->move($directory, $filename);
 
+        if ($previousThumbnail
+            && $previousThumbnail !== $relativePath
+            && $this->isDeletableThumbnailPath($content, $previousThumbnail)) {
+            File::delete(public_path($this->normalizeRelativePath($previousThumbnail)));
+        }
+
         return $relativePath;
     }
 
-    public function deleteBlogFiles(Blog $blog): void
+    public function deleteContentFiles(Blog $content): void
     {
-        if ($blog->thumbnail) {
-            File::delete(public_path($blog->thumbnail));
+        if ($content->thumbnail && $this->isDeletableThumbnailPath($content, $content->thumbnail)) {
+            File::delete(public_path($this->normalizeRelativePath($content->thumbnail)));
         }
 
-        $directory = $this->blogDirectory($blog);
+        $directory = $this->contentDirectory($content);
         if (File::isDirectory($directory)) {
             File::deleteDirectory($directory);
         }
     }
 
-    private function storeUploadedImage(Blog $blog, UploadedFile $image, ?string $alt, ?string $caption)
+    private function storeUploadedImage(Blog $content, UploadedFile $image, ?string $alt, ?string $caption)
     {
         $extension = $this->extensionForMime((string) $image->getMimeType());
         $filename = 'inline-'.Str::uuid().'.'.$extension;
-        $directory = $this->blogDirectory($blog);
+        $directory = $this->contentDirectory($content);
         File::ensureDirectoryExists($directory, 0755, true);
 
         $size = $image->getSize();
@@ -183,9 +190,9 @@ class BlogContentService
         $mimeType = (string) $image->getMimeType();
         $image->move($directory, $filename);
 
-        return $blog->media()->create([
+        return $content->media()->create([
             'uploaded_by' => auth()->id(),
-            'path' => 'images/blog/'.$blog->id.'/'.$filename,
+            'path' => $this->relativePath($content, $filename),
             'filename' => $filename,
             'original_name' => Str::substr($originalName, 0, 255),
             'mime_type' => $mimeType,
@@ -195,7 +202,7 @@ class BlogContentService
         ]);
     }
 
-    private function storeDataImage(Blog $blog, string $source, ?string $alt, ?string $caption)
+    private function storeDataImage(Blog $content, string $source, ?string $alt, ?string $caption)
     {
         if (! preg_match('#^data:(image/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=\r\n]+)$#', $source, $matches)) {
             return null;
@@ -213,13 +220,13 @@ class BlogContentService
 
         $extension = $this->extensionForMime($matches[1]);
         $filename = 'inline-'.Str::uuid().'.'.$extension;
-        $directory = $this->blogDirectory($blog);
+        $directory = $this->contentDirectory($content);
         File::ensureDirectoryExists($directory, 0755, true);
         File::put($directory.DIRECTORY_SEPARATOR.$filename, $contents);
 
-        return $blog->media()->create([
+        return $content->media()->create([
             'uploaded_by' => auth()->id(),
-            'path' => 'images/blog/'.$blog->id.'/'.$filename,
+            'path' => $this->relativePath($content, $filename),
             'filename' => $filename,
             'original_name' => $filename,
             'mime_type' => $matches[1],
@@ -229,14 +236,17 @@ class BlogContentService
         ]);
     }
 
-    private function removeUnreferencedMedia(Blog $blog, string $html): void
+    private function removeUnreferencedMedia(Blog $content, string $html): void
     {
-        foreach ($blog->media()->get() as $media) {
+        foreach ($content->media()->get() as $media) {
             if (str_contains($html, $media->path)) {
                 continue;
             }
 
-            File::delete(public_path($media->path));
+            if ($this->isManagedContentPath($content, $media->path)) {
+                File::delete(public_path($this->normalizeRelativePath($media->path)));
+            }
+
             $media->delete();
         }
     }
@@ -263,9 +273,48 @@ class BlogContentService
         return $html;
     }
 
-    private function blogDirectory(Blog $blog): string
+    private function contentDirectory(Blog $content): string
     {
-        return public_path('images/blog/'.$blog->id);
+        return public_path($this->relativeDirectory($content));
+    }
+
+    private function relativeDirectory(Blog $content): string
+    {
+        return 'images/'.$this->contentType($content).'/'.$content->id;
+    }
+
+    private function relativePath(Blog $content, string $filename): string
+    {
+        return $this->relativeDirectory($content).'/'.$filename;
+    }
+
+    private function contentType(Blog $content): string
+    {
+        return $content->type === 'kb' ? 'kb' : 'blog';
+    }
+
+    private function isDeletableThumbnailPath(Blog $content, string $path): bool
+    {
+        if ($this->isManagedContentPath($content, $path)) {
+            return true;
+        }
+
+        $legacyPathPattern = '#^images/blog/'.preg_quote((string) $content->id, '#').'\.(?:jpe?g|png|webp)$#i';
+
+        return preg_match($legacyPathPattern, $this->normalizeRelativePath($path)) === 1;
+    }
+
+    private function isManagedContentPath(Blog $content, string $path): bool
+    {
+        $normalizedPath = $this->normalizeRelativePath($path);
+
+        return ! in_array('..', explode('/', $normalizedPath), true)
+            && str_starts_with($normalizedPath, $this->relativeDirectory($content).'/');
+    }
+
+    private function normalizeRelativePath(string $path): string
+    {
+        return ltrim(str_replace('\\', '/', $path), '/');
     }
 
     private function extensionForMime(string $mimeType): string

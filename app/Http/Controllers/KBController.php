@@ -19,7 +19,7 @@ class KbController extends Controller
         $kbs = Blog::where('type', 'kb')
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
-            ->with('category')
+            ->with(['category', 'user'])
             ->when($searchTerm, function ($query) use ($searchTerm) {
                 $query->where('title', 'like', '%' . $searchTerm . '%');
             })
@@ -49,13 +49,15 @@ class KbController extends Controller
      */
     public function publicShow($slug)
     {
-        $kb = Blog::where('type', 'kb')
+        $kb = Blog::with(['category', 'user'])
+                    ->where('type', 'kb')
                     ->where('slug', $slug)
                     ->whereNotNull('published_at')
                     ->where('published_at', '<=', now())
                     ->firstOrFail();
 
-        $relatedKbs = Blog::where('type', 'kb')
+        $relatedKbs = Blog::with(['category', 'user'])
+            ->where('type', 'kb')
             ->where('category_id', $kb->category_id)
             ->where('id', '!=', $kb->id)
             ->whereNotNull('published_at')

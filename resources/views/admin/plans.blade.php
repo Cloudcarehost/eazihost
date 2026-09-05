@@ -13,7 +13,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('admin.plans.update') }}">
+    <form method="POST" action="{{ route('admin.plans.update') }}" class="pb-20">
         @csrf
         @method('PUT')
 
@@ -26,13 +26,13 @@
                             WHMCS fields are view-only. Disabling a plan here hides it from every page.
                         </p>
                     </div>
-                    <button type="button" data-collapse-target="global-plan-status-content" aria-expanded="true"
+                    <button type="button" data-collapse-target="global-plan-status-content" aria-expanded="false"
                         class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
-                        <span data-collapse-icon class="text-sm font-bold">&minus;</span>
+                        <span data-collapse-icon class="text-sm font-bold">+</span>
                     </button>
                 </div>
 
-                <div id="global-plan-status-content" class="overflow-x-auto">
+                <div id="global-plan-status-content" class="hidden overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 ">
                         <thead class="bg-white ">
                             <tr>
@@ -100,13 +100,13 @@
                         </p>
                     </div>
                     <button type="button" data-collapse-target="page-specific-plan-display-content"
-                        aria-expanded="true"
+                        aria-expanded="false"
                         class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
-                        <span data-collapse-icon class="text-sm font-bold">&minus;</span>
+                        <span data-collapse-icon class="text-sm font-bold">+</span>
                     </button>
                 </div>
 
-                <div id="page-specific-plan-display-content">
+                <div id="page-specific-plan-display-content" class="hidden">
                     @foreach ($collections as $collectionIndex => $collection)
                         @php
                             $items = $collectionItems->get($collection->id, collect());
@@ -128,13 +128,13 @@
                                     </div>
                                     <button type="button"
                                         data-collapse-target="plan-collection-content-{{ $collection->id }}"
-                                        aria-expanded="true"
+                                        aria-expanded="false"
                                         class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
-                                        <span data-collapse-icon class="text-sm font-bold">&minus;</span>
+                                        <span data-collapse-icon class="text-sm font-bold">+</span>
                                     </button>
                                 </div>
 
-                                <div id="plan-collection-content-{{ $collection->id }}">
+                                <div id="plan-collection-content-{{ $collection->id }}" class="hidden">
                                     <div class="overflow-x-auto">
                                         <table class="min-w-full divide-y divide-gray-200 ">
                                             <thead class="bg-white ">
@@ -250,13 +250,13 @@
                         </p>
                     </div>
                     <button type="button" data-collapse-target="billing-cycle-availability-content"
-                        aria-expanded="true"
+                        aria-expanded="false"
                         class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
-                        <span data-collapse-icon class="text-sm font-bold">&minus;</span>
+                        <span data-collapse-icon class="text-sm font-bold">+</span>
                     </button>
                 </div>
 
-                <div id="billing-cycle-availability-content">
+                <div id="billing-cycle-availability-content" class="hidden">
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-white">
@@ -307,9 +307,9 @@
             </div>
         </div>
 
-        <div class="flex justify-end">
+        <div class="fixed bottom-6 right-6 z-40">
             <button type="submit"
-                class="bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md">
+                class="bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md shadow-lg">
                 Save Plan Settings
             </button>
         </div>
