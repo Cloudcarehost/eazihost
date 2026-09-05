@@ -8,6 +8,7 @@ use App\Models\EmailTemplate;
 use App\Models\EmailTemplateSharedSection;
 use App\Services\EmailTemplateContentService;
 use App\Services\EmailTemplateRenderer;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,17 +50,11 @@ class EmailTemplateController extends Controller
             'deleted' => ['nullable', Rule::in(['0', '1'])],
         ]);
 
-        $templates = EmailTemplate::query()
-            ->when(($filters['deleted'] ?? '0') === '1', fn ($query) => $query->onlyTrashed())
-            ->when($filters['search'] ?? null, function ($query, string $search) {
-                $query->where(function ($nested) use ($search) {
-                    $nested->where('name', 'like', "%{$search}%")
-                        ->orWhere('subject', 'like', "%{$search}%")
-                        ->orWhere('code', 'like', "%{$search}%");
-                });
-            })
-            ->when($filters['category'] ?? null, fn ($query, string $category) => $query->where('category', $category))
-            ->when(array_key_exists('is_active', $filters), fn ($query) => $query->where('is_active', $filters['is_active']))
+        $templates = $this->applyListingFilters(
+            EmailTemplate::query()
+                ->when(($filters['deleted'] ?? '0') === '1', fn ($query) => $query->onlyTrashed()),
+            $filters
+        )
             ->orderBy('sort_order')
             ->orderBy('name')
             ->paginate(25)
@@ -115,23 +110,41 @@ class EmailTemplateController extends Controller
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
-        $templates = EmailTemplate::query()
-            ->with(['createdBy:id,name', 'updatedBy:id,name'])
-            ->when($filters['search'] ?? null, function ($query, string $search) {
-                $query->where(function ($nested) use ($search) {
-                    $nested->where('name', 'like', "%{$search}%")
-                        ->orWhere('subject', 'like', "%{$search}%")
-                        ->orWhere('code', 'like', "%{$search}%");
-                });
-            })
-            ->when($filters['category'] ?? null, fn ($query, string $category) => $query->where('category', $category))
-            ->when(array_key_exists('is_active', $filters), fn ($query) => $query->where('is_active', $filters['is_active']))
+        $templates = $this->applyListingFilters(
+            EmailTemplate::query()->with(['createdBy:id,name', 'updatedBy:id,name']),
+            $filters
+        )
             ->orderBy('sort_order')
             ->orderBy('name')
             ->paginate($filters['per_page'] ?? 25)
             ->withQueryString();
 
         return response()->json($templates);
+    }
+
+    /**
+     * Apply filters shared by the admin page and JSON listing endpoint.
+     *
+     * @param  array<string, mixed>  $filters
+     */
+    private function applyListingFilters(Builder $query, array $filters): Builder
+    {
+        $search = trim((string) ($filters['search'] ?? ''));
+        $category = trim((string) ($filters['category'] ?? ''));
+        $status = $filters['is_active'] ?? null;
+
+        return $query
+            ->when($search !== '', function (Builder $query) use ($search) {
+                $query->where(function (Builder $nested) use ($search) {
+                    $nested->where('name', 'like', "%{$search}%")
+                        ->orWhere('subject', 'like', "%{$search}%")
+                        ->orWhere('code', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%")
+                        ->orWhere('body_html', 'like', "%{$search}%");
+                });
+            })
+            ->when($category !== '', fn (Builder $query) => $query->where('category', $category))
+            ->when($status !== null && $status !== '', fn (Builder $query) => $query->where('is_active', $status));
     }
 
     public function show(EmailTemplate $emailTemplate): JsonResponse
