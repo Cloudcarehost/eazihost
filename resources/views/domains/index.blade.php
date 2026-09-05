@@ -710,6 +710,16 @@
         let activeSuggestionTimer = null;
         let domainSearchVersion = 0;
         let lastDomainSubmission = { value: '', time: 0 };
+        const whmcsCartUrl = @json(config('domains.whmcs.cart_url'));
+
+        function whmcsDomainOrderUrl(domain) {
+            const url = new URL(whmcsCartUrl);
+            url.searchParams.set('a', 'add');
+            url.searchParams.set('domain', 'register');
+            url.searchParams.set('query', domain);
+
+            return url.toString();
+        }
 
         function suggestionSkeletons(count = 4) {
             return Array.from({ length: count }, () => `
@@ -794,7 +804,7 @@
                     if (price) {
                         priceHtml = `<span class="text-2xl font-bold text-white">${price}<span class="text-xs text-slate-400 font-normal">/yr</span></span>`;
                     }
-                    actionBtn = `<button type="button" class="bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-emerald-950 shadow-lg shadow-emerald-500/20 font-black py-3 px-8 rounded-xl transition-all whitespace-nowrap">Add to Cart</button>`;
+                    actionBtn = `<a href="${whmcsDomainOrderUrl(data.searched.domain)}" class="bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-emerald-950 shadow-lg shadow-emerald-500/20 font-black py-3 px-8 rounded-xl transition-all whitespace-nowrap">Add to Cart</a>`;
                 } else {
                     actionBtn = `<button type="button" disabled class="bg-slate-800 text-slate-500 border border-slate-700 font-bold py-3 px-8 rounded-xl cursor-not-allowed whitespace-nowrap">${data.searched.status === 'unknown' ? 'Try again' : 'Unavailable'}</button>`;
                 }
@@ -838,6 +848,7 @@
             if (suggestion.status !== 'available') return false;
 
             const price = suggestion.price ? `$${suggestion.price}` : '';
+            const orderUrl = whmcsDomainOrderUrl(suggestion.domain);
             const html = `
                 <div class="domain-suggestion-result flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/50 hover:bg-sky-900/10 transition-all gap-4">
                     <div class="flex items-center gap-3">
@@ -846,7 +857,7 @@
                     </div>
                     <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
                         <span class="font-bold text-emerald-400 text-lg">${price}</span>
-                        <button type="button" class="text-[#0EA5E9] border border-[#0EA5E9] font-bold hover:bg-[#0EA5E9] hover:text-white px-5 py-2 rounded-lg transition-all w-full sm:w-auto text-center">Select</button>
+                        <a href="${orderUrl}" class="text-[#0EA5E9] border border-[#0EA5E9] font-bold hover:bg-[#0EA5E9] hover:text-white px-5 py-2 rounded-lg transition-all w-full sm:w-auto text-center">Select</a>
                     </div>
                 </div>
             `;
