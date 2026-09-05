@@ -12,6 +12,8 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HostingPageController;
+use App\Http\Controllers\EmailTemplateController;
+use App\Http\Controllers\EmailTemplateSharedSectionController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -122,6 +124,31 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
     Route::put('/admin/plans', [AdminController::class, 'updatePlans'])->name('admin.plans.update');
     Route::get('/get-plans-data', [PlanController::class, 'getPlansData'])->name('plans.getPlansData');
+
+    // Email template backend APIs. The admin UI will consume these routes.
+    Route::prefix('admin/email-templates')->name('admin.email-templates.')->group(function () {
+        Route::get('/', [EmailTemplateController::class, 'manage'])->name('index');
+        Route::get('/create', [EmailTemplateController::class, 'create'])->name('create');
+        Route::get('/data', [EmailTemplateController::class, 'index'])->name('data');
+        Route::get('/options', [EmailTemplateController::class, 'options'])->name('options');
+        Route::post('/', [EmailTemplateController::class, 'store'])->name('store');
+        Route::patch('/{emailTemplate}/status', [EmailTemplateController::class, 'status'])->name('status');
+        Route::post('/{emailTemplate}/render', [EmailTemplateController::class, 'render'])->name('render');
+        Route::post('/{emailTemplate}/restore', [EmailTemplateController::class, 'restore'])->name('restore');
+        Route::get('/{emailTemplate}/edit', [EmailTemplateController::class, 'edit'])->name('edit');
+        Route::get('/{emailTemplate}', [EmailTemplateController::class, 'show'])->name('show');
+        Route::match(['put', 'patch'], '/{emailTemplate}', [EmailTemplateController::class, 'update'])->name('update');
+        Route::delete('/{emailTemplate}', [EmailTemplateController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('admin/email-template-shared-sections')->name('admin.email-template-shared-sections.')->group(function () {
+        Route::get('/', [EmailTemplateSharedSectionController::class, 'index'])->name('index');
+        Route::post('/', [EmailTemplateSharedSectionController::class, 'store'])->name('store');
+        Route::post('/{sharedSection}/restore', [EmailTemplateSharedSectionController::class, 'restore'])->name('restore');
+        Route::get('/{sharedSection}', [EmailTemplateSharedSectionController::class, 'show'])->name('show');
+        Route::match(['put', 'patch'], '/{sharedSection}', [EmailTemplateSharedSectionController::class, 'update'])->name('update');
+        Route::delete('/{sharedSection}', [EmailTemplateSharedSectionController::class, 'destroy'])->name('destroy');
+    });
 
     // Blog Routes
     Route::prefix('blogs')->group(function () {

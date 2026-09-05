@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class ContentMedia extends Model
 {
     protected $fillable = [
-        'blog_id',
+        'content_id',
         'uploaded_by',
         'path',
         'filename',
@@ -18,9 +18,9 @@ class ContentMedia extends Model
         'caption',
     ];
 
-    public function blog()
+    public function content()
     {
-        return $this->belongsTo(Blog::class);
+        return $this->belongsTo(Blog::class, 'content_id');
     }
 
     public function uploader()

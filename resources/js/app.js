@@ -1,12 +1,12 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
-import { initializeBlogEditor } from './blog-editor';
+import { initializeContentEditor } from './content-editor';
 
 document.addEventListener('DOMContentLoaded', function() {
     try {
-        initializeBlogEditor();
+        initializeContentEditor();
     } catch (error) {
-        const status = document.querySelector('[data-blog-editor-status]');
+        const status = document.querySelector('[data-content-editor-status]');
         if (status) {
             status.textContent = `Editor failed to initialize: ${error.message}`;
             status.classList.add('text-red-600');

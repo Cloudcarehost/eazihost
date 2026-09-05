@@ -6,25 +6,25 @@
 @tailwind utilities;
 
 @layer components {
-    .blog-editor-shell { @apply overflow-hidden rounded-md border border-gray-300 bg-white shadow-sm; }
-    .blog-editor-toolbar { @apply flex flex-wrap items-center gap-1 border-b border-gray-200 bg-gray-50 p-2; }
-    .blog-editor-toolbar button, .blog-editor-file-button { @apply cursor-pointer rounded border border-gray-300 bg-white px-2 py-1 text-xs text-gray-700 hover:bg-gray-100; }
-    .blog-editor-select { @apply rounded border-gray-300 py-1 pl-2 pr-8 text-xs; }
-    .blog-editor-content { @apply min-h-[32rem] max-w-none p-5 text-base leading-7 outline-none; }
-    .blog-editor-content h2 { @apply my-5 text-2xl font-bold; }
-    .blog-editor-content h3 { @apply my-4 text-xl font-bold; }
-    .blog-editor-content h4 { @apply my-3 text-lg font-semibold; }
-    .blog-editor-content ul { @apply my-3 list-disc pl-7; }
-    .blog-editor-content ol { @apply my-3 list-decimal pl-7; }
-    .blog-editor-content blockquote { @apply my-4 border-l-4 border-gray-300 pl-4 italic; }
-    .blog-editor-content pre { @apply my-4 overflow-auto rounded bg-gray-900 p-4 text-white; }
-    .blog-editor-content img { @apply my-5 h-auto max-w-full rounded; }
-    .blog-editor-content table { @apply my-4 w-full border-collapse; }
-    .blog-editor-content th, .blog-editor-content td { @apply border border-gray-300 p-2 align-top; }
-    .blog-editor-content [data-text-align="center"] { text-align: center; }
-    .blog-editor-content [data-text-align="right"] { text-align: right; }
-    .blog-editor-content [data-text-align="left"] { text-align: left; }
-    .blog-editor-source { @apply min-h-[32rem] w-full border-0 p-5 font-mono text-sm outline-none focus:ring-0; }
+    .content-editor-shell { @apply overflow-hidden rounded-md border border-gray-300 bg-white shadow-sm; }
+    .content-editor-toolbar { @apply flex flex-wrap items-center gap-1 border-b border-gray-200 bg-gray-50 p-2; }
+    .content-editor-toolbar button, .content-editor-file-button { @apply cursor-pointer rounded border border-gray-300 bg-white px-2 py-1 text-xs text-gray-700 hover:bg-gray-100; }
+    .content-editor-select { @apply rounded border-gray-300 py-1 pl-2 pr-8 text-xs; }
+    .content-editor-content { @apply min-h-[32rem] max-w-none p-5 text-base leading-7 outline-none; }
+    .content-editor-content h2 { @apply my-5 text-2xl font-bold; }
+    .content-editor-content h3 { @apply my-4 text-xl font-bold; }
+    .content-editor-content h4 { @apply my-3 text-lg font-semibold; }
+    .content-editor-content ul { @apply my-3 list-disc pl-7; }
+    .content-editor-content ol { @apply my-3 list-decimal pl-7; }
+    .content-editor-content blockquote { @apply my-4 border-l-4 border-gray-300 pl-4 italic; }
+    .content-editor-content pre { @apply my-4 overflow-auto rounded bg-gray-900 p-4 text-white; }
+    .content-editor-content img { @apply my-5 h-auto max-w-full rounded; }
+    .content-editor-content table { @apply my-4 w-full border-collapse; }
+    .content-editor-content th, .content-editor-content td { @apply border border-gray-300 p-2 align-top; }
+    .content-editor-content [data-text-align="center"] { text-align: center; }
+    .content-editor-content [data-text-align="right"] { text-align: right; }
+    .content-editor-content [data-text-align="left"] { text-align: left; }
+    .content-editor-source { @apply min-h-[32rem] w-full border-0 p-5 font-mono text-sm outline-none focus:ring-0; }
 }
 
 [data-text-align="center"] { text-align: center; }

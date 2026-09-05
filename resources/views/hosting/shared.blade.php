@@ -77,7 +77,7 @@
     transform: translateY(-3px) scale(1.02);
     background: #0284c7 !important;
     border-color: #0284c7 !important;
-    box-shadow: 0 12px 24px -4px rgba(14, 165, 233, 0.45) !important; 
+    box-shadow: 0 12px 24px -4px rgba(14, 165, 233, 0.45) !important;
 }
 
 /* Soft Neumorphic Panels */
@@ -110,10 +110,108 @@
     border: 1px solid #f1f5f9;
 }
 
-/* Bento Plan Cards / Pricing — styled globally via site-components (.plan-card = AI Builder clay) */
-.plan-card.scale-105 {
-    transform: scale(1.05);
-    z-index: 20;
+/* Shared-hosting plan carousel (desktop only). */
+.shared-plans-carousel {
+    position: relative;
+}
+
+.shared-plans-carousel-controls {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .shared-plans-carousel-controls {
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 30;
+    }
+
+    .shared-plans-carousel-status {
+        color: #64748b;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-right: 0.25rem;
+    }
+
+    .shared-plans-carousel-controls:not([hidden]) {
+        display: flex;
+    }
+
+    .shared-plans-carousel-button {
+        align-items: center;
+        background: #f1f5f9;
+        border: 0;
+        border-radius: 9999px;
+        color: #0f172a;
+        cursor: pointer;
+        display: inline-flex;
+        height: 3rem;
+        justify-content: center;
+        transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+        width: 3rem;
+    }
+
+    .shared-plans-carousel-button:hover:not(:disabled) {
+        background: #e2e8f0;
+    }
+
+    .shared-plans-carousel-button:focus-visible {
+        outline: 3px solid rgba(14, 165, 233, 0.35);
+        outline-offset: 2px;
+    }
+
+    .shared-plans-carousel-button:disabled {
+        color: #94a3b8;
+        cursor: default;
+        opacity: 0.55;
+    }
+
+    .shared-plans-track {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 1.5rem;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        /* The featured card is enlarged only on desktop. This space keeps its
+           transformed edges and badge inside the scroll viewport. */
+        padding: 3rem 1rem;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .shared-plans-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .shared-plans-track > .plan-card {
+        flex: 0 0 calc((100% - 4.5rem) / 4);
+        scroll-snap-align: start;
+    }
+
+    .shared-plans-track > .plan-card.is-featured,
+    .shared-plans-track > .plan-card.is-featured:hover {
+        transform: scale(1.05) !important;
+        z-index: 20;
+    }
+
+    /* Leave a deliberate glimpse of the next card when more than four plans
+       exist so visitors can discover horizontal scrolling without guessing. */
+    .shared-plans-track.has-extra-plans > .plan-card {
+        flex-basis: calc((100% - 4.5rem) / 4.25);
+    }
+
+    /* The arrows occupy this same reserved area instead of adding a second
+       vertical gap between the billing selector and the cards. */
+    .shared-plans-track.has-extra-plans {
+        padding-top: 5rem;
+    }
 }
 
 /* Custom Table Adjustments */
@@ -212,9 +310,20 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                @foreach($data as $plan)
-                <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'scale-105' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
+            <div class="shared-plans-carousel">
+                <div class="shared-plans-carousel-controls" data-shared-plans-controls hidden>
+                    <span class="shared-plans-carousel-status" data-shared-plans-status aria-live="polite"></span>
+                    <button type="button" class="shared-plans-carousel-button" data-shared-plans-previous aria-label="Show previous shared hosting plan">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="shared-plans-carousel-button" data-shared-plans-next aria-label="Show next shared hosting plan">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="shared-plans-track grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-shared-plans-track>
+                    @foreach($data as $plan)
+                    <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'is-featured' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
                     @if(!empty($plan->is_featured) && !empty($plan->badge_text))
                     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
                         <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
@@ -240,6 +349,7 @@
                     <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">Select Plan</a>
                 </div>
                 @endforeach
+                </div>
             </div>
         </div>
     </section>
@@ -861,6 +971,68 @@
                 }
             });
         });
+
+        const planTrack = document.querySelector('[data-shared-plans-track]');
+        const planControls = document.querySelector('[data-shared-plans-controls]');
+        const planStatus = document.querySelector('[data-shared-plans-status]');
+        const previousPlanButton = document.querySelector('[data-shared-plans-previous]');
+        const nextPlanButton = document.querySelector('[data-shared-plans-next]');
+        const desktopPlans = window.matchMedia('(min-width: 1024px)');
+
+        if (planTrack && planControls && planStatus && previousPlanButton && nextPlanButton) {
+            const atEnd = () => planTrack.scrollLeft + planTrack.clientWidth >= planTrack.scrollWidth - 2;
+
+            const updatePlanControls = () => {
+                const cards = Array.from(planTrack.querySelectorAll(':scope > .plan-card'));
+                const hasExtraPlans = desktopPlans.matches && cards.length > 4;
+                planTrack.classList.toggle('has-extra-plans', hasExtraPlans);
+
+                const canScroll = hasExtraPlans && planTrack.scrollWidth > planTrack.clientWidth + 2;
+                planControls.hidden = !canScroll;
+                previousPlanButton.disabled = !canScroll || planTrack.scrollLeft <= 2;
+                nextPlanButton.disabled = !canScroll || atEnd();
+
+                if (canScroll && cards.length) {
+                    const styles = window.getComputedStyle(planTrack);
+                    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+                    const step = cards[0].getBoundingClientRect().width + gap;
+                    const firstVisible = Math.min(cards.length, Math.max(1, Math.round(planTrack.scrollLeft / step) + 1));
+                    const lastVisible = Math.min(cards.length, firstVisible + 3);
+                    planStatus.textContent = `Showing ${firstVisible}\u2013${lastVisible} of ${cards.length}`;
+                } else {
+                    planStatus.textContent = '';
+                }
+            };
+
+            const scrollOnePlan = direction => {
+                const firstCard = planTrack.querySelector('.plan-card');
+                if (!firstCard) return;
+
+                const styles = window.getComputedStyle(planTrack);
+                const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+                planTrack.scrollBy({
+                    left: direction * (firstCard.getBoundingClientRect().width + gap),
+                    behavior: 'smooth'
+                });
+            };
+
+            previousPlanButton.addEventListener('click', () => scrollOnePlan(-1));
+            nextPlanButton.addEventListener('click', () => scrollOnePlan(1));
+            planTrack.addEventListener('scroll', updatePlanControls, { passive: true });
+
+            const planObserver = new MutationObserver(updatePlanControls);
+            planObserver.observe(planTrack, { childList: true });
+
+            if (typeof desktopPlans.addEventListener === 'function') {
+                desktopPlans.addEventListener('change', updatePlanControls);
+            } else {
+                desktopPlans.addListener(updatePlanControls);
+            }
+
+            window.addEventListener('resize', updatePlanControls, { passive: true });
+            window.addEventListener('load', updatePlanControls, { once: true });
+            requestAnimationFrame(updatePlanControls);
+        }
     });
 </script>
 @include('hosting.partials.collection-plans')

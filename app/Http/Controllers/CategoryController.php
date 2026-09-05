@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -40,41 +41,63 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $categoryType = $request->input('type');
+        $categoryType = is_string($categoryType) ? $categoryType : '';
+
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:categories,slug',
-            'type' => 'in:blog,kb',
-            'parent_id' => 'nullable|exists:categories,id'
+            'slug' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('categories', 'slug')->where('type', $categoryType),
+            ],
+            'type' => 'required|in:blog,kb',
+            'parent_id' => [
+                'nullable',
+                Rule::exists('categories', 'id')->where('type', $categoryType),
+            ],
         ]);
 
         $category = new Category();
-        $category->name = $request->name;
-        $category->slug = $request->slug;
-        $category->type = $request->type ?? 'blog';
-        $category->parent_id = $request->parent_id;
+        $category->name = $validated['name'];
+        $category->slug = $validated['slug'];
+        $category->type = $validated['type'];
+        $category->parent_id = $validated['parent_id'] ?? null;
         $category->save();
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json(['success' => true, 'message' => 'Category created successfully!']);
         }
 
-        return redirect()->route('dashboard')->with('success', 'Category created successfully!');
+        return redirect()->route('dashboard', ['type' => 'categories'])->with('success', 'Category created successfully!');
     }
 
     public function update(Request $request, Category $category)
     {
-        $request->validate([
+        $categoryType = $request->input('type', $category->type);
+        $categoryType = is_string($categoryType) ? $categoryType : '';
+
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:categories,slug,' . $category->id,
+            'slug' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('categories', 'slug')->where('type', $categoryType)->ignore($category->id),
+            ],
             'type' => 'in:blog,kb',
-            'parent_id' => 'nullable|exists:categories,id'
+            'parent_id' => [
+                'nullable',
+                Rule::exists('categories', 'id')->where('type', $categoryType),
+            ],
         ]);
 
-        $category->name = $request->name;
-        $category->slug = $request->slug;
-        $category->type = $request->type ?? 'blog';
-        if ($request->parent_id != $category->id) {
-            $category->parent_id = $request->parent_id;
+        $category->name = $validated['name'];
+        $category->slug = $validated['slug'];
+        $category->type = $validated['type'] ?? $category->type;
+        if ($request->exists('parent_id') && ($validated['parent_id'] ?? null) != $category->id) {
+            $category->parent_id = $validated['parent_id'] ?? null;
         }
         $category->save();
 
@@ -82,7 +105,7 @@ class CategoryController extends Controller
             return response()->json(['success' => true, 'message' => 'Category updated successfully!']);
         }
 
-        return redirect()->route('dashboard')->with('success', 'Category updated successfully!');
+        return redirect()->route('dashboard', ['type' => 'categories'])->with('success', 'Category updated successfully!');
     }
 
     /**

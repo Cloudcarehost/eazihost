@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('content_media', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('blog_id')->constrained('blogs')->cascadeOnDelete();
+            // Both blog posts and KB articles are stored in the shared blogs table.
+            $table->foreignId('content_id')->constrained('blogs')->cascadeOnDelete();
             $table->foreignId('uploaded_by')->nullable()->constrained('users')->nullOnDelete();
             $table->string('path')->unique();
             $table->string('filename');
@@ -21,7 +22,7 @@ return new class extends Migration
             $table->text('caption')->nullable();
             $table->timestamps();
 
-            $table->index(['blog_id', 'created_at']);
+            $table->index(['content_id', 'created_at']);
         });
     }
 

@@ -74,6 +74,13 @@ class AdminController extends Controller
 
             $billingCycles = DB::table('billing_cycles')
                 ->where('is_active', 1)
+                ->whereExists(function ($query): void {
+                    $query->selectRaw('1')
+                        ->from('plan_prices as available_prices')
+                        ->whereColumn('available_prices.billing_cycle_id', 'billing_cycles.id')
+                        ->where('available_prices.is_available', 1)
+                        ->whereNotNull('available_prices.price');
+                })
                 ->orderBy('sort_order')
                 ->orderBy('months')
                 ->get(['id', 'code', 'name', 'months']);
@@ -84,6 +91,8 @@ class AdminController extends Controller
 
             $pricedCycleKeys = DB::table('plan_prices as prices')
                 ->join('plans as plans', 'plans.id', '=', 'prices.plan_id')
+                ->where('prices.is_available', 1)
+                ->whereNotNull('prices.price')
                 ->select('plans.plan_group_id', 'prices.billing_cycle_id')
                 ->distinct()
                 ->get()

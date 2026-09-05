@@ -27,7 +27,7 @@ const SafeTextAlign = Extension.create({
     },
 });
 
-const BlogImage = Image.extend({
+const ContentImage = Image.extend({
     addAttributes() {
         return {
             ...this.parent?.(),
@@ -76,17 +76,18 @@ const BlogImage = Image.extend({
 const imageTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const maxImageSize = 5 * 1024 * 1024;
 
-export function initializeBlogEditor() {
-    const root = document.querySelector('[data-blog-editor-root]');
+export function initializeContentEditor() {
+    const root = document.querySelector('[data-content-editor-root]');
     if (!root) return;
 
     const form = root.closest('form');
-    const input = root.querySelector('[data-blog-content-input]');
-    const editorElement = root.querySelector('[data-blog-editor]');
-    const source = root.querySelector('[data-blog-source]');
-    const status = root.querySelector('[data-blog-editor-status]');
-    const imagePicker = root.querySelector('[data-blog-image-picker]');
-    const docxPicker = root.querySelector('[data-blog-docx-picker]');
+    const input = root.querySelector('[data-content-input]');
+    const editorElement = root.querySelector('[data-content-editor]');
+    const source = root.querySelector('[data-content-source]');
+    const status = root.querySelector('[data-content-editor-status]');
+    const imagePicker = root.querySelector('[data-content-image-picker]');
+    const docxPicker = root.querySelector('[data-content-docx-picker]');
+    const mediaEnabled = root.dataset.contentMediaEnabled !== '0';
     const pendingFiles = new Map();
     const objectUrls = new Set();
     let sourceMode = false;
@@ -114,13 +115,14 @@ export function initializeBlogEditor() {
         content: input.value,
         extensions: [
             StarterKit.configure({ heading: { levels: [2, 3, 4] } }),
-            BlogImage.configure({ allowBase64: true, HTMLAttributes: { class: 'blog-inline-image' } }),
+            ContentImage.configure({ allowBase64: true, HTMLAttributes: { class: 'content-inline-image' } }),
             TableKit.configure({ table: { resizable: true } }),
             SafeTextAlign,
         ],
         editorProps: {
-            attributes: { class: 'blog-editor-content' },
+            attributes: { class: 'content-editor-content' },
             handlePaste(view, event) {
+                if (!mediaEnabled) return false;
                 const files = [...(event.clipboardData?.files ?? [])].filter(file => file.type.startsWith('image/'));
                 if (!files.length) return false;
 
@@ -142,7 +144,21 @@ export function initializeBlogEditor() {
         },
     });
 
-    root.querySelector('[data-blog-toolbar]').addEventListener('click', event => {
+    root.addEventListener('content-editor:insert', event => {
+        const value = String(event.detail?.text ?? '');
+        if (!value) return;
+
+        if (sourceMode) {
+            source.setRangeText(value, source.selectionStart, source.selectionEnd, 'end');
+            source.dispatchEvent(new Event('input', { bubbles: true }));
+            return;
+        }
+
+        editor.chain().focus().insertContent(value).run();
+        input.value = editor.getHTML();
+    });
+
+    root.querySelector('[data-content-toolbar]').addEventListener('click', event => {
         const button = event.target.closest('button[data-command]');
         if (!button) return;
         event.preventDefault();
@@ -193,26 +209,26 @@ export function initializeBlogEditor() {
         commands[command]?.();
     });
 
-    root.querySelector('[data-blog-block]').addEventListener('change', event => {
+    root.querySelector('[data-content-block]').addEventListener('change', event => {
         const value = event.target.value;
         const chain = editor.chain().focus();
         value === 'paragraph' ? chain.setParagraph().run() : chain.toggleHeading({ level: Number(value) }).run();
     });
 
-    imagePicker.addEventListener('change', () => {
+    imagePicker?.addEventListener('change', () => {
         const file = imagePicker.files?.[0];
         if (!file) return;
         try {
             const image = registerImage(file, file.name.replace(/\.[^.]+$/, ''));
             editor.chain().focus().setImage({ src: image.url, alt: image.alt, uploadId: image.id }).run();
-            setStatus('Image ready to upload when the blog is saved.');
+            setStatus('Image ready to upload when the content is saved.');
         } catch (error) {
             setStatus(error.message, true);
         }
         imagePicker.value = '';
     });
 
-    docxPicker.addEventListener('change', async () => {
+    docxPicker?.addEventListener('change', async () => {
         const file = docxPicker.files?.[0];
         if (!file) return;
         if (!file.name.toLowerCase().endsWith('.docx') || file.size > 20 * 1024 * 1024) {
