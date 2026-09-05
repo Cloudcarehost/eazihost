@@ -305,14 +305,17 @@
   --card-hover-transform: translateY(-5px);
   --card-transition:     transform var(--transition-duration-base) var(--transition-easing);
 
-  /* Plan cards */
-  --plan-card-bg:        var(--color-bg-surface);
-  --plan-card-border:    1px solid var(--color-border);
-  --plan-card-radius:    var(--radius-xl);
-  --plan-card-hover-border: rgba(14,165,233,0.30);
-  --plan-card-hover-shadow: var(--primitive-shadow-plan-hover);
+  /* Plan cards — AI Builder clay style */
+  --plan-card-bg:        #f3f6fa;
+  --plan-card-border:    2px solid #0EA5E9;
+  --plan-card-radius:    36px;
+  --plan-card-shadow:    20px 20px 40px rgba(163, 177, 198, 0.4), -20px -20px 40px rgba(255, 255, 255, 0.8), inset 6px 6px 15px rgba(255, 255, 255, 0.7), inset -6px -6px 15px rgba(163, 177, 198, 0.1);
+  --plan-card-hover-border: 2px solid #0EA5E9;
+  --plan-card-hover-shadow: var(--plan-card-shadow);
   --plan-card-hover-transform: translateY(-2px);
-  --plan-card-transition: all var(--transition-duration-base) var(--transition-easing);
+  --plan-card-transition: all 0.3s ease;
+  --plan-card-cta-shadow: 8px 8px 16px rgba(14, 165, 233, 0.3), -8px -8px 16px rgba(255, 255, 255, 0.8), inset 4px 4px 8px rgba(255, 255, 255, 0.2), inset -4px -4px 8px rgba(0, 0, 0, 0.1);
+  --plan-card-cta-hover-shadow: 10px 10px 20px rgba(14, 165, 233, 0.4), -10px -10px 20px rgba(255, 255, 255, 0.9), inset 4px 4px 8px rgba(255, 255, 255, 0.3), inset -4px -4px 8px rgba(0, 0, 0, 0.1);
 
   /* Feature icon */
   --feature-icon-size:   var(--primitive-size-icon-component);
@@ -322,17 +325,18 @@
   --feature-icon-color:  var(--color-primary);
   --feature-icon-font-size: 1.5rem;
 
-  /* Billing toggle */
-  --billing-toggle-bg:     var(--color-bg-secondary);
-  --billing-toggle-border: 1px solid var(--color-border);
+  /* Billing toggle — WooCommerce-style pill */
+  --billing-toggle-bg:     #ffffff;
+  --billing-toggle-border: 1px solid #e2e8f0;
   --billing-toggle-radius: var(--radius-full);
   --billing-toggle-py:     6px;
-  --billing-btn-active-bg:   var(--color-primary);
-  --billing-btn-active-text: var(--color-text-inverted);
+  --billing-toggle-px:     6px;
+  --billing-btn-active-bg:   #0EA5E9;
+  --billing-btn-active-text: #ffffff;
   --billing-btn-active-shadow: 0 0 15px rgba(14,165,233,0.25);
   --billing-btn-radius:    var(--radius-full);
   --billing-btn-px:        1.5rem;
-  --billing-btn-py:        0.6rem;
+  --billing-btn-py:        0.65rem;
   --billing-btn-font-weight: var(--font-weight-semi);
   --billing-btn-idle-text: var(--primitive-gray-600);
 

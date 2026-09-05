@@ -1,5 +1,5 @@
 /* =============================================================================
-   CLOUDCAREHOST — Site Components (plain CSS, no Tailwind directives)
+   CLOUDCAREHOST â Site Components (plain CSS, no Tailwind directives)
    Loaded on all public pages alongside design-tokens.css
    ============================================================================= */
 
@@ -251,7 +251,7 @@ body {
 .hover\:text-primary-hover:hover { color: var(--color-primary-hover) !important; }
 .border-primary { border-color: var(--color-primary) !important; }
 
-/* --- Buttons (single sky blue colour, clean — no glow) --- */
+/* --- Buttons (single accent #0EA5E9 â no purple/indigo gradients) --- */
 .btn,
 .btn-accent,
 .btn-primary,
@@ -260,17 +260,17 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--btn-bg);
-    color: var(--btn-text) !important;
+    background-color: #0EA5E9 !important;
+    color: #ffffff !important;
     padding: var(--btn-base-py) var(--btn-base-px);
     border-radius: var(--btn-radius);
     text-decoration: none;
     font-weight: var(--btn-base-font-weight);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     text-align: center;
-    border: none;
+    border: 1px solid #0EA5E9;
     cursor: pointer;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 2px rgba(14, 165, 233, 0.12);
 }
 
 .btn-accent,
@@ -285,10 +285,12 @@ body {
     border-radius: 0.75rem;
 }
 
-.cch-btn-outline {
-    background-color: #ffffff;
-    color: var(--color-primary) !important;
-    border: 2px solid var(--color-primary);
+.cch-btn-outline,
+.btn-outline,
+.btn-accent-outline {
+    background-color: #ffffff !important;
+    color: #0EA5E9 !important;
+    border: 1px solid #0EA5E9 !important;
     box-shadow: none;
 }
 
@@ -297,13 +299,28 @@ body {
 .btn-primary:hover,
 .add-to-cart-btn:hover,
 .cch-btn:hover {
-    background-color: var(--btn-bg-hover);
+    background-color: #0284c7 !important;
+    border-color: #0284c7 !important;
     box-shadow: 0 2px 6px rgba(14, 165, 233, 0.2);
 }
 
-.cch-btn-outline:hover {
-    background-color: var(--color-primary);
+.cch-btn-outline:hover,
+.btn-outline:hover,
+.btn-accent-outline:hover {
+    background-color: #0EA5E9 !important;
     color: #ffffff !important;
+    border-color: #0EA5E9 !important;
+}
+
+/* Hairline accent borders */
+.border-accent,
+.border-primary {
+    border-color: #0EA5E9 !important;
+}
+.border-hairline {
+    border-width: 1px !important;
+    border-style: solid;
+    border-color: #0EA5E9 !important;
 }
 
 /* --- Hero --- */
@@ -477,70 +494,359 @@ body {
     margin-bottom: 15px;
 }
 
-/* --- Plan cards --- */
+/* --- Plan cards = exact AI Builder .clay-card / .clay-btn --- */
+
+/* AI Builder page surface so dual clay shadows actually show */
+section:has(.plan-card),
+#plansData:has(.plan-card),
+#plans-section:has(.plan-card),
+#plans:has(.plan-card) {
+    background-color: #f3f6fa !important;
+}
+
+/* Exact AI Builder .clay-btn */
+.clay-btn {
+    background: #0EA5E9 !important;
+    color: #fff !important;
+    border-radius: 9999px !important;
+    box-shadow:
+        8px 8px 16px rgba(14, 165, 233, 0.3),
+        -8px -8px 16px rgba(255, 255, 255, 0.8),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.2),
+        inset -4px -4px 8px rgba(0, 0, 0, 0.1) !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+    font-weight: 700 !important;
+    border: none !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+.clay-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow:
+        10px 10px 20px rgba(14, 165, 233, 0.4),
+        -10px -10px 20px rgba(255, 255, 255, 0.9),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.3),
+        inset -4px -4px 8px rgba(0, 0, 0, 0.1) !important;
+    background: #0EA5E9 !important;
+    color: #fff !important;
+}
+
 .plan-card,
 .plan-card-light,
 .plan-card-dark {
-    background: var(--plan-card-bg) !important;
-    border: var(--plan-card-border) !important;
-    border-radius: var(--plan-card-radius) !important;
-    transition: var(--plan-card-transition) !important;
-    box-shadow: var(--plan-card-shadow) !important;
+    background: #f3f6fa !important;
+    border-radius: 36px !important;
+    box-shadow:
+        20px 20px 40px rgba(163, 177, 198, 0.4),
+        -20px -20px 40px rgba(255, 255, 255, 0.8),
+        inset 6px 6px 15px rgba(255, 255, 255, 0.7),
+        inset -6px -6px 15px rgba(163, 177, 198, 0.1) !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid #0EA5E9 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    height: 100%;
+    padding: 2.5rem !important; /* p-10 */
+    text-align: center !important;
+    box-sizing: border-box !important;
 }
 
+.plan-card.scale-105,
+.plan-card.lg\:scale-105 {
+    z-index: 10;
+    transform: scale(1.05);
+}
+
+/* AI clay-card has no hover lift — keep shadow/border stable */
 .plan-card:hover,
 .plan-card-light:hover,
 .plan-card-dark:hover {
-    border: var(--plan-card-hover-border) !important;
-    box-shadow: var(--plan-card-shadow) !important;
-    transform: var(--plan-card-hover-transform) !important;
+    border: 2px solid #0EA5E9 !important;
+    box-shadow:
+        20px 20px 40px rgba(163, 177, 198, 0.4),
+        -20px -20px 40px rgba(255, 255, 255, 0.8),
+        inset 6px 6px 15px rgba(255, 255, 255, 0.7),
+        inset -6px -6px 15px rgba(163, 177, 198, 0.1) !important;
+    transform: none !important;
 }
 
+.plan-card.scale-105:hover,
+.plan-card.lg\:scale-105:hover {
+    transform: scale(1.05) !important;
+}
+
+.plan-card > h3,
+.plan-card-light > h3,
+.plan-card-dark > h3 {
+    font-size: 1.5rem !important; /* text-2xl */
+    line-height: 2rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin: 0 0 0.5rem !important; /* mb-2 */
+    text-align: center !important;
+}
+
+/* AI: text-4xl font-black text-[#0EA5E9] mb-6 */
+.plan-card .plan-price-row {
+    display: block !important;
+    font-size: 2.25rem !important;
+    line-height: 2.5rem !important;
+    font-weight: 900 !important;
+    color: #0EA5E9 !important;
+    margin: 0 0 1.5rem !important; /* mb-6 */
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+.plan-card .plan-price,
+.plan-card-light .plan-price,
+.plan-card-dark .plan-price {
+    color: #0EA5E9 !important;
+    font-weight: 900 !important;
+    font-size: inherit !important;
+    white-space: nowrap !important;
+}
+
+.plan-card .plan-price-suffix {
+    font-size: 1.25rem !important; /* text-xl */
+    line-height: 1.75rem !important;
+    color: #6b7280 !important; /* text-gray-500 */
+    font-weight: 500 !important;
+}
+
+/* Period meta (Save / billed / originally) — only when toggled on */
+.plan-card .discount-badge {
+    background: #0EA5E9 !important;
+    color: #fff !important;
+    border-radius: 9999px !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    padding: 0.25rem 0.75rem !important;
+    box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.25) !important;
+    display: inline-block !important;
+    margin: 0 auto 0.5rem !important;
+}
+
+.plan-card .discount-badge.hidden {
+    display: none !important;
+    margin: 0 !important;
+}
+
+.plan-card .plan-total {
+    font-size: 0.875rem !important;
+    color: #6b7280 !important;
+    margin: 0 0 0.15rem !important;
+    text-align: center !important;
+}
+
+.plan-card .original-price {
+    font-size: 0.75rem !important;
+    color: #9ca3af !important;
+    text-decoration: line-through !important;
+    margin: 0 0 1.5rem !important;
+    text-align: center !important;
+    min-height: 0 !important;
+}
+
+.plan-card .original-price:empty {
+    display: none !important;
+    margin: 0 !important;
+}
+
+/* Match AI monthly look: title → price → features (hide "Billed monthly") */
+.plan-card:has(.discount-badge.hidden):has(.original-price:empty) .plan-total {
+    display: none !important;
+}
+
+.plan-card:has(.discount-badge:not(.hidden)) .plan-price-row,
+.plan-card:has(.original-price:not(:empty)) .plan-price-row {
+    margin-bottom: 0.35rem !important;
+}
+
+/* AI: ul.text-left.space-y-4.mb-8.flex-1 — centered cluster */
+.plan-card ul,
+.plan-card-light ul,
+.plan-card-dark ul {
+    text-align: left !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto 2rem !important; /* mb-8 + centered */
+    padding: 0 !important;
+    list-style: none !important;
+    flex: 1 1 auto !important;
+    display: block !important;
+    align-self: center !important;
+}
+
+.plan-card ul li,
+.plan-card-light ul li,
+.plan-card-dark ul li {
+    margin: 0 0 1rem !important; /* space-y-4 */
+    padding: 0 !important;
+    color: #1f2937 !important;
+    font-size: 1rem !important;
+    line-height: 1.5rem !important;
+    display: block !important;
+    text-align: left !important;
+}
+
+.plan-card ul li:last-child,
+.plan-card-light ul li:last-child,
+.plan-card-dark ul li:last-child {
+    margin-bottom: 0 !important;
+}
+
+.plan-card ul li i.fa-check,
+.plan-card ul li i.fa-check-circle,
+.plan-card-light ul li i.fa-check,
+.plan-card-light ul li i.fa-check-circle,
+.plan-card-dark ul li i.fa-check,
+.plan-card-dark ul li i.fa-check-circle {
+    color: #22c55e !important; /* text-green-500 */
+    margin-right: 0.5rem !important;
+}
+
+/* Full-width clay CTA — matches AI w-full clay-btn py-4 */
+.plan-card > a,
+.plan-card > button,
 .plan-card .btn-accent,
 .plan-card .btn-primary,
+.plan-card .cch-btn,
+.plan-card .clay-btn,
+.plan-card .plan-select-link,
+.plan-card-light > a,
 .plan-card-light .btn-accent,
+.plan-card-dark > a,
 .plan-card-dark .btn-accent {
     background: #0EA5E9 !important;
     color: #fff !important;
     border-radius: 9999px !important;
     font-weight: 700 !important;
-    box-shadow: 
+    text-align: center !important;
+    display: block !important;
+    width: 100% !important;
+    padding: 1rem 1.25rem !important; /* py-4 */
+    margin-top: auto !important;
+    box-shadow:
         8px 8px 16px rgba(14, 165, 233, 0.3),
         -8px -8px 16px rgba(255, 255, 255, 0.8),
         inset 4px 4px 8px rgba(255, 255, 255, 0.2),
         inset -4px -4px 8px rgba(0, 0, 0, 0.1) !important;
     transition: transform 0.2s, box-shadow 0.2s !important;
     border: none !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
 }
 
+.plan-card > a:hover,
+.plan-card > button:hover,
 .plan-card .btn-accent:hover,
 .plan-card .btn-primary:hover,
-.plan-card-light .btn-accent:hover,
-.plan-card-dark .btn-accent:hover {
+.plan-card .cch-btn:hover,
+.plan-card .clay-btn:hover,
+.plan-card .plan-select-link:hover,
+.plan-card-light > a:hover,
+.plan-card-dark > a:hover {
     transform: translateY(-2px) !important;
-    box-shadow: 
+    box-shadow:
         10px 10px 20px rgba(14, 165, 233, 0.4),
         -10px -10px 20px rgba(255, 255, 255, 0.9),
         inset 4px 4px 8px rgba(255, 255, 255, 0.3),
         inset -4px -4px 8px rgba(0, 0, 0, 0.1) !important;
     background: #0EA5E9 !important;
+    color: #fff !important;
 }
 
-/* --- Billing toggle --- */
+.plan-card > a:visited,
+.plan-card .cch-btn:visited,
+.plan-card .clay-btn:visited,
+.plan-card .plan-select-link:visited {
+    color: #fff !important;
+}
+
+/* Flatten legacy nested wrappers still present on some hosting pages */
+.plan-card .h-\[28px\],
+.plan-card .h-\[80px\],
+.plan-card .h-\[90px\] {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.plan-card > .mb-6,
+.plan-card > .text-center.mb-6,
+.plan-card .text-center.mb-6.h-\[80px\] {
+    margin-bottom: 0 !important;
+    height: auto !important;
+    text-align: center !important;
+}
+
+.plan-card .text-4xl.font-black {
+    display: block !important;
+    font-size: 2.25rem !important;
+    line-height: 2.5rem !important;
+    font-weight: 900 !important;
+    color: #0EA5E9 !important;
+    margin: 0 0 1.5rem !important;
+    text-align: center !important;
+    justify-content: center !important;
+}
+
+.plan-card .text-4xl.font-black .text-xl,
+.plan-card .text-4xl.font-black .text-lg {
+    font-size: 1.25rem !important;
+    color: #6b7280 !important;
+    font-weight: 500 !important;
+}
+
+/* Featured badge — exact AI Builder pill */
+.plan-card > .absolute.top-0 span {
+    background: #0EA5E9 !important;
+    color: #fff !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    padding: 0.25rem 1rem !important;
+    border-radius: 9999px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* --- Billing toggle (WooCommerce pill style — all hosting pages) --- */
 .billing-toggle-dark,
 .billing-toggle-light,
 .billing-toggle {
     background: var(--billing-toggle-bg) !important;
     border: var(--billing-toggle-border) !important;
     border-radius: var(--billing-toggle-radius) !important;
-    padding: var(--billing-toggle-py) !important;
+    padding: var(--billing-toggle-py) var(--billing-toggle-px, 6px) !important;
     display: inline-flex !important;
-    gap: var(--space-2) !important;
+    flex-wrap: wrap !important;
+    gap: 0.35rem !important;
     align-items: center !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Consistent space between billing pills and plan cards */
+div:has(> .billing-toggle-dark),
+div:has(> .billing-toggle-light),
+div:has(> .billing-toggle) {
+    margin-bottom: 3.5rem !important;
+}
+
+.grid:has(> .plan-card) {
+    margin-top: 0.5rem !important;
 }
 
 .billing-toggle-dark .billing-btn,
-.billing-toggle-light .billing-btn {
+.billing-toggle-light .billing-btn,
+.billing-toggle .billing-btn,
+.billing-toggle-dark .clay-billing-btn,
+.billing-toggle-light .clay-billing-btn,
+.billing-toggle .clay-billing-btn {
     padding: var(--billing-btn-py) var(--billing-btn-px) !important;
     border-radius: var(--billing-btn-radius) !important;
     font-weight: var(--billing-btn-font-weight) !important;
@@ -552,31 +858,63 @@ body {
     font-size: var(--font-size-sm) !important;
     line-height: 1.25rem !important;
     box-shadow: none !important;
+    white-space: nowrap !important;
 }
 
 .billing-toggle-dark .billing-btn:hover,
-.billing-toggle-light .billing-btn:hover {
+.billing-toggle-light .billing-btn:hover,
+.billing-toggle .billing-btn:hover,
+.billing-toggle-dark .clay-billing-btn:hover,
+.billing-toggle-light .clay-billing-btn:hover,
+.billing-toggle .clay-billing-btn:hover {
     color: var(--color-text-primary) !important;
-    background: var(--color-bg-muted) !important;
+    background: #f1f5f9 !important;
 }
 
 .billing-toggle-dark .billing-btn.active,
 .billing-toggle-dark .billing-btn.bg-primary-hover,
+.billing-toggle-dark .billing-btn.bg-primary,
+.billing-toggle-dark .billing-btn.bg-sky-500,
+.billing-toggle-dark .billing-btn.bg-\[\#0EA5E9\],
 .billing-toggle-light .billing-btn.active,
-.billing-toggle-light .billing-btn.bg-primary-hover {
+.billing-toggle-light .billing-btn.bg-primary-hover,
+.billing-toggle-light .billing-btn.bg-primary,
+.billing-toggle-light .billing-btn.bg-sky-500,
+.billing-toggle-light .billing-btn.bg-\[\#0EA5E9\],
+.billing-toggle .billing-btn.active,
+.billing-toggle .billing-btn.bg-primary-hover,
+.billing-toggle .billing-btn.bg-primary,
+.billing-toggle .billing-btn.bg-sky-500,
+.billing-toggle .billing-btn.bg-\[\#0EA5E9\],
+.billing-toggle-dark .clay-billing-btn.active,
+.billing-toggle-dark .clay-billing-btn.bg-\[\#0EA5E9\],
+.billing-toggle-dark .clay-billing-btn.bg-sky-500,
+.billing-toggle .clay-billing-btn.active,
+.billing-toggle .clay-billing-btn.bg-\[\#0EA5E9\],
+.billing-toggle .clay-billing-btn.bg-sky-500 {
     background: var(--billing-btn-active-bg) !important;
     color: var(--billing-btn-active-text) !important;
     border: 1px solid var(--billing-btn-active-bg) !important;
     box-shadow: var(--billing-btn-active-shadow) !important;
 }
 
+.billing-toggle-dark .billing-btn.active:hover,
+.billing-toggle-dark .billing-btn.bg-primary-hover:hover,
+.billing-toggle-dark .billing-btn.bg-primary:hover,
+.billing-toggle-dark .billing-btn.bg-sky-500:hover,
+.billing-toggle-dark .billing-btn.bg-\[\#0EA5E9\]:hover,
+.billing-toggle-light .billing-btn.active:hover,
+.billing-toggle .billing-btn.active:hover,
+.billing-toggle-dark .clay-billing-btn.active:hover,
+.billing-toggle .clay-billing-btn.active:hover {
+    background: var(--billing-btn-active-bg) !important;
+    color: var(--billing-btn-active-text) !important;
+}
+
 .billing-toggle button {
     transition: all var(--transition-duration-base) var(--transition-easing);
 }
 
-.billing-toggle button:hover:not(.active) {
-    background-color: var(--color-border);
-}
 
 .discount-badge.hidden { display: none !important; }
 .discount-badge { box-shadow: var(--badge-shadow); }
@@ -849,4 +1187,75 @@ body {
     .hero p  { font-size: var(--font-size-base); }
     section { padding: var(--space-15) 0; }
     .section-title h2 { font-size: var(--font-size-2xl); }
+}
+
+/* Brand accent lock — solid #0EA5E9 CTAs + hairline accent borders */
+.billing-btn.bg-sky-500,
+.clay-billing-btn.active {
+    background-color: #0EA5E9 !important;
+    color: #fff !important;
+    border: 1px solid #0EA5E9 !important;
+}
+
+/* Hosting trust strip — one outer box, clean flex items */
+.hosting-trust-strip {
+    background: #ffffff;
+    padding: 1.25rem 0 1.75rem;
+}
+.hosting-trust-box {
+    border: 1px solid #0EA5E9;
+    border-radius: 1rem;
+    background: #ffffff;
+    padding: 0.35rem 0.5rem;
+}
+.hosting-trust-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0.25rem 0;
+    margin: 0;
+    padding: 0;
+}
+.hosting-trust-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    flex: 1 1 auto;
+    min-width: 9.5rem;
+    padding: 0.85rem 1rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #0f172a;
+    line-height: 1.3;
+    border: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.hosting-trust-item i {
+    color: #0EA5E9 !important;
+    font-size: 1rem;
+    width: 1.1rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+@media (max-width: 639px) {
+    .hosting-trust-box {
+        padding: 0.65rem;
+    }
+    .hosting-trust-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+    }
+    .hosting-trust-item {
+        justify-content: flex-start;
+        min-width: 0;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid rgba(14, 165, 233, 0.4) !important;
+        border-radius: 0.65rem !important;
+        background: #f8fafc !important;
+    }
 }
