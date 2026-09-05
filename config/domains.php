@@ -3,6 +3,7 @@
 return [
     'whmcs' => [
         'url' => env('WHMCS_API_URL', 'https://clients.cloudcarehost.com/includes/api.php'),
+        'cart_url' => env('WHMCS_CART_URL', 'https://clients.cloudcarehost.com/cart.php'),
         'identifier' => env('DOMAIN_API_ID'),
         'secret' => env('DOMAIN_API_SECRET'),
         'connect_timeout' => (int) env('DOMAIN_API_CONNECT_TIMEOUT', 3),
