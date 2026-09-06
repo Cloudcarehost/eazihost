@@ -287,10 +287,10 @@
             <!-- Billing Toggle -->
             <div class="flex justify-center mb-12">
                 <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                    <button type="button" data-period="monthly" class="clay-billing-btn active px-4 py-2 rounded-md font-medium bg-primary-hover text-white">Monthly</button>
-                    <button type="button" data-period="quarterly" class="clay-billing-btn px-4 py-2 rounded-md font-medium bg-transparent text-gray-600">Quarterly @if(($data[0]->usd_discounted_quarterly ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_quarterly) }}%) @endif</button>
-                    <button type="button" data-period="semiannually" class="clay-billing-btn px-4 py-2 rounded-md font-medium bg-transparent text-gray-600">6 Months @if(($data[0]->usd_discounted_semiannually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_semiannually) }}%) @endif</button>
-                    <button type="button" data-period="annually" class="clay-billing-btn px-4 py-2 rounded-md font-medium bg-transparent text-gray-600">Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif</button>
+                    @include('components.billing-cycle-buttons', [
+                        'buttonClass' => 'clay-billing-btn px-4 py-2 rounded-md font-medium',
+                        'activeExtraClass' => 'active',
+                    ])
                 </div>
             </div>
 
@@ -914,12 +914,9 @@
                     
                     if (isNaN(monthlyPrice) || isNaN(periodPrice) || periodPrice <= 0) return;
 
-                    let months = 1;
-                    if (period === 'quarterly') months = 3;
-                    else if (period === 'semiannually') months = 6;
-                    else if (period === 'annually') months = 12;
-                    else if (period === 'biennially') months = 24;
-                    else if (period === 'triennially') months = 36;
+                    const activeButton = Array.from(billingButtons)
+                        .find(button => button.dataset.period === period);
+                    const months = Number(activeButton?.dataset.months) || 1;
 
                     const displayPrice = (periodPrice / months).toFixed(2);
                     priceElement.innerHTML = curr + displayPrice;
@@ -947,7 +944,7 @@
                 button.addEventListener('click', () => updatePrices(button.dataset.period));
             });
             
-            if (billingButtons.length) updatePrices('monthly'); // Default init
+            if (billingButtons.length) updatePrices(billingButtons[0].dataset.period);
         };
 
         if (document.readyState === 'loading') {

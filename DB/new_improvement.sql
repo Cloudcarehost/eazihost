@@ -505,12 +505,12 @@ CREATE TABLE
 INSERT INTO
     billing_cycles (code, name, months, sort_order, is_active)
 VALUES
-    ('monthly', 'Monthly', 1, 1, 1),
-    ('quarterly', 'Quarterly', 3, 2, 1),
-    ('semiannually', 'Semi-Annually', 6, 3, 1),
-    ('annually', 'Annually', 12, 4, 1),
-    ('biennially', 'Biennially', 24, 5, 1),
-    ('triennially', 'Triennially', 36, 6, 1);
+    ('monthly', '1 Month', 1, 1, 1),
+    ('quarterly', '3 Months', 3, 2, 1),
+    ('semiannually', '6 Months', 6, 3, 1),
+    ('annually', '12 Months', 12, 4, 1),
+    ('biennially', '24 Months', 24, 5, 1),
+    ('triennially', '36 Months', 36, 6, 1);
 
 /* =========================================================
 22. INITIAL CURRENCIES

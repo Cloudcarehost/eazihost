@@ -52,6 +52,7 @@ class PlanController extends Controller
                 'decimal_places' => $currency->decimal_places,
                 'exchange_rate' => $currency->exchange_rate,
             ],
+            'billing_cycles' => $result['billing_cycles'],
             'plans' => $result['plans'],
         ]);
     }

@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\PlanCollectionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class HostingController extends Controller
 {
+    public function __construct(private readonly PlanCollectionService $planCollections)
+    {
+    }
+
     public function index()
     {
         return view('hosting.index');
@@ -741,14 +746,16 @@ class HostingController extends Controller
          * USD. The frontend will replace the pricing after it reads the
          * saved/detected currency.
          */
-        $data = $this->getLandingPagePlans();
+        $pageData = $this->planCollections->legacyPage('homepage');
+        $data = $pageData['plans'];
+        $billingCycles = $pageData['billing_cycles'];
 
         $blogs = DB::table('blogs')
             ->orderBy('id', 'desc')
             ->limit(4)
             ->get();
 
-        return view('user.home', compact('data', 'blogs'));
+        return view('user.home', compact('data', 'billingCycles', 'blogs'));
     }
 
     /**

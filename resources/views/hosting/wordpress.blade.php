@@ -174,7 +174,7 @@
         </div>
     </div>
 </section>
-<!-- 3. Plans Section -->-> <section id="plansData" class="py-10 lg:py-20 relative z-10" style="background-color:#f3f6fa;"> <div class="container max-w-screen-xl mx-auto px-4"> <div class="text-center mb-12"> <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-gray-900">Choose the Right Managed WordPress Hosting Plan</h2> <p class="text-gray-600 max-w-3xl mx-auto text-lg">Whether you’re launching a new website or managing an established business, there’s a plan to match your needs. Pick the resources you need today and scale comfortably as your website grows.</p> </div> <div class="flex justify-center mb-12"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> <button data-period="monthly" class="billing-btn bg-primary-hover text-white px-4 py-2 rounded-md font-medium transition-all">1 Month</button> <button data-period="annually" class="billing-btn bg-transparent text-gray-600 px-4 py-2 rounded-md font-medium transition-all">12 Months @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif</button> <button data-period="biennially" class="billing-btn bg-transparent text-gray-600 px-4 py-2 rounded-md font-medium transition-all">24 Months @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif</button> <button data-period="triennially" class="billing-btn bg-transparent text-gray-600 px-4 py-2 rounded-md font-medium transition-all">36 Months @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif</button> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
+<!-- 3. Plans Section -->-> <section id="plansData" class="py-10 lg:py-20 relative z-10" style="background-color:#f3f6fa;"> <div class="container max-w-screen-xl mx-auto px-4"> <div class="text-center mb-12"> <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-gray-900">Choose the Right Managed WordPress Hosting Plan</h2> <p class="text-gray-600 max-w-3xl mx-auto text-lg">Whether you’re launching a new website or managing an established business, there’s a plan to match your needs. Pick the resources you need today and scale comfortably as your website grows.</p> </div> <div class="flex justify-center mb-12"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> @include('components.billing-cycle-buttons') </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
 <div class="plan-card flex flex-col transform transition-all duration-300 {{ !empty($plan->is_featured) ? 'scale-105 z-10' : '' }} relative h-full" data-plan="{{ $plan->slug2 ?? '' }}">
     @if(!empty($plan->is_featured) && !empty($plan->badge_text))
     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span></div>
@@ -964,15 +964,9 @@
                     if(btn.dataset.period === period) {
                         btn.classList.remove('text-gray-600', 'hover:text-gray-900');
                         btn.classList.add('bg-primary-hover', 'text-white');
-                        if(btn.dataset.period === 'annually') {
-                            btn.innerHTML = '12 Months <span class="absolute -top-3 -right-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">SAVE</span>';
-                        }
                     } else {
                         btn.classList.add('text-gray-600', 'hover:text-gray-900');
                         btn.classList.remove('bg-primary-hover', 'text-white');
-                        if(btn.dataset.period === 'annually') {
-                            btn.innerHTML = '12 Months <span class="absolute -top-3 -right-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">SAVE</span>';
-                        }
                     }
                 });
 
@@ -1007,12 +1001,9 @@
                         origEl.classList.add('hidden');
                         discountBadge.classList.add('hidden');
                     } else {
-                        let months = 1;
-                        if(period === 'quarterly') months = 3;
-                        if(period === 'semiannually') months = 6;
-                        if(period === 'annually') months = 12;
-                        if(period === 'biennially') months = 24;
-                        if(period === 'triennially') months = 36;
+                        const activeButton = Array.from(billingBtns)
+                            .find(button => button.dataset.period === period);
+                        const months = Number(activeButton?.dataset.months) || 1;
                         
                         displayPrice = periodPrice / months;
                         const normalTotal = monthlyPrice * months;
@@ -1042,10 +1033,10 @@
             });
 
                         document.querySelectorAll('.group').forEach(el => { el.addEventListener('click', function() { this.classList.toggle('is-active'); }); });
-        updatePrices('annually');
+        const defaultBillingButton = Array.from(billingBtns)
+            .find(button => button.dataset.period === 'annually') || billingBtns[0];
+        if (defaultBillingButton) updatePrices(defaultBillingButton.dataset.period);
     </script>
 @include('hosting.partials.collection-plans')
 </x-hosting-layout>
-
-
 

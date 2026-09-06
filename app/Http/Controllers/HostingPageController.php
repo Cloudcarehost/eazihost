@@ -27,9 +27,11 @@ class HostingPageController extends Controller
         abort_unless(isset(self::PAGES[$page]), 404);
 
         [$collectionSlug, $view] = self::PAGES[$page];
-        $data = $this->plans->legacyPlans($collectionSlug);
+        $pageData = $this->plans->legacyPage($collectionSlug);
+        $data = $pageData['plans'];
+        $billingCycles = $pageData['billing_cycles'];
         $blogs = DB::table('blogs')->orderByDesc('id')->limit(4)->get();
 
-        return view($view, compact('data', 'blogs', 'collectionSlug'));
+        return view($view, compact('data', 'billingCycles', 'blogs', 'collectionSlug'));
     }
 }

@@ -168,16 +168,7 @@
         </div>
         <div class="flex justify-center mb-10">
             <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">Monthly</button>
-                <button data-period="annually" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                    Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif
-                </button>
-                <button data-period="biennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                    2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif
-                </button>
-                <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                    3 Years @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif
-                </button>
+                @include('components.billing-cycle-buttons')
             </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -783,7 +774,7 @@
 (function () {
     function initResellerPage() {
         const billingButtons = document.querySelectorAll('.billing-btn');
-        const defaultPeriod = 'monthly';
+        const defaultPeriod = billingButtons[0]?.dataset.period;
 
         function updatePrices(period) {
             billingButtons.forEach(btn => {
@@ -808,10 +799,9 @@
                 let periodPrice = parseFloat(priceElement.dataset[period]);
                 if (isNaN(periodPrice)) periodPrice = monthlyPrice;
 
-                let months = 1;
-                if (period === 'annually') months = 12;
-                if (period === 'biennially') months = 24;
-                if (period === 'triennially') months = 36;
+                const activeButton = Array.from(billingButtons)
+                    .find(button => button.dataset.period === period);
+                const months = Number(activeButton?.dataset.months) || 1;
 
                 priceElement.textContent = `${curr}${(periodPrice / months).toFixed(2)}`;
                 if (totalElement.dataset[period]) totalElement.textContent = totalElement.dataset[period];
@@ -832,7 +822,7 @@
         billingButtons.forEach(button => {
             button.addEventListener('click', function () { updatePrices(this.dataset.period); });
         });
-        if (billingButtons.length) updatePrices(defaultPeriod);
+        if (defaultPeriod) updatePrices(defaultPeriod);
 
         document.querySelectorAll('.faq-toggle').forEach(toggle => {
             toggle.addEventListener('click', function () {
