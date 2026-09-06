@@ -225,7 +225,7 @@
 
 <div class="sh-page">
     {{-- 1. HERO SECTION --}}
-    <section class="sh-hero-bg pt-32">
+    <section class="sh-hero-bg pt-8 md:pt-12 pb-10 md:pb-14">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">

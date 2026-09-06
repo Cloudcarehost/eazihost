@@ -86,7 +86,7 @@
 
 {{-- 1. HERO — branded storefront mock, not a standard two-column vector --}}
 <section class="bg-hero-gradient relative border-b border-sky-100">
-    <div class="container max-w-screen-xl mx-auto px-4 py-14 lg:py-20">
+    <div class="container max-w-screen-xl mx-auto px-4 py-10 md:py-12 lg:py-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6 text-center lg:text-left">
                 <p class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-sky-600 mb-5">

@@ -102,7 +102,7 @@
 
     {{-- HERO --}}
     <section class="wcm-hero">
-        <div class="wcm-wrap py-14 lg:py-20">
+        <div class="wcm-wrap py-10 md:py-12 lg:py-14">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6">
                     <div class="wcm-stamp mb-6"><i class="fas fa-bag-shopping"></i> Store-ready hosting</div>

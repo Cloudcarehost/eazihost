@@ -12,6 +12,29 @@
             : Number(value);
         const money = value => number(value)?.toFixed(Number(currency.decimal_places ?? 2)) ?? 'N/A';
 
+        function longestAvailablePeriod() {
+            for (const period of PERIOD_PRIORITY) {
+                const hasPrice = plans.some(plan => number(plan.prices?.[period]) !== null);
+                if (!hasPrice) continue;
+                const btn = document.querySelector(`.billing-btn[data-period="${period}"], .clay-billing-btn[data-period="${period}"]`);
+                if (btn && !btn.classList.contains('hidden')) return period;
+            }
+            return 'monthly';
+        }
+
+        function setActiveBillingButton(period) {
+            document.querySelectorAll('.billing-btn[data-period], .clay-billing-btn[data-period]').forEach(btn => {
+                const active = btn.dataset.period === period;
+                btn.classList.toggle('active', active);
+                btn.classList.toggle('bg-primary-hover', active);
+                btn.classList.toggle('bg-primary', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-transparent', !active);
+                btn.classList.toggle('text-gray-600', !active);
+                btn.classList.toggle('text-slate-600', !active);
+            });
+        }
+
         function updateCard(card, plan, period) {
             const price = card.querySelector('.plan-price');
             const total = card.querySelector('.plan-total');
@@ -97,14 +120,18 @@
             const container = cards[0].parentElement;
             const cardsBySlug = new Map(cards.map(card => [String(card.dataset.plan), card]));
             const returnedSlugs = new Set(plans.map(plan => String(plan.slug)));
+            const matchedCount = cards.filter(card => returnedSlugs.has(String(card.dataset.plan))).length;
 
-            cards.forEach(card => {
-                if (!returnedSlugs.has(String(card.dataset.plan))) card.remove();
-            });
-            plans.forEach(plan => {
-                const card = cardsBySlug.get(String(plan.slug));
-                if (card && container) container.appendChild(card);
-            });
+            // Keep server-rendered cards if API slugs do not match (avoids wiping the whole table/grid)
+            if (matchedCount > 0) {
+                cards.forEach(card => {
+                    if (!returnedSlugs.has(String(card.dataset.plan))) card.remove();
+                });
+                plans.forEach(plan => {
+                    const card = cardsBySlug.get(String(plan.slug));
+                    if (card && container) container.appendChild(card);
+                });
+            }
 
             document.querySelectorAll('.billing-btn[data-period], .clay-billing-btn[data-period]').forEach(button => {
                 const period = button.dataset.period;
