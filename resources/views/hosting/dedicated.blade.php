@@ -172,12 +172,9 @@
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center gap-12">
             
             <div class="lg:w-1/2 text-left">
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-50 text-cyan-400 font-bold text-sm mb-6 border border-cyan-400/20 backdrop-blur-none">
-                    <i class="fas fa-server"></i> Bare-Metal Performance
-                </span>
-                <h1 class="d-title-lg mb-6 max-w-4xl">
+                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Bare-Metal Dedicated Servers</h1> <h2 class="d-title-lg mb-6 max-w-4xl">
                     Dedicated Server <br><span class="d-text-gradient">Hosting</span>
-                </h1>
+                </h2>
                 <p class="text-xl text-slate-500 font-medium mb-10 max-w-lg leading-relaxed">
                     Get dedicated power, privacy, and control for high-traffic websites, business applications, databases, and demanding workloads with CloudCareHost.
                 </p>

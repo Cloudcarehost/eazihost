@@ -89,12 +89,9 @@
     <div class="container max-w-screen-xl mx-auto px-4 py-10 md:py-12 lg:py-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6 text-center lg:text-left">
-                <p class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-sky-600 mb-5">
-                    <span class="w-8 h-px bg-sky-400"></span> White-label hosting
-                </p>
-                <h1 class="text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold font-poppins text-gray-900 leading-[1.15] mb-5">
+                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> White-Label Reseller Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold font-poppins text-gray-900 leading-[1.15] mb-5">
                     Build Your Hosting Business with Reseller Hosting
-                </h1>
+                </h2>
                 <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
                     Build and grow your own hosting brand with reliable reseller hosting from CloudCareHost. Get the resources, control, and hosting infrastructure you need to offer professional web hosting plans to your customers under your own brand.
                 </p>

@@ -74,6 +74,49 @@
                 transition: transform 0.3s ease, box-shadow 0.3s ease;
             }
 
+            .home-hero-media {
+                width: 100%;
+                max-width: 22rem;
+                margin-inline: auto;
+            }
+
+            .home-hero-img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-width: 100%;
+                object-fit: contain;
+                object-position: center bottom;
+                -webkit-user-drag: none;
+                user-select: none;
+            }
+
+            @media (min-width: 640px) {
+                .home-hero-media {
+                    max-width: 32rem;
+                }
+            }
+
+            @media (min-width: 768px) {
+                .home-hero-media {
+                    max-width: 38rem;
+                }
+            }
+
+            @media (min-width: 1024px) {
+                .home-hero-media {
+                    max-width: 100%;
+                    margin-inline: 0 0;
+                }
+            }
+
+            @media (min-width: 1280px) {
+                .home-hero-media {
+                    max-width: 42rem;
+                    margin-left: auto;
+                }
+            }
+
             .clay-card:hover {
                 transform: translateY(-5px);
                 box-shadow:
@@ -170,16 +213,16 @@
             <div class="container max-w-screen-xl mx-auto px-4">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
                     <div class="text-center lg:text-left">
-                        <div
+                        <h1
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
                             <span class="w-2 h-2 bg-primary rounded-full"></span>
                             Fast, Secure &amp; Reliable Web Hosting
-                        </div>
+                        </h1>
 
-                        <h1
+                        <h2
                             class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight font-poppins leading-tight mb-6">
                             Reliable Hosting for Every Website
-                        </h1>
+                        </h2>
 
                         <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto lg:mx-0 mb-8">
                             Build and grow online with fast, secure hosting, flexible resources, and dependable support
@@ -191,11 +234,11 @@
                         </div>
                     </div>
 
-                    <div class="flex justify-center lg:justify-end w-full">
-                        <div class="relative w-full max-w-md sm:max-w-lg lg:max-w-xl">
-                            <div class="absolute -top-8 right-0 w-40 h-40 bg-sky-200/50 rounded-full blur-3xl pointer-events-none"
+                    <div class="flex justify-center lg:justify-end w-full min-w-0">
+                        <div class="home-hero-media relative">
+                            <div class="absolute -top-10 right-[8%] w-36 h-36 sm:w-44 sm:h-44 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"
                                 aria-hidden="true"></div>
-                            <div class="absolute -bottom-6 left-4 w-28 h-28 bg-sky-100/70 rounded-full blur-2xl pointer-events-none"
+                            <div class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
                                 aria-hidden="true"></div>
                             <div class="clay-card p-3 relative z-10">
                                 <x-site-image media-key="homepage.hero.primary"
@@ -206,20 +249,6 @@
                 </div>
 
                 <div class="text-center max-w-4xl mx-auto">
-                    <!-- Domain search -->
-                    <div class="max-w-3xl mx-auto mb-16">
-                        <form action="{{ route('domain-name') }}" method="GET"
-                            class="flex flex-col sm:flex-row gap-3 bg-white border border-gray-200 rounded-2xl p-2 shadow-sm">
-                            <div class="flex flex-grow items-center px-4 py-3 bg-gray-50 rounded-xl">
-                                <i class="fas fa-search text-gray-400 mr-3"></i>
-                                <input type="text" name="domain"
-                                    placeholder="Find your perfect domain (.com, .net, .io)..."
-                                    class="w-full bg-transparent border-none outline-none text-gray-800 font-medium placeholder-gray-400">
-                            </div>
-                            <button type="submit" class="cch-btn cch-btn-lg shrink-0 rounded-xl">Search Domain</button>
-                        </form>
-                    </div>
-
                     <!-- 2. TRUST SECTION -->
                     <div class="max-w-5xl mx-auto">
                         <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 font-poppins mb-8">Hosting You Can

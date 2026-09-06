@@ -105,8 +105,7 @@
         <div class="wcm-wrap py-10 md:py-12 lg:py-14">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6">
-                    <div class="wcm-stamp mb-6"><i class="fas fa-bag-shopping"></i> Store-ready hosting</div>
-                    <h1 class="text-4xl md:text-5xl lg:text-[56px] font-black leading-[1.08] tracking-tight mb-6">Fast &amp; Reliable WooCommerce Hosting</h1>
+                    <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> WooCommerce Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-[56px] font-black leading-[1.08] tracking-tight mb-6">Fast &amp; Reliable WooCommerce Hosting</h2>
                     <p class="text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-xl">
                         Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance. CloudCareHost gives your store the reliable infrastructure and support it needs to deliver a smooth shopping experience.
                     </p>

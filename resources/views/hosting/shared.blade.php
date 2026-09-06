@@ -229,8 +229,7 @@
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
-                    <span class="inline-block py-1.5 px-5 rounded-full bg-white text-sm font-bold text-sky-600 mb-6 shadow-sm border border-sky-100">Starter & Small Business Ready</span>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 leading-tight">Fast, Secure & Affordable <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-indigo-600">Shared Hosting</span></h1>
+                    <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Shared Web Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 leading-tight">Fast, Secure & Affordable <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-indigo-600">Shared Hosting</span></h2>
                     <p class="text-lg md:text-xl text-slate-700 mb-10 leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
                         Launch your website with reliable shared web hosting built for speed, security, and simplicity. Get cPanel, free SSL, fast SSD-powered performance, daily backups, and 24/7 expert support, all at a price that fits your budget.
                     </p>

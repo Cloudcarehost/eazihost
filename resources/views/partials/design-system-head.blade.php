@@ -1,6 +1,6 @@
 {{-- Centralized design system — load on every layout --}}
-<link href="{{ asset('css/design-tokens.css') }}?v=20260906b" rel="stylesheet">
-<link href="{{ asset('css/site-components.css') }}?v=20260906b" rel="stylesheet">
+<link href="{{ asset('css/design-tokens.css') }}?v=20260906d" rel="stylesheet">
+<link href="{{ asset('css/site-components.css') }}?v=20260906d" rel="stylesheet">
 
 <style type="text/tailwindcss">
     @theme {
