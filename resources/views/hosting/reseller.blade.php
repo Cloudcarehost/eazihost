@@ -99,16 +99,18 @@
                     <a href="#plansData" class="cch-btn cch-btn-lg">Start Reselling Hosting</a>
                 </div>
                 @if($startingPrice !== null)
-                <p class="text-sm text-gray-500">
-                    Plans from <span class="font-extrabold text-gray-900 text-xl">{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}</span><span class="text-gray-400">/mo</span>
+                <p class="text-sm text-gray-500" data-hosting-starting-price>
+                    Plans from <span class="font-extrabold text-gray-900 text-xl" data-starting-price-amount>{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}</span><span class="text-gray-400">/mo</span>
                     @if($maxDiscount > 0)
-                    <span class="ml-2 text-sky-600 font-semibold">Save up to {{ $maxDiscount }}%</span>
+                    <span class="ml-2 text-sky-600 font-semibold" data-starting-price-saving data-save-prefix="Save up to ">Save up to {{ (int) round($maxDiscount) }}%</span>
                     @endif
                 </p>
                 @endif
             </div>
 
             <div class="lg:col-span-6">
+                <x-site-image media-key="reseller-hosting.hero.primary"
+                    class="w-full max-h-[480px] object-contain animate-float" loading="eager">
                 <div class="bg-white rounded-[1.75rem] border border-sky-100 shadow-[0_24px_60px_rgba(14,165,233,0.12)] overflow-hidden">
                     <div class="flex items-center justify-between px-5 py-3 bg-slate-900 text-white">
                         <div class="flex items-center gap-2">
@@ -136,6 +138,7 @@
                         </div>
                     </div>
                 </div>
+                </x-site-image>
             </div>
         </div>
     </div>
@@ -771,7 +774,8 @@
 (function () {
     function initResellerPage() {
         const billingButtons = document.querySelectorAll('.billing-btn');
-        const defaultPeriod = billingButtons[0]?.dataset.period;
+        const defaultPeriod = document.querySelector('[data-default-billing-cycle="true"]')?.dataset.period
+            || billingButtons[0]?.dataset.period;
 
         function updatePrices(period) {
             billingButtons.forEach(btn => {

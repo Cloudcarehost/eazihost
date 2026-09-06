@@ -240,16 +240,10 @@
                                 aria-hidden="true"></div>
                             <div class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
                                 aria-hidden="true"></div>
-                            <img
-                                src="{{ asset('images/cloudcarehost-homepage-hero.webp') }}"
-                                alt="CloudCareHost hosting — grow without limits with fast, secure, and reliable infrastructure"
-                                width="1672"
-                                height="941"
-                                class="home-hero-img relative z-10 animate-float"
-                                loading="eager"
-                                decoding="async"
-                                fetchpriority="high"
-                            >
+                            <div class="clay-card p-3 relative z-10">
+                                <x-site-image media-key="homepage.hero.primary"
+                                    class="w-full h-auto rounded-2xl animate-float" loading="eager" />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -429,7 +423,7 @@
                     <a href="{{ route('hosting.shared') }}"
                         class="bento-card col-span-1 md:col-span-2 md:row-span-2 lg:row-span-2 group relative bg-gradient-to-br from-blue-50 to-white">
                         <div class="bento-card-art bento-card-art--lg">
-                            <x-vector-illustration name="shared-hosting" alt="Shared hosting performance dashboard"
+                            <x-site-image media-key="homepage.solutions.shared-hosting"
                                 class="w-full h-full object-contain rounded-xl" />
                         </div>
                         <div class="p-6 md:p-8 flex flex-col gap-6 relative z-10 min-h-[280px] lg:min-h-full">
@@ -455,7 +449,7 @@
                     <a href="{{ route('hosting.wordpress') }}"
                         class="bento-card group relative bg-gradient-to-br from-[#0073AA]/10 to-white">
                         <div class="bento-card-art">
-                            <x-vector-illustration name="wordpress-hosting" alt="WordPress hosting dashboard"
+                            <x-site-image media-key="homepage.solutions.wordpress-hosting"
                                 class="w-full h-full object-contain rounded-lg" />
                         </div>
                         <div class="p-6 flex flex-col gap-4 relative z-10">
@@ -473,7 +467,7 @@
                     <a href="{{ route('hosting.vps') }}"
                         class="bento-card group relative bg-gradient-to-br from-sky-100/80 to-white">
                         <div class="bento-card-art">
-                            <x-vector-illustration name="cloud-hosting" alt="Cloud hosting metrics dashboard"
+                            <x-site-image media-key="homepage.solutions.cloud-hosting"
                                 class="w-full h-full object-contain rounded-lg" />
                         </div>
                         <div class="p-6 flex flex-col gap-4 relative z-10">
@@ -500,7 +494,7 @@
                             style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.35' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E&quot;);">
                         </div>
                         <div class="bento-card-art opacity-60">
-                            <x-vector-illustration name="vps-hosting" alt="VPS resource usage dashboard"
+                            <x-site-image media-key="homepage.solutions.vps-hosting"
                                 class="w-full h-full object-contain rounded-xl" />
                         </div>
                         <div class="p-6 flex flex-col gap-5 relative z-10 min-h-[260px] lg:min-h-full">
@@ -522,7 +516,7 @@
                     <!-- Reseller Hosting -->
                     <a href="{{ route('hosting.reseller') }}" class="bento-card group relative bg-purple-50/50">
                         <div class="bento-card-art">
-                            <x-vector-illustration name="reseller-hosting" alt="Reseller hosting panel dashboard"
+                            <x-site-image media-key="homepage.solutions.reseller-hosting"
                                 class="w-full h-full object-contain rounded-lg" />
                         </div>
                         <div class="p-6 flex flex-col gap-4 relative z-10">
@@ -540,7 +534,7 @@
                     <a href="{{ route('hosting.dedicated') }}"
                         class="bento-card col-span-1 md:col-span-2 group relative bg-gradient-to-r from-orange-50 to-white">
                         <div class="bento-card-art hidden sm:block">
-                            <x-vector-illustration name="dedicated-hosting" alt="Dedicated server metrics dashboard"
+                            <x-site-image media-key="homepage.solutions.dedicated-hosting"
                                 class="w-full h-full object-contain rounded-xl" />
                         </div>
                         <div class="p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 relative z-10">
@@ -560,7 +554,7 @@
                     <a href="{{ route('domain-name') }}"
                         class="bento-card col-span-1 md:col-span-2 lg:col-span-1 group relative bg-teal-50/30">
                         <div class="bento-card-art">
-                            <x-vector-illustration name="domain" alt="Domain registration dashboard"
+                            <x-site-image media-key="homepage.solutions.domains"
                                 class="w-full h-full object-contain rounded-lg" />
                         </div>
                         <div class="p-6 relative z-10">
@@ -671,8 +665,7 @@
 
                     <div class="flex justify-center relative">
                         <div class="clay-card p-3 w-full max-w-lg">
-                            <x-vector-illustration name="hosting-hero" alt="Web hosting performance dashboard"
-                                class="w-full rounded-[1.75rem]" />
+                            <x-site-image media-key="homepage.reliability.primary" class="w-full rounded-[1.75rem]" />
                         </div>
                     </div>
                 </div>
@@ -1023,8 +1016,7 @@
 
                         <div class="flex-shrink-0 w-full max-w-xs md:max-w-sm">
                             <div class="rounded-[1.75rem] p-3 bg-white shadow-xl">
-                                <x-vector-illustration name="migration" alt="Website migration progress dashboard"
-                                    class="w-full rounded-2xl" />
+                                <x-site-image media-key="homepage.migration.primary" class="w-full rounded-2xl" />
                             </div>
                         </div>
                     </div>
@@ -1270,7 +1262,7 @@
                             <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
                                 <div class="flex items-center gap-3">
                                     <div class="relative">
-                                        <x-vector-illustration name="support-agent" alt="CloudCareHost support agent"
+                                        <x-site-image media-key="homepage.support.agent"
                                             class="w-12 h-12 rounded-full border-2 border-white shadow-sm" />
                                         <span
                                             class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
@@ -1490,13 +1482,14 @@
 
                 let currentPlans = [];
                 let currentBillingCycles = @json($billingCycles);
+                let currentDefaultBillingCycle = @json($defaultBillingCycle ?? null);
 
                 let currentCurrency = {
                     code: 'USD',
                     symbol: '$'
                 };
 
-                let currentPeriod = currentBillingCycles[0]?.code || '';
+                let currentPeriod = currentDefaultBillingCycle?.code || currentBillingCycles[0]?.code || '';
 
 
                 /*
@@ -1981,7 +1974,15 @@
                         ? response.billing_cycles
                         : currentBillingCycles;
 
-                    if (!currentBillingCycles.some(cycle => cycle.code === currentPeriod)) {
+                    currentDefaultBillingCycle = response.default_billing_cycle
+                        || currentDefaultBillingCycle;
+
+                    if (
+                        currentDefaultBillingCycle?.code
+                        && currentBillingCycles.some(cycle => cycle.code === currentDefaultBillingCycle.code)
+                    ) {
+                        currentPeriod = currentDefaultBillingCycle.code;
+                    } else if (!currentBillingCycles.some(cycle => cycle.code === currentPeriod)) {
                         currentPeriod = currentBillingCycles[0]?.code || '';
                     }
 

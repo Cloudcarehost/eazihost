@@ -121,12 +121,12 @@
                         }
                     @endphp
                     @if($startingPrice !== null)
-                        <div class="mb-7">
+                        <div class="mb-7" data-hosting-starting-price>
                             <span class="text-xs uppercase tracking-widest font-bold text-[#7a7288] block mb-1">Starting at</span>
                             <div class="flex items-baseline gap-3 flex-wrap">
-                                <span class="text-3xl font-black">{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}<span class="text-base font-semibold text-[#7a7288]">/mo*</span></span>
+                                <span class="text-3xl font-black"><span data-starting-price-amount>{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}</span><span class="text-base font-semibold text-[#7a7288]">/mo*</span></span>
                                 @if($maxDiscount > 0)
-                                    <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-full">Save {{ $maxDiscount }}%</span>
+                                    <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-full" data-starting-price-saving>Save {{ (int) round($maxDiscount) }}%</span>
                                 @endif
                             </div>
                         </div>
@@ -136,6 +136,8 @@
                     </div>
                 </div>
                 <div class="lg:col-span-6 flex justify-center">
+                    <x-site-image media-key="woocommerce-hosting.hero.primary"
+                        class="w-full max-w-[540px] max-h-[480px] object-contain drop-shadow-xl" loading="eager">
                     {{-- Vector 1: modern storefront --}}
                     <svg viewBox="0 0 640 480" class="w-full max-w-[540px] h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
@@ -163,6 +165,7 @@
                         <text x="454" y="328" font-family="Poppins, sans-serif" font-size="15" font-weight="700" fill="#0f172a">CHECKOUT</text>
                         <text x="454" y="354" font-family="Poppins, sans-serif" font-size="12" fill="#0EA5E9">Fast · Encrypted</text>
                     </svg>
+                    </x-site-image>
                 </div>
             </div>
         </div>
@@ -229,7 +232,8 @@
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         const billingButtons = document.querySelectorAll('.billing-btn');
-        const defaultPeriod = billingButtons[0]?.dataset.period;
+        const defaultPeriod = document.querySelector('[data-default-billing-cycle="true"]')?.dataset.period
+            || billingButtons[0]?.dataset.period;
         function safeQuerySelector(selector, parent = document) {
             try { return parent.querySelector(selector); } catch (e) { return null; }
         }

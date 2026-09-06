@@ -33,14 +33,8 @@
         
         if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
             $startingPrice = $price;
-        }
-        
-        if ($discount > $maxDiscount) {
             $maxDiscount = $discount;
-        }
-
-        if(isset($plan->usd_prefix)) {
-            $currencyPrefix = $plan->usd_prefix;
+            $currencyPrefix = $plan->usd_prefix ?? $currencyPrefix;
         }
     }
 @endphp
@@ -184,6 +178,17 @@
                 <p class="text-xl text-slate-500 font-medium mb-10 max-w-lg leading-relaxed">
                     Get dedicated power, privacy, and control for high-traffic websites, business applications, databases, and demanding workloads with CloudCareHost.
                 </p>
+                @if($startingPrice !== null)
+                <div class="mb-8" data-hosting-starting-price>
+                    <span class="text-xs uppercase tracking-wider font-bold text-slate-500 block mb-1">Starting From</span>
+                    <div class="flex items-baseline gap-3 flex-wrap">
+                        <span class="text-4xl font-extrabold text-slate-900"><span data-starting-price-amount>{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}</span><span class="text-lg text-slate-500 font-normal">/mo</span></span>
+                        @if($maxDiscount > 0)
+                        <span class="text-sky-600 text-sm font-semibold" data-starting-price-saving>Save {{ (int) round($maxDiscount) }}%</span>
+                        @endif
+                    </div>
+                </div>
+                @endif
                 <div class="flex flex-col sm:flex-row gap-4">
                     <a href="#plans" class="d-neon-btn group">
                         Launch your server <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
@@ -193,7 +198,7 @@
 
             <div class="lg:w-1/2 relative">
                 <div class="absolute inset-0 bg-cyan-500/20 blur-[100px] rounded-full"></div>
-                <img src="{{ asset('images/vectors/dedicated-hero.svg') }}" alt="Dedicated Server Hosting" class="w-full relative z-10 drop-shadow-xl hover:-translate-y-2 transition-transform duration-700">
+                <x-site-image media-key="dedicated-server.hero.primary" class="w-full relative z-10 drop-shadow-xl hover:-translate-y-2 transition-transform duration-700" loading="eager" />
             </div>
 
         </div>
@@ -220,7 +225,7 @@
             <div class="d-glass-card border-l-4 border-l-cyan-400 p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-visible">
                 <div class="lg:w-1/2 relative">
                     <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-xl rounded-full z-0"></div>
-                    <img src="{{ asset('images/vectors/server-rack.svg') }}?v={{ time() }}" alt="Dedicated Server Illustration" class="w-full max-w-md mx-auto relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                    <x-site-image media-key="dedicated-server.infrastructure.primary" class="w-full max-w-md mx-auto relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
                 </div>
                 <div class="lg:w-1/2 text-left">
                     <h2 class="d-title-md mb-6">What Is Dedicated <span class="text-cyan-400">Server Hosting?</span></h2>
@@ -435,7 +440,7 @@
                 <!-- Center Image -->
                 <div class="lg:col-span-4 rounded-3xl overflow-hidden border border-slate-300 relative shadow-[0_0_50px_rgba(0,240,255,0.2)]">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] to-transparent z-10"></div>
-                    <img src="{{ asset('images/vectors/dedicated-hardware.svg') }}" alt="Server Hardware" class="w-full h-auto object-cover relative z-0 transform hover:scale-110 transition-transform duration-1000">
+                        <x-site-image media-key="dedicated-server.hardware.primary" class="w-full h-auto object-cover relative z-0 transform hover:scale-110 transition-transform duration-1000" />
                 </div>
 
                 <!-- Right Features -->
@@ -752,7 +757,7 @@
                 </div>
                 
                 <div class="lg:w-1/2 relative z-10">
-                    <img src="{{ asset('images/vectors/migration.svg') }}" class="w-full h-auto rounded-3xl border border-slate-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] hover:scale-105 transition-transform duration-500" alt="Data Migration Illustration">
+                    <x-site-image media-key="dedicated-server.migration.primary" class="w-full h-auto rounded-3xl border border-slate-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] hover:scale-105 transition-transform duration-500" />
                 </div>
             </div>
         </div>
@@ -943,7 +948,9 @@
                 button.addEventListener('click', () => updatePrices(button.dataset.period));
             });
             
-            if (billingButtons.length) updatePrices(billingButtons[0].dataset.period);
+            const defaultBillingButton = document.querySelector('[data-default-billing-cycle="true"]')
+                || billingButtons[0];
+            if (defaultBillingButton) updatePrices(defaultBillingButton.dataset.period);
         };
 
         if (document.readyState === 'loading') {
