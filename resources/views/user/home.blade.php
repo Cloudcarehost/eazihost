@@ -213,16 +213,16 @@
             <div class="container max-w-screen-xl mx-auto px-4">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
                     <div class="text-center lg:text-left">
-                        <div
+                        <h1
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
                             <span class="w-2 h-2 bg-primary rounded-full"></span>
                             Fast, Secure &amp; Reliable Web Hosting
-                        </div>
+                        </h1>
 
-                        <h1
+                        <h2
                             class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight font-poppins leading-tight mb-6">
                             Reliable Hosting for Every Website
-                        </h1>
+                        </h2>
 
                         <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto lg:mx-0 mb-8">
                             Build and grow online with fast, secure hosting, flexible resources, and dependable support
@@ -255,20 +255,6 @@
                 </div>
 
                 <div class="text-center max-w-4xl mx-auto">
-                    <!-- Domain search -->
-                    <div class="max-w-3xl mx-auto mb-16">
-                        <form action="{{ route('domain-name') }}" method="GET"
-                            class="flex flex-col sm:flex-row gap-3 bg-white border border-gray-200 rounded-2xl p-2 shadow-sm">
-                            <div class="flex flex-grow items-center px-4 py-3 bg-gray-50 rounded-xl">
-                                <i class="fas fa-search text-gray-400 mr-3"></i>
-                                <input type="text" name="domain"
-                                    placeholder="Find your perfect domain (.com, .net, .io)..."
-                                    class="w-full bg-transparent border-none outline-none text-gray-800 font-medium placeholder-gray-400">
-                            </div>
-                            <button type="submit" class="cch-btn cch-btn-lg shrink-0 rounded-xl">Search Domain</button>
-                        </form>
-                    </div>
-
                     <!-- 2. TRUST SECTION -->
                     <div class="max-w-5xl mx-auto">
                         <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 font-poppins mb-8">Hosting You Can
