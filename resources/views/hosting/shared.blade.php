@@ -225,7 +225,7 @@
 
 <div class="sh-page">
     {{-- 1. HERO SECTION --}}
-    <section class="sh-hero-bg pt-32">
+    <section class="sh-hero-bg pt-8 md:pt-12 pb-10 md:pb-14">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
@@ -297,15 +297,15 @@
             
             <div id="plans" class="flex justify-center mb-12">
                 <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                    <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">Monthly</button>
+                    <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">Monthly</button>
                     <button data-period="annually" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                        Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif
+                        Annually @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif
                     </button>
                     <button data-period="biennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                        2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif
+                        Biennially @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif
                     </button>
-                    <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                        3 Years @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif
+                    <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">
+                        Triennially @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif
                     </button>
                 </div>
             </div>

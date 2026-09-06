@@ -78,10 +78,10 @@
         }
     </style>
 
-    <div class="ai-theme-bg overflow-hidden pt-[110px] text-gray-800 font-sans">
+    <div class="ai-theme-bg overflow-hidden pt-6 md:pt-8 text-gray-800 font-sans">
 
         <!-- 1. HERO SECTION -->
-        <section class="relative pt-12 pb-24 md:pt-20 md:pb-32 px-4 z-10">
+        <section class="relative pt-6 pb-16 md:pt-10 md:pb-24 px-4 z-10">
             <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0EA5E9]/10 rounded-full blur-[100px] -z-10 translate-x-1/3 -translate-y-1/4"></div>
             <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[100px] -z-10 -translate-x-1/2 translate-y-1/3"></div>
 

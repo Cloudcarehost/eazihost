@@ -258,18 +258,18 @@
                         <!-- Neumorphic Billing Toggle -->
                         <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
                             <button data-period="monthly"
-                                class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">Monthly</button>
+                                class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">Monthly</button>
                             <button data-period="annually"
                                 class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                                Yearly <span class="billing-save-label" data-save-period="annually">@if(($data[0]->usd_discounted_annually ?? 0) > 0)(Save <span id="yearly-save-percent">{{ (int) round($data[0]->usd_discounted_annually) }}</span>%)@endif</span>
+                                Annually <span class="billing-save-label" data-save-period="annually">@if(($data[0]->usd_discounted_annually ?? 0) > 0)(Save <span id="yearly-save-percent">{{ (int) round($data[0]->usd_discounted_annually) }}</span>%)@endif</span>
                             </button>
                             <button data-period="biennially"
                                 class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600 hidden sm:block">
-                                2 Years <span class="billing-save-label" data-save-period="biennially">@if(($data[0]->usd_discounted_biennially ?? 0) > 0)(Save <span id="biennial-save-percent">{{ (int) round($data[0]->usd_discounted_biennially) }}</span>%)@endif</span>
+                                Biennially <span class="billing-save-label" data-save-period="biennially">@if(($data[0]->usd_discounted_biennially ?? 0) > 0)(Save <span id="biennial-save-percent">{{ (int) round($data[0]->usd_discounted_biennially) }}</span>%)@endif</span>
                             </button>
                             <button data-period="triennially"
-                                class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600 hidden sm:block">
-                                3 Years <span class="billing-save-label" data-save-period="triennially">@if(($data[0]->usd_discounted_triennially ?? 0) > 0)(Save <span id="triennial-save-percent">{{ (int) round($data[0]->usd_discounted_triennially) }}</span>%)@endif</span>
+                                class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white hidden sm:block">
+                                Triennially <span class="billing-save-label" data-save-period="triennially">@if(($data[0]->usd_discounted_triennially ?? 0) > 0)(Save <span id="triennial-save-percent">{{ (int) round($data[0]->usd_discounted_triennially) }}</span>%)@endif</span>
                             </button>
                         </div>
                     </div>
@@ -1474,7 +1474,7 @@
                     symbol: '$'
                 };
 
-                let currentPeriod = 'monthly';
+                let currentPeriod = 'triennially';
 
 
                 /*
@@ -2029,8 +2029,23 @@
 
 
                     /*
-                     * Apply whichever billing period is currently selected.
+                     * Default to the longest available billing cycle.
                      */
+                    const periodPriority = [
+                        'triennially',
+                        'biennially',
+                        'annually',
+                        'semiannually',
+                        'quarterly',
+                        'monthly',
+                    ];
+                    const longest = periodPriority.find(period =>
+                        currentPlans.some(plan => {
+                            const price = plan?.prices?.[period];
+                            return price !== null && price !== undefined && price !== '';
+                        })
+                    ) || 'monthly';
+                    currentPeriod = longest;
                     updatePrices(currentPeriod);
                 }
 
@@ -2088,7 +2103,7 @@
                          *
                          * We only reset the local billing interaction.
                          */
-                        updatePrices('monthly');
+                        updatePrices(currentPeriod);
                     }
                 }
 
@@ -2193,7 +2208,7 @@
                 });
 
 
-                updatePrices('monthly');
+                updatePrices(currentPeriod);
 
 
                 /*

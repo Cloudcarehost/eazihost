@@ -32,14 +32,14 @@ body {
 }
 
 .section-hero {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
 }
 
 @media (min-width: 1024px) {
     .section-hero {
-        padding-top: 6rem;
-        padding-bottom: 6rem;
+        padding-top: 3.25rem;
+        padding-bottom: 4rem;
     }
 }
 
@@ -839,6 +839,52 @@ div:has(> .billing-toggle) {
 
 .grid:has(> .plan-card) {
     margin-top: 0.5rem !important;
+}
+
+/* Center plan grids when there aren't enough cards to fill a 4-col row */
+@media (min-width: 1024px) {
+    /* Exactly 3 plans → 3 columns centered at ~75% width (same card size as 4-up) */
+    .grid:has(> .plan-card:nth-child(3):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        width: 75% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Exactly 2 plans → centered pair */
+    .grid:has(> .plan-card:nth-child(2):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 50% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Exactly 1 plan → centered single card */
+    .grid:has(> .plan-card:nth-child(1):last-child) {
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 25% !important;
+        max-width: 22rem !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
+
+/* On md (2-col), center an orphan 3rd plan card */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .grid:has(> .plan-card:nth-child(3):last-child) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 1.5rem !important;
+    }
+
+    .grid:has(> .plan-card:nth-child(3):last-child) > .plan-card {
+        flex: 0 1 calc(50% - 0.75rem) !important;
+        max-width: calc(50% - 0.75rem) !important;
+        width: calc(50% - 0.75rem) !important;
+    }
 }
 
 .billing-toggle-dark .billing-btn,

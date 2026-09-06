@@ -102,7 +102,7 @@
 
     {{-- HERO --}}
     <section class="wcm-hero">
-        <div class="wcm-wrap py-14 lg:py-20">
+        <div class="wcm-wrap py-10 md:py-12 lg:py-14">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6">
                     <div class="wcm-stamp mb-6"><i class="fas fa-bag-shopping"></i> Store-ready hosting</div>
@@ -196,10 +196,10 @@
             <p class="text-gray-600 text-lg text-center max-w-3xl mx-auto mb-8">Choose a WooCommerce hosting plan with the right performance, resources, and flexibility to support your store at every stage of growth.</p>
             <div id="plans" class="flex justify-center mb-8">
                 <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                    <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">Monthly</button>
-                    <button data-period="annually" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600"> Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif </button>
-                    <button data-period="biennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600"> 2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif </button>
-                    <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600"> 3 Years @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif </button>
+                    <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">Monthly</button>
+                    <button data-period="annually" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600"> Annually @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif </button>
+                    <button data-period="biennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600"> Biennially @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif </button>
+                    <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white"> Triennially @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif </button>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -233,7 +233,7 @@
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         const billingButtons = document.querySelectorAll('.billing-btn');
-        const defaultPeriod = 'monthly';
+        const defaultPeriod = 'triennially';
         function safeQuerySelector(selector, parent = document) {
             try { return parent.querySelector(selector); } catch (e) { return null; }
         }
