@@ -3,14 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Services\PlanCollectionService;
+use App\Services\SiteMediaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class HostingController extends Controller
 {
-    public function __construct(private readonly PlanCollectionService $planCollections)
-    {
-    }
+    public function __construct(
+        private readonly PlanCollectionService $planCollections,
+        private readonly SiteMediaService $siteMedia
+    ) {}
 
     public function index()
     {
@@ -749,13 +751,25 @@ class HostingController extends Controller
         $pageData = $this->planCollections->legacyPage('homepage');
         $data = $pageData['plans'];
         $billingCycles = $pageData['billing_cycles'];
+        $defaultBillingCycle = $pageData['default_billing_cycle'];
+        $heroImage = $this->siteMedia->resolve(
+            'homepage.hero.primary',
+            'images/vectors/homepage-hero.svg',
+            'CloudCareHost live hosting performance dashboard'
+        );
 
         $blogs = DB::table('blogs')
             ->orderBy('id', 'desc')
             ->limit(4)
             ->get();
 
-        return view('user.home', compact('data', 'billingCycles', 'blogs'));
+        return view('user.home', compact(
+            'data',
+            'billingCycles',
+            'defaultBillingCycle',
+            'heroImage',
+            'blogs'
+        ));
     }
 
     /**

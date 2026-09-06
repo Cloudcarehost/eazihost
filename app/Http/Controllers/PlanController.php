@@ -53,6 +53,8 @@ class PlanController extends Controller
                 'exchange_rate' => $currency->exchange_rate,
             ],
             'billing_cycles' => $result['billing_cycles'],
+            'default_billing_cycle' => $result['default_billing_cycle'],
+            'starting_price' => $result['starting_price'],
             'plans' => $result['plans'],
         ]);
     }

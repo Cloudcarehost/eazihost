@@ -14,6 +14,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HostingPageController;
 use App\Http\Controllers\EmailTemplateController;
 use App\Http\Controllers\EmailTemplateSharedSectionController;
+use App\Http\Controllers\SiteMediaController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -124,6 +125,15 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
     Route::put('/admin/plans', [AdminController::class, 'updatePlans'])->name('admin.plans.update');
     Route::get('/get-plans-data', [PlanController::class, 'getPlansData'])->name('plans.getPlansData');
+
+    // Site image management backend. The UI uses stable keys such as
+    // shared-hosting.hero.primary rather than hardcoded filenames.
+    Route::prefix('admin/images')->name('admin.images.')->group(function () {
+        Route::get('/', [SiteMediaController::class, 'manage'])->name('index');
+        Route::get('/data', [SiteMediaController::class, 'index'])->name('data');
+        Route::post('/{mediaKey}', [SiteMediaController::class, 'update'])->name('update');
+        Route::delete('/{mediaKey}', [SiteMediaController::class, 'destroy'])->name('destroy');
+    });
 
     // Email template backend APIs. The admin UI will consume these routes.
     Route::prefix('admin/email-templates')->name('admin.email-templates.')->group(function () {

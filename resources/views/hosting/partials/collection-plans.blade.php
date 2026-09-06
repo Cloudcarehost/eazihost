@@ -5,7 +5,8 @@
         let plans = [];
         let currency = { symbol: '', decimal_places: 2 };
         let billingCycles = @json($billingCycles);
-        let activePeriod = billingCycles[0]?.code || '';
+        let defaultBillingCycle = @json($defaultBillingCycle ?? null);
+        let activePeriod = defaultBillingCycle?.code || billingCycles[0]?.code || '';
 
         const number = value => value === null || value === '' || Number.isNaN(Number(value))
             ? null
@@ -85,9 +86,33 @@
             plans = Array.isArray(response.plans) ? response.plans : [];
             currency = response.currency || currency;
             billingCycles = Array.isArray(response.billing_cycles) ? response.billing_cycles : billingCycles;
+            defaultBillingCycle = response.default_billing_cycle || defaultBillingCycle;
             const cyclesByCode = new Map(billingCycles.map(cycle => [String(cycle.code), cycle]));
 
-            if (!cyclesByCode.has(activePeriod)) {
+            document.querySelectorAll('[data-hosting-starting-price]').forEach(wrapper => {
+                const starting = response.starting_price;
+                const amount = wrapper.querySelector('[data-starting-price-amount]');
+                const saving = wrapper.querySelector('[data-starting-price-saving]');
+
+                wrapper.classList.toggle('hidden', !starting || number(starting.amount) === null);
+
+                if (!starting || number(starting.amount) === null) return;
+
+                if (amount) {
+                    amount.textContent = `${currency.symbol || ''}${money(starting.amount)}`;
+                }
+
+                if (saving) {
+                    const rounded = Math.round(number(starting.save_percentage) ?? 0);
+                    const prefix = saving.dataset.savePrefix || 'Save ';
+                    saving.textContent = rounded > 0 ? `${prefix}${rounded}%` : '';
+                    saving.classList.toggle('hidden', rounded <= 0);
+                }
+            });
+
+            if (defaultBillingCycle?.code && cyclesByCode.has(defaultBillingCycle.code)) {
+                activePeriod = defaultBillingCycle.code;
+            } else if (!cyclesByCode.has(activePeriod)) {
                 activePeriod = billingCycles[0]?.code || '';
             }
 

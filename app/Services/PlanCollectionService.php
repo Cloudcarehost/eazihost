@@ -13,7 +13,13 @@ class PlanCollectionService
         $currency = $this->currency($currencyCode);
 
         if (!$currency) {
-            return ['currency' => null, 'billing_cycles' => collect(), 'plans' => collect()];
+            return [
+                'currency' => null,
+                'billing_cycles' => collect(),
+                'default_billing_cycle' => null,
+                'starting_price' => null,
+                'plans' => collect(),
+            ];
         }
 
         $query = DB::table('plans as p')
@@ -116,12 +122,19 @@ class PlanCollectionService
             ];
         })->values();
 
+        $billingCycles = $this->availableBillingCycles(
+            $plans,
+            $collectionSlug === 'homepage'
+        );
+
         return [
             'currency' => $currency,
-            'billing_cycles' => $this->availableBillingCycles(
-                $plans,
-                $collectionSlug === 'homepage'
+            'billing_cycles' => $billingCycles,
+            'default_billing_cycle' => $this->defaultBillingCycle(
+                $collectionSlug,
+                $billingCycles
             ),
+            'starting_price' => $this->startingPrice($plans),
             'plans' => $plans,
         ];
     }
@@ -132,6 +145,8 @@ class PlanCollectionService
 
         return [
             'billing_cycles' => $result['billing_cycles'],
+            'default_billing_cycle' => $result['default_billing_cycle'],
+            'starting_price' => $result['starting_price'],
             'plans' => $this->toLegacyPlans($result['plans'], $result['currency']),
         ];
     }
@@ -197,6 +212,65 @@ class PlanCollectionService
             ->orderBy('months')
             ->get(['id', 'code', 'name', 'months', 'sort_order'])
             ->values();
+    }
+
+    /**
+     * Find the lowest monthly equivalent after first selecting each plan's
+     * longest available billing cycle.
+     */
+    private function startingPrice(Collection $plans): ?array
+    {
+        $cycles = array_reverse(BillingCycleCatalog::definitions(), true);
+        $starting = null;
+
+        foreach ($plans as $plan) {
+            if (($plan['pay_type'] ?? null) !== 'recurring') {
+                continue;
+            }
+
+            foreach ($cycles as $code => $definition) {
+                $price = $plan['prices'][$code] ?? null;
+
+                if ($price === null) {
+                    continue;
+                }
+
+                $monthly = $plan['monthly_equivalents'][$code]
+                    ?? round($price / max(1, $definition['months']), 4);
+
+                $candidate = [
+                    'plan_id' => $plan['id'],
+                    'plan_slug' => $plan['slug'],
+                    'billing_cycle' => $code,
+                    'months' => $definition['months'],
+                    'amount' => round((float) $monthly, 2),
+                    'save_percentage' => (int) round((float) ($plan['discounts'][$code] ?? 0)),
+                ];
+
+                if ($starting === null || $candidate['amount'] < $starting['amount']) {
+                    $starting = $candidate;
+                }
+
+                break;
+            }
+        }
+
+        return $starting;
+    }
+
+    private function defaultBillingCycle(string $collectionSlug, Collection $availableCycles): ?object
+    {
+        if ($availableCycles->isEmpty()) {
+            return null;
+        }
+
+        $configuredId = DB::table('plan_collections')
+            ->where('slug', $collectionSlug)
+            ->value('default_billing_cycle_id');
+
+        return $availableCycles->first(
+            static fn (object $cycle): bool => (int) $cycle->id === (int) $configuredId
+        ) ?? $availableCycles->first();
     }
 
     private function currency(?string $code): ?object
