@@ -124,7 +124,8 @@
     .d-text-gradient {
         background: linear-gradient(to right, #0EA5E9, #0284c7, #0EA5E9);
         background-size: 200% auto;
-        color: transparent;
+        color: #0EA5E9;
+        -webkit-text-fill-color: transparent;
         -webkit-background-clip: text;
         background-clip: text;
         animation: shine 5s linear infinite;
@@ -166,7 +167,7 @@
 <div class="d-page">
 
     {{-- 1. HERO SECTION --}}
-    <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden border-b border-slate-200">
+    <section class="relative pt-8 pb-12 md:pt-12 lg:pb-20 overflow-hidden border-b border-slate-200">
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-sky-100/50 via-white to-white -z-10"></div>
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center gap-12">
             
@@ -242,46 +243,7 @@
         </div>
     </section>
 
-    {{-- 3. WHEN IS IT TIME TO CHOOSE --}}
-    <section class="d-section relative">
-        <div class="absolute left-0 top-1/3 w-96 h-96 bg-cyan-500/10 blur-[100px] rounded-full"></div>
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="d-title-md mb-6 pt-4">When Is It Time to <span class="d-text-gradient">Choose a Dedicated Server?</span></h2>
-                <p class="text-lg text-slate-500">Choose a dedicated server when your website or application needs more performance, control, security, or resources than shared or VPS hosting can provide.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-cyan-400">
-                    <div class="d-icon-hexagon text-cyan-400"><i class="fas fa-chart-line"></i></div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Your Website Receives High Traffic</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Handle high visitor volumes and traffic spikes with dedicated CPU, RAM, storage, and network resources.</p>
-                </div>
-                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-purple-400">
-                    <div class="d-icon-hexagon text-purple-400"><i class="fas fa-tachometer-alt"></i></div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Your Application Needs Consistent Performance</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Run eCommerce stores, SaaS platforms, databases, and business applications with predictable access to server resources.</p>
-                </div>
-                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-emerald-400">
-                    <div class="d-icon-hexagon text-emerald-400"><i class="fas fa-sliders-h"></i></div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">You Need More Control</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Get root or administrator access and configure the operating system, software, and server environment to match your workload.</p>
-                </div>
-                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-pink-400 lg:col-span-1 md:col-span-2">
-                    <div class="d-icon-hexagon text-pink-400"><i class="fas fa-shield-virus"></i></div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Your Workload Requires Strong Security</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Keep your workloads isolated on physical hardware and apply server-level security controls based on your requirements.</p>
-                </div>
-                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-yellow-400 lg:col-span-2 md:col-span-2">
-                    <div class="d-icon-hexagon text-yellow-400"><i class="fas fa-database"></i></div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">You Run Resource-Intensive Applications</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Support demanding workloads such as large databases, virtualization, analytics, media processing, and other CPU or memory-intensive applications.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- 4. PLANS --}}
+    {{-- 3. PLANS --}}
     <section id="plans" class="d-section relative z-20">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
@@ -335,7 +297,7 @@
                                 <td class="font-semibold text-slate-700">{{ $features[0] ?? '-' }}</td>
                                 <td class="font-semibold text-slate-700">{{ $features[1] ?? '-' }}</td>
                                 <td class="font-semibold text-slate-700">{{ $features[2] ?? '-' }}</td>
-                                <td class="font-semibold text-slate-700">{{ $features[3] ?? '-' }}</td>
+                                <td class="font-semibold text-slate-700">{{ $features[4] ?? ($features[3] ?? '-') }}</td>
                                 <td>
                                     <span class="inline-block px-3 py-1 bg-white rounded-lg text-sm font-semibold text-slate-600 shadow-sm border border-slate-200">
                                         {{ $loop->first ? 'Websites' : ($loop->last ? 'Enterprise Apps' : 'Business DBs') }}
@@ -375,14 +337,54 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-purple-900/20 to-transparent"></div>
                 <div class="relative z-10 text-center md:text-left">
                     <h3 class="text-2xl font-extrabold mb-3 text-slate-900">Need a Custom Configuration?</h3>
-                    <p class="text-purple-200 text-lg font-medium max-w-2xl">Tell us your requirements and get a dedicated server built for your workload.</p>
+                    <p class="text-slate-600 text-lg font-medium max-w-2xl">Tell us your requirements and get a dedicated server built for your workload.</p>
                 </div>
                 <a href="{{ route('contact') }}" class="d-neon-btn shrink-0 text-lg relative z-10">Configure a Custom Server</a>
             </div>
         </div>
     </section>
 
-    {{-- 5. WHY CHOOSE CLOUDCAREHOST --}}
+        {{-- 5. WHEN IS IT TIME TO CHOOSE --}}
+    <section class="d-section relative">
+        <div class="absolute left-0 top-1/3 w-96 h-96 bg-cyan-500/10 blur-[100px] rounded-full"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="d-title-md mb-6 pt-4">When Is It Time to <span class="d-text-gradient">Choose a Dedicated Server?</span></h2>
+                <p class="text-lg text-slate-500">Choose a dedicated server when your website or application needs more performance, control, security, or resources than shared or VPS hosting can provide.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-cyan-400">
+                    <div class="d-icon-hexagon text-cyan-400"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Your Website Receives High Traffic</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Handle high visitor volumes and traffic spikes with dedicated CPU, RAM, storage, and network resources.</p>
+                </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-purple-400">
+                    <div class="d-icon-hexagon text-purple-400"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Your Application Needs Consistent Performance</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Run eCommerce stores, SaaS platforms, databases, and business applications with predictable access to server resources.</p>
+                </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-emerald-400">
+                    <div class="d-icon-hexagon text-emerald-400"><i class="fas fa-sliders-h"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">You Need More Control</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Get root or administrator access and configure the operating system, software, and server environment to match your workload.</p>
+                </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-pink-400 lg:col-span-1 md:col-span-2">
+                    <div class="d-icon-hexagon text-pink-400"><i class="fas fa-shield-virus"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Your Workload Requires Strong Security</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Keep your workloads isolated on physical hardware and apply server-level security controls based on your requirements.</p>
+                </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-yellow-400 lg:col-span-2 md:col-span-2">
+                    <div class="d-icon-hexagon text-yellow-400"><i class="fas fa-database"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">You Run Resource-Intensive Applications</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Support demanding workloads such as large databases, virtualization, analytics, media processing, and other CPU or memory-intensive applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+{{-- 6. WHY CHOOSE CLOUDCAREHOST --}}
     <section class="d-section bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-blue-900/10 via-white to-white">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <h2 class="d-title-md text-slate-900 mb-6 text-center max-w-4xl mx-auto">Why Choose CloudCareHost <span class="text-cyan-400">Dedicated Server</span> Hosting?</h2>
@@ -417,7 +419,7 @@
         
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="d-title-md mb-6"><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Enterprise-Grade Hardware</span> Built for Demanding Workloads</h2>
+                <h2 class="d-title-md mb-6"><span class="d-text-gradient">Enterprise-Grade Hardware</span> Built for Demanding Workloads</h2>
                 <p class="text-lg text-slate-500 font-medium">CloudCareHost Dedicated Servers use server-grade hardware designed for workloads that need consistent performance, fast data access, and reliable operation.</p>
             </div>
             
@@ -850,7 +852,7 @@
             <div class="bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] bg-cover relative rounded-[3rem] p-12 lg:p-20 text-center border-y border border-cyan-500/30 overflow-hidden shadow-[0_0_60px_rgba(0,240,255,0.1)] bg-white">
                 <div class="absolute inset-0 bg-gradient-to-r from-emerald-100/40 via-white to-cyan-100/40 opacity-80 mix-blend-overlay"></div>
                 <div class="relative z-10">
-                    <h2 class="text-4xl lg:text-6xl font-extrabold mb-8 text-slate-900 drop-shadow-md tracking-tight">Ready to Experience True <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Bare-Metal Power?</span></h2>
+                    <h2 class="text-4xl lg:text-6xl font-extrabold mb-8 text-slate-900 drop-shadow-md tracking-tight">Ready to Experience True <span class="d-text-gradient">Bare-Metal Power?</span></h2>
                     <p class="text-xl text-slate-600 mb-12 max-w-3xl mx-auto font-medium">Join the businesses that trust CloudCareHost for their mission-critical applications and high-traffic websites.</p>
                     <div class="flex flex-col sm:flex-row justify-center gap-6 items-center">
                         <a href="#plans" class="d-neon-btn text-lg !px-10">View Dedicated Plans</a>

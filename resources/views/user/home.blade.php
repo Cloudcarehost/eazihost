@@ -2025,7 +2025,7 @@
 
 
                     /*
-                     * Apply whichever billing period is currently selected.
+                     * Default to the longest available billing cycle.
                      */
                     if (currentPeriod) updatePrices(currentPeriod);
                 }
