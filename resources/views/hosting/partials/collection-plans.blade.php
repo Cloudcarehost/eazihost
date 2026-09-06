@@ -4,8 +4,8 @@
         const apiUrl = @json(url('/api/plans'));
         let plans = [];
         let currency = { symbol: '', decimal_places: 2 };
-        const PERIOD_PRIORITY = ['triennially', 'biennially', 'annually', 'semiannually', 'quarterly', 'monthly'];
-        let activePeriod = 'triennially';
+        let billingCycles = @json($billingCycles);
+        let activePeriod = billingCycles[0]?.code || '';
 
         const number = value => value === null || value === '' || Number.isNaN(Number(value))
             ? null
@@ -40,6 +40,18 @@
             const total = card.querySelector('.plan-total');
             const original = card.querySelector('.original-price');
             const discountBadge = card.querySelector('.discount-badge');
+
+            if (plan.pay_type === 'free') {
+                if (price) price.textContent = 'Free';
+                if (total) total.textContent = 'No recurring charge';
+                if (original) original.textContent = '';
+                if (discountBadge) discountBadge.classList.add('hidden');
+
+                const link = card.querySelector('a[href]');
+                if (link && plan.product_url) link.href = plan.product_url;
+                return;
+            }
+
             const selectedPrice = number(plan.prices?.[period]);
             const monthlyEquivalent = number(plan.monthly_equivalents?.[period]);
             const standardPrice = number(plan.standard_period_prices?.[period]);
@@ -95,6 +107,13 @@
         function applyPlans(response) {
             plans = Array.isArray(response.plans) ? response.plans : [];
             currency = response.currency || currency;
+            billingCycles = Array.isArray(response.billing_cycles) ? response.billing_cycles : billingCycles;
+            const cyclesByCode = new Map(billingCycles.map(cycle => [String(cycle.code), cycle]));
+
+            if (!cyclesByCode.has(activePeriod)) {
+                activePeriod = billingCycles[0]?.code || '';
+            }
+
             const cards = Array.from(document.querySelectorAll('.plan-card[data-plan], .plan-row[data-plan]'));
             if (!cards.length) return;
 
@@ -116,9 +135,15 @@
 
             document.querySelectorAll('.billing-btn[data-period], .clay-billing-btn[data-period]').forEach(button => {
                 const period = button.dataset.period;
-                button.classList.toggle('hidden', !plans.some(plan => number(plan.prices?.[period]) !== null));
+                const cycle = cyclesByCode.get(period);
+                button.classList.toggle('hidden', !cycle);
 
-                if (period === 'monthly' || !plans.length) return;
+                if (!cycle) return;
+
+                button.dataset.months = cycle.months;
+
+                if (!plans.length) return;
+
                 const first = plans[0];
                 const discount = number(first.discounts?.[period]) ?? 0;
                 const rawLabel = String(first.save_labels?.[period] ?? '').replace(/^Save\s+/i, '').replace(/%$/, '').trim();
@@ -126,17 +151,12 @@
                 const rounded = Number.isFinite(labelNum) && labelNum > 0
                     ? Math.round(labelNum)
                     : Math.round(discount);
-                const base = button.textContent.replace(/\s*\(Save\s+[\d.]+%\)\s*$/i, '').trim();
-                button.textContent = rounded > 0 ? `${base} (Save ${rounded}%)` : base;
+                button.textContent = rounded > 0
+                    ? `${cycle.name} (Save ${rounded}%)`
+                    : cycle.name;
             });
 
-            activePeriod = longestAvailablePeriod();
-            setActiveBillingButton(activePeriod);
-            applyPeriod(activePeriod);
-
-            // Sync page-local price scripts that listen for billing clicks
-            const activeBtn = document.querySelector(`.billing-btn[data-period="${activePeriod}"], .clay-billing-btn[data-period="${activePeriod}"]`);
-            if (activeBtn) activeBtn.dispatchEvent(new Event('click', { bubbles: true }));
+            if (activePeriod) applyPeriod(activePeriod);
         }
 
         document.addEventListener('click', function (event) {

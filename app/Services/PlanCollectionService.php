@@ -2,26 +2,18 @@
 
 namespace App\Services;
 
+use App\Support\BillingCycleCatalog;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class PlanCollectionService
 {
-    private const CYCLES = [
-        'monthly',
-        'quarterly',
-        'semiannually',
-        'annually',
-        'biennially',
-        'triennially',
-    ];
-
     public function get(string $collectionSlug, ?string $currencyCode = null): array
     {
         $currency = $this->currency($currencyCode);
 
         if (!$currency) {
-            return ['currency' => null, 'plans' => collect()];
+            return ['currency' => null, 'billing_cycles' => collect(), 'plans' => collect()];
         }
 
         $query = DB::table('plans as p')
@@ -57,7 +49,7 @@ class PlanCollectionService
                 'pg.name as group_name',
             ]);
 
-        foreach (self::CYCLES as $cycle) {
+        foreach (BillingCycleCatalog::codes() as $cycle) {
             $query->selectRaw("MAX(CASE WHEN bc.code = ? AND COALESCE(pgbcs.is_enabled, 1) = 1 THEN pp.price END) AS {$cycle}", [$cycle]);
             $query->selectRaw("MAX(CASE WHEN bc.code = ? AND COALESCE(pgbcs.is_enabled, 1) = 1 THEN pp.monthly_equivalent END) AS {$cycle}_equivalent", [$cycle]);
             $query->selectRaw("MAX(CASE WHEN bc.code = ? AND COALESCE(pgbcs.is_enabled, 1) = 1 THEN pp.standard_period_price END) AS {$cycle}_standard", [$cycle]);
@@ -86,7 +78,7 @@ class PlanCollectionService
             $saveLabels = [];
             $finalPrices = [];
 
-            foreach (self::CYCLES as $cycle) {
+            foreach (BillingCycleCatalog::codes() as $cycle) {
                 $prices[$cycle] = $this->price($row->{$cycle});
                 $equivalents[$cycle] = $this->price($row->{$cycle.'_equivalent'});
                 $standardPrices[$cycle] = $this->price($row->{$cycle.'_standard'});
@@ -101,6 +93,7 @@ class PlanCollectionService
                 'slug' => $row->slug,
                 'group_slug' => $row->group_slug,
                 'group_name' => $row->group_name,
+                'pay_type' => $row->pay_type,
                 'product_url' => $this->productUrl($row->product_url, $currency->whmcs_currency_id),
                 'is_featured' => (bool) $row->is_featured,
                 'badge_text' => $row->badge_text,
@@ -123,15 +116,36 @@ class PlanCollectionService
             ];
         })->values();
 
-        return ['currency' => $currency, 'plans' => $plans];
+        return [
+            'currency' => $currency,
+            'billing_cycles' => $this->availableBillingCycles(
+                $plans,
+                $collectionSlug === 'homepage'
+            ),
+            'plans' => $plans,
+        ];
+    }
+
+    public function legacyPage(string $collectionSlug): array
+    {
+        $result = $this->get($collectionSlug);
+
+        return [
+            'billing_cycles' => $result['billing_cycles'],
+            'plans' => $this->toLegacyPlans($result['plans'], $result['currency']),
+        ];
     }
 
     public function legacyPlans(string $collectionSlug): Collection
     {
         $result = $this->get($collectionSlug);
-        $currency = $result['currency'];
 
-        return $result['plans']->map(function (array $plan) use ($currency) {
+        return $this->toLegacyPlans($result['plans'], $result['currency']);
+    }
+
+    private function toLegacyPlans(Collection $plans, ?object $currency): Collection
+    {
+        return $plans->map(function (array $plan) use ($currency) {
             $legacy = (object) $plan;
             $legacy->slug2 = $plan['slug'];
             $legacy->usd_prefix = $currency?->symbol ?? '';
@@ -141,7 +155,7 @@ class PlanCollectionService
             );
             $legacy->url_curr_id = '';
 
-            foreach (self::CYCLES as $cycle) {
+            foreach (BillingCycleCatalog::codes() as $cycle) {
                 $legacy->{'usd_'.$cycle} = $plan['prices'][$cycle];
                 $legacy->{'usd_discounted_'.$cycle} = $plan['discounts'][$cycle];
             }
@@ -150,6 +164,39 @@ class PlanCollectionService
 
             return $legacy;
         });
+    }
+
+    private function availableBillingCycles(Collection $plans, bool $useUnion = false): Collection
+    {
+        $recurringPlans = $plans
+            ->filter(static fn (array $plan): bool => $plan['pay_type'] === 'recurring')
+            ->values();
+
+        if ($recurringPlans->isEmpty()) {
+            return collect();
+        }
+
+        $availableCodes = collect(BillingCycleCatalog::codes())
+            ->filter(static fn (string $code): bool => $useUnion
+                ? $recurringPlans->contains(
+                    static fn (array $plan): bool => ($plan['prices'][$code] ?? null) !== null
+                )
+                : $recurringPlans->every(
+                    static fn (array $plan): bool => ($plan['prices'][$code] ?? null) !== null
+                ))
+            ->values();
+
+        if ($availableCodes->isEmpty()) {
+            return collect();
+        }
+
+        return DB::table('billing_cycles')
+            ->whereIn('code', $availableCodes->all())
+            ->where('is_active', 1)
+            ->orderBy('sort_order')
+            ->orderBy('months')
+            ->get(['id', 'code', 'name', 'months', 'sort_order'])
+            ->values();
     }
 
     private function currency(?string $code): ?object

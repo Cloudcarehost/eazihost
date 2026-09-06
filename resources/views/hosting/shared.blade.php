@@ -297,16 +297,7 @@
             
             <div id="plans" class="flex justify-center mb-12">
                 <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                    <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">Monthly</button>
-                    <button data-period="annually" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                        Annually @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif
-                    </button>
-                    <button data-period="biennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                        Biennially @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif
-                    </button>
-                    <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">
-                        Triennially @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif
-                    </button>
+                    @include('components.billing-cycle-buttons')
                 </div>
             </div>
 

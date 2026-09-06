@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\DomainTldPricingService;
+use App\Support\BillingCycleCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -209,31 +210,39 @@ class WhmcsSyncController extends Controller
              * 3. LOAD STATIC LOOKUPS ONCE
              * ============================================================
              */
+            $billingCycleDefinitions = BillingCycleCatalog::definitions();
+            $billingCycleCodes = BillingCycleCatalog::codes();
+            $setupFeeKeys = BillingCycleCatalog::setupFeeKeys();
+
+            $billingCycleRows = array_map(
+                static fn (array $definition, string $code): array => [
+                    'code' => $code,
+                    'name' => $definition['name'],
+                    'months' => $definition['months'],
+                    'sort_order' => $definition['sort_order'],
+                    'is_active' => 1,
+                    'created_at' => $timestamp,
+                    'updated_at' => $timestamp,
+                ],
+                $billingCycleDefinitions,
+                array_keys($billingCycleDefinitions)
+            );
+
+            DB::table('billing_cycles')->upsert(
+                $billingCycleRows,
+                ['code'],
+                ['name', 'months', 'sort_order', 'is_active', 'updated_at']
+            );
+
             $billingCycles = DB::table('billing_cycles')
+                ->whereIn('code', $billingCycleCodes)
+                ->where('is_active', 1)
                 ->get([
                     'id',
                     'code',
                     'months',
                 ])
                 ->keyBy('code');
-
-            $billingCycleCodes = [
-                'monthly',
-                'quarterly',
-                'semiannually',
-                'annually',
-                'biennially',
-                'triennially',
-            ];
-
-            $setupFeeKeys = [
-                'monthly' => 'msetupfee',
-                'quarterly' => 'qsetupfee',
-                'semiannually' => 'ssetupfee',
-                'annually' => 'asetupfee',
-                'biennially' => 'bsetupfee',
-                'triennially' => 'tsetupfee',
-            ];
 
             $billingCycleCodes = array_values(array_filter(
                 $billingCycleCodes,

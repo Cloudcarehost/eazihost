@@ -1,227 +1,44 @@
-<x-hosting-layout title="Fast, Reliable Node.js Hosting" description="Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.">
-@section('title', 'Fast, Reliable Node.js Hosting | CloudCareHost')
-@section('meta_description', 'Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.')
-@section('meta_keywords', 'Node.js hosting, host nodejs app, nodejs server')
-@section('meta_author', 'Cloud Care Host')
+<x-hosting-layout title="High Availability Cloud Provider" description="Step into the online world with hosting optimized for performance and user-friendliness."> @section('title', 'Node.js Hosting | Fast & Scalable App Hosting - CloudCareHost') @section('meta_description', 'Deploy and scale your Node.js apps with SSD storage, high-speed servers, and 24/7 support. Reliable Node.js hosting for developers and businesses.') @section('meta_keywords', 'node.js hosting, node.js server hosting, scalable node hosting, deploy node apps, fast node.js hosting, affordable node.js hosting') @section('meta_author', 'Cloud Care Host') <div class="mb-12"> <!-- Hero Section --> <section class="bg-white relative overflow-hidden py-18" > <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div> <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10"> <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown"> <h1 class="text-3xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight"> Blazing Fast & Developer-Friendly</h1> <h1 class="text-gray-900">Up to 75% Off on the Fastest Node.js Hosting</h1> <p class="text-lg text-gray-600 mb-8 animate__animated animate__fadeInDown animate__delay-1s"> Experience lightning-fast performance, seamless app deployment, and expert support built for JavaScript developers worldwide. Perfect for production apps, testing environments, or high-traffic projects. </p> <!-- <div class="max-w-lg mx-auto lg:mx-0 mb-6 animate__animated animate__fadeInUp animate__delay-1s"> <form class="flex flex-col sm:flex-row gap-0 sm:gap-0 shadow-xl rounded-lg overflow-hidden"> <input type="text" placeholder="Find your perfect domain name..." class="flex-grow px-5 py-4 focus:outline-none text-gray-700"> <button type="submit" class="bg-primary-hover hover:bg-orange-700 text-gray-900 px-6 py-4 font-medium transition-colors">Search</button> </form> </div> --> <div class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s"> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Instant Node.js App Deployment</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Latest Versions: 16.x, 18.x, 20.x, 22.x, 24.x</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Git Integration for Seamless Deployments</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Full Terminal & SSH Access</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Expert Node.js Support 24×7</span> <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> --> </div> @php $startingPrice = null; $maxDiscount = 0; $currencyPrefix = '$'; foreach($data as $plan) { $price = null; $discount = 0; if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { $price = $plan->usd_triennially / 36; $discount = $plan->usd_discounted_triennially ?? 0; } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { $price = $plan->usd_biennially / 24; $discount = $plan->usd_discounted_biennially ?? 0; } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { $price = $plan->usd_annually / 12; $discount = $plan->usd_discounted_annually ?? 0; } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { $price = $plan->usd_monthly; $discount = 0; } if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { $startingPrice = $price; $maxDiscount = $discount; $currencyPrefix = $plan->usd_prefix; } } @endphp @if($startingPrice !== null) <div class="mb-6 text-left"> <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span> <div class="flex items-baseline gap-2 flex-wrap"> <span class="text-3xl font-extrabold text-gray-900 font-poppins"> {!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span> </span> @if($maxDiscount > 0) <span class="bg-primary/10 text-primary text-xs font-semibold px-2.5 py-1 rounded-full border border-gray-200 border-primary/20"> Save {{ $maxDiscount }}% </span> @endif </div> </div> @endif <a href="#plansData" class="btn-accent text-white block w-47 text-gray-900 text-center py-2 px-4 rounded-lg font-medium transition-colors"> View Hosting Plans </a> </div> <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s"> <x-vector-illustration name="nodejs-hosting" alt="Cloud Hosting Illustration" class="max-w-full animate-float" /> </div> </div> </section> <!-- Billing Toggle --> <section class="py-10 lg:py-20" style="background-color:#f3f6fa;"> <div id="plansData" class="container max-w-screen-xl mx-auto px-4"> <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-gray-900">Host Your Node.js Apps Without Limits</h2> <p class="text-gray-600 text-lg text-center max-w-2xl mx-auto mb-8"> Experience lightning-fast performance, full control, and rock-solid reliability. CloudCareHost gives developers the freedom and support to focus on building, not troubleshooting. </p> <div id="plans" class="flex justify-center mb-8"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> @include('components.billing-cycle-buttons') </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> @foreach($data as $plan)
+<div class="plan-card flex flex-col transform transition-all duration-300 {{ !empty($plan->is_featured) ? 'scale-105 z-10' : '' }} relative h-full" data-plan="{{ $plan->slug2 ?? '' }}">
+    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span></div>
+    @endif
+    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
+    <div class="plan-price-row">
+        <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
+    </div>
+    <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
+    <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+    <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
+    <ul class="text-left space-y-4 mb-8 flex-1">
+        @php
+            $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
+        @endphp
+        @if(is_array($features))
+            @foreach($features as $feature)
+            <li><i class="fas fa-check text-green-500 mr-2"></i> {{ $feature }}</li>
+            @endforeach
+        @endif
+    </ul>
 
-@php
-    $startingPrice = null;
-    $maxDiscount = 0;
-    $currencyPrefix = '$';
-    foreach($data as $plan) {
-        $price = null;
-        $discount = 0;
-        if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
-             $price = $plan->usd_triennially / 36;
-             $discount = $plan->usd_discounted_triennially ?? 0;
-        } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
-             $price = $plan->usd_biennially / 24;
-             $discount = $plan->usd_discounted_biennially ?? 0;
-        } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
-             $price = $plan->usd_annually / 12;
-             $discount = $plan->usd_discounted_annually ?? 0;
-        } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
-             $price = $plan->usd_monthly;
-             $discount = $plan->usd_discounted_monthly ?? 0;
-        }
-        if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
-             $startingPrice = $price;
-             $maxDiscount = $discount;
-             $currencyPrefix = $plan->usd_prefix;
-        }
-    }
-@endphp
-
-<style>
-/* ---------------------------------------------------------
-   Crisp Premium Neumorphic Light Theme 
-   --------------------------------------------------------- */
-.sh-page {
-    background-color: #ffffff;
-    color: #0f172a !important;
-    font-family: 'Poppins', sans-serif;
-    overflow-x: hidden;
-    position: relative;
-}
-
-/* Crisp Ambient Background Details */
-.sh-page::before {
-    content: ''; position: absolute; top: -5%; left: 0%; width: 100%; height: 80vh;
-    background: linear-gradient(180deg, #f0f9ff 0%, rgba(255,255,255,0) 100%);
-    z-index: 0; pointer-events: none;
-}
-
-/* Ensure Text Stays Dark & Readable */
-.sh-page h1, .sh-page h2, .sh-page h3, .sh-page h4, .sh-page h5, .sh-page h6 { color: #0f172a !important; }
-.sh-page p, .sh-page span, .sh-page li, .sh-page td { color: #475569 !important; }
-.sh-page strong, .sh-page th { color: #1e293b !important; }
-.sh-page .text-white { color: #ffffff !important; } /* Except Buttons/Badges */
-
-/* Hero Section */
-.sh-hero-bg {
-    position: relative;
-    padding-bottom: 6rem;
-    z-index: 10;
-}
-
-/* Accent buttons — solid #0EA5E9 */
-.sh-btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    background: #0EA5E9 !important;
-    color: #ffffff !important; font-weight: 800; padding: 1.2rem 3rem; border-radius: 99px;
-    box-shadow: 0 8px 18px -4px rgba(14, 165, 233, 0.35) !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid #0EA5E9 !important;
-}
-.sh-btn:hover { 
-    transform: translateY(-3px) scale(1.02);
-    background: #0284c7 !important;
-    border-color: #0284c7 !important;
-    box-shadow: 0 12px 24px -4px rgba(14, 165, 233, 0.45) !important; 
-}
-
-/* Soft Neumorphic Panels */
-.organic-panel {
-    background: #ffffff !important;
-    border-radius: 24px !important;
-    border: 1px solid #0EA5E9 !important;
-    box-shadow: 0 15px 35px -5px rgba(226, 232, 240, 0.5), 0 5px 15px rgba(0,0,0,0.02) !important;
-    transition: all 0.4s ease;
-    position: relative; z-index: 10;
-}
-.organic-panel:hover {
-    border-color: #0EA5E9 !important;
-    transform: translateY(-5px);
-    box-shadow: 0 25px 45px -5px rgba(14,165,233,0.15) !important;
-}
-
-/* Wide Glass Bento Boxes */
-.glass-box {
-    background: rgba(248, 250, 252, 0.7) !important;
-    backdrop-filter: blur(20px);
-    border: 1px solid #0EA5E9 !important;
-    border-radius: 32px !important;
-    position: relative; z-index: 10;
-}
-
-/* Standardizing the Colors for Light Background */
-.bg-sky-100, .bg-sky-50, .bg-emerald-100, .bg-emerald-50, .bg-indigo-100, .bg-indigo-50, .bg-rose-100, .bg-rose-50, .bg-amber-100, .bg-amber-50 {
-    background: #f8fafc !important;
-    border: 1px solid #f1f5f9;
-}
-
-/* Bento Plan Cards / Pricing — styled globally via site-components (.plan-card = AI Builder clay) */
-.plan-card.scale-105 {
-    transform: scale(1.05);
-    z-index: 20;
-}
-
-/* Custom Table Adjustments */
-.table-custom th { background: #f8fafc !important; color: #0f172a !important; border-bottom: 2px solid #e2e8f0; }
-.table-custom td { background: #ffffff !important; border-bottom: 1px solid #f1f5f9 !important; }
-
-/* Global Section Spacing */
-.section-spacing { padding: 6rem 0; position: relative; z-index: 10; border: none !important; }
-
-</style>
-
-<div class="sh-page">
-    {{-- 1. HERO SECTION --}}
-    <section class="sh-hero-bg pt-8 md:pt-12 pb-10 md:pb-14">
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 text-center lg:text-left">
-                    <span class="inline-block py-1.5 px-5 rounded-full bg-white text-sm font-bold text-sky-600 mb-6 shadow-sm border border-sky-100">Speed & Scalability</span>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 leading-tight">Fast, Reliable <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-indigo-600">Node.js Hosting</span></h1>
-                    <p class="text-lg md:text-xl text-slate-700 mb-10 leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
-                        Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
-                        <a href="#plansData" class="sh-btn text-lg border-none hover:text-white visited:text-white text-white">Get Started</a>
-                    </div>
-                </div>
-                <div class="lg:col-span-5 relative">
-                    <img src="{{ asset('images/vectors/nodejs-hosting.svg') }}?v={{ time() }}" alt="Node.js Hosting" class="w-full drop-shadow-2xl animate-float">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- 2. TRUST STRIP --}}
-    <section class="hosting-trust-strip">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="hosting-trust-box">
-                <div class="hosting-trust-grid">
-                    <div class="hosting-trust-item"><i class="fas fa-server"></i><span>99.9% Uptime</span></div>
-                    <div class="hosting-trust-item"><i class="fas fa-lock"></i><span>Secure Infrastructure</span></div>
-                    <div class="hosting-trust-item"><i class="fas fa-headset"></i><span>24/7 Support</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- 3. PLANS & PRICING --}}
-    <section class="section-spacing" id="plansData" style="background-color:#f3f6fa;">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Right Node.js Hosting Plan</h2>
-                <p class="text-lg text-slate-600">Choose a Node.js hosting plan with the resources to power your application today and scale effortlessly tomorrow.</p>
-            </div>
-            
-            <div id="plans" class="flex justify-center mb-12">
-                <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                    <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">Monthly</button>
-                    <button data-period="annually" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                        Annually @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif
-                    </button>
-                    <button data-period="biennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
-                        Biennially @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif
-                    </button>
-                    <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">
-                        Triennially @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                @foreach($data as $plan)
-                <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'scale-105' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
-                    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
-                    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
-                        <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
-                    </div>
-                    @endif
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
-                    <div class="plan-price-row">
-                        <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
-                    </div>
-                    <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
-                    <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
-                    <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
-                    <ul class="text-left space-y-4 mb-8 flex-1">
-                        @php
-                             $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
-                        @endphp
-                        @if(is_array($features))
-                            @foreach($features as $feature)
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> {{ $feature }}</li>
-                            @endforeach
-                        @endif
-                    </ul>
-                    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">Select Plan</a>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- 4. WHAT IS Node.js HOSTING --}}
-    <section class="section-spacing relative bg-white border-b border-slate-100 overflow-hidden">
-        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiM2NDc0OGIxMCIvPjwvc3ZnPg==')] opacity-50"></div>
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10 text-center">
-            <h2 class="text-4xl lg:text-5xl font-black text-slate-900 mb-6 drop-shadow-md">What Is <span class="text-sky-500">Node.js</span> Hosting?</h2>
-            <p class="text-center text-slate-600 text-xl font-medium max-w-3xl mx-auto leading-relaxed p-6 bg-slate-50/50 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm">
-                Node.js hosting is a web hosting environment optimized for running Node.js applications, including websites, APIs, and real-time apps. Unlike traditional hosting, it supports Node.js runtime requirements and server-side JavaScript.
+    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">
+        Select Plan
+    </a>
+</div>
+@endforeach </div> </div> </section> <script> document.addEventListener('DOMContentLoaded', function () { const billingButtons = document.querySelectorAll('.billing-btn'); const defaultPeriod = billingButtons[0]?.dataset.period; // Function to safely get element or return null function safeQuerySelector(selector, parent = document) { try { return parent.querySelector(selector); } catch (e) { console.error('Error selecting element:', e); return null; } } // Function to update all plan prices function updatePrices(period) { // Update button styles billingButtons.forEach(btn => { if (btn && btn.dataset.period === period) { btn.classList.remove('bg-transparent', 'text-gray-600', 'bg-primary-hover', 'bg-primary', 'text-white'); btn.classList.add('bg-primary-hover', 'text-white'); } else if (btn) { btn.classList.remove('bg-primary', 'bg-primary-hover', 'text-white'); btn.classList.remove('bg-primary', 'bg-primary-hover', 'text-white'); btn.classList.add('bg-transparent', 'text-gray-600'); } }); // Update plan prices - safely handle cases where elements might not exist const planCards = document.querySelectorAll('.plan-card'); planCards.forEach(card => { if (!card) return; const priceElement = safeQuerySelector('.plan-price', card); const totalElement = safeQuerySelector('.plan-total', card); const originalPriceElement = safeQuerySelector('.original-price', card); const discountBadge = safeQuerySelector('.discount-badge', card); // Check if all required elements exist if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) { console.warn('Missing pricing elements in plan card'); return; } // Get the price data from data attributes const curr = priceElement.dataset.curr; const monthlyPrice = parseFloat(priceElement.dataset.monthly); const periodPrice = parseFloat(priceElement.dataset[period]); console.log("Hitesh", curr); // Validate prices if (isNaN(monthlyPrice) || isNaN(periodPrice)) { console.error('Invalid price data for period:', period); return; } // Calculate the equivalent monthly price for display const activeButton = Array.from(billingButtons).find(button => button.dataset.period === period); const months = Number(activeButton?.dataset.months) || 1; const equivalentMonthlyPrice = (periodPrice / months).toFixed(2); // Update the displayed price priceElement.textContent = `${curr}${equivalentMonthlyPrice}`; // Update the billing description if (totalElement.dataset[period]) { totalElement.textContent = totalElement.dataset[period]; } // Update the original price if applicable if (originalPriceElement.dataset[period]) { originalPriceElement.textContent = originalPriceElement.dataset[period]; } else { originalPriceElement.textContent = ''; } // Show/hide discount badge for non-monthly periods if (period === 'monthly') { discountBadge.classList.add('hidden'); } else { // Calculate the actual discount percentage const fullPrice = monthlyPrice * months; const discountPercent = Math.round((1 - (periodPrice / fullPrice)) * 100); const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge); if (discountPercentElement) { discountPercentElement.textContent = discountPercent; } if (discountPercent > 0) { discountBadge.classList.remove('hidden'); } else { discountBadge.classList.add('hidden'); } } }); } // Set up click events for billing period buttons billingButtons.forEach(button => { if (button) { button.addEventListener('click', function () { const period = this.dataset.period; updatePrices(period); }); } }); // Initialize with default period only if we have billing buttons if (defaultPeriod) { updatePrices(defaultPeriod); } }); // Handle currency API errors gracefully if (typeof loadCurrencies === 'function') { // Wrap the currency loading in a try-catch try { loadCurrencies(); } catch (e) { console.error('Error loading currencies:', e); // You might want to hide currency switcher or show a message const currencySwitcher = document.querySelector('.currency-switcher'); if (currencySwitcher) { currencySwitcher.style.display = 'none'; } } } </script> <style> .discount-badge.hidden { display: none !important; } </style> <!-- Section 1: Hero/Intro Section --> <section class="bg-white py-16" > <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.06) 0%, transparent 70%);"></div> <div class="container mx-auto px-4 max-w-6xl relative z-10"> <div class="flex flex-col md:flex-row items-center"> <div class="md:w-1/2 mb-10 md:mb-0"> <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight text-gray-900">Deploy Your Node.js App Effortlessly</h1> <p class="text-lg md:text-xl mb-8 text-gray-600">CloudCareHost makes Node.js hosting simple and powerful. Upload your app or connect from Git, install dependencies in a few clicks, and get your project live instantly. Enjoy blazing-fast performance, full control, and built-in tools like PM2, SSL, and caching, all designed so you can focus on building, not configuring.</p> <!-- <button class="bg-primary hover:bg-primary text-gray-900 font-bold py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105">Get Started Now</button> --> </div> <div class="md:w-1/2 flex justify-center"> <div class="rounded-xl p-8 w-full max-w-md" > <div class="rounded-lg p-6 mb-4" > <div class="flex items-center mb-4"> <div class="w-3 h-3 rounded-full bg-primary mr-2"></div> <div class="w-3 h-3 rounded-full bg-primary mr-2"></div> <div class="w-3 h-3 rounded-full bg-primary"></div> </div> <div class="bg-white rounded p-4 font-mono text-sm text-primary"> <p>$ npm start</p> <p class="">Server running on port 3000</p> <p class="text-gray-500">> Your app is live!</p> </div> </div> </div> </div> </div> </div> </section>
+<!-- Section 2: Features Section -->
+<section class="bg-gray-50 py-10 lg:py-24 border-y border-gray-200/80 relative overflow-hidden z-10">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none"></div>
+    <div class="container mx-auto px-4 max-w-screen-xl relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-bold text-xs uppercase tracking-wider mb-4 border border-gray-200 border-primary/20">
+                JavaScript Optimized
+            </span>
+            <h2 class="text-3xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">
+                Developer-Friendly <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">Hosting Environment</span>
+            </h2>
+            <p class="text-lg text-gray-600 leading-relaxed">
+                Everything you need to write, host, and scale Node.js applications with zero friction.
             </p>
         </div>
     </section>
