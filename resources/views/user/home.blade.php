@@ -74,6 +74,49 @@
                 transition: transform 0.3s ease, box-shadow 0.3s ease;
             }
 
+            .home-hero-media {
+                width: 100%;
+                max-width: 22rem;
+                margin-inline: auto;
+            }
+
+            .home-hero-img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-width: 100%;
+                object-fit: contain;
+                object-position: center bottom;
+                -webkit-user-drag: none;
+                user-select: none;
+            }
+
+            @media (min-width: 640px) {
+                .home-hero-media {
+                    max-width: 32rem;
+                }
+            }
+
+            @media (min-width: 768px) {
+                .home-hero-media {
+                    max-width: 38rem;
+                }
+            }
+
+            @media (min-width: 1024px) {
+                .home-hero-media {
+                    max-width: 100%;
+                    margin-inline: 0 0;
+                }
+            }
+
+            @media (min-width: 1280px) {
+                .home-hero-media {
+                    max-width: 42rem;
+                    margin-left: auto;
+                }
+            }
+
             .clay-card:hover {
                 transform: translateY(-5px);
                 box-shadow:
@@ -191,17 +234,22 @@
                         </div>
                     </div>
 
-                    <div class="flex justify-center lg:justify-end w-full">
-                        <div class="relative w-full max-w-md sm:max-w-lg lg:max-w-xl">
-                            <div class="absolute -top-8 right-0 w-40 h-40 bg-sky-200/50 rounded-full blur-3xl pointer-events-none"
+                    <div class="flex justify-center lg:justify-end w-full min-w-0">
+                        <div class="home-hero-media relative">
+                            <div class="absolute -top-10 right-[8%] w-36 h-36 sm:w-44 sm:h-44 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"
                                 aria-hidden="true"></div>
-                            <div class="absolute -bottom-6 left-4 w-28 h-28 bg-sky-100/70 rounded-full blur-2xl pointer-events-none"
+                            <div class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
                                 aria-hidden="true"></div>
-                            <div class="clay-card p-3 relative z-10">
-                                <x-vector-illustration name="homepage-hero"
-                                    alt="CloudCareHost live hosting performance dashboard"
-                                    class="w-full h-auto rounded-2xl animate-float" loading="eager" />
-                            </div>
+                            <img
+                                src="{{ asset('images/cloudcarehost-homepage-hero.webp') }}"
+                                alt="CloudCareHost hosting — grow without limits with fast, secure, and reliable infrastructure"
+                                width="1672"
+                                height="941"
+                                class="home-hero-img relative z-10 animate-float"
+                                loading="eager"
+                                decoding="async"
+                                fetchpriority="high"
+                            >
                         </div>
                     </div>
                 </div>
