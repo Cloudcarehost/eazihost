@@ -186,6 +186,7 @@ class ContentEditorService
         File::ensureDirectoryExists($directory, 0755, true);
 
         $size = $image->getSize();
+        $dimensions = @getimagesize($image->getPathname()) ?: [];
         $originalName = $image->getClientOriginalName();
         $mimeType = (string) $image->getMimeType();
         $image->move($directory, $filename);
@@ -197,6 +198,8 @@ class ContentEditorService
             'original_name' => Str::substr($originalName, 0, 255),
             'mime_type' => $mimeType,
             'size' => $size,
+            'width' => $dimensions[0] ?? null,
+            'height' => $dimensions[1] ?? null,
             'alt_text' => $alt ? Str::substr($alt, 0, 255) : null,
             'caption' => $caption ?: null,
         ]);
@@ -231,6 +234,8 @@ class ContentEditorService
             'original_name' => $filename,
             'mime_type' => $matches[1],
             'size' => strlen($contents),
+            'width' => $imageInfo[0] ?? null,
+            'height' => $imageInfo[1] ?? null,
             'alt_text' => $alt ? Str::substr($alt, 0, 255) : null,
             'caption' => $caption ?: null,
         ]);

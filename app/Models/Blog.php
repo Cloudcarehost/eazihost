@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 
 class Blog extends Model
@@ -19,6 +20,7 @@ class Blog extends Model
         'title',
         'slug',
         'excerpt',
+        'quick_answer',
         'content',
         'thumbnail',
         'category_id',
@@ -27,6 +29,19 @@ class Blog extends Model
         'meta_title',
         'meta_description',
         'type',
+        'content_type',
+        'difficulty',
+        'estimated_minutes',
+        'prerequisites',
+        'reading_time',
+        'content_updated_at',
+        'reviewed_at',
+        'reviewed_by',
+        'canonical_url',
+        'og_title',
+        'og_description',
+        'og_image',
+        'view_count',
     ];
 
     /**
@@ -36,7 +51,8 @@ class Blog extends Model
      */
     protected $casts = [
         'published_at' => 'datetime',
-        'is_kb' => 'boolean',
+        'content_updated_at' => 'datetime',
+        'reviewed_at' => 'datetime',
     ];
 
     /**
@@ -47,13 +63,26 @@ class Blog extends Model
         parent::boot();
 
         static::creating(function ($blog) {
-            $blog->slug = Str::slug($blog->title);
-            $blog->user_id = auth()->id();
+            $blog->slug = static::uniqueSlug($blog->slug ?: $blog->title, $blog->type ?: 'blog');
+            $blog->user_id ??= auth()->id();
         });
 
-        static::updating(function ($blog) {
-            $blog->slug = Str::slug($blog->title);
-        });
+        // A published URL must remain stable. Slug changes are handled explicitly
+        // by the controller so an old URL can be recorded as a redirect.
+    }
+
+    public static function uniqueSlug(string $value, string $type, ?int $ignoreId = null): string
+    {
+        $base = Str::slug($value) ?: Str::random(8);
+        $slug = $base;
+        $suffix = 2;
+
+        while (static::query()->where('type', $type)->where('slug', $slug)
+            ->when($ignoreId, fn (Builder $query) => $query->where('id', '!=', $ignoreId))->exists()) {
+            $slug = $base.'-'.$suffix++;
+        }
+
+        return $slug;
     }
 
     /**
@@ -105,6 +134,47 @@ class Blog extends Model
     public function media()
     {
         return $this->hasMany(ContentMedia::class, 'content_id');
+    }
+
+    public function audiences()
+    {
+        return $this->belongsToMany(ContentAudience::class, 'blog_content_audience');
+    }
+
+    public function placements()
+    {
+        return $this->hasMany(ContentPlacement::class, 'blog_id');
+    }
+
+    public function reviewer()
+    {
+        return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    public function slugRedirects()
+    {
+        return $this->hasMany(ContentSlugRedirect::class, 'blog_id');
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        $term = trim((string) $term);
+        if ($term === '') {
+            return $query;
+        }
+
+        $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term).'%';
+
+        return $query->where(function (Builder $search) use ($like) {
+            $search->where('title', 'like', $like)
+                ->orWhere('excerpt', 'like', $like)
+                ->orWhere('quick_answer', 'like', $like)
+                ->orWhere('content', 'like', $like)
+                ->orWhereHas('category', fn (Builder $category) => $category
+                    ->where('name', 'like', $like)
+                    ->orWhere('description', 'like', $like))
+                ->orWhereHas('tags', fn (Builder $tag) => $tag->where('name', 'like', $like));
+        });
     }
 
     /**

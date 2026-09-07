@@ -198,7 +198,7 @@
 
             <div class="lg:w-1/2 relative">
                 <div class="absolute inset-0 bg-cyan-500/20 blur-[100px] rounded-full"></div>
-                <x-site-image media-key="dedicated-server.hero.primary" class="w-full relative z-10 drop-shadow-xl hover:-translate-y-2 transition-transform duration-700" loading="eager" />
+                <x-site-image media-key="dedicated-server.hero.primary" id="hero" class="w-full relative z-10 drop-shadow-xl hover:-translate-y-2 transition-transform duration-700" loading="eager" />
             </div>
 
         </div>
@@ -225,7 +225,7 @@
             <div class="d-glass-card border-l-4 border-l-cyan-400 p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-visible">
                 <div class="lg:w-1/2 relative">
                     <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-xl rounded-full z-0"></div>
-                    <x-site-image media-key="dedicated-server.infrastructure.primary" class="w-full max-w-md mx-auto relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
+                    <x-site-image media-key="dedicated-server.infrastructure.primary" id="infrastructure" class="w-full max-w-md mx-auto relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
                 </div>
                 <div class="lg:w-1/2 text-left">
                     <h2 class="d-title-md mb-6">What Is Dedicated <span class="text-cyan-400">Server Hosting?</span></h2>
@@ -440,7 +440,7 @@
                 <!-- Center Image -->
                 <div class="lg:col-span-4 rounded-3xl overflow-hidden border border-slate-300 relative shadow-[0_0_50px_rgba(0,240,255,0.2)]">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] to-transparent z-10"></div>
-                        <x-site-image media-key="dedicated-server.hardware.primary" class="w-full h-auto object-cover relative z-0 transform hover:scale-110 transition-transform duration-1000" />
+                        <x-site-image media-key="dedicated-server.hardware.primary" id="hardware" class="w-full h-auto object-cover relative z-0 transform hover:scale-110 transition-transform duration-1000" />
                 </div>
 
                 <!-- Right Features -->
@@ -757,7 +757,7 @@
                 </div>
                 
                 <div class="lg:w-1/2 relative z-10">
-                    <x-site-image media-key="dedicated-server.migration.primary" class="w-full h-auto rounded-3xl border border-slate-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] hover:scale-105 transition-transform duration-500" />
+                    <x-site-image media-key="dedicated-server.migration.primary" id="migration" class="w-full h-auto rounded-3xl border border-slate-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] hover:scale-105 transition-transform duration-500" />
                 </div>
             </div>
         </div>

@@ -45,7 +45,7 @@
                 </div>
                 <div class="order-1 lg:order-2 flex justify-center">
                     <div class="p-4 md:p-8 transform hover:scale-105 transition-transform duration-300"> <x-site-image
-                            media-key="about-us.company.primary" class="rounded-lg w-full h-auto max-w-md" /> </div>
+                            media-key="about-us.company.primary" id="who-we-are" class="rounded-lg w-full h-auto max-w-md" /> </div>
                 </div>
             </div>
         </div>

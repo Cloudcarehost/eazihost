@@ -3,7 +3,7 @@
     visitor trust with 256-bit encryption and a secure padlock.') @section('meta_keywords', 'buy ssl certificate,
         website ssl security, ssl for website, https ssl certificate, affordable ssl certificates, wildcard ssl, trusted ssl
     provider') @section('meta_author', 'Cloud Care Host') <!-- Hero Section with anchor link -->
-    <section class="bg-white relative h-screen flex items-center"
+    <section id="hero" class="bg-white relative h-screen flex items-center"
         style="background-image: url('{{ app(\App\Services\SiteMediaService::class)->url('ssl.hero.primary') }}')">
         <!-- Overlay -->
         <div class="absolute inset-0 bg-white bg-opacity-60"></div> <!-- Glow -->
@@ -120,7 +120,7 @@
                 </ul>
             </div> <!-- Right Image -->
             <div class="flex justify-center animate__animated animate__fadeInRight"> <x-site-image
-                    media-key="ssl.security.primary"
+                    media-key="ssl.security.primary" id="why-ssl"
                     class="max-w-full lg:max-w-md rounded-lg shadow-lg shadow-black/30" /> </div>
         </div>
     </section> <!-- FAQ Section -->

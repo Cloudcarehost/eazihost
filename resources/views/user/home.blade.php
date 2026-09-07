@@ -423,7 +423,7 @@
                     <a href="{{ route('hosting.shared') }}"
                         class="bento-card col-span-1 md:col-span-2 md:row-span-2 lg:row-span-2 group relative bg-gradient-to-br from-blue-50 to-white">
                         <div class="bento-card-art bento-card-art--lg">
-                            <x-site-image media-key="homepage.solutions.shared-hosting"
+                            <x-site-image media-key="homepage.solutions.shared-hosting" id="hosting-solutions"
                                 class="w-full h-full object-contain rounded-xl" />
                         </div>
                         <div class="p-6 md:p-8 flex flex-col gap-6 relative z-10 min-h-[280px] lg:min-h-full">
@@ -665,7 +665,7 @@
 
                     <div class="flex justify-center relative">
                         <div class="clay-card p-3 w-full max-w-lg">
-                            <x-site-image media-key="homepage.reliability.primary" class="w-full rounded-[1.75rem]" />
+                            <x-site-image media-key="homepage.reliability.primary" id="reliable-hosting" class="w-full rounded-[1.75rem]" />
                         </div>
                     </div>
                 </div>
@@ -1016,7 +1016,7 @@
 
                         <div class="flex-shrink-0 w-full max-w-xs md:max-w-sm">
                             <div class="rounded-[1.75rem] p-3 bg-white shadow-xl">
-                                <x-site-image media-key="homepage.migration.primary" class="w-full rounded-2xl" />
+                                <x-site-image media-key="homepage.migration.primary" id="website-migration" class="w-full rounded-2xl" />
                             </div>
                         </div>
                     </div>
@@ -1262,7 +1262,7 @@
                             <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
                                 <div class="flex items-center gap-3">
                                     <div class="relative">
-                                        <x-site-image media-key="homepage.support.agent"
+                                        <x-site-image media-key="homepage.support.agent" id="support"
                                             class="w-12 h-12 rounded-full border-2 border-white shadow-sm" />
                                         <span
                                             class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>

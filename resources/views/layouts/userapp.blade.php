@@ -5,13 +5,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+    @php
+        $pageTitle = $meta['title'] ?? 'Cloud Care Host';
+        $pageDescription = $meta['description'] ?? 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.';
+        $pageCanonical = $meta['canonical'] ?? url()->current();
+        $pageImage = $meta['image'] ?? asset('images/cloudcarehost-logo.jpeg');
+        $pageType = $meta['type'] ?? 'website';
+        $socialTitle = ($meta['og_title'] ?? null) ?: $pageTitle;
+        $socialDescription = ($meta['og_description'] ?? null) ?: $pageDescription;
+    @endphp
+    <link rel="canonical" href="{{ $pageCanonical }}">
 
-    <title>@yield('title', 'Cloud Care Host')</title>
-    <meta name="description"
-        content="@yield('meta_description', 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.')">
-    <meta name="author" content="@yield('meta_author', 'Cloud Care Host')">
-    <meta name="title" content="@yield('meta_title', 'Cloud Care Host')">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <meta name="author" content="{{ $meta['author'] ?? 'Cloud Care Host' }}">
+    <meta name="title" content="{{ $pageTitle }}">
+    <meta property="og:type" content="{{ $pageType }}">
+    <meta property="og:title" content="{{ $socialTitle }}">
+    <meta property="og:description" content="{{ $socialDescription }}">
+    <meta property="og:url" content="{{ $pageCanonical }}">
+    <meta property="og:image" content="{{ $pageImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $socialTitle }}">
+    <meta name="twitter:description" content="{{ $socialDescription }}">
+    <meta name="twitter:image" content="{{ $pageImage }}">
 
     <link rel="icon" href="{{ asset('images/cloudcare-favicon.png') }}?v={{ time() }}" type="image/png">
 
@@ -109,9 +126,7 @@
         gtag('config', 'G-KNXQTHM01H');
     </script>
 
-    @stack('schema')
-    @push('schema')
-        <script type="application/ld+json">
+    <script type="application/ld+json">
         {
           "@@context": "https://schema.org",
           "@@type": "Organization",
@@ -139,8 +154,8 @@
             "https://www.linkedin.com/company/cloud-care-host/"
           ]
         }
-        </script>
-    @endpush
+    </script>
+    @stack('schema')
 </body>
 
 </html>

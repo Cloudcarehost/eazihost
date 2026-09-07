@@ -136,7 +136,7 @@
                     </div>
                 </div>
                 <div class="lg:col-span-6 flex justify-center">
-                    <x-site-image media-key="woocommerce-hosting.hero.primary"
+                    <x-site-image media-key="woocommerce-hosting.hero.primary" id="hero"
                         class="w-full max-w-[540px] max-h-[480px] object-contain drop-shadow-xl" loading="eager">
                     {{-- Vector 1: modern storefront --}}
                     <svg viewBox="0 0 640 480" class="w-full max-w-[540px] h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

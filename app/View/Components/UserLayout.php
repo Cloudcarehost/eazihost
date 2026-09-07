@@ -6,6 +6,9 @@ use Illuminate\View\Component;
 
 class UserLayout extends Component
 {
+    public function __construct(public array $meta = [])
+    {
+    }
     /**
      * Get the view / contents that represents the component.
      *
