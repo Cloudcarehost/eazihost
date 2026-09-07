@@ -17,6 +17,10 @@
     .content-editor-content ul { @apply my-3 list-disc pl-7; }
     .content-editor-content ol { @apply my-3 list-decimal pl-7; }
     .content-editor-content blockquote { @apply my-4 border-l-4 border-gray-300 pl-4 italic; }
+    .content-editor-content blockquote[data-callout="info"] { @apply border-blue-500 bg-blue-50 p-4 not-italic; }
+    .content-editor-content blockquote[data-callout="warning"] { @apply border-amber-500 bg-amber-50 p-4 not-italic; }
+    .content-editor-content blockquote[data-callout="tip"] { @apply border-emerald-500 bg-emerald-50 p-4 not-italic; }
+    .content-editor-content iframe[data-video-embed] { @apply my-5 aspect-video w-full rounded-xl border-0; }
     .content-editor-content pre { @apply my-4 overflow-auto rounded bg-gray-900 p-4 text-white; }
     .content-editor-content img { @apply my-5 h-auto max-w-full rounded; }
     .content-editor-content table { @apply my-4 w-full border-collapse; }
@@ -46,3 +50,7 @@ figure[data-blog-image] figcaption { margin-top: 0.5rem; text-align: center; col
 .blog-article-content pre,
 .blog-article-content table,
 .blog-article-content figure { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.blog-article-content blockquote[data-callout="info"], .kb-article blockquote[data-callout="info"] { border-left: 4px solid #0ea5e9; background: #eff6ff; padding: 1rem; font-style: normal; border-radius: .75rem; }
+.blog-article-content blockquote[data-callout="warning"], .kb-article blockquote[data-callout="warning"] { border-left: 4px solid #f59e0b; background: #fffbeb; padding: 1rem; font-style: normal; border-radius: .75rem; }
+.blog-article-content blockquote[data-callout="tip"], .kb-article blockquote[data-callout="tip"] { border-left: 4px solid #10b981; background: #ecfdf5; padding: 1rem; font-style: normal; border-radius: .75rem; }
+.blog-article-content iframe[data-video-embed], .kb-article iframe[data-video-embed] { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 1rem; margin: 1.5rem 0; }
