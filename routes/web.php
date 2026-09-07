@@ -240,3 +240,6 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact.stor
 // Category Routes
 // Moved to auth group
 require __DIR__ . '/auth.php';
+Route::get('/site-media/{path}', [SiteMediaController::class, 'file'])
+    ->where('path', '.*\.webp')
+    ->name('site-media.file');

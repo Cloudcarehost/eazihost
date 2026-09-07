@@ -7,10 +7,31 @@ use App\Services\SiteMediaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Illuminate\View\View;
 
 class SiteMediaController extends Controller
 {
+    public function file(string $path): BinaryFileResponse
+    {
+        $normalized = ltrim(str_replace('\\', '/', rawurldecode($path)), '/');
+
+        abort_unless(
+            str_starts_with($normalized, 'site-media/')
+                && !in_array('..', explode('/', $normalized), true)
+                && str_ends_with(strtolower($normalized), '.webp')
+                && Storage::disk('public')->exists($normalized),
+            404
+        );
+
+        return response()->file(Storage::disk('public')->path($normalized), [
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+            'Content-Type' => 'image/webp',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     public function manage(SiteMediaService $mediaService): View
     {
         $mediaItems = $mediaService->catalog();

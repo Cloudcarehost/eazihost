@@ -228,12 +228,18 @@ class SiteMediaService
             return $this->publicUrl($fallbackPath);
         }
 
-        return Cache::rememberForever('site_media.url.'.$mediaKey, function () use ($mediaKey, $fallbackPath) {
+        return Cache::rememberForever('site_media.url.v2.'.$mediaKey, function () use ($mediaKey, $fallbackPath) {
             $media = $this->cachedRecord($mediaKey);
+            $disk = $media['disk'] ?? 'public';
 
             if (($media['is_active'] ?? false) && ($media['path'] ?? null)
-                && Storage::disk($media['disk'] ?: 'public')->exists($media['path'])) {
-                return Storage::disk($media['disk'] ?: 'public')->url($media['path']);
+                && Storage::disk($disk ?: 'public')->exists($media['path'])) {
+                // Serve managed overrides through the application. Some Hestia
+                // deployments do not preserve Laravel's public/storage symlink,
+                // even though the upload itself succeeds in storage/app/public.
+                return ($disk ?: 'public') === 'public'
+                    ? $this->managedUrl($media['path'])
+                    : Storage::disk($disk)->url($media['path']);
             }
 
             $fallback = ($media['fallback_path'] ?? null) ?: $fallbackPath;
@@ -271,6 +277,7 @@ class SiteMediaService
     public function forget(string $mediaKey): void
     {
         Cache::forget('site_media.url.'.$mediaKey);
+        Cache::forget('site_media.url.v2.'.$mediaKey);
         Cache::forget('site_media.record.'.$mediaKey);
     }
 
@@ -357,6 +364,14 @@ class SiteMediaService
         }
 
         return asset(ltrim($path, '/'));
+    }
+
+    private function managedUrl(string $path): string
+    {
+        $normalized = ltrim(str_replace('\\', '/', $path), '/');
+        $encoded = implode('/', array_map('rawurlencode', explode('/', $normalized)));
+
+        return '/site-media/'.$encoded;
     }
 
     /** @return array<string, mixed>|null */
