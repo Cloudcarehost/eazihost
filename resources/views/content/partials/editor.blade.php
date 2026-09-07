@@ -5,7 +5,7 @@
     $editorInitialContent = $initialContent ?? ($contentItem->content ?? '');
     $editorMediaEnabled = $enableMedia ?? true;
 @endphp
-<div data-content-editor-root data-content-media-enabled="{{ $editorMediaEnabled ? '1' : '0' }}">
+<div data-content-editor-root data-content-media-enabled="{{ $editorMediaEnabled ? '1' : '0' }}" data-content-type="{{ $contentItem->type ?? 'blog' }}" data-media-library-url="{{ route('admin.content-media.index') }}">
     <label for="{{ $editorInputId }}" class="block text-sm font-medium text-gray-700">{{ $editorLabel }}</label>
     <textarea name="{{ $editorInputName }}" id="{{ $editorInputId }}" data-content-input class="sr-only">{{ old($editorInputName, $editorInitialContent) }}</textarea>
 
@@ -31,9 +31,14 @@
             <button type="button" data-command="link">Link</button>
             @if($editorMediaEnabled)
                 <button type="button" data-command="image">Image</button>
+                <button type="button" data-command="mediaLibrary">Media library</button>
                 <button type="button" data-command="imageDetails">Image details</button>
             @endif
             <button type="button" data-command="table">Table</button>
+            <button type="button" data-command="callout">Callout</button>
+            <button type="button" data-command="step">Step</button>
+            <button type="button" data-command="cta">CTA</button>
+            <button type="button" data-command="video">Video</button>
             <button type="button" data-command="addRow">Add row</button>
             <button type="button" data-command="deleteRow">Delete row</button>
             <button type="button" data-command="deleteTable">Delete table</button>

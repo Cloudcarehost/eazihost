@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class Blog extends Model
@@ -164,12 +165,29 @@ class Blog extends Model
         }
 
         $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term).'%';
+        $booleanTerms = collect(preg_split('/\s+/', $term, -1, PREG_SPLIT_NO_EMPTY))
+            ->map(fn (string $word) => preg_replace('/[^\pL\pN]/u', '', $word))
+            // MySQL's default full-text parser ignores words shorter than three
+            // characters. Falling back to LIKE for a query such as "AI" keeps
+            // short, useful searches working.
+            ->filter(fn (?string $word) => $word !== null && mb_strlen($word) >= 3)
+            ->map(fn (string $word) => '+'.$word.'*')
+            ->implode(' ');
 
-        return $query->where(function (Builder $search) use ($like) {
-            $search->where('title', 'like', $like)
-                ->orWhere('excerpt', 'like', $like)
-                ->orWhere('quick_answer', 'like', $like)
-                ->orWhere('content', 'like', $like)
+        return $query->where(function (Builder $search) use ($like, $booleanTerms) {
+            if (DB::getDriverName() === 'mysql' && $booleanTerms !== '') {
+                $search->whereRaw(
+                    'MATCH(title, excerpt, quick_answer, content) AGAINST (? IN BOOLEAN MODE)',
+                    [$booleanTerms]
+                );
+            } else {
+                $search->where('title', 'like', $like)
+                    ->orWhere('excerpt', 'like', $like)
+                    ->orWhere('quick_answer', 'like', $like)
+                    ->orWhere('content', 'like', $like);
+            }
+
+            $search
                 ->orWhereHas('category', fn (Builder $category) => $category
                     ->where('name', 'like', $like)
                     ->orWhere('description', 'like', $like))

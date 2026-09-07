@@ -20,6 +20,7 @@ use App\Http\Controllers\ContentFeedbackController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\PromotionTrackingController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\ContentMediaController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -140,7 +141,8 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/{mediaKey}', [SiteMediaController::class, 'destroy'])->name('destroy');
     });
 
-    Route::resource('admin/promotions', PromotionController::class)->except(['show', 'create', 'edit'])->names('admin.promotions');
+    Route::resource('admin/promotions', PromotionController::class)->except(['show', 'create'])->names('admin.promotions');
+    Route::get('admin/content-media', [ContentMediaController::class, 'index'])->name('admin.content-media.index');
 
     // Email template backend APIs. The admin UI will consume these routes.
     Route::prefix('admin/email-templates')->name('admin.email-templates.')->group(function () {

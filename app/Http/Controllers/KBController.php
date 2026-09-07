@@ -8,16 +8,16 @@ use App\Models\ContentSlugRedirect;
 use App\Services\ContentEngagementService;
 use App\Services\ContentOutlineService;
 use App\Services\ContentSearchAnalyticsService;
+use App\Services\ContentTrendingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Cache;
 
 class KbController extends Controller
 {
     /**
      * Public index -> only show items where type = 'kb'
      */
-    public function publicIndex(Request $request, ContentSearchAnalyticsService $searchAnalytics)
+    public function publicIndex(Request $request, ContentSearchAnalyticsService $searchAnalytics, ContentTrendingService $trending)
     {
         $searchTerm = $request->string('search')->trim()->toString();
 
@@ -58,8 +58,7 @@ class KbController extends Controller
             $category->setAttribute('blogs_count', $category->blogs_count + $category->subcategories->sum('blogs_count'));
         });
 
-        $popularKbs = Cache::remember('content:kb:popular', now()->addMinutes(10), fn () => Blog::published()->where('type', 'kb')->with('category')
-            ->orderByDesc('view_count')->latest('published_at')->limit(6)->get());
+        $popularKbs = $trending->forType('kb', 6);
         $showSearchResults = $searchTerm !== '' || $request->filled('category');
 
         return view('user.knowledge-base', compact('kbs', 'categories', 'popularKbs', 'showSearchResults'));

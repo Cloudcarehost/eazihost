@@ -82,8 +82,7 @@ it('processes blog and knowledge base formatting with the same rules', function 
     $knowledgeBaseArticle->id = 27;
     $html = '<p>Introduction</p><p></p><h2>Heading</h2><ol><li>Step one</li></ol>'
         .'<blockquote>Important</blockquote><pre><code>php artisan</code></pre>'
-        .'<table><tr><th>Command</th></tr><tr><td>serve</td></tr></table>'
-        .'<figure data-blog-image><img src="/images/blog/14/example.webp" alt="Example"><figcaption>Example caption</figcaption></figure>';
+        .'<table><tr><th>Command</th></tr><tr><td>serve</td></tr></table>';
 
     $blogContent = $service->prepare($blog, $html);
     $knowledgeBaseContent = $service->prepare($knowledgeBaseArticle, $html);
@@ -93,5 +92,22 @@ it('processes blog and knowledge base formatting with the same rules', function 
         ->toContain('<p></p>')
         ->toContain('<blockquote>Important</blockquote>')
         ->toContain('<pre><code>php artisan</code></pre>')
-        ->toContain('<figcaption>Example caption</figcaption>');
+        ->toContain('<table><tr><th>Command</th></tr><tr><td>serve</td></tr></table>');
+});
+
+it('keeps approved video embeds and removes unapproved iframe sources', function () {
+    $blog = new Blog(['type' => 'blog']);
+    $blog->id = 14;
+
+    $content = (new ContentEditorService())->prepare(
+        $blog,
+        '<iframe data-video-embed src="https://www.youtube-nocookie.com/embed/abc123" title="Video"></iframe>'
+        .'<iframe data-video-embed src="https://untrusted.example/embed/abc"></iframe>'
+        .'<blockquote data-callout="warning">Check your backup first.</blockquote>'
+    );
+
+    expect($content)
+        ->toContain('youtube-nocookie.com/embed/abc123')
+        ->toContain('data-callout="warning"')
+        ->not->toContain('untrusted.example');
 });

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Blog;
 use App\Models\ContentViewEvent;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class ContentEngagementService
 {
@@ -32,6 +33,8 @@ class ContentEngagementService
 
         if ($event->wasRecentlyCreated) {
             Blog::whereKey($content->id)->increment('view_count');
+            Cache::forget('content:blog:curated');
+            app(ContentTrendingService::class)->forget($content->type);
         }
     }
 }

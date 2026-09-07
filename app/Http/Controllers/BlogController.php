@@ -10,6 +10,7 @@ use App\Services\ContentEngagementService;
 use App\Services\ContentEditorService;
 use App\Services\ContentOutlineService;
 use App\Services\ContentSearchAnalyticsService;
+use App\Services\ContentTrendingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
@@ -323,7 +324,7 @@ class BlogController extends Controller
     /**
      * Public index -> only show items where type = 'blog'
      */
-    public function publicIndex(Request $request, ContentSearchAnalyticsService $searchAnalytics)
+    public function publicIndex(Request $request, ContentSearchAnalyticsService $searchAnalytics, ContentTrendingService $trending)
     {
         $searchTerm = $request->string('search')->trim()->toString();
         $isArchive = $searchTerm !== '' || $request->filled('category') || $request->filled('tag') || $request->filled('audience') || $request->integer('page', 1) !== 1;
@@ -396,7 +397,7 @@ class BlogController extends Controller
                 ->where(fn ($dates) => $dates->whereNull('starts_at')->orWhere('starts_at', '<=', now()))
                 ->where(fn ($dates) => $dates->whereNull('ends_at')->orWhere('ends_at', '>=', now()));
 
-            [$featuredBlog, $editorPicks, $trendingBlogs] = Cache::remember('content:blog:curated', now()->addMinutes(10), function () use ($activePlacement) {
+            [$featuredBlog, $editorPicks, $trendingBlogs] = Cache::remember('content:blog:curated', now()->addMinutes(10), function () use ($activePlacement, $trending) {
                 $featured = Blog::published()->where('type', 'blog')->with(['category', 'user', 'tags'])
                     ->whereHas('placements', fn ($placement) => $activePlacement($placement)->where('slot', 'primary'))
                     ->orderBy(\App\Models\ContentPlacement::select('position')
@@ -410,9 +411,9 @@ class BlogController extends Controller
                         ->whereColumn('content_placements.blog_id', 'blogs.id')
                         ->where('surface', 'blog_home')->where('slot', 'secondary')->limit(1))
                     ->latest('published_at')->limit(2)->get();
-                $trending = Blog::published()->where('type', 'blog')->with(['category', 'user'])
-                    ->when($featured, fn ($query) => $query->where('id', '!=', $featured->id))
-                    ->orderByDesc('view_count')->latest('published_at')->limit(4)->get();
+                $trending = $trending->forType('blog', 4)
+                    ->when($featured, fn ($items) => $items->reject(fn (Blog $item) => $item->id === $featured->id))
+                    ->values();
                 return [$featured, $picks, $trending];
             });
         }

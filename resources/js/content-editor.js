@@ -1,4 +1,4 @@
-import { Editor, Extension, mergeAttributes } from '@tiptap/core';
+import { Editor, Extension, Node, mergeAttributes } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import Image from '@tiptap/extension-image';
 import { TableKit } from '@tiptap/extension-table';
@@ -73,6 +73,37 @@ const ContentImage = Image.extend({
     },
 });
 
+const Callout = Extension.create({
+    name: 'callout',
+    addGlobalAttributes() {
+        return [{
+            types: ['blockquote'],
+            attributes: {
+                callout: {
+                    default: null,
+                    parseHTML: element => element.getAttribute('data-callout'),
+                    renderHTML: attributes => attributes.callout ? { 'data-callout': attributes.callout } : {},
+                },
+            },
+        }];
+    },
+});
+
+const VideoEmbed = Node.create({
+    name: 'videoEmbed', group: 'block', atom: true, draggable: true,
+    addAttributes() {
+        return { src: { default: null }, title: { default: 'Embedded video' } };
+    },
+    parseHTML() { return [{ tag: 'iframe[data-video-embed]' }]; },
+    renderHTML({ HTMLAttributes }) {
+        return ['iframe', mergeAttributes(HTMLAttributes, {
+            'data-video-embed': '', loading: 'lazy', allowfullscreen: 'allowfullscreen',
+            allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
+            referrerpolicy: 'strict-origin-when-cross-origin',
+        })];
+    },
+});
+
 const imageTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const maxImageSize = 5 * 1024 * 1024;
 
@@ -98,6 +129,21 @@ export function initializeContentEditor() {
         status.classList.toggle('text-gray-500', !isError);
     };
 
+    const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' }[character]));
+
+    const videoUrl = value => {
+        try {
+            const url = new URL(value);
+            const host = url.hostname.toLowerCase().replace(/^www\./, '');
+            if (host === 'youtu.be') return `https://www.youtube-nocookie.com/embed/${url.pathname.slice(1)}`;
+            if (host === 'youtube.com' && url.pathname === '/watch' && url.searchParams.get('v')) return `https://www.youtube-nocookie.com/embed/${url.searchParams.get('v')}`;
+            if (host === 'youtube.com' && url.pathname.startsWith('/embed/')) return `https://www.youtube-nocookie.com${url.pathname}`;
+            if (host === 'vimeo.com' && /^\/\d+$/.test(url.pathname)) return `https://player.vimeo.com/video${url.pathname}`;
+            if (host === 'player.vimeo.com' && url.pathname.startsWith('/video/')) return `https://player.vimeo.com${url.pathname}`;
+        } catch (_) {}
+        return null;
+    };
+
     const registerImage = (file, alt = '') => {
         if (!imageTypes.includes(file.type) || file.size > maxImageSize) {
             throw new Error('Images must be JPG, PNG, or WebP and no larger than 5 MB.');
@@ -117,7 +163,7 @@ export function initializeContentEditor() {
             StarterKit.configure({ heading: { levels: [2, 3, 4] } }),
             ContentImage.configure({ allowBase64: true, HTMLAttributes: { class: 'content-inline-image' } }),
             TableKit.configure({ table: { resizable: true } }),
-            SafeTextAlign,
+            SafeTextAlign, Callout, VideoEmbed,
         ],
         editorProps: {
             attributes: { class: 'content-editor-content' },
@@ -158,6 +204,25 @@ export function initializeContentEditor() {
         input.value = editor.getHTML();
     });
 
+    const openMediaLibrary = async () => {
+        try {
+            const response = await fetch(`${root.dataset.mediaLibraryUrl}?type=${encodeURIComponent(root.dataset.contentType || '')}`, { headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error('Could not load the media library.');
+            const { data } = await response.json();
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4';
+            modal.innerHTML = `<div class="max-h-[80vh] w-full max-w-4xl overflow-auto rounded-2xl bg-white p-5"><div class="flex items-center justify-between gap-4"><div><h2 class="text-xl font-bold text-slate-900">Media library</h2><p class="text-sm text-slate-500">Selecting an image copies it into this article so it remains safe to reuse.</p></div><button type="button" data-close-media class="text-2xl text-slate-500">&times;</button></div><div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">${data.length ? data.map(item => `<button type="button" data-media-path="${escapeHtml(item.path)}" data-media-alt="${escapeHtml(item.alt)}" class="overflow-hidden rounded-xl border border-slate-200 text-left hover:border-primary"><img src="${escapeHtml(item.url)}" alt="" class="h-28 w-full object-cover"><span class="block truncate p-2 text-xs text-slate-600">${escapeHtml(item.content || item.alt)}</span></button>`).join('') : '<p class="col-span-full py-10 text-center text-slate-500">No reusable images yet.</p>'}</div></div>`;
+            modal.addEventListener('click', event => {
+                if (event.target === modal || event.target.closest('[data-close-media]')) return modal.remove();
+                const button = event.target.closest('[data-media-path]');
+                if (!button) return;
+                editor.chain().focus().setImage({ src: button.dataset.mediaPath, alt: button.dataset.mediaAlt || '' }).run();
+                input.value = editor.getHTML(); modal.remove(); setStatus('Image added from the media library. It will be copied when saved.');
+            });
+            document.body.appendChild(modal);
+        } catch (error) { setStatus(error.message, true); }
+    };
+
     root.querySelector('[data-content-toolbar]').addEventListener('click', event => {
         const button = event.target.closest('button[data-command]');
         if (!button) return;
@@ -181,6 +246,25 @@ export function initializeContentEditor() {
                 href.trim() ? chain.extendMarkRange('link').setLink({ href: href.trim() }).run() : chain.unsetLink().run();
             },
             image: () => imagePicker.click(),
+            mediaLibrary: () => openMediaLibrary(),
+            callout: () => {
+                const type = window.prompt('Callout type: info, warning or tip', 'info');
+                if (!['info', 'warning', 'tip'].includes(type)) return;
+                chain.setBlockquote().updateAttributes('blockquote', { callout: type }).run();
+            },
+            step: () => chain.toggleOrderedList().insertContent('Step description').run(),
+            cta: () => {
+                const text = window.prompt('CTA text:', 'Explore CloudCareHost');
+                const href = window.prompt('CTA URL:', 'https://');
+                if (!text || !href) return;
+                chain.insertContent(`<p><a href="${href}">${text}</a></p>`).run();
+            },
+            video: () => {
+                const source = window.prompt('Paste a YouTube or Vimeo URL:');
+                const src = source ? videoUrl(source) : null;
+                if (!src) return setStatus('Use a valid YouTube or Vimeo URL.', true);
+                chain.insertContent({ type: 'videoEmbed', attrs: { src } }).run();
+            },
             imageDetails: () => {
                 if (!editor.isActive('image')) return setStatus('Select an image first.', true);
                 const current = editor.getAttributes('image');
