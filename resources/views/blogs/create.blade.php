@@ -23,6 +23,8 @@
                                 @enderror
                             </div>
 
+                            @include('blogs.partials.editorial-fields')
+
                             <!-- Type: Blog or KB -->
                             <div>
                                 <label for="type" class="block text-sm font-medium text-gray-700 ">Type</label>
@@ -121,6 +123,15 @@
                                         <p class="mt-2 text-sm text-primary">{{ $message }}</p>
                                     @enderror
                                 </div>
+                                <div class="mt-4">
+                                    <label for="canonical_url" class="block text-sm font-medium text-gray-700">Canonical URL</label>
+                                    <input type="url" name="canonical_url" id="canonical_url" value="{{ old('canonical_url', $blog->canonical_url ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                                </div>
+                                <div class="mt-4 grid gap-4 md:grid-cols-2">
+                                    <div><label for="og_title" class="block text-sm font-medium text-gray-700">Social title</label><input name="og_title" id="og_title" value="{{ old('og_title', $blog->og_title ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                    <div><label for="og_image" class="block text-sm font-medium text-gray-700">Social image URL</label><input type="url" name="og_image" id="og_image" value="{{ old('og_image', $blog->og_image ?? '') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></div>
+                                </div>
+                                <div class="mt-4"><label for="og_description" class="block text-sm font-medium text-gray-700">Social description</label><textarea name="og_description" id="og_description" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">{{ old('og_description', $blog->og_description ?? '') }}</textarea></div>
                             </div>
 
                             <div class="flex justify-end">

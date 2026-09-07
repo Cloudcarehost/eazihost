@@ -107,7 +107,7 @@
             <!-- Hero Mockup Abstract -->
             <div class="max-w-5xl mx-auto mt-20 relative">
                 <div class="clay-card aspect-[16/9] w-full flex items-center justify-center p-8 relative overflow-hidden group">
-                    <x-site-image media-key="ai-website-builder.hero.primary" class="rounded-2xl shadow-xl w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" loading="eager" />
+                    <x-site-image media-key="ai-website-builder.hero.primary" id="hero" class="rounded-2xl shadow-xl w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" loading="eager" />
                     <div class="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent flex items-center justify-center">
                         <div class="bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-2xl flex items-center gap-4 animate-bounce">
                             <div class="w-12 h-12 bg-[#0EA5E9] rounded-full flex items-center justify-center text-white"><i class="fas fa-hammer"></i></div>
@@ -372,7 +372,7 @@
                         </ul>
                     </div>
                     <div class="relative">
-                        <x-site-image media-key="ai-website-builder.ecommerce.primary" class="rounded-[3rem] shadow-2xl skew-y-3 transform transition hover:skew-y-0 duration-500 relative z-10 border-4 border-white" />
+                        <x-site-image media-key="ai-website-builder.ecommerce.primary" id="ecommerce" class="rounded-[3rem] shadow-2xl skew-y-3 transform transition hover:skew-y-0 duration-500 relative z-10 border-4 border-white" />
                         <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-400 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob"></div>
                         <div class="absolute -top-10 -right-10 w-40 h-40 bg-purple-400 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000"></div>
                     </div>

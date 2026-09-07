@@ -57,6 +57,10 @@ class CategoryController extends Controller
                 'nullable',
                 Rule::exists('categories', 'id')->where('type', $categoryType),
             ],
+            'description' => 'nullable|string|max:1000',
+            'icon' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:0|max:65535',
+            'is_featured' => 'nullable|boolean',
         ]);
 
         $category = new Category();
@@ -64,6 +68,10 @@ class CategoryController extends Controller
         $category->slug = $validated['slug'];
         $category->type = $validated['type'];
         $category->parent_id = $validated['parent_id'] ?? null;
+        $category->description = $validated['description'] ?? null;
+        $category->icon = $validated['icon'] ?? null;
+        $category->sort_order = $validated['sort_order'] ?? 0;
+        $category->is_featured = (bool) ($validated['is_featured'] ?? false);
         $category->save();
 
         if ($request->ajax() || $request->wantsJson()) {
@@ -91,6 +99,10 @@ class CategoryController extends Controller
                 'nullable',
                 Rule::exists('categories', 'id')->where('type', $categoryType),
             ],
+            'description' => 'nullable|string|max:1000',
+            'icon' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:0|max:65535',
+            'is_featured' => 'nullable|boolean',
         ]);
 
         $category->name = $validated['name'];
@@ -99,6 +111,10 @@ class CategoryController extends Controller
         if ($request->exists('parent_id') && ($validated['parent_id'] ?? null) != $category->id) {
             $category->parent_id = $validated['parent_id'] ?? null;
         }
+        $category->description = $validated['description'] ?? null;
+        $category->icon = $validated['icon'] ?? null;
+        $category->sort_order = $validated['sort_order'] ?? 0;
+        $category->is_featured = (bool) ($validated['is_featured'] ?? false);
         $category->save();
 
         if ($request->ajax() || $request->wantsJson()) {

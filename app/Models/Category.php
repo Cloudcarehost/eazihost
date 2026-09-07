@@ -17,10 +17,16 @@ class Category extends Model
      */
     protected $fillable = [
         'name',
+        'description',
+        'icon',
+        'sort_order',
+        'is_featured',
         'slug',
         'parent_id',
         'type',
     ];
+
+    protected $casts = ['is_featured' => 'boolean'];
 
     /**
      * Boot the model.

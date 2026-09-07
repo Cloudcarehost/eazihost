@@ -148,7 +148,7 @@
                 </div>
                 <div class="relative flex w-full justify-center items-center mt-12 lg:mt-0">
                     <div class="absolute inset-0 bg-primary/10 blur-[80px] rounded-full"></div> <x-site-image
-                        media-key="wordpress-hosting.hero.primary"
+                        media-key="wordpress-hosting.hero.primary" id="hero"
                         class="relative z-10 w-full max-w-lg object-contain filter drop-shadow-[0_0_30px_rgba(168,85,247,0.2)] hover-lift"
                         loading="eager" />
                 </div>
@@ -1364,7 +1364,7 @@
                             <!-- Hero Image -->
                             <div
                                 class="w-full h-[320px] lg:h-[350px] bg-white rounded-[2rem] border-[6px] border-white shadow-xl flex items-center justify-center overflow-hidden">
-                                <x-site-image media-key="wordpress-hosting.migration.primary"
+                                <x-site-image media-key="wordpress-hosting.migration.primary" id="migration"
                                     class="w-full h-full object-contain p-6 hover:scale-105 transition-transform duration-700" />
                             </div>
                             <!-- Floating Badge -->
@@ -1400,7 +1400,7 @@
                     <!-- Role 1 -->
                     <div
                         class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                        <x-site-image media-key="wordpress-hosting.audiences.bloggers"
+                        <x-site-image media-key="wordpress-hosting.audiences.bloggers" id="audiences"
                             class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
                         <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
                         <div
@@ -1542,7 +1542,7 @@
                             <div
                                 class="absolute inset-0 bg-blue-600 rounded-[2.5rem] transform -rotate-3 scale-[0.98] -z-10 opacity-10">
                             </div>
-                            <x-site-image media-key="wordpress-hosting.use-cases.primary"
+                            <x-site-image media-key="wordpress-hosting.use-cases.primary" id="use-cases"
                                 class="w-full h-full object-contain p-6 rounded-[2rem]" />
 
                             <div

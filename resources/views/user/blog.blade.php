@@ -1,258 +1,67 @@
 <x-user-layout>
-    <!-- Hero Section -->
-    <section class="bg-gray-900 relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-gray-800">
-        <!-- Abstract gradient blobs -->
-        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
-        
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="max-w-4xl mx-auto text-center">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-sm font-medium mb-6">
-                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                    Latest from CloudCareHost
-                </div>
-                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight leading-tight">
-                    Insights for the <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-blue-300">Modern Web</span>
-                </h1>
-                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
-                    Expert tutorials, tech insights, and product updates to help you build and scale faster.
-                </p>
-                
-                <!-- Search Form -->
-                <div class="max-w-xl mx-auto">
-                    <form action="{{ route('blog') }}" method="GET" class="relative group">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <i class="fas fa-search text-gray-400 group-focus-within:text-primary transition-colors"></i>
-                        </div>
-                        <input type="text" name="search" placeholder="Search insights, tutorials, updates..." value="{{ request('search') }}" class="w-full pl-12 pr-4 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white/10 transition-all backdrop-blur-sm shadow-2xl">
-                        @if(request('category'))
-                            <input type="hidden" name="category" value="{{ request('category') }}">
-                        @endif
-                        <button type="submit" class="absolute right-2 top-2 bottom-2 bg-primary hover:bg-primary-hover text-white px-6 rounded-lg font-medium transition-colors shadow-lg">
-                            Search
-                        </button>
-                    </form>
-                </div>
-            </div>
+    <section class="overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-sky-800 py-20 text-white md:py-28">
+        <div class="container mx-auto max-w-screen-xl px-4 text-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold"><i class="fa-solid fa-sparkles text-sky-300"></i> CloudCareHost Insights</span>
+            <h1 class="mx-auto mt-6 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">Practical knowledge for building a better web.</h1>
+            <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-sky-100">Hosting, WordPress, domains, security and growth guides from the CloudCareHost team.</p>
+            <form method="GET" action="{{ route('blog') }}" class="mx-auto mt-9 flex max-w-3xl rounded-2xl bg-white p-2 shadow-2xl">
+                <label class="sr-only" for="blog-search">Search articles</label>
+                <i class="fa-solid fa-magnifying-glass my-auto ml-4 text-slate-400"></i>
+                <input id="blog-search" name="search" value="{{ request('search') }}" class="min-w-0 flex-1 border-0 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:ring-0" placeholder="Search hosting guides, domains, WordPress and more">
+                <button class="rounded-xl bg-primary px-6 py-3 font-bold text-white transition hover:bg-primary-hover">Search</button>
+            </form>
         </div>
     </section>
 
-
-
-    <!-- Main Content Grid -->
-    <section class="bg-gray-50 py-16 md:py-24">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            
-            @if(request('search'))
-                <div class="mb-10 text-center">
-                    <h2 class="text-2xl font-bold text-gray-900">Search results for "{{ request('search') }}"</h2>
-                    <p class="text-gray-600 mt-2">Found {{ $blogs->total() }} articles</p>
-                </div>
-            @endif
-
-            @if($blogs->isEmpty())
-                <div class="text-center py-20 bg-white rounded-3xl border border-gray-200 shadow-sm max-w-2xl mx-auto">
-                    <div class="w-20 h-20 bg-blue-50 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-search text-3xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2">No articles found</h3>
-                    <p class="text-gray-500 mb-6">We couldn't find any articles matching your current filters.</p>
-                    <a href="{{ route('blog') }}" class="inline-flex items-center text-primary hover:text-primary-hover font-medium">
-                        <i class="fas fa-arrow-left mr-2"></i> Back to all articles
+    <section class="bg-slate-50 py-12">
+        <div class="container mx-auto max-w-screen-xl px-4">
+            <x-content-promotion slot-key="blog_top" />
+            @if(!$isArchive && $featuredBlog)
+                <div class="grid overflow-hidden rounded-[2rem] bg-white shadow-xl lg:grid-cols-2">
+                    <a href="{{ route('single-blog', $featuredBlog->slug) }}" class="min-h-72 bg-slate-200">
+                        @if($featuredBlog->thumbnail)<img src="{{ asset($featuredBlog->thumbnail) }}" alt="{{ $featuredBlog->title }}" class="h-full min-h-72 w-full object-cover">@else<div class="h-full min-h-72 bg-gradient-to-br from-blue-800 via-sky-500 to-cyan-300"></div>@endif
                     </a>
+                    <div class="flex flex-col justify-center p-8 md:p-12">
+                        <span class="text-sm font-bold uppercase tracking-widest text-primary">Featured · {{ $featuredBlog->category?->name }}</span>
+                        <h2 class="mt-4 text-3xl font-bold leading-tight text-slate-900 md:text-4xl"><a href="{{ route('single-blog', $featuredBlog->slug) }}">{{ $featuredBlog->title }}</a></h2>
+                        <p class="mt-4 leading-7 text-slate-600">{{ $featuredBlog->excerpt ?: Str::limit(strip_tags($featuredBlog->content), 180) }}</p>
+                        <div class="mt-7 flex items-center justify-between text-sm text-slate-500"><span>{{ optional($featuredBlog->user)->name }} · {{ $featuredBlog->reading_time }} min read</span><a href="{{ route('single-blog', $featuredBlog->slug) }}" class="font-bold text-primary">Read article <i class="fa-solid fa-arrow-right ml-1"></i></a></div>
+                    </div>
                 </div>
-            @else
-
-                <div class="flex flex-col lg:flex-row gap-10">
-                <!-- Main Articles Area -->
-                <div class="lg:w-3/4">
-
-                <!-- Main Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    @foreach($blogs as $index => $blog)
-                        @if($index === 0 && $blogs->onFirstPage() && !request('search') && !request('category'))
-                            <!-- Featured Post (Spans 2 columns if large screen) -->
-                            <article class="col-span-1 md:col-span-2 bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 md:flex group cursor-pointer" onclick="window.location='{{ route('single-blog', $blog->slug) }}'">
-                                @if($blog->thumbnail)
-                                    <div class="md:w-1/2 lg:w-3/5 relative overflow-hidden bg-gray-100">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/40 to-transparent z-10 md:bg-none"></div>
-                                        <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}" class="w-full h-64 md:h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
-                                        
-                                        <!-- Mobile-only meta superimposed on image -->
-                                        <div class="absolute bottom-4 left-4 z-20 md:hidden flex items-center gap-2">
-                                            <span class="bg-white/90 backdrop-blur text-gray-900 text-xs font-bold px-3 py-1 rounded-full">{{ $blog->category->name }}</span>
-                                        </div>
-                                    </div>
-                                @endif
-                                <div class="p-8 lg:p-12 md:w-1/2 lg:w-2/5 flex flex-col justify-center relative">
-                                    <div class="hidden md:flex items-center gap-3 mb-6">
-                                        <span class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">{{ $blog->category->name }}</span>
-                                        <span class="text-gray-500 text-sm font-medium flex items-center"><i class="far fa-calendar mr-1.5"></i>{{ $blog->published_at->format('M d, Y') }}</span>
-                                    </div>
-                                    <h2 class="text-2xl lg:text-4xl font-bold text-gray-900 mb-4 group-hover:text-primary transition-colors leading-tight">
-                                        {{ $blog->title }}
-                                    </h2>
-                                    <p class="text-gray-600 mb-8 line-clamp-3 text-lg">
-                                        {{ Str::limit(strip_tags(str_replace('<', ' <', $blog->content)), 200) }}
-                                    </p>
-                                    <div class="mt-auto flex items-center justify-between">
-                                        <div class="flex items-center gap-3">
-                                            <img src="https://ui-avatars.com/api/?name={{ urlencode($blog->user->name) }}&background=random" alt="Author" class="w-10 h-10 rounded-full">
-                                            <div>
-                                                <div class="text-sm font-bold text-gray-900">{{ $blog->user->name }}</div>
-                                                <div class="text-xs text-gray-500">Author</div>
-                                            </div>
-                                        </div>
-                                        <div class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">
-                                            <i class="fas fa-arrow-right"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                        @else
-                            <!-- Standard Grid Card -->
-                            <article class="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer hover:-translate-y-1" onclick="window.location='{{ route('single-blog', $blog->slug) }}'">
-                                @if($blog->thumbnail)
-                                    <div class="relative h-56 overflow-hidden bg-gray-100 flex-shrink-0">
-                                        <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
-                                        <div class="absolute top-4 left-4 z-20">
-                                            <span class="bg-white/90 backdrop-blur text-gray-900 shadow-sm text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">{{ $blog->category->name }}</span>
-                                        </div>
-                                    </div>
-                                @endif
-                                <div class="p-6 md:p-8 flex flex-col flex-1">
-                                    @if(!$blog->thumbnail)
-                                        <div class="flex items-center gap-3 mb-4">
-                                            <span class="bg-blue-50 text-blue-700 shadow-sm text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">{{ $blog->category->name }}</span>
-                                        </div>
-                                    @endif
-                                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors leading-snug line-clamp-2">
-                                        {{ $blog->title }}
-                                    </h3>
-                                    <p class="text-gray-600 mb-6 line-clamp-3 flex-1">
-                                        {{ Str::limit(strip_tags(str_replace('<', ' <', $blog->content)), 120) }}
-                                    </p>
-                                    
-                                    <div class="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
-                                        <div class="text-sm font-semibold text-gray-900 flex items-center gap-2">
-                                            <img src="https://ui-avatars.com/api/?name={{ urlencode($blog->user->name) }}&background=random" class="w-6 h-6 rounded-full" alt="author">
-                                            {{ $blog->user->name }}
-                                        </div>
-                                        <div class="text-xs text-gray-500 font-medium whitespace-nowrap">
-                                            {{ $blog->published_at->format('M d, Y') }}
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                        @endif
-                    @endforeach
-                </div>
-
-                <!-- Pagination -->
-                @if($blogs->hasPages())
-                    <div class="mt-16 flex justify-center">
-                        {{ $blogs->appends(request()->query())->links() }}
-                    </div>
-                @endif
-                
-                </div> <!-- End Main Articles Area -->
-                
-                <!-- Sidebar -->
-                <aside class="lg:w-1/4 space-y-8 mt-12 lg:mt-0">
-                    <!-- Categories Widget -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                        <h3 class="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100">Categories</h3>
-                        <ul class="space-y-3 relative z-10">
-                            <li>
-                                <a href="{{ route('blog') }}" class="flex items-center justify-between text-gray-600 hover:text-primary transition-colors font-medium">
-                                    <span>All Articles</span>
-                                    <span class="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded-full">{{ $categories->sum('blogs_count') + $categories->sum(function($c) { return $c->subcategories->sum('blogs_count'); }) }}</span>
-                                </a>
-                            </li>
-                            @foreach($categories as $category)
-                                <li class="pt-2">
-                                    <a href="{{ route('blog', ['category' => $category->id]) }}" class="flex items-center justify-between text-gray-800 hover:text-primary transition-colors font-medium {{ request('category') == $category->id ? 'text-primary' : '' }}">
-                                        <span>{{ $category->name }}</span>
-                                        <span class="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded-full">{{ $category->blogs_count }}</span>
-                                    </a>
-                                    @if($category->subcategories->count() > 0)
-                                        <ul class="pl-4 mt-3 space-y-3 border-l-2 border-gray-100 ml-2">
-                                            @foreach($category->subcategories as $sub)
-                                                <li>
-                                                    <a href="{{ route('blog', ['category' => $sub->id]) }}" class="flex items-center justify-between text-sm text-gray-500 hover:text-primary transition-colors {{ request('category') == $sub->id ? 'text-primary font-medium' : '' }}">
-                                                        <span>{{ $sub->name }}</span>
-                                                        <span class="bg-gray-100 text-gray-400 text-[10px] px-1.5 py-0.5 rounded-full">{{ $sub->blogs_count }}</span>
-                                                    </a>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    @endif
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-
-                    <!-- Tags Widget -->
-                    @if(isset($tags) && $tags->count() > 0)
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                        <h3 class="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100">Popular Tags</h3>
-                        <div class="flex flex-wrap gap-2 relative z-10">
-                            @foreach($tags as $tag)
-                                <a href="{{ route('blog', ['tag' => $tag->slug]) }}" class="inline-block px-3 py-1.5 bg-gray-50 hover:bg-primary border border-gray-100 hover:border-primary rounded-lg text-sm text-gray-600 hover:text-white transition-all {{ request('tag') == $tag->slug ? 'bg-primary text-white border-primary' : '' }}">
-                                    {{ $tag->name }}
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                    @endif
-                </aside>
-                
-                </div> <!-- End Flex -->
-                
             @endif
-            
-            <!-- Newsletter / CTA Bottom -->
-            <div class="mt-24 bg-gray-900 rounded-[2.5rem] p-10 md:p-16 relative overflow-hidden shadow-2xl">
-                <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-primary/20"></div>
-                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
-                    <div class="md:w-1/2">
-                        <h3 class="text-3xl font-bold text-white mb-4">Never miss an update</h3>
-                        <p class="text-gray-400 text-lg">Get the latest web hosting insights, development tutorials, and tips delivered straight to your inbox.</p>
-                    </div>
-                    <div class="md:w-1/2 w-full">
-                        <form class="relative flex" onsubmit="event.preventDefault(); alert('Subscribed!');">
-                            <input type="email" placeholder="Enter your email address" class="w-full pl-6 pr-32 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary backdrop-blur-md" required>
-                            <button type="submit" class="absolute right-2 top-2 bottom-2 bg-primary hover:bg-primary-hover text-white px-6 rounded-lg font-medium transition-colors shadow">
-                                Subscribe
-                            </button>
-                        </form>
-                    </div>
-                </div>
+
+            @if(!$isArchive && $editorPicks->isNotEmpty())
+                <div class="mt-14"><div class="mb-6 flex items-end justify-between"><div><p class="text-sm font-bold uppercase tracking-widest text-primary">Editor picks</p><h2 class="mt-2 text-3xl font-bold text-slate-900">Worth your attention</h2></div></div><div class="grid gap-6 md:grid-cols-2">@foreach($editorPicks as $content) @include('user.partials.content-card') @endforeach</div></div>
+            @endif
+
+            @if(!$isArchive && $trendingBlogs->isNotEmpty())
+                <div class="mt-16"><div class="mb-6"><p class="text-sm font-bold uppercase tracking-widest text-primary">Trending now</p><h2 class="mt-2 text-3xl font-bold text-slate-900">Popular with readers</h2></div><div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">@foreach($trendingBlogs as $content) @include('user.partials.content-card') @endforeach</div></div>
+            @endif
+
+            @if(!$isArchive && $categories->isNotEmpty())
+                <div class="mt-16"><div class="mb-6"><p class="text-sm font-bold uppercase tracking-widest text-primary">Browse by topic</p><h2 class="mt-2 text-3xl font-bold text-slate-900">Find the right answer faster</h2></div><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach($categories as $category)
+                        <a href="{{ route('blog', ['category' => $category->id]) }}" class="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-primary hover:shadow-lg"><div class="flex items-start justify-between"><div><h3 class="text-lg font-bold text-slate-900">{{ $category->name }}</h3><p class="mt-2 text-sm leading-6 text-slate-600">{{ $category->description ?: 'Explore practical '.$category->name.' articles and guides.' }}</p></div><i class="fa-solid fa-arrow-right text-primary"></i></div><p class="mt-5 text-sm font-semibold text-slate-500">{{ $category->blogs_count }} article{{ $category->blogs_count == 1 ? '' : 's' }}</p></a>
+                    @endforeach
+                </div></div>
+            @endif
+
+            <div class="mt-16 border-t border-slate-200 pt-14">
+                <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p class="text-sm font-bold uppercase tracking-widest text-primary">{{ $isArchive ? 'Article archive' : 'Latest articles' }}</p><h2 class="mt-2 text-3xl font-bold text-slate-900">{{ $isArchive ? 'Results for your selection' : 'Fresh from CloudCareHost' }}</h2></div><a href="{{ route('blog') }}" class="text-sm font-bold text-primary">Clear filters</a></div>
+                <form method="GET" class="mt-7 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-4">
+                    <input type="hidden" name="search" value="{{ request('search') }}">
+                    <select name="category" class="rounded-lg border-slate-200 text-sm"><option value="">All topics</option>@foreach($categories as $category)<option value="{{ $category->id }}" @selected((string) request('category') === (string) $category->id)>{{ $category->name }}</option>@endforeach</select>
+                    <select name="audience" class="rounded-lg border-slate-200 text-sm"><option value="">All audiences</option>@foreach($audiences as $audience)<option value="{{ $audience->slug }}" @selected(request('audience') === $audience->slug)>{{ $audience->name }}</option>@endforeach</select>
+                    <select name="tag" class="rounded-lg border-slate-200 text-sm"><option value="">All tags</option>@foreach($tags as $tag)<option value="{{ $tag->slug }}" @selected(request('tag') === $tag->slug)>{{ $tag->name }}</option>@endforeach</select>
+                    <button class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white">Apply filters</button>
+                </form>
+                <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">@forelse($blogs as $content) @include('user.partials.content-card') @empty <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center"><h3 class="text-xl font-bold">No articles found</h3><p class="mt-2 text-slate-600">Try a broader search or clear the filters.</p></div> @endforelse</div>
+                @if($blogs->hasPages())<div class="mt-10">{{ $blogs->links() }}</div>@endif
             </div>
 
+            @if(!$isArchive && $tags->isNotEmpty())<div class="mt-16 rounded-3xl bg-white p-8 shadow-sm"><h2 class="text-xl font-bold text-slate-900">Popular tags</h2><div class="mt-5 flex flex-wrap gap-3">@foreach($tags as $tag)<a href="{{ route('blog', ['tag' => $tag->slug]) }}" class="rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-blue-100 hover:text-primary">#{{ $tag->name }}</a>@endforeach</div></div>@endif
+
+            <div class="mt-16 grid overflow-hidden rounded-[2rem] bg-slate-950 text-white lg:grid-cols-[1.2fr,0.8fr]"><div class="p-9 md:p-12"><p class="text-sm font-bold uppercase tracking-widest text-sky-300">CloudCareHost hosting</p><h2 class="mt-3 text-3xl font-bold">Build on hosting that keeps up with your ideas.</h2><p class="mt-4 max-w-xl text-slate-300">Get fast, secure hosting with support when you need it.</p><a href="{{ route('hosting.shared') }}" class="mt-7 inline-block rounded-xl bg-primary px-6 py-3 font-bold">Explore hosting plans</a></div><div class="bg-gradient-to-br from-sky-400/30 to-blue-600/10 p-10"><form method="POST" action="{{ route('newsletter.subscribe') }}">@csrf<input type="hidden" name="source" value="blog_home"><p class="text-lg font-bold">Get useful guides in your inbox.</p><div class="mt-5 flex rounded-xl bg-white p-2"><input required name="email" type="email" placeholder="Email address" class="min-w-0 flex-1 border-0 px-3 text-slate-900 focus:ring-0"><button class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold">Subscribe</button></div>@if(session('newsletter_success'))<p class="mt-3 text-sm text-green-300">{{ session('newsletter_success') }}</p>@endif @error('email')<p class="mt-3 text-sm text-red-300">{{ $message }}</p>@enderror</form></div></div>
         </div>
     </section>
-
-    <style>
-        .scrollbar-hide::-webkit-scrollbar {
-            display: none;
-        }
-        .hide-scroll-bar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .line-clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .line-clamp-3 {
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-    </style>
 </x-user-layout>

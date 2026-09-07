@@ -15,6 +15,11 @@ use App\Http\Controllers\HostingPageController;
 use App\Http\Controllers\EmailTemplateController;
 use App\Http\Controllers\EmailTemplateSharedSectionController;
 use App\Http\Controllers\SiteMediaController;
+use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\ContentFeedbackController;
+use App\Http\Controllers\PromotionController;
+use App\Http\Controllers\PromotionTrackingController;
+use App\Http\Controllers\SitemapController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -32,6 +37,10 @@ Route::get('/privacy-policy', function () {
 Route::get('/sitemap', function () {
     return view('user.sitemap');
 })->name('sitemap');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.xml');
+Route::get('/robots.txt', function () {
+    return response("User-agent: *\nAllow: /\nSitemap: ".route('sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain']);
+})->name('robots');
 
 Route::get('/contact', function () {
     return view('user.contact');
@@ -107,10 +116,6 @@ Route::prefix('hosting')->group(function () {
     Route::post('/process', [HostingController::class, 'process'])->name('hosting.process');
 });
 
-Route::get('/knowledge-base', function () {
-    return view('user.knowledge-base');
-})->name('knowledge-base');
-
 Route::get('/guides', function () {
     return view('user.guides');
 })->name('guides');
@@ -134,6 +139,8 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/{mediaKey}', [SiteMediaController::class, 'update'])->name('update');
         Route::delete('/{mediaKey}', [SiteMediaController::class, 'destroy'])->name('destroy');
     });
+
+    Route::resource('admin/promotions', PromotionController::class)->except(['show', 'create', 'edit'])->names('admin.promotions');
 
     // Email template backend APIs. The admin UI will consume these routes.
     Route::prefix('admin/email-templates')->name('admin.email-templates.')->group(function () {
@@ -191,6 +198,11 @@ Route::get('/single-articles/{slug}', function ($slug) {
 });
 Route::get('/knowledge-base', [KbController::class, 'publicIndex'])->name('knowledge-base');
 Route::get('/knowledge-base/{slug}', [KbController::class, 'publicShow'])->name('single-kb');
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->middleware('throttle:10,1')->name('newsletter.subscribe');
+Route::get('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
+Route::post('/content/{blog}/feedback', [ContentFeedbackController::class, 'store'])->middleware('throttle:20,1')->name('content.feedback');
+Route::post('/promotions/{placement}/impression', [PromotionTrackingController::class, 'impression'])->middleware('throttle:60,1')->name('promotions.impression');
+Route::get('/promotions/{placement}/go', [PromotionTrackingController::class, 'click'])->middleware('throttle:60,1')->name('promotions.click');
 
 Route::get('/domains', [DomainController::class, 'getDomainName'])->name('domain-name');
 Route::redirect('/domain-name', '/domains', 301);
