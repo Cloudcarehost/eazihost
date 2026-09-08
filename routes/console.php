@@ -12,3 +12,13 @@ Schedule::command('domains:sync-tld-pricing')
     ->dailyAt('03:15')
     ->withoutOverlapping(30)
     ->onOneServer();
+
+Schedule::command('leads:process-communications')
+    ->everyFiveMinutes()
+    ->withoutOverlapping(10)
+    ->onOneServer();
+
+Schedule::command('leads:run-workflows --refresh-scores')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping(20)
+    ->onOneServer();
