@@ -311,20 +311,9 @@
                 </div>
             </div>
 
-            <div class="shared-plans-carousel">
-                <div class="shared-plans-carousel-controls" data-shared-plans-controls hidden>
-                    <span class="shared-plans-carousel-status" data-shared-plans-status aria-live="polite"></span>
-                    <button type="button" class="shared-plans-carousel-button" data-shared-plans-previous aria-label="Show previous shared hosting plan">
-                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="shared-plans-carousel-button" data-shared-plans-next aria-label="Show next shared hosting plan">
-                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                    </button>
-                </div>
-
-                <div class="shared-plans-track grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-shared-plans-track>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach($data as $plan)
-                    <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'is-featured' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
+                    <div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
                     @if(!empty($plan->is_featured) && !empty($plan->badge_text))
                     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
                         <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
@@ -349,8 +338,7 @@
                     </ul>
                     <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">Select Plan</a>
                 </div>
-                @endforeach
-                </div>
+            @endforeach
             </div>
         </div>
     </section>
