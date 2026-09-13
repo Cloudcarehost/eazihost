@@ -168,9 +168,9 @@
                 @include('components.billing-cycle-buttons')
             </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($data as $plan)
-            <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'scale-105' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
+            <div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
                 @if(!empty($plan->is_featured) && !empty($plan->badge_text))
                 <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
                     <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>

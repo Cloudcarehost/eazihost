@@ -302,10 +302,10 @@
                     The plan data can now be replaced by /api/plans?currency=...
                     without changing the surrounding UI.
                 -->
-                <div id="homepage-plan-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div id="homepage-plan-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach ($data as $plan)
-                        <div class="plan-card flex flex-col transform transition-all duration-300 {{ !empty($plan->is_featured) ? 'scale-105 z-10' : '' }} relative"
-                            data-plan="{{ $plan->slug2 ?? ($plan->slug ?? '') }}">
+                        <div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100"
+                            data-plan="{{ $plan->slug2 ?? ($plan->slug ?? '') }}" style="background-color: #ffffff !important;">
                             @if (!empty($plan->is_featured) && !empty($plan->badge_text))
                                 <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
                                     <span
@@ -1626,7 +1626,7 @@
 
                     const scaleClass =
                         mostPopular ?
-                        'scale-105 z-10' :
+                        'mt-3 lg:mt-0' :
                         '';
 
                     const monthlyDisplay =
@@ -1671,8 +1671,8 @@
                      * billing toggle can update the card without another API call.
                      */
                     return `
-            <div class="plan-card flex flex-col transform transition-all duration-300 ${scaleClass} relative h-full"
-                 data-plan="${escapeHtml(slug)}">
+            <div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100"
+                 data-plan="${escapeHtml(slug)}" style="background-color: #ffffff !important;">
 
                 ${mostPopular && badgeText ? `
                                     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">

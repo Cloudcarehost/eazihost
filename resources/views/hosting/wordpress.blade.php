@@ -175,7 +175,7 @@
     </div>
 </section>
 <!-- 3. Plans Section -->-> <section id="plansData" class="py-10 lg:py-20 relative z-10" style="background-color:#f3f6fa;"> <div class="container max-w-screen-xl mx-auto px-4"> <div class="text-center mb-12"> <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-gray-900">Choose the Right Managed WordPress Hosting Plan</h2> <p class="text-gray-600 max-w-3xl mx-auto text-lg">Whether you’re launching a new website or managing an established business, there’s a plan to match your needs. Pick the resources you need today and scale comfortably as your website grows.</p> </div> <div class="flex justify-center mb-12"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> @include('components.billing-cycle-buttons') </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
-<div class="plan-card flex flex-col transform transition-all duration-300 {{ !empty($plan->is_featured) ? 'scale-105 z-10' : '' }} relative h-full" data-plan="{{ $plan->slug2 ?? '' }}">
+<div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
     @if(!empty($plan->is_featured) && !empty($plan->badge_text))
     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span></div>
     @endif
