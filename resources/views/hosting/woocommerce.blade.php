@@ -432,11 +432,7 @@
                 <div class="rounded-3xl bg-slate-950 text-white p-8">
                     <h3 class="text-2xl font-black mb-3">Secure Hosting for Your WooCommerce Store</h3>
                     <p class="text-violet-100 mb-6 leading-relaxed">Protect your store, customer data, and business operations with multiple layers of security built into your CloudCareHost hosting environment.</p>
-                    {{-- Vector 2: brutalist shield --}}
-                    <svg viewBox="0 0 420 160" class="w-full h-auto mb-6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M210 12l130 40v48c0 52-48 78-130 96C128 178 80 152 80 100V52L210 12z" fill="#7c3aed" stroke="#fde68a" stroke-width="6"/>
-                        <path d="M162 88l28 28 68-72" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="square"/>
-                    </svg>
+                    <x-site-image media-key="woocommerce-hosting.security.primary" id="security" class="w-full h-auto mb-6" />
                     <ul class="space-y-4 text-sm">
                         @foreach([
                             ['Free SSL Certificate','Encrypt customer data and create a secure connection across your WooCommerce store.'],
@@ -749,15 +745,7 @@
                 </div>
                 <div class="lg:col-span-7 rounded-3xl bg-slate-950 text-white p-8">
                     <h3 class="text-2xl font-black mb-4">Hosting foundation → shopping experience</h3>
-                    {{-- Vector 4: minimal chart --}}
-                    <svg viewBox="0 0 620 220" class="w-full h-auto mb-8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect x="16" y="16" width="588" height="188" fill="none" stroke="#fde68a" stroke-width="4"/>
-                        <path d="M50 170C110 128 170 120 230 108C290 96 340 88 400 70C460 52 520 46 580 32" fill="none" stroke="#c4b5fd" stroke-width="8"/>
-                        <circle cx="50" cy="170" r="8" fill="#fde68a"/>
-                        <circle cx="230" cy="108" r="8" fill="#fde68a"/>
-                        <circle cx="400" cy="70" r="8" fill="#fde68a"/>
-                        <circle cx="580" cy="32" r="8" fill="#fde68a"/>
-                    </svg>
+                    <x-site-image media-key="woocommerce-hosting.performance.primary" id="performance" class="w-full h-auto mb-8" />
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                         <div class="border-2 border-white/20 p-5">
                             <h4 class="font-black mb-2">Mobile Performance</h4>

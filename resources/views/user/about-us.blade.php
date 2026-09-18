@@ -88,7 +88,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div class="relative">
                     <div class="organic-shape bg-sky-100 absolute inset-0 transform -translate-x-4 translate-y-4"></div>
-                    <img src="{{ asset('images/cloudcarehost-vps-hero.webp') }}" alt="CloudCareHost Technology" class="relative z-10 rounded-3xl shadow-2xl w-full object-cover aspect-video" onerror="this.src='https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=1000';">
+                    <x-site-image media-key="about-us.company.primary" id="who-we-are" class="relative z-10 rounded-3xl shadow-2xl w-full object-cover aspect-video" />
                 </div>
                 <div>
                     <h2 class="text-sm font-bold tracking-widest text-sky-600 uppercase mb-3">Technology & Support</h2>

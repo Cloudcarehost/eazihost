@@ -1,4 +1,6 @@
-<x-hosting-layout title="High Availability Cloud Provider" description="Step into the online world with hosting optimized for performance and user-friendliness."> @section('title', 'Node.js Hosting | Fast & Scalable App Hosting - CloudCareHost') @section('meta_description', 'Deploy and scale your Node.js apps with SSD storage, high-speed servers, and 24/7 support. Reliable Node.js hosting for developers and businesses.') @section('meta_keywords', 'node.js hosting, node.js server hosting, scalable node hosting, deploy node apps, fast node.js hosting, affordable node.js hosting') @section('meta_author', 'Cloud Care Host') <div class="mb-12"> <!-- Hero Section --> <section class="bg-white relative overflow-hidden py-18" > <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div> <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10"> <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown"> <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Fast &amp; Scalable Node.js Hosting</h1> <h2 class="text-3xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight"> Blazing Fast & Developer-Friendly</h2> <h2 class="text-gray-900">Up to 75% Off on the Fastest Node.js Hosting</h2> <p class="text-lg text-gray-600 mb-8 animate__animated animate__fadeInDown animate__delay-1s"> Experience lightning-fast performance, seamless app deployment, and expert support built for JavaScript developers worldwide. Perfect for production apps, testing environments, or high-traffic projects. </p> <!-- <div class="max-w-lg mx-auto lg:mx-0 mb-6 animate__animated animate__fadeInUp animate__delay-1s"> <form class="flex flex-col sm:flex-row gap-0 sm:gap-0 shadow-xl rounded-lg overflow-hidden"> <input type="text" placeholder="Find your perfect domain name..." class="flex-grow px-5 py-4 focus:outline-none text-gray-700"> <button type="submit" class="bg-primary-hover hover:bg-orange-700 text-gray-900 px-6 py-4 font-medium transition-colors">Search</button> </form> </div> --> <div class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s"> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Instant Node.js App Deployment</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Latest Versions: 16.x, 18.x, 20.x, 22.x, 24.x</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Git Integration for Seamless Deployments</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Full Terminal & SSH Access</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Expert Node.js Support 24×7</span> <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> --> </div> @php $startingPrice = null; $maxDiscount = 0; $currencyPrefix = '$'; foreach($data as $plan) { $price = null; $discount = 0; if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { $price = $plan->usd_triennially / 36; $discount = $plan->usd_discounted_triennially ?? 0; } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { $price = $plan->usd_biennially / 24; $discount = $plan->usd_discounted_biennially ?? 0; } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { $price = $plan->usd_annually / 12; $discount = $plan->usd_discounted_annually ?? 0; } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { $price = $plan->usd_monthly; $discount = 0; } if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { $startingPrice = $price; $maxDiscount = $discount; $currencyPrefix = $plan->usd_prefix; } } @endphp @if($startingPrice !== null) <div class="mb-6 text-left"> <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span> <div class="flex items-baseline gap-2 flex-wrap"> <span class="text-3xl font-extrabold text-gray-900 font-poppins"> {!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span> </span> @if($maxDiscount > 0) <span class="bg-primary/10 text-primary text-xs font-semibold px-2.5 py-1 rounded-full border border-gray-200 border-primary/20"> Save {{ $maxDiscount }}% </span> @endif </div> </div> @endif <a href="#plansData" class="btn-accent text-white block w-47 text-gray-900 text-center py-2 px-4 rounded-lg font-medium transition-colors"> View Hosting Plans </a> </div> <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s"> <x-vector-illustration name="nodejs-hosting" alt="Cloud Hosting Illustration" class="max-w-full animate-float" /> </div> </div> </section> <!-- Billing Toggle --> <section class="py-10 lg:py-20" style="background-color:#f3f6fa;"> <div id="plansData" class="container max-w-screen-xl mx-auto px-4"> <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-gray-900">Host Your Node.js Apps Without Limits</h2> <p class="text-gray-600 text-lg text-center max-w-2xl mx-auto mb-8"> Experience lightning-fast performance, full control, and rock-solid reliability. CloudCareHost gives developers the freedom and support to focus on building, not troubleshooting. </p> <div id="plans" class="flex justify-center mb-8"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> @include('components.billing-cycle-buttons') </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
+<x-hosting-layout title="High Availability Cloud Provider" description="Step into the online world with hosting optimized for performance and user-friendliness."> @section('title', 'Node.js Hosting | Fast & Scalable App Hosting - CloudCareHost') @section('meta_description', 'Deploy and scale your Node.js apps with SSD storage, high-speed servers, and 24/7 support. Reliable Node.js hosting for developers and businesses.') @section('meta_keywords', 'node.js hosting, node.js server hosting, scalable node hosting, deploy node apps, fast node.js hosting, affordable node.js hosting') @section('meta_author', 'Cloud Care Host') <div class="mb-12"> <!-- Hero Section --> <section class="bg-white relative overflow-hidden py-18" > <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div> <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10"> <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown"> <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Fast &amp; Scalable Node.js Hosting</h1> <h2 class="text-3xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight"> Blazing Fast & Developer-Friendly</h2> <h2 class="text-gray-900">Up to 75% Off on the Fastest Node.js Hosting</h2> <p class="text-lg text-gray-600 mb-8 animate__animated animate__fadeInDown animate__delay-1s"> Experience lightning-fast performance, seamless app deployment, and expert support built for JavaScript developers worldwide. Perfect for production apps, testing environments, or high-traffic projects. </p> <!-- <div class="max-w-lg mx-auto lg:mx-0 mb-6 animate__animated animate__fadeInUp animate__delay-1s"> <form class="flex flex-col sm:flex-row gap-0 sm:gap-0 shadow-xl rounded-lg overflow-hidden"> <input type="text" placeholder="Find your perfect domain name..." class="flex-grow px-5 py-4 focus:outline-none text-gray-700"> <button type="submit" class="bg-primary-hover hover:bg-orange-700 text-gray-900 px-6 py-4 font-medium transition-colors">Search</button> </form> </div> --> <div class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s"> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Instant Node.js App Deployment</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Latest Versions: 16.x, 18.x, 20.x, 22.x, 24.x</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Git Integration for Seamless Deployments</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Full Terminal & SSH Access</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Expert Node.js Support 24×7</span> <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> --> </div> @php $startingPrice = null; $maxDiscount = 0; $currencyPrefix = '$'; foreach($data as $plan) { $price = null; $discount = 0; if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { $price = $plan->usd_triennially / 36; $discount = $plan->usd_discounted_triennially ?? 0; } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { $price = $plan->usd_biennially / 24; $discount = $plan->usd_discounted_biennially ?? 0; } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { $price = $plan->usd_annually / 12; $discount = $plan->usd_discounted_annually ?? 0; } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { $price = $plan->usd_monthly; $discount = 0; } if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { $startingPrice = $price; $maxDiscount = $discount; $currencyPrefix = $plan->usd_prefix; } } @endphp @if($startingPrice !== null) <div class="mb-6 text-left"> <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span> <div class="flex items-baseline gap-2 flex-wrap"> <span class="text-3xl font-extrabold text-gray-900 font-poppins"> {!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span> </span> @if($maxDiscount > 0) <span class="bg-primary/10 text-primary text-xs font-semibold px-2.5 py-1 rounded-full border border-gray-200 border-primary/20"> Save {{ $maxDiscount }}% </span> @endif </div> </div> @endif <a href="#plansData" class="btn-accent text-white block w-47 text-gray-900 text-center py-2 px-4 rounded-lg font-medium transition-colors"> View Hosting Plans </a> </div> <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s">
+<x-site-image media-key="nodejs-hosting.hero.primary" id="hero" class="max-w-full animate-float" loading="eager" />
+ </div> </div> </section> <!-- Billing Toggle --> <section class="py-10 lg:py-20" style="background-color:#f3f6fa;"> <div id="plansData" class="container max-w-screen-xl mx-auto px-4"> <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-gray-900">Host Your Node.js Apps Without Limits</h2> <p class="text-gray-600 text-lg text-center max-w-2xl mx-auto mb-8"> Experience lightning-fast performance, full control, and rock-solid reliability. CloudCareHost gives developers the freedom and support to focus on building, not troubleshooting. </p> <div id="plans" class="flex justify-center mb-8"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> @include('components.billing-cycle-buttons') </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
 <div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
     @if(!empty($plan->is_featured) && !empty($plan->badge_text))
     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span></div>
@@ -52,7 +54,7 @@
                     Node.js gives developers the flexibility to build everything from lightweight APIs to data-driven platforms and real-time applications.
                 </p>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]">
                 @foreach([
                     ['Run Node.js Applications in a Production Environment', 'fa-server', 'sky', 'Move Node.js projects beyond local development and run them in a hosting environment built for live applications. Get the server environment needed to keep websites, APIs, and backend services accessible to users.', 'md:col-span-2 md:row-span-2'],
@@ -87,7 +89,7 @@
             <p class="text-center text-slate-600 text-lg max-w-3xl mx-auto mb-16 font-medium">
                 From choosing the right runtime to managing application dependencies, CloudCareHost provides the essentials needed to deploy and manage Node.js applications with less friction.
             </p>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach([
                     ['Multiple Node.js Versions', 'fa-code-branch', 'Choose the Node.js version your application requires for better compatibility with its frameworks, packages, and existing code.'],
@@ -124,7 +126,7 @@
                     A Node.js application needs more than a compatible runtime. CloudCareHost combines performance-focused resources to give applications a solid foundation for everyday workloads.
                 </p>
             </div>
-            
+
             <div class="space-y-12">
                 @foreach([
                     ['High-Speed NVMe Storage', 'Fast NVMe storage reduces the time applications spend accessing files and data, helping create a more responsive hosting environment.', 'fa-bolt'],
@@ -159,7 +161,7 @@
                     A good Node.js hosting environment should make deployment feel straightforward, not like a server administration project. CloudCareHost provides the core environment developers need.
                 </p>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-mono">
                 @foreach([
                     ['Node.js Runtime', 'Run applications using the Node.js runtime version required by the project, helping maintain compatibility with the application\'s code and dependencies.'],
@@ -197,7 +199,7 @@
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">
                 Deploying a Node.js application involves preparing the hosting environment, uploading the project, installing its dependencies, and configuring how the application should run.
             </p>
-            
+
             <div class="relative max-w-4xl mx-auto">
                 <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-sky-100 -translate-x-1/2"></div>
                 <div class="space-y-12">
@@ -239,7 +241,7 @@
                     Node.js is more than a runtime for building websites. Its event-driven architecture makes it a practical choice for applications that need responsive backends, API connectivity, live interactions, or frequent data exchange.
                 </p>
             </div>
-            
+
             <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
                 @foreach([
                     ['Node.js Web Applications', 'Build and host dynamic web applications that use JavaScript on both the frontend and backend. Node.js can handle application logic, user requests, database interactions, and other server-side tasks.'],
@@ -304,7 +306,7 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center tracking-tight">Node.js Hosting vs Traditional Web Hosting</h2>
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-12 font-medium">Node.js hosting provides an environment configured to run applications using the Node.js runtime, while traditional web hosting is often designed around common website technologies such as PHP.</p>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-slate-200 rounded-3xl overflow-hidden shadow-sm max-w-5xl mx-auto mb-20">
                 <div class="bg-sky-50 p-8 md:p-12 border-b md:border-b-0 md:border-r border-slate-200 relative overflow-hidden">
                     <div class="absolute -right-10 -top-10 text-sky-100 opacity-50"><i class="fab fa-node-js text-9xl"></i></div>
@@ -332,7 +334,7 @@
             <p class="text-center text-slate-600 max-w-4xl mx-auto mb-12 font-medium">
                 Node.js hosting and VPS hosting describe different aspects of hosting. Node.js hosting refers to an environment that supports Node.js applications, while VPS hosting provides a virtual server with greater control.
             </p>
-            
+
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
                 <div class="bg-gradient-to-br from-sky-500 to-indigo-600 p-1 rounded-2xl shadow-lg hover:-translate-y-1 transition-transform">
                     <div class="bg-white h-full p-8 rounded-xl">
@@ -357,7 +359,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <p class="text-center font-bold text-slate-800 max-w-4xl mx-auto py-5 px-6 bg-slate-50 border border-slate-200 shadow-sm rounded-xl">
                 <span class="text-sky-600 uppercase tracking-widest text-xs block mb-2">The Verdict</span>
                 Choose Node.js hosting when you want a Node.js-ready environment with simpler management. Choose a VPS when you need deeper server-level control and customization.
@@ -377,7 +379,7 @@
                     <p class="text-slate-600 mb-10 leading-relaxed text-lg">
                         Security should be part of the hosting environment from the moment a Node.js application goes live. CloudCareHost provides a secure foundation for hosting applications, helping protect websites, application data, and connections.
                     </p>
-                    
+
                     <div class="space-y-6">
                         @foreach([
                             ['Free SSL Protection', 'Secure data transmitted between visitors and your Node.js application with SSL protection. HTTPS also helps establish a safer and more trusted experience for users.'],
@@ -417,7 +419,7 @@
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-20 text-lg">
                 For applications that customers and teams depend on, consistent availability matters. CloudCareHost provides a hosting environment designed to support dependable Node.js application operation.
             </p>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-y border-slate-100 relative">
                 <div class="absolute left-1/3 top-0 bottom-0 w-px bg-slate-100 hidden lg:block"></div>
                 <div class="absolute right-1/3 top-0 bottom-0 w-px bg-slate-100 hidden lg:block"></div>
@@ -448,7 +450,7 @@
         <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZTBmMmVmIiAvPgo8cGF0aCBkPSJNMCAwbDhfOFpNOCAwTDBfOFoiIHN0cm9rZT0iI2JhZTZmZCIgc3Ryb2tlLXdpZHRoPSIxIiAvPgo8L3N2Zz4=')] opacity-50"></div>
         <div class="absolute -top-40 -right-40 w-96 h-96 bg-white/50 rounded-full blur-3xl"></div>
         <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-200/50 rounded-full blur-3xl"></div>
-        
+
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div class="order-2 lg:order-1 relative h-full min-h-[400px]">
@@ -463,7 +465,7 @@
                     <p class="text-lg text-slate-600 mb-10 leading-relaxed font-medium">
                         Your application's resource needs can change as traffic, users, and workloads increase. CloudCareHost lets you choose a plan that fits your current requirements and upgrade when your application needs more resources.
                     </p>
-                    
+
                     <div class="space-y-4">
                         @foreach([
                             ['Start With the Resources You Need', 'Choose a plan that matches your application\'s CPU, RAM, storage, and expected traffic. This gives your project a suitable foundation without paying for resources it does not currently require.'],
@@ -504,11 +506,11 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="max-w-5xl mx-auto relative">
                 <!-- Connecting Line -->
                 <div class="absolute top-[45px] left-8 right-8 h-1 bg-slate-100 hidden md:block rounded-full"></div>
-                
+
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 lg:gap-8">
                     @foreach([
                         ['Share Details', 'Provide the information needed to access your existing environment.', 'fa-clipboard-list'],
@@ -536,7 +538,7 @@
             <p class="text-slate-600 max-w-3xl mx-auto mb-16 text-lg font-medium">
                 CloudCareHost combines the resources, tools, and support needed to run Node.js applications without adding unnecessary hosting complexity.
             </p>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach([
                     ['Performance', 'fa-bolt', 'High-speed NVMe storage and capable CPU and RAM resources provide a strong foundation for responsive Node.js applications.', 'bg-amber-100 text-amber-600'],
@@ -566,7 +568,7 @@
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 text-center">
             <div class="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-600 font-bold text-sm mb-6 uppercase tracking-widest"><i class="fas fa-globe-americas mr-2"></i>Global Network</div>
             <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-12 tracking-tight">Data Centers Built for Speed</h2>
-            
+
             <div class="max-w-4xl mx-auto relative group">
                 <div class="absolute inset-0 bg-gradient-to-r from-sky-200 via-indigo-200 to-purple-200 rounded-3xl blur opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
                 <div class="bg-white/80 backdrop-blur-xl border border-slate-200 rounded-3xl p-10 md:p-16 relative overflow-hidden shadow-xl">
@@ -599,7 +601,7 @@
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16 font-medium text-lg">
                 The right Node.js hosting plan depends on your application's traffic, resource usage, and technical requirements. Choose based on what the application needs today, with enough room to accommodate expected growth.
             </p>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
                 @foreach([
                     ['For Personal Projects', 'An entry-level Node.js hosting plan is usually sufficient for development projects, portfolios, testing environments, and applications with light traffic.', 'bg-sky-50', 'text-sky-600', 'border-sky-200', 'fa-user'],
@@ -628,7 +630,7 @@
                 <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">What Customers Say</h2>
                 <p class="text-lg text-slate-600 font-medium">Hear from developers and businesses using our Node.js hosting platform.</p>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
                 <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow lg:translate-y-8">
                     <div class="flex text-amber-400 mb-5 text-sm gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
@@ -641,7 +643,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow lg:-translate-y-4">
                     <div class="flex text-amber-400 mb-5 text-sm gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                     <p class="text-slate-600 font-medium mb-6 text-sm leading-relaxed">&quot;Our team needed a simple environment for a Node.js based internal application. The hosting has been stable so far, and support was helpful when we had a configuration question during setup.&quot;</p>
@@ -732,7 +734,7 @@
                 <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+CjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiBmaWxsPSJyZ2JhKDAsMCwwLDAuMDMpIiAvPjwvc3ZnPg==')] opacity-50 group-hover:opacity-100 transition-opacity duration-700"></div>
                 <div class="absolute -right-20 -top-20 w-64 h-64 bg-white/50 rounded-full blur-3xl"></div>
                 <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-white/50 rounded-full blur-3xl"></div>
-                
+
                 <div class="relative z-10 max-w-3xl mx-auto">
                     <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center text-4xl text-sky-500 mx-auto mb-8 border border-slate-200 shadow-sm group-hover:scale-110 transition-transform">
                         <i class="fas fa-headset"></i>
@@ -755,7 +757,7 @@
                 <div class="inline-block px-4 py-1.5 rounded-full bg-slate-200 text-slate-600 font-bold text-sm mb-4 uppercase tracking-widest border border-slate-300">Got Questions?</div>
                 <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Frequently Asked Questions</h2>
             </div>
-            
+
             <div class="space-y-6">
                 @foreach([
                     ['Why Do I Need Node.js Hosting?', 'You need Node.js hosting when your website or application requires the Node.js runtime to execute JavaScript on the server. It provides an environment for running Node.js websites, APIs, backend services, real-time applications, and other server-side JavaScript projects.'],
@@ -832,14 +834,14 @@ document.addEventListener('DOMContentLoaded', function () {
             if (period === 'annually') months = 12;
             if (period === 'biennially') months = 24;
             if (period === 'triennially') months = 36;
-            
+
             const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
             priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
-            
+
             if (totalElement.dataset[period]) {
                 totalElement.textContent = totalElement.dataset[period];
             }
-            
+
             if (originalPriceElement.dataset[period]) {
                 originalPriceElement.textContent = originalPriceElement.dataset[period];
             } else {
