@@ -203,7 +203,7 @@
             @endforeach
         @endif
     </ul>
-    
+
     <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">
         Select Plan
     </a>
@@ -222,7 +222,7 @@
         <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors relative z-10">More Focus</h3>
         <p class="text-gray-600 text-sm leading-relaxed relative z-10">Spend less time managing servers and more time working on your website, customers, and overall business growth.</p>
     </div>
-    
+
     <div class="bg-white rounded-3xl p-8 border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-all duration-300 hover:-translate-y-2 group relative overflow-hidden">
         <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-blue-600 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
         <div class="flex items-center justify-between mb-8 relative z-10">
@@ -336,7 +336,7 @@
                     <div class="absolute left-8 md:left-1/2 top-4 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2 w-16 h-16 bg-white rounded-full border-4 border-blue-100 shadow-xl flex items-center justify-center z-10 group-hover:border-blue-500 group-hover:scale-110 transition-all duration-500">
                         <i class="fas fa-bolt text-2xl text-blue-600"></i>
                     </div>
-                    
+
                     <!-- Content Card -->
                     <div class="w-full md:w-[45%] pl-24 md:pl-0 md:pr-16 text-left md:text-right group-hover:-translate-y-2 transition-transform duration-300">
                         <div class="bg-white p-8 rounded-3xl border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-shadow">
@@ -440,7 +440,7 @@
 
             </div>
         </div>
-        
+
         <div class="mt-20 text-center max-w-3xl mx-auto bg-blue-50 p-8 rounded-3xl border border-gray-200 border-blue-100 shadow-sm relative overflow-hidden">
             <h4 class="text-2xl font-bold text-gray-900 mb-3 relative z-10">Built for Reliable Website Delivery</h4>
             <p class="text-gray-700 text-lg relative z-10">From storing data to delivering pages to visitors, each part of the hosting environment consistently works toward the same goal: a fast, accessible WordPress website.</p>
@@ -452,7 +452,7 @@
 <!-- 9. Managed vs Shared --> <section class="bg-white py-10 lg:py-20 relative z-10"> <div class="container max-w-screen-lg mx-auto px-4"> <h2 class="text-3xl font-bold mb-6 text-center font-poppins text-gray-900">Managed WordPress Hosting vs Shared Hosting</h2> <p class="text-gray-600 text-center mb-10 max-w-3xl mx-auto">Shared hosting can be a sensible choice for smaller websites with basic requirements. Managed WordPress hosting is a better fit when you want more hands-off management, WordPress-focused performance, and ongoing technical support.</p> <div class="overflow-x-auto rounded-2xl border border-gray-200 border-primary/10"> <table class="w-full text-left text-sm text-gray-600"> <thead class="text-xs text-gray-900 uppercase bg-primary/5 backdrop-blur-md"> <tr> <th class="px-6 py-4 font-bold">Feature</th> <th class="px-6 py-4 font-bold bg-primary/5 backdrop-blur-lg">Shared Hosting</th> <th class="px-6 py-4 font-bold bg-primary/10 text-primary">Managed WordPress Hosting</th> </tr> </thead> <tbody class="divide-y divide-gray-200 bg-white"> <tr> <td class="px-6 py-4 text-gray-900 font-medium">WordPress Management</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">Usually managed by the website owner</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">WordPress-focused management & maintenance</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Performance</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">Resources shared between multiple websites</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">Resources & environment optimized for WordPress</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Server Environment</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">General-purpose hosting environment</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">Tuned specifically for WordPress workloads</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Security</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">Basic security features</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">Managed security measures & proactive protection</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Backups</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">Depends on the hosting plan</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">Regular managed backups</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Updates</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">Usually handled by the website owner</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">WordPress updates can be handled for you</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Caching</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">Basic or plan-dependent caching</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">Advanced caching options available</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Technical Support</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">General hosting support</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">WordPress-focused hosting assistance</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Scalability</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">Best for smaller, lower-traffic websites</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">Better suited to growing WordPress websites</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Ease of Management</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">More hands-on management</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">Less technical work for the website owner</td> </tr> <tr> <td class="px-6 py-4 text-gray-900 font-medium">Best For</td> <td class="px-6 py-4 bg-primary/5 backdrop-blur-lg">Personal sites, blogs & smaller websites</td> <td class="px-6 py-4 bg-primary/5 font-bold text-primary">Businesses, agencies, stores & growing websites</td> </tr> </tbody> </table> </div> </div> </section> <!-- 10. Performance Optimization & 11. Security -->
 <section class="bg-white py-10 lg:py-24 relative z-10 border-t border-gray-100 overflow-hidden">
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-        
+
         <!-- Top Title -->
         <div class="text-center mb-16 max-w-3xl mx-auto">
             <span class="inline-block py-1 px-3 rounded-full bg-indigo-50 text-indigo-600 font-bold text-xs uppercase tracking-wider mb-4 border border-gray-200 border-indigo-100">
@@ -463,14 +463,14 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            
+
             <!-- Left Column: Performance (5 Columns wide) -->
             <div class="lg:col-span-5 flex flex-col h-full">
                 <div class="bg-gray-50 rounded-[2.5rem] p-8 md:p-10 border border-gray-200 relative shadow-inner overflow-hidden flex-grow flex flex-col justify-between group">
                     <div class="absolute top-0 right-0 p-8 opacity-[0.03] transform group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
                         <i class="fas fa-rocket text-[14rem]"></i>
                     </div>
-                    
+
                     <div class="relative z-10">
                         <div class="mb-10">
                             <h2 class="text-2xl md:text-3xl font-bold font-poppins text-gray-900 mb-4 tracking-tight">Performance Optimization<br><span class="text-blue-600">For Faster Websites</span></h2>
@@ -485,7 +485,7 @@
                                     <p class="text-xs text-gray-500">Built for highly efficient and rapid web delivery.</p>
                                 </div>
                             </div>
-                            
+
                             <div class="bg-white p-4 lg:p-5 rounded-2xl border border-gray-200 border-gray-100 shadow-sm hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all group/item flex items-center gap-4">
                                 <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors flex-shrink-0"><i class="fas fa-hdd"></i></div>
                                 <div>
@@ -527,7 +527,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[minmax(140px,auto)] flex-grow">
-    
+
                     <!-- 1. SSL -->
                     <div class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-blue-500 shadow-sm hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-all group flex flex-col justify-center gap-3 relative overflow-hidden">
                         <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors relative z-10"><i class="fas fa-lock"></i></div>
@@ -604,13 +604,13 @@
 <!-- 12. A Fully Managed WordPress Experience & 13. Migration -->
 <section class="bg-white py-10 lg:py-20 relative z-10">
     <div class="container max-w-screen-xl mx-auto px-4 space-y-16 lg:space-y-20">
-        
+
         <!-- Managed Experience (Expanded) -->
         <div class="border border-gray-200 border-gray-100 bg-white rounded-[2.5rem] p-8 md:p-12 lg:p-16 shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden group hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all">
             <div class="absolute top-0 right-0 p-8 opacity-[0.02] transform group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-700 pointer-events-none">
                 <i class="fas fa-magic text-[20rem]"></i>
             </div>
-            
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
                 <div class="lg:col-span-5">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-gray-200 border-blue-100 text-blue-600 text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
@@ -670,7 +670,7 @@
                     <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 rounded-[2rem] transform translate-x-6 translate-y-6 -z-10 border border-gray-200 border-blue-200 group-hover:translate-x-8 group-hover:translate-y-8 transition-transform duration-500"></div>
                     <!-- Hero Image -->
                     <div class="w-full h-[320px] lg:h-[350px] bg-white rounded-[2rem] border-[6px] border-white shadow-xl flex items-center justify-center overflow-hidden">
-                        <x-vector-illustration name="migration" alt="Migration Expert" class="w-full h-full object-contain p-6 hover:scale-105 transition-transform duration-700" />
+                        <x-site-image media-key="wordpress-hosting.migration.primary" id="migration" class="w-full h-full object-contain p-6 hover:scale-105 transition-transform duration-700" />
                     </div>
                     <!-- Floating Badge -->
                     <div class="absolute -left-6 lg:-left-12 top-1/2 transform -translate-y-1/2 bg-white border border-gray-200 border-gray-100 p-4 lg:p-5 rounded-2xl shadow-2xl flex items-center gap-4 animate-bounce hover:scale-105 transition-transform" style="animation-duration: 4s;">
@@ -698,7 +698,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Role 1 -->
             <div class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                <x-vector-illustration name="industry-card" alt="Bloggers" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+                <x-site-image media-key="wordpress-hosting.audiences.bloggers" id="audiences" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
                 <div class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors"><i class="fas fa-pen-nib"></i></div>
@@ -709,7 +709,7 @@
 
             <!-- Role 2 -->
             <div class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                <x-vector-illustration name="industry-card" alt="Small Businesses" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+                <x-site-image media-key="wordpress-hosting.audiences.small-businesses" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
                 <div class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors"><i class="fas fa-store"></i></div>
@@ -720,7 +720,7 @@
 
             <!-- Role 3 -->
             <div class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                <x-vector-illustration name="industry-card" alt="Agencies" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+                <x-site-image media-key="wordpress-hosting.audiences.agencies" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
                 <div class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors"><i class="fas fa-building"></i></div>
@@ -731,7 +731,7 @@
 
             <!-- Role 4 -->
             <div class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                <x-vector-illustration name="industry-card" alt="Developers" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+                <x-site-image media-key="wordpress-hosting.audiences.developers" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
                 <div class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors"><i class="fas fa-code"></i></div>
@@ -742,7 +742,7 @@
 
             <!-- Role 5 -->
             <div class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                <x-vector-illustration name="woocommerce-hosting" alt="WooCommerce Stores" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+                <x-site-image media-key="wordpress-hosting.audiences.stores" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
                 <div class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors"><i class="fas fa-shopping-cart"></i></div>
@@ -753,7 +753,7 @@
 
             <!-- Role 6 -->
             <div class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                <x-vector-illustration name="dedicated-hosting" alt="Enterprises" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+                <x-site-image media-key="wordpress-hosting.audiences.enterprises" class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
                 <div class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors"><i class="fas fa-city"></i></div>
@@ -770,9 +770,9 @@
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-blue-100/40 via-transparent to-transparent pointer-events-none"></div>
 
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-        
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            
+
             <!-- Left Sticky Sidebar (Image & Info) -->
             <div class="lg:col-span-5 lg:sticky top-28 space-y-8">
                 <div>
@@ -783,8 +783,8 @@
                 <!-- Premium Image Container -->
                 <div class="relative w-full h-[400px] lg:h-[500px] rounded-[2.5rem] p-3 bg-white shadow-xl shadow-blue-900/5 border border-gray-200 border-gray-100 z-10 transform hover:scale-[1.02] transition-transform duration-700">
                     <div class="absolute inset-0 bg-blue-600 rounded-[2.5rem] transform -rotate-3 scale-[0.98] -z-10 opacity-10"></div>
-                    <x-vector-illustration name="shared-hosting" alt="Project Web Types" class="w-full h-full object-contain p-6 rounded-[2rem]" />
-                    
+                    <x-site-image media-key="wordpress-hosting.use-cases.primary" id="use-cases" class="w-full h-full object-contain p-6 rounded-[2rem]" />
+
                     <div class="absolute top-8 right-8 w-16 h-16 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-blue-600 text-3xl shadow-xl border border-gray-200 border-white">
                         <i class="fab fa-wordpress"></i>
                     </div>
@@ -793,7 +793,7 @@
 
             <!-- Right Scrolling Column (The Types with Accordion) -->
             <div class="lg:col-span-7 space-y-4 relative z-10">
-                
+
                 <div class="group bg-white p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-gray-200 border-gray-100 shadow-[0_4px_15px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all flex gap-6 items-start hover:-translate-y-1 relative overflow-hidden cursor-default">
                     <div class="absolute left-0 top-0 bottom-0 w-2 md:w-3 bg-gradient-to-b from-blue-400 to-blue-600 transform scale-y-0 origin-top group-hover:scale-y-100 transition-transform duration-500"></div>
                     <div class="w-14 h-14 md:w-16 md:h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl md:text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-gray-200 border-blue-100 group-hover:bg-blue-600 group-hover:text-white"><i class="fas fa-shopping-cart"></i></div>
@@ -949,7 +949,7 @@
                 toggle.addEventListener('click', () => {
                     const content = toggle.nextElementSibling;
                     const icon = toggle.querySelector('i');
-                    
+
                     document.querySelectorAll('.faq-content').forEach(c => {
                         if (c !== content) c.classList.add('hidden');
                     });
@@ -980,7 +980,7 @@
                 planCards.forEach(card => {
                     const priceEl = card.querySelector('.plan-price');
                     if (!priceEl) return;
-                    
+
                     const monthlyPrice = parseFloat(priceEl.dataset.monthly);
                     const periodPriceStr = priceEl.dataset[period];
                     const descEl = card.querySelector('.plan-total');
@@ -998,7 +998,7 @@
 
                     const periodPrice = parseFloat(periodPriceStr);
                     const curr = priceEl.dataset.curr;
-                    
+
                     let displayPrice = 0;
                     let savings = 0;
 
@@ -1011,13 +1011,13 @@
                         const activeButton = Array.from(billingBtns)
                             .find(button => button.dataset.period === period);
                         const months = Number(activeButton?.dataset.months) || 1;
-                        
+
                         displayPrice = periodPrice / months;
                         const normalTotal = monthlyPrice * months;
                         savings = ((normalTotal - periodPrice) / normalTotal) * 100;
-                        
+
                         descEl.textContent = `Billed ${curr}${periodPrice.toFixed(2)} every ${months} months`;
-                        
+
                         if (savings > 0.01) {
                             origEl.textContent = `${curr}${normalTotal.toFixed(2)}`;
                             origEl.classList.remove('hidden');
@@ -1028,7 +1028,7 @@
                             discountBadge.classList.add('hidden');
                         }
                     }
-                    
+
                     priceEl.textContent = curr + displayPrice.toFixed(2);
                 });
             }
@@ -1046,4 +1046,3 @@
     </script>
 @include('hosting.partials.collection-plans')
 </x-hosting-layout>
-

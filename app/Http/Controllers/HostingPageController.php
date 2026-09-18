@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\PlanCollectionService;
+use App\Services\SiteMediaService;
 use Illuminate\Support\Facades\DB;
 
 class HostingPageController extends Controller
@@ -18,9 +19,21 @@ class HostingPageController extends Controller
         'ssl' => ['ssl', 'user.ssl'],
     ];
 
-    public function __construct(private readonly PlanCollectionService $plans)
-    {
-    }
+    private const HERO_FALLBACKS = [
+        'shared-hosting' => 'images/vectors/shared-hosting.svg',
+        'wordpress-hosting' => 'images/vectors/wordpress-hosting.svg',
+        'woocommerce-hosting' => 'images/vectors/woocommerce-hosting.svg',
+        'vps-hosting' => 'images/vectors/vps-hosting.svg',
+        'dedicated-server' => 'images/vectors/dedicated-hero.svg',
+        'reseller-hosting' => 'images/vectors/reseller-hosting.svg',
+        'nodejs-hosting' => 'images/vectors/nodejs-hosting.svg',
+        'ssl' => 'images/vectors/ssl-hero.svg',
+    ];
+
+    public function __construct(
+        private readonly PlanCollectionService $plans,
+        private readonly SiteMediaService $siteMedia
+    ) {}
 
     public function show(string $page)
     {
@@ -34,8 +47,21 @@ class HostingPageController extends Controller
         
         $data = $pageData['plans'];
         $billingCycles = $pageData['billing_cycles'];
+        $defaultBillingCycle = $pageData['default_billing_cycle'];
+        $heroImage = $this->siteMedia->resolve(
+            $collectionSlug.'.hero.primary',
+            self::HERO_FALLBACKS[$collectionSlug] ?? null,
+            $pageData['plans']->first()?->name.' hosting illustration'
+        );
         $blogs = DB::table('blogs')->orderByDesc('id')->limit(4)->get();
 
-        return view($view, compact('data', 'billingCycles', 'blogs', 'collectionSlug'));
+        return view($view, compact(
+            'data',
+            'billingCycles',
+            'defaultBillingCycle',
+            'heroImage',
+            'blogs',
+            'collectionSlug'
+        ));
     }
 }

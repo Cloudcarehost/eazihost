@@ -288,7 +288,7 @@ foreach($data as $plan) {
                     </div>
                 </div>
                 <div class="lg:col-span-5 relative">
-                    <img src="{{ asset('images/vectors/shared-hosting.svg') }}?v={{ time() }}" alt="Shared Hosting" class="w-full drop-shadow-2xl animate-float">
+                    <x-site-image media-key="shared-hosting.hero.primary" id="hero" class="w-full drop-shadow-2xl animate-float" loading="eager" />
                 </div>
             </div>
         </div>
@@ -464,7 +464,7 @@ foreach($data as $plan) {
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
                 <div class="order-2 lg:order-1 flex justify-center p-8 bg-sky-50 rounded-[3rem] border border-sky-100 shadow-sm relative overflow-hidden">
                     <div class="absolute inset-0 bg-[radial-gradient(#bae6fd_1px,transparent_1px)] [background-size:20px_20px] opacity-30"></div>
-                    <img src="{{ asset('images/vectors/cloud-hosting.svg') }}?v={{ time() }}" alt="Powerful Features" class="w-full max-w-md relative z-10 drop-shadow-xl animate-float">
+                    <x-site-image media-key="shared-hosting.features.performance" id="features" class="w-full max-w-md relative z-10 drop-shadow-xl animate-float" />
                 </div>
                 <div class="order-1 lg:order-2">
                     <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Powerful Features, Fast Resources</h2>
@@ -558,7 +558,7 @@ foreach($data as $plan) {
                     </div>
                 </div>
                 <div class="flex justify-center w-full">
-                    <img src="{{ asset('images/vectors/ssl-security.svg') }}?v={{ time() }}" alt="Hosting Security" class="w-full max-w-md drop-shadow-2xl">
+                    <x-site-image media-key="shared-hosting.features.security" class="w-full max-w-md drop-shadow-2xl" />
                 </div>
             </div>
 
@@ -702,7 +702,7 @@ foreach($data as $plan) {
                     </ul>
                 </div>
                 <div class="flex justify-center p-8 bg-sky-100 rounded-full bg-opacity-40 border-8 border-white/50 shadow-inner">
-                    <img src="{{ asset('images/vectors/vps-hosting.svg') }}?v={{ time() }}" alt="Upgrade Hosting" class="w-full max-w-lg drop-shadow-xl animate-float">
+                    <x-site-image media-key="shared-hosting.upgrade.primary" id="upgrade" class="w-full max-w-lg drop-shadow-xl animate-float" />
                 </div>
             </div>
 

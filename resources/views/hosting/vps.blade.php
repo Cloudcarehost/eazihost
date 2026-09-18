@@ -55,7 +55,7 @@
             @endforeach
         @endif
     </ul>
-    
+
     <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">
         Select Plan
     </a>
@@ -113,7 +113,7 @@
 
             const periodPrice = parseFloat(periodPriceStr);
             const curr = priceEl.dataset.curr;
-            
+
             let displayPrice = 0;
             let savings = 0;
 
@@ -126,14 +126,14 @@
                 const activeButton = Array.from(billingBtns)
                     .find(button => button.dataset.period === period);
                 const months = Number(activeButton?.dataset.months) || 1;
-                
+
                 displayPrice = periodPrice / months;
                 const normalTotal = monthlyPrice * months;
-                
+
                 savings = normalTotal > 0 ? ((normalTotal - periodPrice) / normalTotal) * 100 : 0;
-                
+
                 if(descEl) descEl.textContent = `Billed ${curr}${periodPrice.toFixed(2)} every ${months} months`;
-                
+
                 if (savings > 0.01) {
                     if(origEl) {
                         origEl.textContent = `${curr}${normalTotal.toFixed(2)}`;

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Blog;
+use App\Models\ContentMedia;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -24,6 +25,8 @@ class ContentEditorService
             ->allowElement('img', ['src', 'alt', 'title', 'width', 'height', 'loading'])
             ->allowElement('figure', ['data-blog-image'])
             ->allowElement('figcaption')
+            ->allowElement('blockquote', ['data-callout'])
+            ->allowElement('iframe', ['src', 'title', 'loading', 'allow', 'allowfullscreen', 'referrerpolicy', 'data-video-embed'])
             ->allowElement('p', ['data-text-align'])
             ->allowElement('h2', ['data-text-align'])
             ->allowElement('h3', ['data-text-align'])
@@ -89,6 +92,22 @@ class ContentEditorService
                 $image->setAttribute('loading', 'lazy');
             } elseif (str_starts_with($source, 'blob:')) {
                 $image->parentNode?->removeChild($image);
+            } elseif ($this->isReusableContentMediaPath($source) && ! $this->isManagedContentPath($content, $source)) {
+                $media = $this->copyExistingMedia($content, $source, $image->getAttribute('alt'), $image->getAttribute('data-caption'));
+
+                if ($media === null) {
+                    $image->parentNode?->removeChild($image);
+                    continue;
+                }
+
+                $image->setAttribute('src', '/'.$media->path);
+                $image->setAttribute('loading', 'lazy');
+            }
+        }
+
+        foreach (iterator_to_array($xpath->query('//body//iframe') ?: []) as $iframe) {
+            if (! $this->isApprovedVideoUrl($iframe->getAttribute('src'))) {
+                $iframe->parentNode?->removeChild($iframe);
             }
         }
 
@@ -186,6 +205,7 @@ class ContentEditorService
         File::ensureDirectoryExists($directory, 0755, true);
 
         $size = $image->getSize();
+        $dimensions = @getimagesize($image->getPathname()) ?: [];
         $originalName = $image->getClientOriginalName();
         $mimeType = (string) $image->getMimeType();
         $image->move($directory, $filename);
@@ -197,6 +217,8 @@ class ContentEditorService
             'original_name' => Str::substr($originalName, 0, 255),
             'mime_type' => $mimeType,
             'size' => $size,
+            'width' => $dimensions[0] ?? null,
+            'height' => $dimensions[1] ?? null,
             'alt_text' => $alt ? Str::substr($alt, 0, 255) : null,
             'caption' => $caption ?: null,
         ]);
@@ -231,8 +253,40 @@ class ContentEditorService
             'original_name' => $filename,
             'mime_type' => $matches[1],
             'size' => strlen($contents),
+            'width' => $imageInfo[0] ?? null,
+            'height' => $imageInfo[1] ?? null,
             'alt_text' => $alt ? Str::substr($alt, 0, 255) : null,
             'caption' => $caption ?: null,
+        ]);
+    }
+
+    private function copyExistingMedia(Blog $content, string $source, ?string $alt, ?string $caption): ?ContentMedia
+    {
+        $path = $this->normalizeRelativePath($source);
+        $existing = ContentMedia::where('path', $path)->first();
+        $sourcePath = public_path($path);
+
+        if (! $existing || ! File::isFile($sourcePath)) {
+            return null;
+        }
+
+        $extension = pathinfo($existing->filename, PATHINFO_EXTENSION) ?: $this->extensionForMime($existing->mime_type);
+        $filename = 'inline-'.Str::uuid().'.'.$extension;
+        $directory = $this->contentDirectory($content);
+        File::ensureDirectoryExists($directory, 0755, true);
+        File::copy($sourcePath, $directory.DIRECTORY_SEPARATOR.$filename);
+
+        return $content->media()->create([
+            'uploaded_by' => auth()->id(),
+            'path' => $this->relativePath($content, $filename),
+            'filename' => $filename,
+            'original_name' => $existing->original_name,
+            'mime_type' => $existing->mime_type,
+            'size' => $existing->size,
+            'width' => $existing->width,
+            'height' => $existing->height,
+            'alt_text' => $alt ? Str::substr($alt, 0, 255) : $existing->alt_text,
+            'caption' => $caption ?: $existing->caption,
         ]);
     }
 
@@ -310,6 +364,21 @@ class ContentEditorService
 
         return ! in_array('..', explode('/', $normalizedPath), true)
             && str_starts_with($normalizedPath, $this->relativeDirectory($content).'/');
+    }
+
+    private function isReusableContentMediaPath(string $path): bool
+    {
+        $normalizedPath = $this->normalizeRelativePath($path);
+
+        return ! in_array('..', explode('/', $normalizedPath), true)
+            && preg_match('#^images/(?:blog|kb)/\d+/#', $normalizedPath) === 1;
+    }
+
+    private function isApprovedVideoUrl(string $url): bool
+    {
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+
+        return in_array($host, ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'player.vimeo.com'], true);
     }
 
     private function normalizeRelativePath(string $path): string

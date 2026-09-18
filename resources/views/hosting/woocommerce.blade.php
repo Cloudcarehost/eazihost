@@ -140,6 +140,8 @@
                     </div>
                 </div>
                 <div class="lg:col-span-6 flex justify-center">
+                    <x-site-image media-key="woocommerce-hosting.hero.primary" id="hero"
+                        class="w-full max-w-[540px] max-h-[480px] object-contain drop-shadow-xl" loading="eager">
                     {{-- Vector 1: modern storefront --}}
                     <svg viewBox="0 0 640 480" class="w-full max-w-[540px] h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
@@ -167,6 +169,7 @@
                         <text x="454" y="328" font-family="Poppins, sans-serif" font-size="15" font-weight="700" fill="#0f172a">CHECKOUT</text>
                         <text x="454" y="354" font-family="Poppins, sans-serif" font-size="12" fill="#0EA5E9">Fast · Encrypted</text>
                     </svg>
+                    </x-site-image>
                 </div>
             </div>
         </div>
@@ -233,7 +236,8 @@
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         const billingButtons = document.querySelectorAll('.billing-btn');
-        const defaultPeriod = billingButtons[0]?.dataset.period;
+        const defaultPeriod = document.querySelector('[data-default-billing-cycle="true"]')?.dataset.period
+            || billingButtons[0]?.dataset.period;
         function safeQuerySelector(selector, parent = document) {
             try { return parent.querySelector(selector); } catch (e) { return null; }
         }
@@ -749,15 +753,7 @@
                 </div>
                 <div class="lg:col-span-7 rounded-3xl bg-slate-950 text-white p-8">
                     <h3 class="text-2xl font-black mb-4">Hosting foundation → shopping experience</h3>
-                    {{-- Vector 4: minimal chart --}}
-                    <svg viewBox="0 0 620 220" class="w-full h-auto mb-8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect x="16" y="16" width="588" height="188" fill="none" stroke="#fde68a" stroke-width="4"/>
-                        <path d="M50 170C110 128 170 120 230 108C290 96 340 88 400 70C460 52 520 46 580 32" fill="none" stroke="#c4b5fd" stroke-width="8"/>
-                        <circle cx="50" cy="170" r="8" fill="#fde68a"/>
-                        <circle cx="230" cy="108" r="8" fill="#fde68a"/>
-                        <circle cx="400" cy="70" r="8" fill="#fde68a"/>
-                        <circle cx="580" cy="32" r="8" fill="#fde68a"/>
-                    </svg>
+                    <x-site-image media-key="woocommerce-hosting.performance.primary" id="performance" class="w-full h-auto mb-8" />
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                         <div class="border-2 border-white/20 p-5">
                             <h4 class="font-black mb-2">Mobile Performance</h4>

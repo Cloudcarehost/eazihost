@@ -150,6 +150,8 @@ foreach($data as $plan) {
             </div>
 
             <div class="lg:col-span-6">
+                <x-site-image media-key="reseller-hosting.hero.primary" id="hero"
+                    class="w-full max-h-[480px] object-contain animate-float" loading="eager">
                 <div class="bg-white rounded-[1.75rem] border border-sky-100 shadow-[0_24px_60px_rgba(14,165,233,0.12)] overflow-hidden">
                     <div class="flex items-center justify-between px-5 py-3 bg-slate-900 text-white">
                         <div class="flex items-center gap-2">
@@ -177,6 +179,7 @@ foreach($data as $plan) {
                         </div>
                     </div>
                 </div>
+                </x-site-image>
             </div>
         </div>
     </div>
@@ -812,7 +815,8 @@ foreach($data as $plan) {
 (function () {
     function initResellerPage() {
         const billingButtons = document.querySelectorAll('.billing-btn');
-        const defaultPeriod = billingButtons[0]?.dataset.period;
+        const defaultPeriod = document.querySelector('[data-default-billing-cycle="true"]')?.dataset.period
+            || billingButtons[0]?.dataset.period;
 
         function updatePrices(period) {
             billingButtons.forEach(btn => {

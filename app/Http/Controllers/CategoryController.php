@@ -15,7 +15,7 @@ class CategoryController extends Controller
     public function index(Request $request)
     {
         $type = $request->get('type', 'blog');
-        $categories = Category::where('type', $type)->whereNull('parent_id')->with('subcategories')->latest()->paginate(10);
+        $categories = Category::where('type', $type)->whereNull('parent_id')->with('subcategories')->orderBy('sort_order')->orderBy('name')->paginate(10);
         return view('categories.index', compact('categories', 'type'));
     }
 
@@ -57,6 +57,10 @@ class CategoryController extends Controller
                 'nullable',
                 Rule::exists('categories', 'id')->where('type', $categoryType),
             ],
+            'description' => 'nullable|string|max:1000',
+            'icon' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:0|max:65535',
+            'is_featured' => 'nullable|boolean',
         ]);
 
         $category = new Category();
@@ -64,13 +68,17 @@ class CategoryController extends Controller
         $category->slug = $validated['slug'];
         $category->type = $validated['type'];
         $category->parent_id = $validated['parent_id'] ?? null;
+        $category->description = $validated['description'] ?? null;
+        $category->icon = $validated['icon'] ?? null;
+        $category->sort_order = $validated['sort_order'] ?? 0;
+        $category->is_featured = (bool) ($validated['is_featured'] ?? false);
         $category->save();
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json(['success' => true, 'message' => 'Category created successfully!']);
         }
 
-        return redirect()->route('dashboard', ['type' => 'categories'])->with('success', 'Category created successfully!');
+        return redirect()->route('categories.index', ['type' => $category->type])->with('success', 'Category created successfully!');
     }
 
     public function update(Request $request, Category $category)
@@ -91,6 +99,10 @@ class CategoryController extends Controller
                 'nullable',
                 Rule::exists('categories', 'id')->where('type', $categoryType),
             ],
+            'description' => 'nullable|string|max:1000',
+            'icon' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:0|max:65535',
+            'is_featured' => 'nullable|boolean',
         ]);
 
         $category->name = $validated['name'];
@@ -99,13 +111,17 @@ class CategoryController extends Controller
         if ($request->exists('parent_id') && ($validated['parent_id'] ?? null) != $category->id) {
             $category->parent_id = $validated['parent_id'] ?? null;
         }
+        $category->description = $validated['description'] ?? null;
+        $category->icon = $validated['icon'] ?? null;
+        $category->sort_order = $validated['sort_order'] ?? 0;
+        $category->is_featured = (bool) ($validated['is_featured'] ?? false);
         $category->save();
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json(['success' => true, 'message' => 'Category updated successfully!']);
         }
 
-        return redirect()->route('dashboard', ['type' => 'categories'])->with('success', 'Category updated successfully!');
+        return redirect()->route('categories.index', ['type' => $category->type])->with('success', 'Category updated successfully!');
     }
 
     /**
@@ -118,7 +134,7 @@ class CategoryController extends Controller
             if (request()->ajax() || request()->wantsJson()) {
                 return response()->json(['success' => false, 'message' => 'Cannot delete category that has associated posts!'], 422);
             }
-            return redirect()->route('dashboard')->with('error', 'Cannot delete category that has associated posts!');
+            return redirect()->route('categories.index', ['type' => $category->type])->with('error', 'Cannot delete category that has associated posts!');
         }
 
         $category->delete();
@@ -127,6 +143,6 @@ class CategoryController extends Controller
             return response()->json(['success' => true, 'message' => 'Category deleted successfully!']);
         }
 
-        return redirect()->route('dashboard')->with('success', 'Category deleted successfully!');
+        return redirect()->route('categories.index', ['type' => $category->type])->with('success', 'Category deleted successfully!');
     }
 }

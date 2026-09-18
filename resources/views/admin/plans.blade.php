@@ -307,6 +307,75 @@
             </div>
         </div>
 
+        <div class="dark: overflow-hidden shadow-sm sm:rounded-lg mb-6">
+            <div class="p-6 text-gray-900">
+                <div class="mb-6 flex items-start justify-between">
+                    <div>
+                        <h2 class="text-2xl font-semibold">Default Billing Cycle</h2>
+                        <p class="text-sm text-gray-500 mt-1">
+                            Choose the billing cycle selected automatically when each plans page opens.
+                        </p>
+                    </div>
+                    <button type="button" data-collapse-target="default-billing-cycle-content"
+                        aria-expanded="false"
+                        class="ml-4 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-700">
+                        <span data-collapse-icon class="text-sm font-bold">+</span>
+                    </button>
+                </div>
+
+                <div id="default-billing-cycle-content" class="hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-white">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Page
+                                    </th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Default Billing Cycle
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                @foreach ($collections as $collectionIndex => $collection)
+                                    @php
+                                        $availableCycles = $collectionBillingCycles->get($collection->id, collect());
+                                        $selectedCycleId = old(
+                                            "collections.$collectionIndex.default_billing_cycle_id",
+                                            $collection->default_billing_cycle_id
+                                        );
+                                    @endphp
+                                    <tr>
+                                        <td class="px-4 py-4 whitespace-nowrap">
+                                            <div class="text-sm font-medium text-gray-900">{{ $collection->name }}</div>
+                                            <div class="text-xs text-gray-500">{{ $collection->slug }}</div>
+                                        </td>
+                                        <td class="px-4 py-4">
+                                            @if ($availableCycles->isNotEmpty())
+                                                <select
+                                                    name="collections[{{ $collectionIndex }}][default_billing_cycle_id]"
+                                                    required
+                                                    class="w-full max-w-sm rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
+                                                    @foreach ($availableCycles as $cycle)
+                                                        <option value="{{ $cycle->id }}"
+                                                            @selected((string) $selectedCycleId === (string) $cycle->id)>
+                                                            {{ $cycle->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            @else
+                                                <span class="text-sm text-gray-400">No billing cycles available</span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="fixed bottom-6 right-6 z-40">
             <button type="submit"
                 class="bg-primary-hover hover:bg-orange-700 text-gray-900 font-medium py-2 px-4 rounded-md shadow-lg">

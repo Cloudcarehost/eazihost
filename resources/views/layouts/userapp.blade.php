@@ -5,7 +5,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+    @php
+        $pageTitle = $meta['title'] ?? 'Cloud Care Host';
+        $pageDescription = $meta['description'] ?? 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.';
+        $pageCanonical = $meta['canonical'] ?? url()->current();
+        $pageImage = $meta['image'] ?? asset('images/cloudcarehost-logo.jpeg');
+        $pageType = $meta['type'] ?? 'website';
+        $socialTitle = ($meta['og_title'] ?? null) ?: $pageTitle;
+        $socialDescription = ($meta['og_description'] ?? null) ?: $pageDescription;
+    @endphp
+    <link rel="canonical" href="{{ $pageCanonical }}">
 
     <title>@yield('title', 'cloudcarehost')</title>
     <meta name="description"
@@ -109,9 +118,7 @@
         gtag('config', 'G-KNXQTHM01H');
     </script>
 
-    @stack('schema')
-    @push('schema')
-        <script type="application/ld+json">
+    <script type="application/ld+json">
         {
           "@@context": "https://schema.org",
           "@@type": "Organization",
@@ -139,8 +146,8 @@
             "https://www.linkedin.com/company/cloud-care-host/"
           ]
         }
-        </script>
-    @endpush
+    </script>
+    @stack('schema')
 </body>
 
 </html>

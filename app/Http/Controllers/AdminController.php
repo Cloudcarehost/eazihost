@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\DomainTldPricingService;
+use App\Services\PlanCollectionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,7 +15,11 @@ class AdminController extends Controller
     /**
      * Display the dashboard, content-management area, or plans placeholder.
      */
-    public function index(Request $request, BlogController $blogController): View
+    public function index(
+        Request $request,
+        BlogController $blogController,
+        PlanCollectionService $planCollections
+    ): View
     {
         if (in_array($request->query('type'), ['blog', 'kb', 'categories', 'tags'], true)) {
             return $blogController->index();
@@ -99,6 +104,14 @@ class AdminController extends Controller
                 ->get()
                 ->mapWithKeys(fn ($price) => [$price->plan_group_id.':'.$price->billing_cycle_id => true]);
 
+            $collectionBillingCycles = $collections->mapWithKeys(
+                fn ($collection) => [
+                    $collection->id => $planCollections
+                        ->get($collection->slug)['billing_cycles']
+                        ->values(),
+                ]
+            );
+
             return view('admin.plans', compact(
                 'plans',
                 'collections',
@@ -106,7 +119,8 @@ class AdminController extends Controller
                 'billingGroups',
                 'billingCycles',
                 'billingSettings',
-                'pricedCycleKeys'
+                'pricedCycleKeys',
+                'collectionBillingCycles'
             ));
         }
 
@@ -116,7 +130,7 @@ class AdminController extends Controller
     /**
      * Update local, admin-owned plan presentation settings.
      */
-    public function updatePlans(Request $request)
+    public function updatePlans(Request $request, PlanCollectionService $planCollections)
     {
         $validated = $request->validate([
             'plans' => ['required', 'array'],
@@ -124,6 +138,7 @@ class AdminController extends Controller
             'plans.*.is_active' => ['required', 'boolean'],
             'collections' => ['required', 'array'],
             'collections.*.id' => ['required', 'integer', 'distinct', 'exists:plan_collections,id'],
+            'collections.*.default_billing_cycle_id' => ['sometimes', 'nullable', 'integer', 'exists:billing_cycles,id'],
             'collections.*.items' => ['required', 'array'],
             'collections.*.items.*.id' => ['required', 'integer', 'distinct', 'exists:plan_collection_items,id'],
             'collections.*.items.*.plan_id' => ['required', 'integer', 'exists:plans,id'],
@@ -198,7 +213,7 @@ class AdminController extends Controller
             ]);
         }
 
-        DB::transaction(function () use ($plans, $collections, $billingSettings): void {
+        DB::transaction(function () use ($plans, $collections, $billingSettings, $planCollections): void {
 
             foreach ($plans as $plan) {
                 DB::table('plans')
@@ -245,6 +260,40 @@ class AdminController extends Controller
                     ->where('id', $settingId)
                     ->update([
                         'is_enabled' => $isEnabled,
+                        'updated_at' => now(),
+                    ]);
+            }
+
+            foreach ($collections as $collection) {
+                if (!array_key_exists('default_billing_cycle_id', $collection)) {
+                    continue;
+                }
+
+                $collectionId = (int) $collection['id'];
+                $selectedCycleId = $collection['default_billing_cycle_id'] !== null
+                    ? (int) $collection['default_billing_cycle_id']
+                    : null;
+
+                if ($selectedCycleId !== null) {
+                    $slug = DB::table('plan_collections')
+                        ->where('id', $collectionId)
+                        ->value('slug');
+                    $availableCycleIds = $planCollections
+                        ->get((string) $slug)['billing_cycles']
+                        ->pluck('id')
+                        ->map(static fn ($id): int => (int) $id);
+
+                    if (!$availableCycleIds->contains($selectedCycleId)) {
+                        throw ValidationException::withMessages([
+                            'collections' => 'A default billing cycle is not available for its selected page.',
+                        ]);
+                    }
+                }
+
+                DB::table('plan_collections')
+                    ->where('id', $collectionId)
+                    ->update([
+                        'default_billing_cycle_id' => $selectedCycleId,
                         'updated_at' => now(),
                     ]);
             }

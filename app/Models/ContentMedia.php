@@ -14,6 +14,8 @@ class ContentMedia extends Model
         'original_name',
         'mime_type',
         'size',
+        'width',
+        'height',
         'alt_text',
         'caption',
     ];
