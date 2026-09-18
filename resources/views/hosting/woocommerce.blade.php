@@ -1,6 +1,6 @@
 <x-hosting-layout title="Fast & Reliable WooCommerce Hosting" description="Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance.">
-@section('title', 'WooCommerce Hosting | Fast & Secure Store Hosting - cloudcarehost')
-@section('meta_description', 'Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance. Free SSL, free migration, LiteSpeed, and 24/7 support.')
+@section('title', 'WooCommerce Hosting | Make Your Store Sell Faster')
+@section('meta_description', 'Keep your WooCommerce store fast, secure & ready for customers. Get optimized hosting with reliable performance, SSL, backups & easy management.')
 @section('meta_keywords', 'woocommerce hosting, managed woocommerce hosting, best hosting for woocommerce, affordable woocommerce hosting, secure woocommerce hosting, woocommerce optimized hosting')
 @section('meta_author', 'cloudcarehost')
 

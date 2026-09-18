@@ -1,6 +1,6 @@
 <x-hosting-layout title="Dedicated Server Hosting" description="Run demanding websites and applications on fully dedicated hardware with root access, enterprise infrastructure, and 24/7 support.">
-@section('title', 'Dedicated Server Hosting | Bare-Metal Servers - cloudcarehost')
-@section('meta_description', 'Dedicated server hosting with 100% dedicated CPU, RAM, and storage. Choose managed or unmanaged servers, custom configurations, NVMe storage, and 24/7 support.')
+@section('title', 'Dedicated Server Hosting | Maximum Power & Control')
+@section('meta_description', 'Take full control with dedicated server hosting built for demanding workloads. Get powerful resources, enterprise-grade security & reliable performance.')
 @section('meta_keywords', 'dedicated server hosting, bare metal server, dedicated servers for business, managed dedicated hosting, enterprise dedicated server, custom dedicated server')
 @section('meta_author', 'cloudcarehost')
 

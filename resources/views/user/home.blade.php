@@ -33,10 +33,8 @@ foreach($data as $plan) {
 @endphp
 
 <x-user-layout>
-  @section('title', 'cloudcarehost: Fast, Secure & Reliable Web Hosting')
-  @section('meta_description',
-    'Choose reliable web hosting with fast performance, strong security, free SSL,
-    migration assistance, 24/7 support, and flexible hosting solutions for every website.')
+  @section('title', 'CloudCareHost | Reliable Hosting Built for Growth')
+  @section('meta_description', 'Power your website with reliable, high-performance hosting built for speed, security & growth. Get dependable infrastructure and expert support.')
 
     <style>
       /* Advanced Premium UI Styles */

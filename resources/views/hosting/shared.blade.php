@@ -33,8 +33,8 @@ foreach($data as $plan) {
 @endphp
 
 <x-hosting-layout title="Fast, Secure & Affordable Shared Hosting" description="Step into the online world with hosting optimized for performance and user-friendliness.">
-@section('title', 'Shared Hosting with cPanel | Affordable & Reliable - cloudcarehost')
-@section('meta_description', 'Get easy-to-use shared hosting with cPanel, SSD storage, free SSL, and 24/7 support. Perfect for personal websites, startups, and small businesses.')
+@section('title', 'Shared Hosting from '.13/mo | No Hidden Costs')
+@section('meta_description', 'Cheap shared hosting without the surprises. Start at '.13/mo with free SSL, daily backups, fast performance & reliable support for your website.')
 @section('meta_keywords', 'shared hosting, cpanel hosting, best shared hosting, affordable shared hosting, fast shared hosting')
 @section('meta_author', 'cloudcarehost')
 
