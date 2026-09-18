@@ -24,7 +24,7 @@
                 <div class="hidden lg:flex justify-end relative">
                     <div class="relative w-full max-w-md xl:max-w-lg">
                         <div class="absolute inset-0 bg-gradient-to-tr from-sky-100 to-primary/10 rounded-full animate-pulse blur-3xl"></div>
-                        <img src="{{ asset('images/vectors/ssl-hero.svg') }}" alt="SSL Security" class="relative z-10 w-full object-contain drop-shadow-2xl floating-animation" onerror="this.src='https://illustrations.popsy.co/amber/information-security.svg'">
+                        <x-site-image media-key="ssl.hero.primary" id="hero" class="relative z-10 w-full object-contain drop-shadow-2xl floating-animation" loading="eager" />
                     </div>
                 </div>
             </div>
@@ -356,7 +356,7 @@
                 <div class="lg:col-span-4 sticky top-24 h-max">
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-poppins">Types of SSL Certificates</h2>
                     <p class="text-gray-600 text-lg mb-8">SSL certificates differ mainly in how the website is validated and how many domains or subdomains the certificate can secure. Choosing the right type depends on the website's identity requirements and domain structure.</p>
-                    <img src="{{ asset('images/vectors/ssl-types.svg') }}" alt="" class="w-full max-w-xs opacity-80 mix-blend-multiply" onerror="this.style.display='none'">
+                    <x-site-image media-key="ssl.security.primary" id="ssl-types" class="w-full max-w-xs opacity-80 mix-blend-multiply" />
                 </div>
                 <div class="lg:col-span-8 space-y-6">
                     <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow group">
