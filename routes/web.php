@@ -81,6 +81,7 @@ Route::get('/shared-hosting', fn (HostingPageController $controller) => $control
 Route::get('/managed-wordpress-hosting', fn (HostingPageController $controller) => $controller->show('wordpress'))->name('hosting.wordpress');
 Route::get('/woocommerce-hosting', fn (HostingPageController $controller) => $controller->show('woocommerce'))->name('hosting.woocommerce');
 Route::get('/vps-hosting', fn (HostingPageController $controller) => $controller->show('vps'))->name('hosting.vps');
+Route::get('/cloud-hosting', fn (HostingPageController $controller) => $controller->show('cloud'))->name('hosting.cloud');
 Route::get('/dedicated-server', fn (HostingPageController $controller) => $controller->show('dedicated'))->name('hosting.dedicated');
 Route::get('/nodejs-hosting', fn (HostingPageController $controller) => $controller->show('nodejs'))->name('hosting.nodejs');
 Route::get('/reseller-hosting', fn (HostingPageController $controller) => $controller->show('reseller'))->name('hosting.reseller');
@@ -198,7 +199,7 @@ Route::get('/refund-policy', function () {
     return view('user.refund-policy');
 })->name('refund-policy');
 
-Route::get('/ssl', fn (HostingPageController $controller) => $controller->show('ssl'))->name('ssl');
+Route::get('/ssl-certificates', fn (HostingPageController $controller) => $controller->show('ssl'))->name('ssl');
 
 Route::get('/website-migration', function () {
     return view('user.website-migration');
@@ -214,6 +215,11 @@ Route::get('/about-us', function () {
 Route::get('/development', [BlogController::class, 'showDevelopment'])->name('development');
 
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+// Sitemap Routes
+Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap.index');
+Route::get('/blog/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'blogs'])->name('sitemap.blogs');
+Route::get('/knowledge-base/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'kb'])->name('sitemap.kb');
 
 // Category Routes
 // Moved to auth group

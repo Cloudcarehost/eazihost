@@ -1,8 +1,42 @@
-<x-hosting-layout title="Start Your Own Web Hosting Business with Reseller Hosting" description="Launch a white-label hosting business with WHM, cPanel, scalable resources, and CloudCareHost infrastructure behind your brand.">
-@section('title', 'Reseller Hosting with WHM & cPanel | Start Your Hosting Business - CloudCareHost')
-@section('meta_description', 'Start your own web hosting business with CloudCareHost reseller hosting. Sell under your brand with WHM, cPanel, white-label tools, SSL, backups, and 24/7 support.')
-@section('meta_keywords', 'reseller hosting, white label reseller hosting, start hosting business, WHM cPanel reseller, sell web hosting, CloudCareHost reseller')
-@section('meta_author', 'Cloud Care Host')
+@php 
+$startingPrice = null; 
+$maxDiscount = 0; 
+$currencyPrefix = '$'; 
+foreach($data as $plan) { 
+    $price = null; 
+    $discount = 0; 
+    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { 
+        $price = $plan->usd_triennially / 36; 
+        $discount = $plan->usd_discounted_triennially ?? 0; 
+    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { 
+        $price = $plan->usd_biennially / 24; 
+        $discount = $plan->usd_discounted_biennially ?? 0; 
+    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { 
+        $price = $plan->usd_annually / 12; 
+        $discount = $plan->usd_discounted_annually ?? 0; 
+    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) { 
+        $price = $plan->usd_semiannually / 6; 
+        $discount = $plan->usd_discounted_semiannually ?? 0; 
+    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) { 
+        $price = $plan->usd_quarterly / 3; 
+        $discount = $plan->usd_discounted_quaterly ?? 0; 
+    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { 
+        $price = $plan->usd_monthly; 
+        $discount = 0; 
+    } 
+    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { 
+        $startingPrice = $price; 
+        $maxDiscount = $discount; 
+        $currencyPrefix = $plan->usd_prefix; 
+    } 
+} 
+@endphp
+
+<x-hosting-layout title="Start Your Own Web Hosting Business with Reseller Hosting" description="Launch a white-label hosting business with WHM, cPanel, scalable resources, and cloudcarehost infrastructure behind your brand.">
+@section('title', 'Reseller Hosting with WHM & cPanel | Start Your Hosting Business - cloudcarehost')
+@section('meta_description', 'Start your own web hosting business with cloudcarehost reseller hosting. Sell under your brand with WHM, cPanel, white-label tools, SSL, backups, and 24/7 support.')
+@section('meta_keywords', 'reseller hosting, white label reseller hosting, start hosting business, WHM cPanel reseller, sell web hosting, cloudcarehost reseller')
+@section('meta_author', 'cloudcarehost')
 
 <style>
     html { scroll-behavior: smooth; }
@@ -93,19 +127,26 @@
                     Build Your Hosting Business with Reseller Hosting
                 </h2>
                 <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                    Build and grow your own hosting brand with reliable reseller hosting from CloudCareHost. Get the resources, control, and hosting infrastructure you need to offer professional web hosting plans to your customers under your own brand.
+                    Build and grow your own hosting brand with reliable reseller hosting from cloudcarehost. Get the resources, control, and hosting infrastructure you need to offer professional web hosting plans to your customers under your own brand.
                 </p>
+                @if($startingPrice !== null)
+                <div class="mb-8">
+                    <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
+                    <div class="text-4xl font-extrabold text-gray-900 font-poppins">
+                        <div class="flex items-center justify-center lg:justify-start gap-3">
+                            <div class="hero-price-container">
+                                <span class="hero-currency">{!! $currencyPrefix !!}</span><span class="hero-price">{{ number_format($startingPrice, 2) }}</span><span class="text-lg text-gray-500 font-normal">/mo</span>
+                            </div>
+                            <div class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
+                                Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endif
                 <div class="flex justify-center lg:justify-start mb-8">
                     <a href="#plansData" class="cch-btn cch-btn-lg">Start Reselling Hosting</a>
                 </div>
-                @if($startingPrice !== null)
-                <p class="text-sm text-gray-500">
-                    Plans from <span class="font-extrabold text-gray-900 text-xl">{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}</span><span class="text-gray-400">/mo</span>
-                    @if($maxDiscount > 0)
-                    <span class="ml-2 text-sky-600 font-semibold">Save up to {{ $maxDiscount }}%</span>
-                    @endif
-                </p>
-                @endif
             </div>
 
             <div class="lg:col-span-6">
@@ -207,7 +248,7 @@
                 Reseller hosting lets you buy hosting resources from a hosting provider and offer them to your own customers under your brand. You can create hosting packages, manage separate customer accounts, set your own pricing, and build hosting services around your business.
             </p>
             <p class="text-lg text-gray-600 leading-relaxed mt-4">
-                CloudCareHost provides the underlying hosting infrastructure, while you manage the customer-facing side of your hosting business. This makes reseller hosting a practical choice for web designers, developers, digital agencies, entrepreneurs, and businesses looking to add hosting to their existing services.
+                cloudcarehost provides the underlying hosting infrastructure, while you manage the customer-facing side of your hosting business. This makes reseller hosting a practical choice for web designers, developers, digital agencies, entrepreneurs, and businesses looking to add hosting to their existing services.
             </p>
         </div>
         @php
@@ -290,7 +331,7 @@
                 <p class="text-2xl font-extrabold mb-2">Northline Hosting</p>
                 <p class="text-slate-400 text-sm mb-6">ns1.northlinehosting.com · ns2.northlinehosting.com</p>
                 <div class="space-y-3 text-sm">
-                    <div class="flex justify-between border-b border-white/10 pb-2"><span>Invoice from</span><span class="font-semibold">Northline, not CloudCareHost</span></div>
+                    <div class="flex justify-between border-b border-white/10 pb-2"><span>Invoice from</span><span class="font-semibold">Northline, not cloudcarehost</span></div>
                     <div class="flex justify-between border-b border-white/10 pb-2"><span>Support channel</span><span class="font-semibold">Your team first</span></div>
                     <div class="flex justify-between"><span>Client dashboard</span><span class="font-semibold">Your brand experience</span></div>
                 </div>
@@ -394,7 +435,7 @@
 <section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Reliable Hosting Infrastructure for Your Customers</h2>
-        <p class="text-gray-600 text-lg mb-10 max-w-3xl">Your customers expect their websites to load smoothly and remain accessible throughout the day. CloudCareHost Reseller Hosting is built on reliable hosting infrastructure designed to deliver the performance and resources your hosting business needs.</p>
+        <p class="text-gray-600 text-lg mb-10 max-w-3xl">Your customers expect their websites to load smoothly and remain accessible throughout the day. cloudcarehost Reseller Hosting is built on reliable hosting infrastructure designed to deliver the performance and resources your hosting business needs.</p>
         <div class="max-w-3xl mx-auto space-y-3">
             @foreach([
                 ['Fast Storage Technology', 'High-speed storage helps websites access files and data efficiently, supporting faster website response times and smoother hosting performance.'],
@@ -419,7 +460,7 @@
 <section class="bg-slate-900 text-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-4">Keep Your Customers’ Websites Protected</h2>
-        <p class="text-slate-300 text-lg mb-12 max-w-3xl">A dependable hosting business starts with a secure foundation. CloudCareHost Reseller Hosting includes essential security and reliability features that help safeguard customer websites, hosting accounts, and data while supporting a stable hosting environment.</p>
+        <p class="text-slate-300 text-lg mb-12 max-w-3xl">A dependable hosting business starts with a secure foundation. cloudcarehost Reseller Hosting includes essential security and reliability features that help safeguard customer websites, hosting accounts, and data while supporting a stable hosting environment.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
             @foreach([
                 ['Free SSL Certificates', 'Help your customers secure website connections with SSL certificates, providing encrypted communication between their websites and visitors.'],
@@ -532,7 +573,7 @@
 <section class="bg-slate-50 py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 text-center">Why Use Reseller Hosting Instead of Managing Your Own Servers?</h2>
-        <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto text-lg">Launching a hosting business is easier when the infrastructure is already in place. With CloudCareHost Reseller Hosting, you can build your hosting brand, create your own plans, and manage customer accounts without taking on the full responsibility of running a server environment.<br><br>Instead of investing your time and budget into server infrastructure, you can put your attention where it matters most: attracting customers, delivering great service, and growing your business.</p>
+        <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto text-lg">Launching a hosting business is easier when the infrastructure is already in place. With cloudcarehost Reseller Hosting, you can build your hosting brand, create your own plans, and manage customer accounts without taking on the full responsibility of running a server environment.<br><br>Instead of investing your time and budget into server infrastructure, you can put your attention where it matters most: attracting customers, delivering great service, and growing your business.</p>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-slate-200">
             <div class="bg-white p-8 md:p-10">
                 <p class="text-[11px] font-bold uppercase tracking-widest text-sky-600 mb-5">Reseller Hosting Gives You</p>
@@ -585,7 +626,7 @@
 <section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Start Your Hosting Business in 5 Simple Steps</h2>
-        <p class="text-gray-600 mb-12 max-w-3xl text-lg">Turn your hosting idea into a service your customers can buy. CloudCareHost gives you the hosting foundation and management tools, while you shape the brand, packages, pricing, and customer experience.</p>
+        <p class="text-gray-600 mb-12 max-w-3xl text-lg">Turn your hosting idea into a service your customers can buy. cloudcarehost gives you the hosting foundation and management tools, while you shape the brand, packages, pricing, and customer experience.</p>
         <div class="space-y-4">
             @foreach([
                 ['01', 'Choose Your Reseller Hosting Plan', 'Start with a plan that matches your business goals. Consider the number of websites you want to host, required storage, bandwidth, and the resources you expect your customers to use.'],
@@ -609,13 +650,13 @@
     <div class="container max-w-screen-xl mx-auto px-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div class="lg:col-span-4">
-                <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 sticky top-28">Why Resellers Choose CloudCareHost</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 sticky top-28">Why Resellers Choose cloudcarehost</h2>
             </div>
             <div class="lg:col-span-8 space-y-8">
-                <p class="text-gray-600 mb-8 text-lg">Your hosting business needs more than server space. CloudCareHost gives you the infrastructure, tools, and support to create a hosting service that fits your brand and grows with your customer base.</p>
+                <p class="text-gray-600 mb-8 text-lg">Your hosting business needs more than server space. cloudcarehost gives you the infrastructure, tools, and support to create a hosting service that fits your brand and grows with your customer base.</p>
                 @foreach([
                     ['Performance You Can Sell', 'Give your customers a hosting experience built around responsive performance, fast storage, and reliable infrastructure. Offer hosting plans that are ready for the websites and applications your customers rely on.'],
-                    ['Infrastructure We Manage', 'CloudCareHost takes care of the underlying hosting infrastructure, so you can spend more time managing your services, serving customers, and building your business.'],
+                    ['Infrastructure We Manage', 'cloudcarehost takes care of the underlying hosting infrastructure, so you can spend more time managing your services, serving customers, and building your business.'],
                     ['Built to Scale', 'Start with the resources your business needs today and expand as your customer base grows. Our reseller hosting plans give you room to develop your hosting services over time.'],
                     ['Security-First Hosting', 'Keep customer websites within a hosting environment supported by essential security features, including SSL, malware protection, firewall protection, DDoS protection, backups, and server monitoring.'],
                     ['Human Support', 'Get assistance from a real support team when you need help with your hosting environment. Our team is here to support your hosting operations and help you keep your customer services running smoothly.'],
@@ -636,16 +677,16 @@
 <section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <div class="rounded-[2rem] bg-slate-900 text-white p-8 md:p-14">
-            <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-4 max-w-3xl">Already Reselling Hosting? Move Your Business to CloudCareHost.</h2>
-            <p class="text-slate-300 mb-10 max-w-3xl">Switch your existing hosting business to CloudCareHost with a simple, organized migration process. Our team reviews your current setup, plans the transfer, and helps move eligible accounts to your new reseller environment.</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-4 max-w-3xl">Already Reselling Hosting? Move Your Business to cloudcarehost.</h2>
+            <p class="text-slate-300 mb-10 max-w-3xl">Switch your existing hosting business to cloudcarehost with a simple, organized migration process. Our team reviews your current setup, plans the transfer, and helps move eligible accounts to your new reseller environment.</p>
             <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
                 @foreach([
                     ['Share Your Hosting Details', 'Tell us about your current server, control panel, accounts, domains, and hosting requirements.'],
                     ['Review Your Setup', 'We assess your environment and identify the websites, emails, databases, and accounts ready for migration.'],
                     ['Plan the Migration', 'We prepare the transfer based on your account structure and hosting requirements.'],
-                    ['Move Eligible Accounts', 'Your approved hosting accounts and associated data are transferred to CloudCareHost.'],
+                    ['Move Eligible Accounts', 'Your approved hosting accounts and associated data are transferred to cloudcarehost.'],
                     ['Test & Verify', 'Websites, databases, email services, and other key components are checked after migration.'],
-                    ['Go Live', 'Complete the required DNS or nameserver updates and start managing your hosting business with CloudCareHost.']
+                    ['Go Live', 'Complete the required DNS or nameserver updates and start managing your hosting business with cloudcarehost.']
                     ] as $i => $step)
                 <li class="flex gap-3 items-start bg-slate-800 p-4 rounded-xl border border-slate-700">
                     <span class="text-sky-400 font-black mt-1">{{ sprintf('%02d', $i + 1) }}</span>
@@ -691,8 +732,8 @@
 <section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <div class="text-center max-w-3xl mx-auto mb-12">
-            <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Trusted by Businesses Building with CloudCareHost</h2>
-            <p class="text-gray-600 text-lg">Hosting businesses, agencies, and independent professionals choose CloudCareHost for reliable infrastructure, straightforward management, and responsive support.</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Trusted by Businesses Building with cloudcarehost</h2>
+            <p class="text-gray-600 text-lg">Hosting businesses, agencies, and independent professionals choose cloudcarehost for reliable infrastructure, straightforward management, and responsive support.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach([
@@ -718,7 +759,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
                 <h2 class="text-3xl font-extrabold font-poppins text-gray-900 mb-4">Support When You Are the Host</h2>
-                <p class="text-gray-600 mb-6">You stay the first contact for your customers. When the issue is platform-level, CloudCareHost is available around the clock so you are not debugging hardware alone.</p>
+                <p class="text-gray-600 mb-6">You stay the first contact for your customers. When the issue is platform-level, cloudcarehost is available around the clock so you are not debugging hardware alone.</p>
                 <ul class="space-y-2 text-gray-700">
                     <li>Live chat for urgent account and server questions</li>
                     <li>Guides for WHM, DNS, and common client requests</li>
@@ -752,7 +793,7 @@
                 ['Can I create multiple hosting accounts?', 'Yes. Reseller hosting allows you to create separate hosting accounts for your customers and assign them to the hosting packages you have configured.'],
                 ['Can I upgrade my reseller hosting plan?', 'Yes. You can upgrade your reseller hosting plan when your business requires additional storage, bandwidth, accounts, or other resources. The available upgrade options depend on your hosting provider.'],
                 ['Is reseller hosting suitable for web agencies?', 'Yes. Reseller hosting is well suited to web agencies that manage multiple client websites and want to include hosting as part of their website design, development, maintenance, or digital services.'],
-                ['Can I migrate from another reseller hosting provider?', 'Yes. You can migrate eligible websites and hosting accounts from another provider to CloudCareHost. Our migration team can review your existing setup and help plan the transfer.'],
+                ['Can I migrate from another reseller hosting provider?', 'Yes. You can migrate eligible websites and hosting accounts from another provider to cloudcarehost. Our migration team can review your existing setup and help plan the transfer.'],
                 ['How do I make money with reseller hosting?', 'You make money by purchasing reseller hosting resources and creating your own hosting packages at prices that support your business model. You can sell hosting directly to customers or bundle it with services such as web design, development, maintenance, and digital marketing.']
             ] as $faq)
             <div class="border border-slate-200 rounded-xl overflow-hidden">
@@ -842,12 +883,12 @@
 
 @push('schema')
 <script type="application/ld+json">
-{ "@@context": "https://schema.org", "@@type": "Product", "name": "Reseller Hosting", "description": "White-label reseller hosting with WHM, cPanel, and CloudCareHost infrastructure.", "url": "{{ url()->current() }}", "image": "{{ asset('images/vectors/reseller-hosting.svg') }}", "brand": { "@@type": "Brand", "name": "CloudCareHost" }, "sku": "CCH-RESELLER", "category": "Web Hosting", "offers": [ @foreach($data as $plan) { "@@type": "Offer", "name": "{{ $plan->name }}", "priceCurrency": "USD", "price": "{{ $plan->usd_monthly }}", "availability": "https://schema.org/InStock", "url": "{{ $plan->product_url }}" }@if(!$loop->last),@endif @endforeach ] }
+{ "@@context": "https://schema.org", "@@type": "Product", "name": "Reseller Hosting", "description": "White-label reseller hosting with WHM, cPanel, and cloudcarehost infrastructure.", "url": "{{ url()->current() }}", "image": "{{ asset('images/vectors/reseller-hosting.svg') }}", "brand": { "@@type": "Brand", "name": "cloudcarehost" }, "sku": "CCH-RESELLER", "category": "Web Hosting", "offers": [ @foreach($data as $plan) { "@@type": "Offer", "name": "{{ $plan->name }}", "priceCurrency": "USD", "price": "{{ $plan->usd_monthly }}", "availability": "https://schema.org/InStock", "url": "{{ $plan->product_url }}" }@if(!$loop->last),@endif @endforeach ] }
 </script>
 @endpush
 @push('schema')
 <script type="application/ld+json">
-{ "@@context": "https://schema.org", "@@type": "FAQPage", "mainEntity": [ { "@@type": "Question", "name": "What is reseller hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "Reseller hosting lets you buy a pool of hosting resources and split it into separate accounts that you sell under your own brand." } }, { "@@type": "Question", "name": "Can I sell hosting under my own brand?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. White-label reseller hosting is built so clients see your packages, pricing, nameservers, and support." } }, { "@@type": "Question", "name": "Do I need technical knowledge to use reseller hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "You should be comfortable with domains and cPanel-level tasks. You do not need to administer physical servers." } }, { "@@type": "Question", "name": "What is WHM?", "acceptedAnswer": { "@@type": "Answer", "text": "WHM is the reseller control panel used to create packages, add accounts, and allocate resources." } }, { "@@type": "Question", "name": "Can I migrate from another reseller hosting provider?", "acceptedAnswer": { "@@type": "Answer", "text": "Often yes. Share your current setup with the CloudCareHost migration team to review eligible accounts." } } ] }
+{ "@@context": "https://schema.org", "@@type": "FAQPage", "mainEntity": [ { "@@type": "Question", "name": "What is reseller hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "Reseller hosting lets you buy a pool of hosting resources and split it into separate accounts that you sell under your own brand." } }, { "@@type": "Question", "name": "Can I sell hosting under my own brand?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. White-label reseller hosting is built so clients see your packages, pricing, nameservers, and support." } }, { "@@type": "Question", "name": "Do I need technical knowledge to use reseller hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "You should be comfortable with domains and cPanel-level tasks. You do not need to administer physical servers." } }, { "@@type": "Question", "name": "What is WHM?", "acceptedAnswer": { "@@type": "Answer", "text": "WHM is the reseller control panel used to create packages, add accounts, and allocate resources." } }, { "@@type": "Question", "name": "Can I migrate from another reseller hosting provider?", "acceptedAnswer": { "@@type": "Answer", "text": "Often yes. Share your current setup with the cloudcarehost migration team to review eligible accounts." } } ] }
 </script>
 @endpush
 @include('hosting.partials.collection-plans')

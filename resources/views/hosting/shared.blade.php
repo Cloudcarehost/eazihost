@@ -1,8 +1,42 @@
+@php 
+$startingPrice = null; 
+$maxDiscount = 0; 
+$currencyPrefix = '$'; 
+foreach($data as $plan) { 
+    $price = null; 
+    $discount = 0; 
+    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { 
+        $price = $plan->usd_triennially / 36; 
+        $discount = $plan->usd_discounted_triennially ?? 0; 
+    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { 
+        $price = $plan->usd_biennially / 24; 
+        $discount = $plan->usd_discounted_biennially ?? 0; 
+    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { 
+        $price = $plan->usd_annually / 12; 
+        $discount = $plan->usd_discounted_annually ?? 0; 
+    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) { 
+        $price = $plan->usd_semiannually / 6; 
+        $discount = $plan->usd_discounted_semiannually ?? 0; 
+    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) { 
+        $price = $plan->usd_quarterly / 3; 
+        $discount = $plan->usd_discounted_quaterly ?? 0; 
+    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { 
+        $price = $plan->usd_monthly; 
+        $discount = 0; 
+    } 
+    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { 
+        $startingPrice = $price; 
+        $maxDiscount = $discount; 
+        $currencyPrefix = $plan->usd_prefix; 
+    } 
+} 
+@endphp
+
 <x-hosting-layout title="Fast, Secure & Affordable Shared Hosting" description="Step into the online world with hosting optimized for performance and user-friendliness.">
-@section('title', 'Shared Hosting with cPanel | Affordable & Reliable - CloudCareHost')
+@section('title', 'Shared Hosting with cPanel | Affordable & Reliable - cloudcarehost')
 @section('meta_description', 'Get easy-to-use shared hosting with cPanel, SSD storage, free SSL, and 24/7 support. Perfect for personal websites, startups, and small businesses.')
 @section('meta_keywords', 'shared hosting, cpanel hosting, best shared hosting, affordable shared hosting, fast shared hosting')
-@section('meta_author', 'Cloud Care Host')
+@section('meta_author', 'cloudcarehost')
 
 @php
     $startingPrice = null;
@@ -233,7 +267,23 @@
                     <p class="text-lg md:text-xl text-slate-700 mb-10 leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
                         Launch your website with reliable shared web hosting built for speed, security, and simplicity. Get cPanel, free SSL, fast SSD-powered performance, daily backups, and 24/7 expert support, all at a price that fits your budget.
                     </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
+                    @if($startingPrice !== null)
+<div class="mb-8">
+    <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
+    <div class="text-4xl font-extrabold text-gray-900 font-poppins">
+        <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="hero-price-container">
+                <span class="hero-currency">{!! $currencyPrefix !!}</span><span class="hero-price">{{ number_format($startingPrice, 2) }}</span><span class="text-lg text-gray-500 font-normal">/mo</span>
+            </div>
+            <div class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
+                Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
+<div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
                         <a href="#plansData" class="sh-btn text-lg border-none hover:text-white visited:text-white text-white">Get Started Today</a>
                     </div>
                 </div>
@@ -262,7 +312,7 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6">Everything You Need to Host Your Website</h2>
-                <p class="text-lg text-slate-600">From launching your first website to managing a growing business site, CloudCareHost gives you the essential tools and support you need in one shared hosting plan.</p>
+                <p class="text-lg text-slate-600">From launching your first website to managing a growing business site, cloudcarehost gives you the essential tools and support you need in one shared hosting plan.</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -271,7 +321,7 @@
                     ['Reliable Uptime', 'fa-arrow-up', 'emerald', 'Keep your website available when visitors need it, with dependable server infrastructure built for consistent performance.'],
                     ['Easy to Manage', 'fa-sliders-h', 'indigo', 'Manage your website, domains, files, databases, and email from a simple control panel without needing advanced technical skills.'],
                     ['Built-In Security', 'fa-shield-alt', 'rose', 'Protect your website with essential security features such as SSL and server-level protection, helping keep your website and visitor data safer.'],
-                    ['Free Website Migration', 'fa-exchange-alt', 'amber', 'Moving from another hosting provider? Our team can help transfer your website to CloudCareHost, making the switch easier and less stressful.'],
+                    ['Free Website Migration', 'fa-exchange-alt', 'amber', 'Moving from another hosting provider? Our team can help transfer your website to cloudcarehost, making the switch easier and less stressful.'],
                     ['24/7 Expert Support', 'fa-user-tie', 'sky', 'Get help whenever you need it. Our support team is available around the clock to help with hosting issues, website setup, and technical questions.']
                 ] as $item)
                 <div class="organic-panel p-8 text-center group border border-sky-100">
@@ -336,7 +386,7 @@
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">What Is Shared Hosting?</h2>
             <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-6">Shared hosting is a type of web hosting where multiple websites use the resources of the same physical server. Instead of paying for an entire server, you share the server infrastructure with other websites, which makes shared hosting a practical and affordable choice for personal websites, blogs, startups, and small businesses.</p>
-            <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-16">With CloudCareHost, the technical side is handled for you, so you can focus on building and managing your website rather than maintaining a server.</p>
+            <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-16">With cloudcarehost, the technical side is handled for you, so you can focus on building and managing your website rather than maintaining a server.</p>
             
             <div class="glass-box p-8 lg:p-12 mb-16 bg-gradient-to-tr from-sky-50 to-white">
                 <h3 class="text-xl font-bold text-center mb-10">How Does Shared Hosting Work?</h3>
@@ -366,7 +416,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
                 @foreach([
                     ['Infrastructure costs are shared', 'The cost of server hardware, networking, data center facilities, and other infrastructure is spread across multiple hosting accounts.'],
-                    ['Server management is handled by the provider', 'CloudCareHost takes care of essential server maintenance, allowing you to manage your website without becoming a server administrator.'],
+                    ['Server management is handled by the provider', 'cloudcarehost takes care of essential server maintenance, allowing you to manage your website without becoming a server administrator.'],
                     ['No dedicated hardware is required', 'You get the hosting resources needed for your website without the expense of renting a complete physical server.'],
                     ['No advanced server administration is required', 'You can manage common website tasks through the hosting control panel instead of dealing with complex server commands and configurations.']
                 ] as $item)
@@ -418,7 +468,7 @@
                 </div>
                 <div class="order-1 lg:order-2">
                     <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Powerful Features, Fast Resources</h2>
-                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">You shouldn't need to be a server expert to run a website. CloudCareHost shared hosting brings the essential hosting tools into one straightforward environment, giving you more control without the complexity.</p>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">You shouldn't need to be a server expert to run a website. cloudcarehost shared hosting brings the essential hosting tools into one straightforward environment, giving you more control without the complexity.</p>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                         @foreach([
@@ -444,11 +494,11 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
                 <div>
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Shared Hosting Built for Faster Websites</h2>
-                    <p class="text-slate-600 mb-8 leading-relaxed">Website speed matters from the moment someone lands on your page. Slow loading can frustrate visitors, increase drop-offs, and make everyday website management feel harder than it should. CloudCareHost combines fast storage, server optimization, caching, and modern hosting technology to give your website a responsive environment.</p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Website speed matters from the moment someone lands on your page. Slow loading can frustrate visitors, increase drop-offs, and make everyday website management feel harder than it should. cloudcarehost combines fast storage, server optimization, caching, and modern hosting technology to give your website a responsive environment.</p>
                     
                     <div class="space-y-6">
                         @foreach([
-                            ['Fast Server Infrastructure', 'Your website needs more than just storage space. It needs an infrastructure that can respond quickly when visitors request pages, images, files, or database content. CloudCareHost uses performance-focused server infrastructure to keep everyday website workloads running smoothly.'],
+                            ['Fast Server Infrastructure', 'Your website needs more than just storage space. It needs an infrastructure that can respond quickly when visitors request pages, images, files, or database content. cloudcarehost uses performance-focused server infrastructure to keep everyday website workloads running smoothly.'],
                             ['Optimized Caching', 'Caching allows frequently requested website content to be served faster instead of being generated from scratch every time. With the right caching setup, pages can load more quickly and your server can handle repeated requests more efficiently.'],
                             ['Content Delivery Support', 'Visitors may come from different cities or countries, so distance can affect how quickly website content reaches them. Content delivery support helps serve static website assets such as images, CSS, and JavaScript from locations closer to your visitors.']
                         ] as $index => $item)
@@ -464,7 +514,7 @@
                 </div>
                 <div class="organic-panel p-8 lg:p-12 border border-slate-200 shadow-lg bg-white">
                     <h3 class="text-2xl font-bold text-slate-900 mb-6">Latest Technology Stack</h3>
-                    <p class="text-slate-600 mb-6 text-sm">A fast website depends on more than one feature. CloudCareHost brings together modern technologies across the hosting environment, including:</p>
+                    <p class="text-slate-600 mb-6 text-sm">A fast website depends on more than one feature. cloudcarehost brings together modern technologies across the hosting environment, including:</p>
                     <ul class="space-y-4">
                         @foreach([
                             'Modern PHP versions for better compatibility with current websites and applications',
@@ -486,7 +536,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32 bg-white rounded-3xl p-8 lg:p-12 border border-slate-100 shadow-sm">
                 <div>
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Protect Your Website with Built-In Hosting Security</h2>
-                    <p class="text-slate-600 mb-8 leading-relaxed">A website can face unwanted traffic, malware, automated attacks, and other online threats at any time. CloudCareHost includes essential security layers natively.</p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">A website can face unwanted traffic, malware, automated attacks, and other online threats at any time. cloudcarehost includes essential security layers natively.</p>
                     
                     <div class="space-y-4">
                         @foreach([
@@ -516,7 +566,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                 <div>
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Manage Your Website Without Technical Complexity</h2>
-                    <p class="text-slate-600 mb-8 leading-relaxed">You shouldn't need to understand server administration just to manage a website. CloudCareHost gives you practical tools for handling everyday hosting tasks, from uploading files and creating email accounts to managing domains and databases.</p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">You shouldn't need to understand server administration just to manage a website. cloudcarehost gives you practical tools for handling everyday hosting tasks, from uploading files and creating email accounts to managing domains and databases.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         @foreach([
                             ['Easy Hosting Dashboard', 'Access the tools you need from a centralized hosting interface. Manage your website and hosting settings without having to work directly with complicated server commands.'],
@@ -536,12 +586,12 @@
 
                 <div class="glass-box bg-sky-50 border-sky-100 p-8 lg:p-12 rounded-[2rem]">
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Launch Your Website in 4 Simple Steps</h2>
-                    <p class="text-slate-600 mb-8 text-sm">Getting a website online does not have to involve complicated server setup. With CloudCareHost shared hosting, you can go from choosing your plan to publishing your website in a few straightforward steps.</p>
+                    <p class="text-slate-600 mb-8 text-sm">Getting a website online does not have to involve complicated server setup. With cloudcarehost shared hosting, you can go from choosing your plan to publishing your website in a few straightforward steps.</p>
                     
                     <div class="space-y-6">
                         @foreach([
                             ['Step 1: Choose a Shared Hosting Plan', 'Start with a shared hosting plan that matches your website\'s needs. Consider your expected traffic, number of websites, storage requirements, email accounts, and the applications you plan to run.'],
-                            ['Step 2: Connect or Register a Domain', 'Choose a domain name that represents your website or business. You can register a new domain or connect a domain you already own by pointing it to your CloudCareHost hosting account.'],
+                            ['Step 2: Connect or Register a Domain', 'Choose a domain name that represents your website or business. You can register a new domain or connect a domain you already own by pointing it to your cloudcarehost hosting account.'],
                             ['Step 3: Build Your Website', 'Now bring your website to life. Install WordPress, upload your existing website files, or use another supported application to create your pages, add content, and customize your site.'],
                             ['Step 4: Publish and Grow', 'Check your pages, forms, links, images, and mobile experience before going live. Once everything looks right, publish your website and keep improving it as your visitors and business grow.']
                         ] as $index => $item)
@@ -556,7 +606,7 @@
                     </div>
                     
                     <div class="mt-8 text-center">
-                        <a href="#plansData" class="sh-btn text-sm w-full font-bold py-3 hover:text-white border-transparent">Start Your Website with CloudCareHost</a>
+                        <a href="#plansData" class="sh-btn text-sm w-full font-bold py-3 hover:text-white border-transparent">Start Your Website with cloudcarehost</a>
                     </div>
                 </div>
             </div>
@@ -675,16 +725,16 @@
     {{-- 14. WHY CHOOSE CLOUDCAREHOST --}}
     <section class="section-spacing bg-white border-b border-slate-100">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-6">Why Choose CloudCareHost for Shared Hosting?</h2>
-            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">Finding the right shared hosting provider is about more than server space. You need an environment that is easy to use, performs well, provides essential security, and gives you access to help when something goes wrong. CloudCareHost brings these essentials together in one hosting platform.</p>
+            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-6">Why Choose cloudcarehost for Shared Hosting?</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">Finding the right shared hosting provider is about more than server space. You need an environment that is easy to use, performs well, provides essential security, and gives you access to help when something goes wrong. cloudcarehost brings these essentials together in one hosting platform.</p>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach([
-                    ['Hosting Designed for Growing Websites', 'CloudCareHost gives you a practical starting point, with the option to move to a more powerful hosting solution as your resource needs increase.'],
-                    ['Performance-Focused Infrastructure', 'CloudCareHost uses fast storage, optimized server technology, caching support, and modern software to create a rapid environment.'],
+                    ['Hosting Designed for Growing Websites', 'cloudcarehost gives you a practical starting point, with the option to move to a more powerful hosting solution as your resource needs increase.'],
+                    ['Performance-Focused Infrastructure', 'cloudcarehost uses fast storage, optimized server technology, caching support, and modern software to create a rapid environment.'],
                     ['Easy for Beginners', 'With an easy-to-use hosting control panel, you can handle everyday tasks without needing advanced technical knowledge.'],
-                    ['Security Built Into the Environment', 'CloudCareHost includes essential hosting security measures such as SSL, threat protection, firewall capabilities, and backups.'],
-                    ['Human Support When You Need It', 'CloudCareHost provides 24/7 support so you can reach a real support team for hosting-related questions and technical issues.'],
+                    ['Security Built Into the Environment', 'cloudcarehost includes essential hosting security measures such as SSL, threat protection, firewall capabilities, and backups.'],
+                    ['Human Support When You Need It', 'cloudcarehost provides 24/7 support so you can reach a real support team for hosting-related questions and technical issues.'],
                     ['A Complete Hosting Ecosystem', 'You can start simple and upgrade securely when your website genuinely needs more power and flexibility.']
                 ] as $item)
                 <div class="group">
@@ -700,8 +750,8 @@
         <div class="container max-w-screen-xl mx-auto px-4">
             
             <div class="glass-box p-8 lg:p-12 mb-16 bg-gradient-to-tr from-emerald-50 to-white">
-                <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Move Your Website to CloudCareHost with Confidence</h2>
-                <p class="text-center font-medium text-slate-700 max-w-2xl mx-auto mb-10">Changing web hosts can feel complicated when your website already has files, databases, email accounts, and settings in place. CloudCareHost helps make the transition easier with free website migration assistance.</p>
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Move Your Website to cloudcarehost with Confidence</h2>
+                <p class="text-center font-medium text-slate-700 max-w-2xl mx-auto mb-10">Changing web hosts can feel complicated when your website already has files, databases, email accounts, and settings in place. cloudcarehost helps make the transition easier with free website migration assistance.</p>
                 
                 <h3 class="text-xl font-bold text-center mb-10">How Website Migration Works</h3>
                 <div class="flex flex-col md:flex-row items-baseline justify-between gap-6 relative">
@@ -728,7 +778,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 @foreach([
-                    ['Existing Website Migration', 'Move an existing website from another hosting provider to CloudCareHost.'],
+                    ['Existing Website Migration', 'Move an existing website from another hosting provider to cloudcarehost.'],
                     ['Database Migration', 'Transfer databases for WordPress, PHP websites, and ecommerce stores.'],
                     ['File Transfer', 'Move your website files, folders, images, scripts, and other required content.'],
                     ['Basic Configuration Support', 'Get assistance with essential hosting settings needed for setup.'],
@@ -751,7 +801,7 @@
                 <div class="lg:col-span-1">
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Hosting Support When You Need It</h2>
                     <p class="text-slate-600 mb-8 leading-relaxed">Good web hosting is not only about the server. When you have a question, face a hosting issue, or need help with a website move, having access to useful support can save time and frustration.</p>
-                    <p class="text-slate-600 mb-8 leading-relaxed">CloudCareHost provides support resources and technical assistance to help you manage your hosting account with greater confidence.</p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">cloudcarehost provides support resources and technical assistance to help you manage your hosting account with greater confidence.</p>
                 </div>
                 <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     @foreach([
@@ -797,7 +847,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
                 <div class="organic-panel p-6 border-t-4 border-sky-500">
                     <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;Using CloudCareHost for around four months for my AI agent. The uptime has been good so far, and whenever I needed help, the support team responded quickly. Overall, the experience has been smooth.&quot;</p>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;Using cloudcarehost for around four months for my AI agent. The uptime has been good so far, and whenever I needed help, the support team responded quickly. Overall, the experience has been smooth.&quot;</p>
                     <div class="font-bold text-slate-900 text-sm">Yash Patil</div>
                     <div class="text-xs text-sky-600 font-bold">AI Developer | India</div>
                 </div>
@@ -811,7 +861,7 @@
 
                 <div class="organic-panel p-6 border-t-4 border-emerald-500">
                     <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
-                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I use CloudCareHost for a few smaller client websites. What I like most is that I can manage the usual hosting tasks without spending a lot of time dealing with the server itself. Support has also been helpful when I’ve had questions.&quot;</p>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I use cloudcarehost for a few smaller client websites. What I like most is that I can manage the usual hosting tasks without spending a lot of time dealing with the server itself. Support has also been helpful when I’ve had questions.&quot;</p>
                     <div class="font-bold text-slate-900 text-sm">Kenji Nakamura</div>
                     <div class="text-xs text-emerald-600 font-bold">Freelance Web Developer | Japan</div>
                 </div>
@@ -882,11 +932,11 @@
                     ['Can I host a WordPress website on shared hosting?', 'Yes. WordPress works well on shared hosting, especially for blogs, portfolios, business websites, and smaller online stores. You can install WordPress, manage its files and database, and run your website from the hosting account.'],
                     ['Is shared hosting secure?', 'Shared hosting can be secure when the hosting provider uses appropriate security measures. Features such as SSL, malware protection, firewalls, DDoS protection, backups, and server monitoring can help protect your website. You should also keep WordPress, plugins, themes, and other applications updated.'],
                     ['How many websites can I host?', 'It depends on the shared hosting plan. Some plans support one website, while others allow multiple websites or domains. Check the specific plan\'s website and domain limits before purchasing.'],
-                    ['Can I upgrade my hosting plan later?', 'Yes. Most hosting providers offer larger shared hosting plans or other hosting options as your requirements increase. With CloudCareHost, you can move to a more powerful hosting solution when your website needs additional resources.'],
+                    ['Can I upgrade my hosting plan later?', 'Yes. Most hosting providers offer larger shared hosting plans or other hosting options as your requirements increase. With cloudcarehost, you can move to a more powerful hosting solution when your website needs additional resources.'],
                     ['What happens if my website outgrows shared hosting?', 'You can upgrade to VPS hosting or another higher-resource solution. This gives your website access to more resources and greater control than a typical shared hosting environment.'],
                     ['Does shared hosting include email hosting?', 'It can. Many shared hosting plans include domain-based email accounts, but the number of mailboxes and available storage depends on the plan. Check the plan details to see exactly what is included.'],
                     ['Do I need technical knowledge to use shared hosting?', 'No. You do not need advanced server administration skills for most shared hosting tasks. A control panel lets you handle common activities such as managing files, domains, databases, email accounts, SSL, and applications.'],
-                    ['Can CloudCareHost migrate my existing website?', 'Yes. CloudCareHost provides website migration assistance for customers moving an existing website to its hosting environment. Depending on the website, migration can include files, databases, and basic configuration.'],
+                    ['Can cloudcarehost migrate my existing website?', 'Yes. cloudcarehost provides website migration assistance for customers moving an existing website to its hosting environment. Depending on the website, migration can include files, databases, and basic configuration.'],
                     ['What is the difference between shared hosting and VPS hosting?', 'Shared hosting places multiple websites on the same server and is generally easier and more affordable to manage. VPS hosting provides dedicated virtual resources and greater server control, making it better suited to websites with higher resource requirements or custom configurations.']
                 ] as $index => $faq)
                 <div class="organic-panel !p-0 overflow-hidden border-slate-200">

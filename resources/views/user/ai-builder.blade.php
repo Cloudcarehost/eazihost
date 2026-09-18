@@ -94,7 +94,7 @@
                 </h1>
                 
                 <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-                    Build a professional website in minutes with CloudCareHost’s AI Website Builder. Describe your idea, let AI create the layout and content, then customize your site without coding or design skills.
+                    Build a professional website in minutes with cloudcarehost’s AI Website Builder. Describe your idea, let AI create the layout and content, then customize your site without coding or design skills.
                 </p>
                 
                 <div class="flex justify-center items-center">
@@ -242,7 +242,7 @@
                                 <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">3</div>
                                 <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-0 md:mr-8 text-left">
                                     <h3 class="font-bold text-gray-900 mb-1">Customize Your Website</h3>
-                                    <p class="text-gray-600 text-sm">Edit the generated content, images, sections, colours, and other design elements to match your brand.</p>
+                                    <p class="text-gray-600 text-sm">Edit the generated content, images, sections, colors, and other design elements to match your brand.</p>
                                 </div>
                             </div>
                             <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active text-right">
@@ -296,7 +296,7 @@
                 <div class="mb-10 text-center">
                     <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">Build Different Types of Websites with AI</h2>
                     <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        Create a website that fits your goal without building every page from scratch. CloudCareHost’s AI Website Builder can help create a strong starting point for business websites, portfolios, landing pages, blogs, agency sites, service websites, personal websites, and online stores.
+                        Create a website that fits your goal without building every page from scratch. cloudcarehost’s AI Website Builder can help create a strong starting point for business websites, portfolios, landing pages, blogs, agency sites, service websites, personal websites, and online stores.
                     </p>
                 </div>
                 
@@ -417,7 +417,7 @@
                 
                 <div class="text-center mb-16">
                     <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Build a Website Without Coding</h2>
-                    <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">You don't need to know HTML, CSS, or JavaScript to get a website online. CloudCareHost’s AI Website Builder takes care of the technical foundation, so beginners can start with an idea, make simple changes, and publish a working website without writing code.</p>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">You don't need to know HTML, CSS, or JavaScript to get a website online. cloudcarehost’s AI Website Builder takes care of the technical foundation, so beginners can start with an idea, make simple changes, and publish a working website without writing code.</p>
                     
                     <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
                         <div class="bg-white/60 backdrop-blur rounded-2xl p-5 border border-white text-left">
@@ -448,12 +448,12 @@
                     <div class="clay-card p-10">
                         <div class="text-4xl text-[#0EA5E9] mb-6"><i class="fas fa-server"></i></div>
                         <h3 class="text-3xl font-black text-gray-900 mb-4">Build, Host, and Manage Your Website in One Place</h3>
-                        <p class="text-gray-600 mb-6 text-sm">Creating a website is only the first step. CloudCareHost brings website creation and hosting together, giving you a single place to get your site online and manage it after launch.</p>
+                        <p class="text-gray-600 mb-6 text-sm">Creating a website is only the first step. cloudcarehost brings website creation and hosting together, giving you a single place to get your site online and manage it after launch.</p>
                         <ul class="space-y-4">
-                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">AI Website Builder & Hosting:</strong> Create your website with AI and host it through CloudCareHost, so you don't need to arrange separate hosting for your new site.</div></li>
-                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Custom Domain Support:</strong> Give your website a professional web address with a custom domain. Domain registration can be arranged through CloudCareHost.</div></li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">AI Website Builder & Hosting:</strong> Create your website with AI and host it through cloudcarehost, so you don't need to arrange separate hosting for your new site.</div></li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Custom Domain Support:</strong> Give your website a professional web address with a custom domain. Domain registration can be arranged through cloudcarehost.</div></li>
                             <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">SSL Protection:</strong> Protect data exchanged between your visitors and website with SSL, helping provide a safer browsing experience and a secure HTTPS connection.</div></li>
-                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Reliable Hosting Infrastructure:</strong> Your website runs on CloudCareHost's hosting infrastructure, providing the server environment needed to keep your site accessible online.</div></li>
+                            <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Reliable Hosting Infrastructure:</strong> Your website runs on cloudcarehost's hosting infrastructure, providing the server environment needed to keep your site accessible online.</div></li>
                             <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Business Email:</strong> Create a professional email address using your domain when business email is included with your selected hosting plan.</div></li>
                             <li class="flex gap-3 text-sm"><i class="fas fa-check text-[#0EA5E9] mt-1"></i> <div><strong class="text-gray-800">Website Management:</strong> After publishing, continue managing your website from the same hosting environment. Update your site, make changes, and keep your online presence current without moving between multiple platforms.</div></li>
                         </ul>
@@ -463,7 +463,7 @@
                     <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-[36px] p-10 text-white shadow-2xl relative overflow-hidden flex flex-col">
                         <div class="absolute top-0 right-0 w-64 h-64 bg-[#0EA5E9]/20 rounded-full blur-[50px]"></div>
                         <h3 class="text-3xl font-black mb-4 relative z-10">Built for Website Performance and Security</h3>
-                        <p class="text-gray-300 mb-6 text-sm relative z-10">A good-looking website should also be dependable when visitors arrive. CloudCareHost combines the hosting environment with essential performance and security measures to help keep your website accessible, responsive, and protected.</p>
+                        <p class="text-gray-300 mb-6 text-sm relative z-10">A good-looking website should also be dependable when visitors arrive. cloudcarehost combines the hosting environment with essential performance and security measures to help keep your website accessible, responsive, and protected.</p>
                         <div class="space-y-4 relative z-10 flex-grow">
                             <div class="flex gap-3">
                                 <i class="fas fa-bolt text-yellow-400 mt-1"></i>
@@ -615,14 +615,14 @@
             </div>
         </section>
 
-        <!-- 16. Why CloudCareHost & 17. Growth -->
+        <!-- 16. Why cloudcarehost & 17. Growth -->
         <section class="py-24 bg-gray-900 text-white relative overflow-hidden z-10">
             <div class="absolute inset-0 bg-[radial-gradient(#374151_1px,transparent_1px)] [background-size:24px_24px] opacity-20"></div>
             <div class="max-w-6xl mx-auto px-4 relative z-10 grid lg:grid-cols-2 gap-20">
                 
                 <div>
-                    <h2 class="text-4xl font-black mb-6">Why Choose CloudCareHost AI Website Builder?</h2>
-                    <p class="text-gray-300 text-lg mb-8 leading-relaxed max-w-xl">CloudCareHost brings AI-assisted website creation and hosting together, giving you a simpler way to move from an initial idea to a live website and continue managing it as your needs grow.</p>
+                    <h2 class="text-4xl font-black mb-6">Why Choose cloudcarehost AI Website Builder?</h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed max-w-xl">cloudcarehost brings AI-assisted website creation and hosting together, giving you a simpler way to move from an initial idea to a live website and continue managing it as your needs grow.</p>
                     <ul class="space-y-6 text-sm text-gray-200">
                         <li class="flex items-start gap-4">
                             <div class="w-8 h-8 rounded-full bg-[#0EA5E9]/20 text-[#0EA5E9] flex items-center justify-center shrink-0 mt-1"><i class="fas fa-magic"></i></div>
@@ -704,8 +704,8 @@
                         <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">Mumbai, India</span>
                     </div>
                 </div>
-                <div class="md:w-1/3 flex justify-center text-[#0EA5E9] opacity-20 relative z-10">
-                    <i class="fas fa-globe-americas text-[12rem]"></i>
+                <div class="md:w-1/3 flex justify-center relative z-10">
+                    <img src="{{ asset('images/cloudcarehost DC.jpeg') }}" alt="Global Data Centers" class="max-w-full h-auto">
                 </div>
             </div>
         </section>
@@ -715,7 +715,7 @@
             <div class="max-w-6xl mx-auto px-4">
                 <div class="text-center mb-16">
                     <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">What Our Customers Say</h2>
-                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choosing a website builder is easier when you can see how other customers actually use it. Here are a few examples of the kind of feedback you can feature from verified CloudCareHost customers.</p>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choosing a website builder is easier when you can see how other customers actually use it. Here are a few examples of the kind of feedback you can feature from verified cloudcarehost customers.</p>
                 </div>
                 
                 <div class="grid md:grid-cols-3 gap-8 mb-16">
@@ -746,7 +746,7 @@
 
                 <div class="clay-card p-10 text-center max-w-4xl mx-auto bg-blue-50/50">
                     <h2 class="text-3xl font-black text-gray-900 mb-4">Real Websites. Real Experiences.</h2>
-                    <p class="text-gray-600 max-w-2xl mx-auto">Feature verified customer stories that show what was built, why the customer chose CloudCareHost, and how they use their website today. Keep each story specific and factual rather than relying on broad claims.</p>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Feature verified customer stories that show what was built, why the customer chose cloudcarehost, and how they use their website today. Keep each story specific and factual rather than relying on broad claims.</p>
                 </div>
             </div>
         </section>
@@ -778,7 +778,7 @@
                             'Can I create a website without coding?' => 'Yes. You can create and customize a website without writing HTML, CSS, JavaScript, or other code. The builder handles the technical foundation while you control the content and design.',
                             'Can I edit an AI-generated website?' => 'Yes. You can modify the generated content, images, sections, colors, fonts, and pages to match your brand and preferences.',
                             'What types of websites can I build with AI?' => 'You can create business websites, portfolios, landing pages, blogs, agency websites, service websites, personal websites, and online stores with an AI website builder.',
-                            'Does CloudCareHost provide hosting with its AI Website Builder?' => 'Yes. CloudCareHost combines AI website creation with hosting, allowing you to build, publish, and manage your website through the same platform.'
+                            'Does cloudcarehost provide hosting with its AI Website Builder?' => 'Yes. cloudcarehost combines AI website creation with hosting, allowing you to build, publish, and manage your website through the same platform.'
                         ];
                     @endphp
                     @foreach($faqs as $q => $a)
@@ -798,7 +798,7 @@
             <div class="absolute inset-0 bg-[#0EA5E9]/5"></div>
             <div class="max-w-4xl mx-auto px-4 relative z-10">
                 <h2 class="text-5xl md:text-6xl font-black text-gray-900 mb-6 tracking-tight">Build Your Website <br/> with AI Today</h2>
-                <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Turn your idea into a professional website without starting from scratch. Create with AI, customize it to fit your needs, and get your website online with CloudCareHost.</p>
+                <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Turn your idea into a professional website without starting from scratch. Create with AI, customize it to fit your needs, and get your website online with cloudcarehost.</p>
                 <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
                     <a href="#plans" class="clay-btn px-12 py-5 text-xl text-white">Start Building with AI</a>
                     <a href="#plans" class="px-8 py-5 text-lg font-bold text-[#0EA5E9] hover:text-blue-800 transition-colors">View Plans <i class="fas fa-arrow-right"></i></a>

@@ -1,8 +1,8 @@
 <x-hosting-layout title="Fast & Reliable WooCommerce Hosting" description="Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance.">
-@section('title', 'WooCommerce Hosting | Fast & Secure Store Hosting - CloudCareHost')
+@section('title', 'WooCommerce Hosting | Fast & Secure Store Hosting - cloudcarehost')
 @section('meta_description', 'Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance. Free SSL, free migration, LiteSpeed, and 24/7 support.')
 @section('meta_keywords', 'woocommerce hosting, managed woocommerce hosting, best hosting for woocommerce, affordable woocommerce hosting, secure woocommerce hosting, woocommerce optimized hosting')
-@section('meta_author', 'Cloud Care Host')
+@section('meta_author', 'cloudcarehost')
 
 <style>
     .wcm-page { font-family: 'Poppins', sans-serif; color: #0f172a; background: #ffffff; overflow-x: hidden; }
@@ -107,7 +107,7 @@
                 <div class="lg:col-span-6">
                     <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> WooCommerce Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-[56px] font-black leading-[1.08] tracking-tight mb-6">Fast &amp; Reliable WooCommerce Hosting</h2>
                     <p class="text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-xl">
-                        Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance. CloudCareHost gives your store the reliable infrastructure and support it needs to deliver a smooth shopping experience.
+                        Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance. cloudcarehost gives your store the reliable infrastructure and support it needs to deliver a smooth shopping experience.
                     </p>
                     @php
                         $startingPrice = null; $maxDiscount = 0; $currencyPrefix = '$';
@@ -120,17 +120,21 @@
                             if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { $startingPrice = $price; $maxDiscount = $discount; $currencyPrefix = $plan->usd_prefix; }
                         }
                     @endphp
-                    @if($startingPrice !== null)
-                        <div class="mb-7">
-                            <span class="text-xs uppercase tracking-widest font-bold text-[#7a7288] block mb-1">Starting at</span>
-                            <div class="flex items-baseline gap-3 flex-wrap">
-                                <span class="text-3xl font-black">{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}<span class="text-base font-semibold text-[#7a7288]">/mo*</span></span>
-                                @if($maxDiscount > 0)
-                                    <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-full">Save {{ $maxDiscount }}%</span>
-                                @endif
-                            </div>
-                        </div>
-                    @endif
+                      @if($startingPrice !== null)
+                      <div class="mb-8">
+                          <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
+                          <div class="text-4xl font-extrabold text-gray-900 font-poppins">
+                              <div class="flex items-center justify-center lg:justify-start gap-3">
+                                  <div class="hero-price-container">
+                                      <span class="hero-currency">{!! $currencyPrefix !!}</span><span class="hero-price">{{ number_format($startingPrice, 2) }}</span><span class="text-lg text-gray-500 font-normal">/mo</span>
+                                  </div>
+                                  <div class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
+                                      Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      @endif
                     <div>
                         <a href="#plansData" class="wcm-cta">Get WooCommerce Hosting <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -383,8 +387,8 @@
     <section class="wcm-s-choose py-16 lg:py-24">
         <div class="wcm-wrap">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <h2 class="text-3xl md:text-4xl font-black mb-4">Why Choose CloudCareHost for WooCommerce Hosting?</h2>
-                <p class="text-lg text-slate-600 leading-relaxed">CloudCareHost combines WooCommerce-focused infrastructure, modern performance technology, security, and responsive support to give online stores a dependable hosting foundation. From launching a new store to handling growing traffic, the environment is built to support the demands of ecommerce.</p>
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Why Choose cloudcarehost for WooCommerce Hosting?</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">cloudcarehost combines WooCommerce-focused infrastructure, modern performance technology, security, and responsive support to give online stores a dependable hosting foundation. From launching a new store to handling growing traffic, the environment is built to support the demands of ecommerce.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-14">
                 @foreach([
@@ -393,7 +397,7 @@
                     ['LiteSpeed Web Server & Caching','LiteSpeed and caching technology help deliver WooCommerce pages faster while reducing unnecessary server workload.'],
                     ['Cloudflare CDN','Delivers static website content from locations closer to visitors, helping improve loading times for customers in different regions.'],
                     ['Free SSL & Website Security','Protect customer connections and strengthen your store with SSL and essential security protection.'],
-                    ['Free WooCommerce Migration','Move an existing WooCommerce store to CloudCareHost without handling the migration process alone.'],
+                    ['Free WooCommerce Migration','Move an existing WooCommerce store to cloudcarehost without handling the migration process alone.'],
                     ['24/7 Human Technical Support','Get assistance from a technical support team whenever hosting issues or questions arise.'],
                     ['Scalable Resources','Upgrade your hosting resources as your product catalog, traffic, and order volume increase.']
                 ] as $row)
@@ -410,7 +414,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div class="wcm-card p-8">
                     <h3 class="text-2xl font-black mb-3">Built for Fast WooCommerce Store Performance</h3>
-                    <p class="text-slate-600 mb-6 leading-relaxed">Store speed can influence how customers browse products, interact with your website, and complete purchases. CloudCareHost uses a performance-focused hosting stack to help WooCommerce stores load efficiently and remain responsive under everyday workloads.</p>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Store speed can influence how customers browse products, interact with your website, and complete purchases. cloudcarehost uses a performance-focused hosting stack to help WooCommerce stores load efficiently and remain responsive under everyday workloads.</p>
                     <ul class="space-y-3 text-sm">
                         @foreach([
                             ['NVMe SSD Storage','Provides faster data access than traditional storage, helping improve overall server responsiveness.'],
@@ -427,7 +431,7 @@
                 </div>
                 <div class="rounded-3xl bg-slate-950 text-white p-8">
                     <h3 class="text-2xl font-black mb-3">Secure Hosting for Your WooCommerce Store</h3>
-                    <p class="text-violet-100 mb-6 leading-relaxed">Protect your store, customer data, and business operations with multiple layers of security built into your CloudCareHost hosting environment.</p>
+                    <p class="text-violet-100 mb-6 leading-relaxed">Protect your store, customer data, and business operations with multiple layers of security built into your cloudcarehost hosting environment.</p>
                     {{-- Vector 2: brutalist shield --}}
                     <svg viewBox="0 0 420 160" class="w-full h-auto mb-6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M210 12l130 40v48c0 52-48 78-130 96C128 178 80 152 80 100V52L210 12z" fill="#7c3aed" stroke="#fde68a" stroke-width="6"/>
@@ -456,7 +460,7 @@
         <div class="wcm-wrap">
             <div class="max-w-3xl mb-12">
                 <h2 class="text-3xl md:text-4xl font-black mb-4">Everything You Need to Manage Your WooCommerce Store</h2>
-                <p class="text-lg text-slate-600 leading-relaxed">CloudCareHost gives you the hosting foundation to run your WooCommerce store while WooCommerce provides the tools to manage your day-to-day ecommerce operations.</p>
+                <p class="text-lg text-slate-600 leading-relaxed">cloudcarehost gives you the hosting foundation to run your WooCommerce store while WooCommerce provides the tools to manage your day-to-day ecommerce operations.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
                 @foreach([
@@ -475,7 +479,7 @@
             </div>
             <div class="wcm-card p-8 lg:p-10">
                 <h3 class="text-2xl font-black mb-3">Built for the WooCommerce Ecosystem</h3>
-                <p class="text-slate-600 leading-relaxed mb-8 max-w-3xl">WooCommerce works with a wide range of tools that help store owners build, sell, optimize, and manage their businesses. CloudCareHost provides a hosting environment that supports the core WordPress and WooCommerce stack along with the themes, plugins, and services commonly used to extend an online store.</p>
+                <p class="text-slate-600 leading-relaxed mb-8 max-w-3xl">WooCommerce works with a wide range of tools that help store owners build, sell, optimize, and manage their businesses. cloudcarehost provides a hosting environment that supports the core WordPress and WooCommerce stack along with the themes, plugins, and services commonly used to extend an online store.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     @foreach([
                         ['WordPress & WooCommerce','Build the foundation of your store with WordPress and WooCommerce.'],
@@ -502,7 +506,7 @@
         <div class="wcm-wrap">
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <h2 class="text-3xl md:text-4xl font-black mb-4 text-white">WooCommerce Hosting for Every Type of Online Store</h2>
-                <p class="text-lg text-slate-200 leading-relaxed">Whether you're launching your first product or managing an established ecommerce business, CloudCareHost provides WooCommerce hosting designed to support different store sizes and business models.</p>
+                <p class="text-lg text-slate-200 leading-relaxed">Whether you're launching your first product or managing an established ecommerce business, cloudcarehost provides WooCommerce hosting designed to support different store sizes and business models.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-4 md:gap-5 auto-rows-fr">
@@ -572,8 +576,8 @@
     <section id="wcm-migrate" class="wcm-s-migrate py-16 lg:py-24">
         <div class="wcm-wrap">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <h2 class="text-3xl md:text-4xl font-black mb-4 text-slate-900">Migrate Your WooCommerce Store to CloudCareHost</h2>
-                <p class="text-lg text-slate-600 leading-relaxed">Moving a live WooCommerce store does not have to mean rebuilding everything from scratch. CloudCareHost helps make the transition straightforward, with a guided migration process designed to keep your store's files, database, products, and essential settings intact.</p>
+                <h2 class="text-3xl md:text-4xl font-black mb-4 text-slate-900">Migrate Your WooCommerce Store to cloudcarehost</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">Moving a live WooCommerce store does not have to mean rebuilding everything from scratch. cloudcarehost helps make the transition straightforward, with a guided migration process designed to keep your store's files, database, products, and essential settings intact.</p>
             </div>
 
             <div class="bg-white rounded-[2rem] shadow-[0_20px_60px_rgba(15,23,42,0.08)] border border-slate-100 overflow-hidden mb-10">
@@ -618,10 +622,10 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 @foreach([
-                    ['Step 1','Choose Your WooCommerce Hosting Plan','Select the CloudCareHost plan that matches your store\'s current requirements and expected growth.'],
-                    ['Step 2','Our Team Helps Move Your Store','Share the necessary hosting details with our team, and we\'ll help transfer your WooCommerce website and its associated data to CloudCareHost.'],
+                    ['Step 1','Choose Your WooCommerce Hosting Plan','Select the cloudcarehost plan that matches your store\'s current requirements and expected growth.'],
+                    ['Step 2','Our Team Helps Move Your Store','Share the necessary hosting details with our team, and we\'ll help transfer your WooCommerce website and its associated data to cloudcarehost.'],
                     ['Step 3','Test Your Store Before Going Live','Before switching over, your store can be checked for important functionality such as products, pages, plugins, customer accounts, cart, and checkout.'],
-                    ['Step 4','Update DNS & Launch','Once everything is ready, update your domain\'s DNS records to point to CloudCareHost and bring your WooCommerce store live.']
+                    ['Step 4','Update DNS & Launch','Once everything is ready, update your domain\'s DNS records to point to cloudcarehost and bring your WooCommerce store live.']
                 ] as $step)
                     <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex gap-4">
                         <div class="wcm-num shrink-0">{{ $loop->iteration }}</div>
@@ -764,7 +768,7 @@
                             <p class="text-sm text-violet-100 leading-relaxed">An online store needs to be accessible when customers are ready to shop. Reliable infrastructure, monitoring, security protection, and appropriate resources can help reduce unexpected downtime and keep your WooCommerce store available.</p>
                         </div>
                     </div>
-                    <p class="text-violet-100 leading-relaxed">CloudCareHost provides the hosting foundation your WooCommerce store needs to deliver a fast, stable, and dependable shopping experience, while your website's theme, plugins, content, and optimization determine how that foundation performs in practice.</p>
+                    <p class="text-violet-100 leading-relaxed">cloudcarehost provides the hosting foundation your WooCommerce store needs to deliver a fast, stable, and dependable shopping experience, while your website's theme, plugins, content, and optimization determine how that foundation performs in practice.</p>
                     <a href="#plansData" class="wcm-cta mt-7">Get WooCommerce Hosting <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
@@ -814,7 +818,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     <div class="lg:col-span-7 p-8 md:p-10 lg:p-12 flex flex-col justify-center">
                         <h3 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">Enterprise-grade hosting facilities</h3>
-                        <p class="text-slate-500 text-base md:text-lg leading-relaxed mb-6 max-w-xl">CloudCareHost runs WooCommerce stores on infrastructure designed for uptime, security, and consistent performance when customers are ready to buy.</p>
+                        <p class="text-slate-500 text-base md:text-lg leading-relaxed mb-6 max-w-xl">cloudcarehost runs WooCommerce stores on infrastructure designed for uptime, security, and consistent performance when customers are ready to buy.</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-8">
                             @foreach([
                                 'Global low-latency connectivity',
@@ -864,10 +868,10 @@
             <h2 class="text-3xl md:text-4xl font-black text-center mb-12">What Store Owners Say</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 @foreach([
-                    ['A much smoother move than expected','We moved our WooCommerce store to CloudCareHost and the whole process was surprisingly straightforward. The migration support took a lot of pressure off our team, and the store has been running smoothly since.','Emily Carter','London, UK'],
+                    ['A much smoother move than expected','We moved our WooCommerce store to cloudcarehost and the whole process was surprisingly straightforward. The migration support took a lot of pressure off our team, and the store has been running smoothly since.','Emily Carter','London, UK'],
                     ['The support has been genuinely helpful','What stood out for us was the support. Whenever we had a hosting-related question, we got a clear answer instead of being sent through endless help articles. That makes a big difference when you\'re running an online store.','Daniel Wong','Singapore'],
-                    ['Our store feels noticeably quicker','We were looking for better performance without making our setup overly complicated. After moving to CloudCareHost, our WooCommerce store feels much more responsive, especially when browsing products and moving through the site.','Sofia Martinez','Madrid, Spain'],
-                    ['A solid hosting setup for a growing store','Our store has been growing steadily, so we needed hosting that could keep up without becoming difficult to manage. CloudCareHost has given us the performance and flexibility we were looking for, along with support when we need it.','Liam Thompson','Melbourne, Australia']
+                    ['Our store feels noticeably quicker','We were looking for better performance without making our setup overly complicated. After moving to cloudcarehost, our WooCommerce store feels much more responsive, especially when browsing products and moving through the site.','Sofia Martinez','Madrid, Spain'],
+                    ['A solid hosting setup for a growing store','Our store has been growing steadily, so we needed hosting that could keep up without becoming difficult to manage. cloudcarehost has given us the performance and flexibility we were looking for, along with support when we need it.','Liam Thompson','Melbourne, Australia']
                 ] as $t)
                     <blockquote class="wcm-card p-7">
                         <div class="text-amber-500 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
@@ -884,13 +888,13 @@
     <section class="wcm-s-more py-16 lg:py-24">
         <div class="wcm-wrap">
             <h2 class="text-3xl md:text-4xl font-black mb-4 max-w-3xl">More Than Hosting for Your WooCommerce Store</h2>
-            <p class="text-lg text-slate-600 max-w-3xl mb-10 leading-relaxed">Your hosting should make running an online store easier, not add another technical burden. CloudCareHost brings together the performance, security, reliability, and support WooCommerce stores need, with flexible resources that can keep pace as the business grows.</p>
+            <p class="text-lg text-slate-600 max-w-3xl mb-10 leading-relaxed">Your hosting should make running an online store easier, not add another technical burden. cloudcarehost brings together the performance, security, reliability, and support WooCommerce stores need, with flexible resources that can keep pace as the business grows.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 @foreach([
                     ['Performance','Get a performance-focused hosting environment with NVMe SSD storage, LiteSpeed, caching, and Cloudflare CDN to help your store load quickly and respond smoothly.','fa-gauge-high'],
                     ['Security','Protect your store with SSL, web application firewall protection, malware protection, DDoS protection, and automated backups.','fa-shield-halved'],
                     ['Reliability','Keep your store available for customers with dependable infrastructure designed to support consistent website performance.','fa-server'],
-                    ['Migration','Moving from another host? CloudCareHost provides free migration assistance to help transfer your existing WooCommerce store with less hassle.','fa-truck'],
+                    ['Migration','Moving from another host? cloudcarehost provides free migration assistance to help transfer your existing WooCommerce store with less hassle.','fa-truck'],
                     ['Scalability','As your traffic, products, and orders increase, you can upgrade your hosting resources to match your store\'s changing requirements.','fa-layer-group'],
                     ['Support','Get 24/7 human technical support when you need help with your hosting environment, migration, or technical issues.','fa-headset']
                 ] as $card)
@@ -911,8 +915,8 @@
             <p class="text-lg text-slate-600 text-center max-w-2xl mx-auto mb-12">Getting started doesn't need to be complicated. Choose your hosting, set up your store, and get ready to sell.</p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach([
-                    ['Step 1','Choose Your Plan','Pick the CloudCareHost WooCommerce hosting plan that fits your store\'s current needs and expected growth.'],
-                    ['Step 2','Install or Migrate WooCommerce','Start a new WooCommerce store or move your existing website to CloudCareHost with help from our migration team.'],
+                    ['Step 1','Choose Your Plan','Pick the cloudcarehost WooCommerce hosting plan that fits your store\'s current needs and expected growth.'],
+                    ['Step 2','Install or Migrate WooCommerce','Start a new WooCommerce store or move your existing website to cloudcarehost with help from our migration team.'],
                     ['Step 3','Add Products & Start Selling','Customize your storefront, add your products, configure payments and shipping, and launch your store for customers.']
                 ] as $s)
                     <div class="wcm-offset">
@@ -943,7 +947,7 @@
             <div class="wcm-glass p-8">
                 <h2 class="text-3xl font-black mb-3">Contact Us</h2>
                 <p class="leading-relaxed mb-6 font-medium">Tell us about your store, traffic, and catalog size. We’ll point you to the right WooCommerce hosting plan and a migration path that fits how you sell.</p>
-                <a href="{{ route('contact') }}" class="wcm-cta">Contact CloudCareHost <i class="fas fa-arrow-right"></i></a>
+                <a href="{{ route('contact') }}" class="wcm-cta">Contact cloudcarehost <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -956,11 +960,11 @@
                 @foreach([
                     ['What is WooCommerce hosting?','WooCommerce hosting is web hosting optimized for WooCommerce stores. It provides the server resources, performance features, security, and scalability needed to run products, carts, checkout, orders, and other ecommerce functions smoothly.'],
                     ['What is the difference between WordPress hosting and WooCommerce hosting?','WordPress hosting is designed for general WordPress websites, while WooCommerce hosting is better suited to the demands of online stores. WooCommerce hosting typically focuses more on database performance, server resources, caching, security, and handling dynamic ecommerce activity.'],
-                    ['Is WooCommerce hosting suitable for beginners?','Yes. WooCommerce hosting can be a good choice for beginners because it provides a hosting environment designed for online stores without requiring extensive server management. With CloudCareHost, beginners also get technical support when they need assistance.'],
-                    ['Can I migrate my existing WooCommerce website to CloudCareHost?','Yes. CloudCareHost provides free WooCommerce migration assistance to help move your existing store, including its website files and database. The store can be tested before the final DNS switch.'],
-                    ['Does WooCommerce hosting include SSL?','Yes. CloudCareHost WooCommerce hosting includes a free SSL certificate, which encrypts the connection between your website and visitors and helps protect data exchanged during browsing and checkout.'],
-                    ['Can WooCommerce hosting handle high traffic?','Yes, provided the hosting plan has sufficient resources for the traffic and workload. CloudCareHost offers scalable resources, along with performance features such as LiteSpeed, caching, NVMe SSD storage, and Cloudflare CDN to help WooCommerce stores handle increasing demand.'],
-                    ['What hosting is best for a growing WooCommerce store?','The best WooCommerce hosting for a growing store should provide reliable performance, sufficient CPU and RAM, fast storage, caching, security, backups, responsive support, and room to upgrade resources. CloudCareHost combines these capabilities to provide a flexible hosting foundation as your store grows.']
+                    ['Is WooCommerce hosting suitable for beginners?','Yes. WooCommerce hosting can be a good choice for beginners because it provides a hosting environment designed for online stores without requiring extensive server management. With cloudcarehost, beginners also get technical support when they need assistance.'],
+                    ['Can I migrate my existing WooCommerce website to cloudcarehost?','Yes. cloudcarehost provides free WooCommerce migration assistance to help move your existing store, including its website files and database. The store can be tested before the final DNS switch.'],
+                    ['Does WooCommerce hosting include SSL?','Yes. cloudcarehost WooCommerce hosting includes a free SSL certificate, which encrypts the connection between your website and visitors and helps protect data exchanged during browsing and checkout.'],
+                    ['Can WooCommerce hosting handle high traffic?','Yes, provided the hosting plan has sufficient resources for the traffic and workload. cloudcarehost offers scalable resources, along with performance features such as LiteSpeed, caching, NVMe SSD storage, and Cloudflare CDN to help WooCommerce stores handle increasing demand.'],
+                    ['What hosting is best for a growing WooCommerce store?','The best WooCommerce hosting for a growing store should provide reliable performance, sufficient CPU and RAM, fast storage, caching, security, backups, responsive support, and room to upgrade resources. cloudcarehost combines these capabilities to provide a flexible hosting foundation as your store grows.']
                 ] as $faq)
                     <div class="wcm-faq-item">
                         <button type="button" class="wcm-faq-btn">
@@ -992,7 +996,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script type="application/ld+json">
 { "@@context": "https://schema.org", "@@type": "ItemList", "name": "WooCommerce Hosting Plans", "itemListElement": [
 @foreach($data as $index => $plan)
-{ "@@type": "Product", "position": {{ $index + 1 }}, "name": "{{ $plan->name }}", "description": "WooCommerce hosting optimized for online stores, security and speed.", "url": "{{ $plan->product_url }}", "image": "{{ asset('images/vectors/woocommerce-hosting.svg') }}", "sku": "{{ $plan->slug2 }}", "brand": { "@@type": "Brand", "name": "CloudCareHost" }, "offers": { "@@type": "Offer", "priceCurrency": "USD", "price": "{{ $plan->usd_monthly }}", "availability": "https://schema.org/InStock", "url": "{{ $plan->product_url }}" } }{{ !$loop->last ? ',' : '' }}
+{ "@@type": "Product", "position": {{ $index + 1 }}, "name": "{{ $plan->name }}", "description": "WooCommerce hosting optimized for online stores, security and speed.", "url": "{{ $plan->product_url }}", "image": "{{ asset('images/vectors/woocommerce-hosting.svg') }}", "sku": "{{ $plan->slug2 }}", "brand": { "@@type": "Brand", "name": "cloudcarehost" }, "offers": { "@@type": "Offer", "priceCurrency": "USD", "price": "{{ $plan->usd_monthly }}", "availability": "https://schema.org/InStock", "url": "{{ $plan->product_url }}" } }{{ !$loop->last ? ',' : '' }}
 @endforeach
 ] }
 </script>
@@ -1003,10 +1007,10 @@ document.addEventListener('DOMContentLoaded', function () {
 { "@@type": "Question", "name": "What is WooCommerce hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "WooCommerce hosting is web hosting optimized for WooCommerce stores. It provides the server resources, performance features, security, and scalability needed to run products, carts, checkout, orders, and other ecommerce functions smoothly." } },
 { "@@type": "Question", "name": "What is the difference between WordPress hosting and WooCommerce hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "WordPress hosting is designed for general WordPress websites, while WooCommerce hosting is better suited to the demands of online stores. WooCommerce hosting typically focuses more on database performance, server resources, caching, security, and handling dynamic ecommerce activity." } },
 { "@@type": "Question", "name": "Is WooCommerce hosting suitable for beginners?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. WooCommerce hosting can be a good choice for beginners because it provides a hosting environment designed for online stores without requiring extensive server management." } },
-{ "@@type": "Question", "name": "Can I migrate my existing WooCommerce website to CloudCareHost?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. CloudCareHost provides free WooCommerce migration assistance to help move your existing store, including its website files and database." } },
-{ "@@type": "Question", "name": "Does WooCommerce hosting include SSL?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. CloudCareHost WooCommerce hosting includes a free SSL certificate." } },
-{ "@@type": "Question", "name": "Can WooCommerce hosting handle high traffic?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, provided the hosting plan has sufficient resources. CloudCareHost offers scalable resources plus LiteSpeed, caching, NVMe SSD, and Cloudflare CDN." } },
-{ "@@type": "Question", "name": "What hosting is best for a growing WooCommerce store?", "acceptedAnswer": { "@@type": "Answer", "text": "Look for reliable performance, sufficient CPU and RAM, fast storage, caching, security, backups, support, and room to upgrade. CloudCareHost combines these for growing stores." } }
+{ "@@type": "Question", "name": "Can I migrate my existing WooCommerce website to cloudcarehost?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. cloudcarehost provides free WooCommerce migration assistance to help move your existing store, including its website files and database." } },
+{ "@@type": "Question", "name": "Does WooCommerce hosting include SSL?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. cloudcarehost WooCommerce hosting includes a free SSL certificate." } },
+{ "@@type": "Question", "name": "Can WooCommerce hosting handle high traffic?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, provided the hosting plan has sufficient resources. cloudcarehost offers scalable resources plus LiteSpeed, caching, NVMe SSD, and Cloudflare CDN." } },
+{ "@@type": "Question", "name": "What hosting is best for a growing WooCommerce store?", "acceptedAnswer": { "@@type": "Answer", "text": "Look for reliable performance, sufficient CPU and RAM, fast storage, caching, security, backups, support, and room to upgrade. cloudcarehost combines these for growing stores." } }
 ] }
 </script>
 @endpush

@@ -1,8 +1,8 @@
 <x-hosting-layout title="Dedicated Server Hosting" description="Run demanding websites and applications on fully dedicated hardware with root access, enterprise infrastructure, and 24/7 support.">
-@section('title', 'Dedicated Server Hosting | Bare-Metal Servers - CloudCareHost')
+@section('title', 'Dedicated Server Hosting | Bare-Metal Servers - cloudcarehost')
 @section('meta_description', 'Dedicated server hosting with 100% dedicated CPU, RAM, and storage. Choose managed or unmanaged servers, custom configurations, NVMe storage, and 24/7 support.')
 @section('meta_keywords', 'dedicated server hosting, bare metal server, dedicated servers for business, managed dedicated hosting, enterprise dedicated server, custom dedicated server')
-@section('meta_author', 'Cloud Care Host')
+@section('meta_author', 'cloudcarehost')
 
 @php
     $startingPrice = null;
@@ -149,7 +149,7 @@
                 Dedicated Server <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-600">Hosting</span>
             </h1>
             <p class="text-xl text-slate-600 font-medium mb-10 max-w-3xl mx-auto leading-relaxed">
-                Get dedicated power, privacy, and control for high-traffic websites, business applications, databases, and demanding workloads with CloudCareHost.
+                Get dedicated power, privacy, and control for high-traffic websites, business applications, databases, and demanding workloads with cloudcarehost.
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 <a href="#plans" class="c-btn text-lg !px-8 !py-4 group">
@@ -339,8 +339,8 @@
     {{-- 5. WHY CHOOSE CLOUDCAREHOST --}}
     <section class="c-section">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6 text-center max-w-4xl mx-auto">Why Choose CloudCareHost Dedicated Server Hosting?</h2>
-            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-16">A dedicated server gives your business the freedom to use an entire physical machine for your own workloads. CloudCareHost combines dedicated hardware, server-level control, fast infrastructure, and technical support to give you a hosting environment built around performance and reliability.</p>
+            <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6 text-center max-w-4xl mx-auto">Why Choose cloudcarehost Dedicated Server Hosting?</h2>
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-16">A dedicated server gives your business the freedom to use an entire physical machine for your own workloads. cloudcarehost combines dedicated hardware, server-level control, fast infrastructure, and technical support to give you a hosting environment built around performance and reliability.</p>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach([
@@ -369,7 +369,7 @@
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 py-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl lg:text-5xl font-extrabold mb-6">Enterprise-Grade Hardware Built for Demanding Workloads</h2>
-                <p class="text-lg text-slate-400 font-medium">CloudCareHost Dedicated Servers use server-grade hardware designed for workloads that need consistent performance, fast data access, and reliable operation.</p>
+                <p class="text-lg text-slate-400 font-medium">cloudcarehost Dedicated Servers use server-grade hardware designed for workloads that need consistent performance, fast data access, and reliable operation.</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
@@ -410,7 +410,7 @@
             <div class="c-card flex flex-col lg:flex-row items-center gap-12 max-w-6xl mx-auto p-10">
                 <div class="lg:w-1/2 text-center lg:text-left">
                     <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Build a Dedicated Server Around Your Requirements</h2>
-                    <p class="text-lg text-slate-600 font-medium mb-10">Every workload has different hardware needs. CloudCareHost lets you choose a dedicated server configuration based on your applications, traffic, storage requirements, and level of control.</p>
+                    <p class="text-lg text-slate-600 font-medium mb-10">Every workload has different hardware needs. cloudcarehost lets you choose a dedicated server configuration based on your applications, traffic, storage requirements, and level of control.</p>
                     
                     <a href="{{ route('contact') }}" class="c-btn text-lg mb-8">Build Your Custom Dedicated Server</a>
                 </div>
@@ -543,7 +543,7 @@
             <div class="flex flex-col lg:flex-row gap-12 mb-20">
                 <div class="lg:w-1/3">
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Dedicated Server Security and Infrastructure Protection</h2>
-                    <p class="text-slate-600 mb-6 font-medium">A dedicated server gives you greater control over the security of your physical hosting environment. CloudCareHost supports security practices that help protect the server, applications, data, and administrative access.</p>
+                    <p class="text-slate-600 mb-6 font-medium">A dedicated server gives you greater control over the security of your physical hosting environment. cloudcarehost supports security practices that help protect the server, applications, data, and administrative access.</p>
                 </div>
                 <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-4">
                     @foreach([
@@ -585,7 +585,7 @@
             
             <div class="text-center max-w-4xl mx-auto">
                 <h2 class="text-3xl lg:text-4xl font-extrabold mb-4">Choose Your Preferred Server Environment</h2>
-                <p class="text-lg text-slate-600 mb-12">Your operating system and software stack should match the applications you plan to run. CloudCareHost dedicated server configurations can be tailored around your preferred environment and workload requirements.</p>
+                <p class="text-lg text-slate-600 mb-12">Your operating system and software stack should match the applications you plan to run. cloudcarehost dedicated server configurations can be tailored around your preferred environment and workload requirements.</p>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
                     <div class="c-card p-6">
@@ -631,7 +631,7 @@
                     ['1', 'Choose Your Server', 'Select the CPU, RAM, storage, network capacity, and other specifications that match your workload.'],
                     ['2', 'Choose Environment', 'Select your preferred operating system, control panel, and required software stack.'],
                     ['3', 'Complete Your Order', 'Review your configuration, hosting requirements, and available options before placing the order.'],
-                    ['4', 'Server Provisioning', 'CloudCareHost prepares the physical server, installs the selected environment, and configures services.'],
+                    ['4', 'Server Provisioning', 'cloudcarehost prepares the physical server, installs the selected environment, and configures services.'],
                     ['5', 'Access Your Server', 'Once provisioning is complete, you receive the credentials and access details needed.'],
                     ['6', 'Launch Your Workload', 'Upload your website, application, database, complete configuration, and make the server live.']
                 ] as $step)
@@ -677,24 +677,24 @@
     {{-- TESTIMONIALS --}}
     <section class="c-section relative">
         <div class="container max-w-screen-xl mx-auto px-4 text-center">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">What Our Customers Say About CloudCareHost</h2>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">What Our Customers Say About cloudcarehost</h2>
             <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-12">Choosing a dedicated server is a serious infrastructure decision. Real customer experiences can tell you what specifications alone cannot.</p>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto text-left">
                 <div class="c-card p-8 border-l-4 border-sky-500">
                     <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
-                    <p class="text-slate-700 italic font-medium mb-4">"I've been using CloudCareHost for 4 months for my AI agent and am quite satisfied with the uptime. The support is quick and overall everything is good."</p>
+                    <p class="text-slate-700 italic font-medium mb-4">"I've been using cloudcarehost for 4 months for my AI agent and am quite satisfied with the uptime. The support is quick and overall everything is good."</p>
                     <div class="font-bold text-slate-900">Yash Patil, India</div>
                     <div class="text-xs text-slate-500">Rated 4/5. Verified review published on Trustpilot, August 2026.</div>
                 </div>
                 
                 <div class="flex flex-col gap-6">
                     <div class="c-card p-6">
-                        <p class="text-slate-700 italic font-medium mb-2">"Cloud Care Host made migrating my website effortless. Their support team was incredibly helpful and the performance is outstanding."</p>
+                        <p class="text-slate-700 italic font-medium mb-2">"cloudcarehost made migrating my website effortless. Their support team was incredibly helpful and the performance is outstanding."</p>
                         <div class="font-bold text-slate-900 text-sm">- Sarah J., Business Owner</div>
                     </div>
                     <div class="c-card p-6">
-                        <p class="text-slate-700 italic font-medium mb-2">"I've been using Cloud Care Host for all my client projects. The uptime is reliable and the pricing is very competitive."</p>
+                        <p class="text-slate-700 italic font-medium mb-2">"I've been using cloudcarehost for all my client projects. The uptime is reliable and the pricing is very competitive."</p>
                         <div class="font-bold text-slate-900 text-sm">- Michael T., Web Developer</div>
                     </div>
                     <div class="c-card p-6">
@@ -743,7 +743,7 @@
                     ['Is a dedicated server faster than VPS hosting?', 'A dedicated server can deliver more consistent performance than a VPS because its physical CPU, RAM, storage, and network resources are not shared with other VPS customers. Actual performance depends on the server hardware and workload.'],
                     ['Can I choose my dedicated server configuration?', 'Yes. Dedicated server configurations can be selected based on requirements such as CPU, cores, RAM, storage, RAID, operating system, bandwidth, IP addresses, and management options. Available configurations depend on the provider.'],
                     ['Do I get root access?', 'Yes, dedicated servers generally provide root access on Linux or administrative access on Windows. This allows you to install software, configure services, manage users, and customize the server environment.'],
-                    ['Is managed dedicated server hosting available?', 'Managed dedicated hosting can be available for customers who want assistance with server administration, updates, monitoring, security configuration, and troubleshooting. The exact management services depend on the selected CloudCareHost plan.'],
+                    ['Is managed dedicated server hosting available?', 'Managed dedicated hosting can be available for customers who want assistance with server administration, updates, monitoring, security configuration, and troubleshooting. The exact management services depend on the selected cloudcarehost plan.'],
                     ['Can I upgrade my dedicated server?', 'Yes, upgrades may be possible depending on the server platform and available hardware. Some upgrades can be performed by adding resources, while larger hardware changes may require migration to another server configuration.'],
                     ['Can I host multiple websites on a dedicated server?', 'Yes. You can host multiple websites on a dedicated server, provided the server has sufficient CPU, RAM, storage, bandwidth, and software resources for all the websites and their workloads.'],
                     ['How long does dedicated server setup take?', 'Dedicated server setup time depends on the selected configuration, hardware availability, operating system, software requirements, and provisioning process. The exact deployment time is confirmed when you order your server.']
@@ -769,7 +769,7 @@
                 <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
                 <div class="relative z-10">
                     <h2 class="text-3xl lg:text-5xl font-extrabold mb-6">Ready to Experience True Bare-Metal Power?</h2>
-                    <p class="text-xl text-sky-100 mb-10 max-w-2xl mx-auto">Join the businesses that trust CloudCareHost for their mission-critical applications and high-traffic websites.</p>
+                    <p class="text-xl text-sky-100 mb-10 max-w-2xl mx-auto">Join the businesses that trust cloudcarehost for their mission-critical applications and high-traffic websites.</p>
                     <div class="flex flex-col sm:flex-row justify-center gap-4">
                         <a href="#plans" class="c-btn !bg-white !text-sky-600 hover:!bg-sky-50 text-lg !px-8">View Dedicated Plans</a>
                         <a href="{{ route('contact') }}" class="c-btn !bg-slate-900 text-lg hover:!bg-slate-800">Talk to Sales</a>
@@ -890,7 +890,7 @@
   "description": "Enterprise-grade bare-metal dedicated servers with 100% resource allocation and NVMe storage.",
   "brand": {
     "@@type": "Brand",
-    "name": "CloudCareHost"
+    "name": "cloudcarehost"
   },
   "offers": {
     "@@type": "AggregateOffer",

@@ -746,7 +746,8 @@ class HostingController extends Controller
          * USD. The frontend will replace the pricing after it reads the
          * saved/detected currency.
          */
-        $pageData = $this->planCollections->legacyPage('homepage');
+        $currencyCode = session('currency');
+        $pageData = $this->planCollections->legacyPage('homepage', $currencyCode);
         $data = $pageData['plans'];
         $billingCycles = $pageData['billing_cycles'];
 

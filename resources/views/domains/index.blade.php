@@ -1,5 +1,5 @@
-<x-hosting-layout title="Find, Register & Manage Your Perfect Domain Name" description="Search and secure your ideal domain name today with CloudCareHost. Simple domain management, transparent pricing, and 24/7 support.">
-    @section('title', 'Domain Names | Register & Manage Domains - CloudCareHost')
+<x-hosting-layout title="Find, Register & Manage Your Perfect Domain Name" description="Search and secure your ideal domain name today with cloudcarehost. Simple domain management, transparent pricing, and 24/7 support.">
+    @section('title', 'Domain Names | Register & Manage Domains - cloudcarehost')
     @section('meta_description', 'Search and register your perfect domain name. See our transparent domain pricing, easy management tools, and free 24/7 expert support.')
 
     <style>
@@ -148,9 +148,9 @@
         <!-- Section 1: Hero -->
         <section class="hero-section">
             <div class="container mx-auto px-4 text-center max-w-screen-xl">
-                <span class="inline-block py-1 px-4 border border-sky-500/30 rounded-full text-sky-400 !text-sky-400 font-bold tracking-widest text-xs uppercase mb-6 bg-sky-900/20">CloudCareHost Domains</span>
+                <span class="inline-block py-1 px-4 border border-sky-500/30 rounded-full text-sky-400 !text-sky-400 font-bold tracking-widest text-xs uppercase mb-6 bg-sky-900/20">cloudcarehost Domains</span>
                 <h1 class="text-5xl md:text-7xl font-black mb-6 uppercase tracking-tighter">Find & Register Your <br><span class="grad-text">Perfect Domain</span></h1>
-                <p class="text-xl mb-12 max-w-2xl mx-auto">Search for your ideal domain, check its availability, and register it with CloudCareHost. Choose from popular domain extensions, manage your domain settings with ease, and keep everything in one place.</p>
+                <p class="text-xl mb-12 max-w-2xl mx-auto">Search for your ideal domain, check its availability, and register it with cloudcarehost. Choose from popular domain extensions, manage your domain settings with ease, and keep everything in one place.</p>
                 
                 <div class="search-wrap">
                     <form id="domainSearchForm" action="{{ route('domain.search') }}" method="POST">
@@ -214,7 +214,7 @@
                         <div class="node-circle"><i class="fas fa-bolt"></i></div>
                         <div>
                             <h3 class="text-2xl font-bold mb-2">Register Your Domain in Minutes</h3>
-                            <p>Found the right domain? Complete your registration with the required details and payment, then manage the domain from your CloudCareHost account. From there, you can access its essential settings and keep your domain information organised in one place.</p>
+                            <p>Found the right domain? Complete your registration with the required details and payment, then manage the domain from your cloudcarehost account. From there, you can access its essential settings and keep your domain information organized in one place.</p>
                         </div>
                     </div>
                 </div>
@@ -225,14 +225,14 @@
         <section class="s-padding">
             <div class="container mx-auto px-4 max-w-screen-xl text-center">
                 <h2 class="text-4xl font-black mb-6">Choose the Right Domain Extension for Your Website</h2>
-                <p class="text-lg mb-12 max-w-4xl mx-auto">Your domain extension is more than the letters after your domain name. It can tell visitors what your website is about, where your business operates, or what type of organisation you represent.<br><br>CloudCareHost offers a range of popular domain extensions, so you can choose one that fits your brand rather than settling for the first available option.</p>
+                <p class="text-lg mb-12 max-w-4xl mx-auto">Your domain extension is more than the letters after your domain name. It can tell visitors what your website is about, where your business operates, or what type of organization you represent.<br><br>cloudcarehost offers a range of popular domain extensions, so you can choose one that fits your brand rather than settling for the first available option.</p>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
                     @foreach([
-                        ['.com', 'A widely recognised choice for businesses, brands, and websites serving a broad audience.'],
-                        ['.in', 'A strong choice for businesses, organisations, and individuals targeting customers in India.'],
+                        ['.com', 'A widely recognized choice for businesses, brands, and websites serving a broad audience.'],
+                        ['.in', 'A strong choice for businesses, organizations, and individuals targeting customers in India.'],
                         ['.net', 'Traditionally associated with internet, technology, networking, and digital services, while also suitable for other websites.'],
-                        ['.org', 'Commonly used by non-profits, communities, foundations, and organisations built around a cause or public purpose.'],
+                        ['.org', 'Commonly used by non-profits, communities, foundations, and organizations built around a cause or public purpose.'],
                         ['.io', 'Popular among technology companies, SaaS businesses, startups, and developer-focused products.'],
                         ['.co', 'A short, modern option often chosen by businesses, startups, and growing brands.'],
                         ['.shop', 'Designed for online stores and ecommerce brands that want their domain to clearly reflect what they sell.'],
@@ -283,24 +283,24 @@
             </div>
         </section>
 
-        <!-- Section 6: Why Register With Cloudcarehost -->
+        <!-- Section 6: Why Register With cloudcarehost -->
         <section class="s-padding">
             <div class="container mx-auto px-4 max-w-screen-xl">
                 <div class="text-center mb-12">
                     <h2 class="text-4xl font-black mb-4">Everything You Need to Manage Your Domain in One Place</h2>
-                    <p class="text-lg max-w-3xl mx-auto">Registering a domain is only the beginning. You also need a reliable way to manage DNS records, renew your domain, transfer it when needed, and keep your domain settings under control.<br><br>CloudCareHost brings these essential domain tasks together in one account, so you can manage your domains without jumping between different platforms.</p>
+                    <p class="text-lg max-w-3xl mx-auto">Registering a domain is only the beginning. You also need a reliable way to manage DNS records, renew your domain, transfer it when needed, and keep your domain settings under control.<br><br>cloudcarehost brings these essential domain tasks together in one account, so you can manage your domains without jumping between different platforms.</p>
                 </div>
                 
                 <div class="b-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
                     @foreach([
                         ['Simple Domain Management', 'fa-sliders-h', 'Manage your registered domains from a central account. Keep track of your domain details and access the settings you need without unnecessary complexity.'],
                         ['Easy DNS Management', 'fa-sitemap', 'Update essential DNS records when you connect your domain to a website, email service, application, or other online platform. Make changes from one place instead of relying on separate DNS tools.'],
-                        ['Domain Transfer Support', 'fa-exchange-alt', 'Moving a domain to CloudCareHost should not feel complicated. Get guidance through the transfer process and keep your domain management in the same account.'],
+                        ['Domain Transfer Support', 'fa-exchange-alt', 'Moving a domain to cloudcarehost should not feel complicated. Get guidance through the transfer process and keep your domain management in the same account.'],
                         ['Domain Renewal Management', 'fa-sync', 'Keep track of your domain\'s renewal requirements and avoid letting an important domain expire unexpectedly. Timely renewal helps you maintain control.'],
-                        ['Domain Security Features', 'fa-shield-alt', 'Protect your domain account and registration details with the security controls available through CloudCareHost. Keeping your account secure is important.'],
+                        ['Domain Security Features', 'fa-shield-alt', 'Protect your domain account and registration details with the security controls available through cloudcarehost. Keeping your account secure is important.'],
                         ['Multiple Domain Extensions', 'fa-cubes', 'Choose from a range of domain extensions for different websites, brands, markets, and projects. Register the extension that best matches your website.'],
-                        ['Expert Support', 'fa-headset', 'When you need help with domain registration, transfers, DNS settings, or other domain-related tasks, CloudCareHost support is available to guide you.'],
-                        ['One Account for Your Online Services', 'fa-server', 'Keep your domains and other CloudCareHost services connected to one account. This gives you a central place to manage your online infrastructure.']
+                        ['Expert Support', 'fa-headset', 'When you need help with domain registration, transfers, DNS settings, or other domain-related tasks, cloudcarehost support is available to guide you.'],
+                        ['One Account for Your Online Services', 'fa-server', 'Keep your domains and other cloudcarehost services connected to one account. This gives you a central place to manage your online infrastructure.']
                     ] as $ben)
                     <div class="b-panel flex flex-col justify-center items-center text-center">
                         <i class="fas {{ $ben[1] }} text-3xl !text-sky-400 mb-4"></i>
@@ -316,7 +316,7 @@
         <section class="s-padding">
             <div class="container mx-auto px-4 max-w-screen-lg text-center">
                 <h2 class="text-4xl font-black mb-4">Clear Domain Pricing Without Confusion</h2>
-                <p class="text-lg max-w-4xl mx-auto mb-12">Domain pricing should be easy to understand before you register. The initial registration price is only one part of the cost, so it is important to check the extension, registration period, renewal price, and any applicable additional charges.<br><br>CloudCareHost keeps domain pricing clear so you can compare your options and make an informed decision before completing your registration.</p>
+                <p class="text-lg max-w-4xl mx-auto mb-12">Domain pricing should be easy to understand before you register. The initial registration price is only one part of the cost, so it is important to check the extension, registration period, renewal price, and any applicable additional charges.<br><br>cloudcarehost keeps domain pricing clear so you can compare your options and make an informed decision before completing your registration.</p>
                 
                 <div class="b-panel !p-0">
                     <table class="dark-table w-full text-center">
@@ -367,17 +367,17 @@
         <section class="s-padding">
             <div class="container mx-auto px-4 max-w-screen-xl">
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl font-black mb-4">How to Register a Domain Name with CloudCareHost</h2>
-                    <p class="text-lg max-w-3xl mx-auto">Registering a domain with CloudCareHost takes just a few straightforward steps. Search for your preferred name, select an available extension, provide your registration details, and manage the domain from your account.</p>
+                    <h2 class="text-4xl font-black mb-4">How to Register a Domain Name with cloudcarehost</h2>
+                    <p class="text-lg max-w-3xl mx-auto">Registering a domain with cloudcarehost takes just a few straightforward steps. Search for your preferred name, select an available extension, provide your registration details, and manage the domain from your account.</p>
                 </div>
                 
                 <div class="grid md:grid-cols-4 gap-8 relative items-start">
                     <div class="hidden md:block absolute top-[15%] left-0 right-0 h-1 bg-white/5 -z-10"></div>
                     @foreach([
-                        ['01', 'Step 1: Search for Your Domain', 'Start by entering your preferred domain name into the CloudCareHost domain search tool. The system will check whether the name is available and show suitable options if your first choice has already been registered.'],
+                        ['01', 'Step 1: Search for Your Domain', 'Start by entering your preferred domain name into the cloudcarehost domain search tool. The system will check whether the name is available and show suitable options if your first choice has already been registered.'],
                         ['02', 'Step 2: Choose an Available Extension', 'Select the domain extension that fits your website, such as .com, .in, .net, .org, .shop, or another available option. Compare the available choices and select the one that best matches your brand, audience, or website purpose.'],
                         ['03', 'Step 3: Complete Your Registration', 'Add the required registration information, review the selected domain and applicable charges, then complete your payment. Make sure your contact details are accurate, as they may be used for important domain-related notifications.'],
-                        ['04', 'Step 4: Manage Your Domain', 'Once your registration is complete, access your domain through your CloudCareHost account. From there, you can manage relevant domain settings, DNS records, renewals, transfers, and other available controls.']
+                        ['04', 'Step 4: Manage Your Domain', 'Once your registration is complete, access your domain through your cloudcarehost account. From there, you can manage relevant domain settings, DNS records, renewals, transfers, and other available controls.']
                     ] as $step)
                     <div class="text-center px-4 h-full">
                         <div class="w-16 h-16 shrink-0 rounded-full bg-slate-800 border border-[#0EA5E9] mx-auto flex items-center justify-center font-black text-2xl !text-white mb-6">{{ $step[0] }}</div>
@@ -406,8 +406,8 @@
         <section class="s-padding">
             <div class="container mx-auto px-4 max-w-screen-xl grid lg:grid-cols-2 gap-16 items-center">
                 <div>
-                    <h2 class="text-4xl font-black mb-6">Transfer Your Domain to CloudCareHost</h2>
-                    <p class="text-lg mb-8">Already have a domain registered with another provider? You can transfer it to CloudCareHost and bring your domain management and other online services together under one account.<br><br>A domain transfer moves the domain's registration management from your current registrar to CloudCareHost. Your website and email do not automatically need to change just because you transfer the domain.</p>
+                    <h2 class="text-4xl font-black mb-6">Transfer Your Domain to cloudcarehost</h2>
+                    <p class="text-lg mb-8">Already have a domain registered with another provider? You can transfer it to cloudcarehost and bring your domain management and other online services together under one account.<br><br>A domain transfer moves the domain's registration management from your current registrar to cloudcarehost. Your website and email do not automatically need to change just because you transfer the domain.</p>
                 </div>
                 <div>
                     <h3 class="text-2xl font-bold mb-8 text-sky-400 !text-sky-400">How Domain Transfer Works</h3>
@@ -430,7 +430,7 @@
                             <div class="node-circle !w-10 !h-10 border-none bg-sky-500/20 text-sm">3</div>
                             <div>
                                 <h4 class="font-bold text-white mb-1">Start the Transfer Request</h4>
-                                <p class="text-sm">Enter your domain and authorization code in the CloudCareHost transfer process, then provide the required registration information.</p>
+                                <p class="text-sm">Enter your domain and authorization code in the cloudcarehost transfer process, then provide the required registration information.</p>
                             </div>
                         </div>
                         <div class="timeline-node">
@@ -443,8 +443,8 @@
                         <div class="timeline-node">
                             <div class="node-circle !w-10 !h-10 border-none bg-sky-500/20 text-sm">5</div>
                             <div>
-                                <h4 class="font-bold text-white mb-1">Manage Your Domain from CloudCareHost</h4>
-                                <p class="text-sm">After the transfer is completed, your domain will be available through your CloudCareHost account, where you can manage its applicable settings and services.</p>
+                                <h4 class="font-bold text-white mb-1">Manage Your Domain from cloudcarehost</h4>
+                                <p class="text-sm">After the transfer is completed, your domain will be available through your cloudcarehost account, where you can manage its applicable settings and services.</p>
                             </div>
                         </div>
                     </div>
@@ -459,7 +459,7 @@
                 <!-- 11 -->
                 <div>
                     <h2 class="text-4xl font-black mb-4">Manage Your Domain with Confidence</h2>
-                    <p class="mb-8">Your domain needs occasional attention after registration. Whether you're connecting a new website, changing DNS settings, updating nameservers, or preparing for renewal, CloudCareHost gives you access to the controls you need from your account.</p>
+                    <p class="mb-8">Your domain needs occasional attention after registration. Whether you're connecting a new website, changing DNS settings, updating nameservers, or preparing for renewal, cloudcarehost gives you access to the controls you need from your account.</p>
                     
                     <div class="grid sm:grid-cols-2 gap-4">
                         @foreach([
@@ -467,7 +467,7 @@
                             ['Nameserver Management', 'Update your domain\'s nameservers when you need to point it toward a different hosting or DNS provider.'],
                             ['Domain Renewal', 'Keep track of your domain\'s registration period and renewal requirements so an important domain does not lapse unexpectedly.'],
                             ['Domain Transfer', 'Move eligible domains between registrars when you want to consolidate your services or change where your domain is managed.'],
-                            ['Registration Management', 'Keep your domain registration information organised and accessible through your CloudCareHost account.'],
+                            ['Registration Management', 'Keep your domain registration information organized and accessible through your cloudcarehost account.'],
                             ['Domain Settings', 'Access the available controls for your domain and make changes when your website, hosting setup, or online services require them.']
                         ] as $mgmt)
                         <div class="bg-white/5 border border-white/5 rounded-xl p-5">
@@ -490,7 +490,7 @@
                         </li>
                         <li class="relative before:absolute before:-left-10 before:top-2 before:w-4 before:h-4 before:bg-sky-500 before:rounded-full">
                             <strong class="block text-xl mb-2 !text-white">Account Security</strong>
-                            <span class="text-sm block">Protect the account used to manage your domain with a strong, unique password and any additional security controls available through your CloudCareHost account.</span>
+                            <span class="text-sm block">Protect the account used to manage your domain with a strong, unique password and any additional security controls available through your cloudcarehost account.</span>
                         </li>
                         <li class="relative before:absolute before:-left-10 before:top-2 before:w-4 before:h-4 before:bg-sky-500 before:rounded-full">
                             <strong class="block text-xl mb-2 !text-white">Domain Renewal</strong>
@@ -548,7 +548,7 @@
                 <div class="grid md:grid-cols-2 gap-8">
                     @foreach([
                         ['sky-500', 'Keep Your Domain Name Short and Memorable', 'Shorter domains are generally easier to type, remember, and share. Avoid unnecessarily long names or complicated combinations that visitors may struggle to recall.'],
-                        ['indigo-500', 'Choose a Domain Name That Matches Your Brand', 'Whenever possible, choose a domain that reflects your business or brand name. A consistent name across your website and other online channels can make your brand easier for people to recognise.'],
+                        ['indigo-500', 'Choose a Domain Name That Matches Your Brand', 'Whenever possible, choose a domain that reflects your business or brand name. A consistent name across your website and other online channels can make your brand easier for people to recognize.'],
                         ['purple-500', 'Avoid Unnecessary Numbers and Hyphens', 'Numbers and hyphens can make a domain harder to communicate verbally and easier to mistype. If they are not an important part of your brand name, a simpler version is usually easier for visitors to use.'],
                         ['pink-500', 'Choose an Extension Based on Your Audience', 'Think about who you are trying to reach. A .com can work well for businesses with a broad audience, while .in may make sense for a website focused primarily on India. Other extensions can be useful when they closely match your website\'s purpose or industry.'],
                         ['rose-500', 'Check Domain Availability Before Building Your Brand', 'Before printing marketing materials, creating social profiles, or investing heavily in a brand name, check whether the matching domain is available. Securing the domain early can help you avoid building around a name that you cannot use online.'],
@@ -607,7 +607,7 @@
                         ['Domain for a Personal Website', 'A personal website can bring your portfolio, experience, projects, and professional identity together under one address.', '.com or .online', 'Domain Registration + Web Hosting', 'Using your name as the domain can be especially useful for freelancers, consultants, designers, developers, photographers, and professionals who want to build recognition around their own identity.'],
                         ['Domain for a Startup', 'A startup needs a domain that can grow with the company rather than locking the brand into a narrow product or service.', '.com, .io, or .co', 'Domain Registration + VPS or Cloud Hosting', 'A .com can provide a familiar choice for a broad market, while .io and .co are also commonly considered by technology-focused startups when the preferred .com is unavailable.'],
                         ['Domain for a Blog', 'For a blog, choose a name that is easy to remember and broad enough to accommodate future topics. Avoid making the domain so specific that you outgrow it after a year or two.', '.com, .net, or .online', 'Domain Registration + WordPress Hosting', 'Whether you are publishing tutorials, industry insights, travel stories, reviews, or your own expertise, a clear domain gives your content a consistent home.'],
-                        ['Domain for an Agency', 'Agencies often need a professional domain for their own website and may also manage domains for clients. A memorable agency domain can make it easier for prospects to find your services and contact your team.', '.com, .co, or .net', 'Domain Registration & Reseller Hosting', 'If your agency manages websites for multiple clients, combining domain management with reseller hosting can also give you a more organised way to handle your growing client portfolio.']
+                        ['Domain for an Agency', 'Agencies often need a professional domain for their own website and may also manage domains for clients. A memorable agency domain can make it easier for prospects to find your services and contact your team.', '.com, .co, or .net', 'Domain Registration & Reseller Hosting', 'If your agency manages websites for multiple clients, combining domain management with reseller hosting can also give you a more organized way to handle your growing client portfolio.']
                     ] as $uc)
                     <div class="b-panel bg-white/5 flex flex-col h-full">
                         <h3 class="text-xl font-bold !text-white mb-3">{{ $uc[0] }}</h3>
@@ -627,18 +627,18 @@
         <section class="s-padding">
             <div class="container mx-auto px-4 max-w-screen-xl">
                 <div class="text-center mb-12">
-                    <h2 class="text-4xl font-black mb-4">Why Choose CloudCareHost for Your Domain and Online Services?</h2>
-                    <p class="text-lg max-w-4xl mx-auto">A domain registrar should make the entire ownership process understandable, from registration and payment to renewal and management. CloudCareHost brings domain services together with hosting and website solutions, giving you a single place to manage the essentials behind your online presence.</p>
+                    <h2 class="text-4xl font-black mb-4">Why Choose cloudcarehost for Your Domain and Online Services?</h2>
+                    <p class="text-lg max-w-4xl mx-auto">A domain registrar should make the entire ownership process understandable, from registration and payment to renewal and management. cloudcarehost brings domain services together with hosting and website solutions, giving you a single place to manage the essentials behind your online presence.</p>
                 </div>
                 
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     @foreach([
                         ['Customer Support Availability', 'When you need help with a domain, hosting setup, DNS configuration, or another service, having access to a support team can save time and prevent small technical issues from becoming bigger problems.'],
-                        ['Secure Payment Methods', 'Complete your domain or hosting purchase through the payment methods provided by CloudCareHost, with the transaction handled through established payment infrastructure.'],
+                        ['Secure Payment Methods', 'Complete your domain or hosting purchase through the payment methods provided by cloudcarehost, with the transaction handled through established payment infrastructure.'],
                         ['Clear Registration & Renewal Information', 'Know what you are registering and what happens when the registration period ends. Clear information about registration, renewal, and applicable pricing helps you make decisions without relying on assumptions.'],
-                        ['Simple Domain Management', 'Manage your domain-related settings from your CloudCareHost account. This gives you a central place to handle your domains instead of having to keep track of different platforms for different services.'],
-                        ['Hosting & Website Solutions', 'A domain is only one part of a working website. CloudCareHost also provides hosting and website solutions, allowing you to keep your domain and the infrastructure behind your website within the same service ecosystem.'],
-                        ['Expert Assistance', 'Domains can involve details such as DNS records, nameservers, transfers, and renewals that are unfamiliar to first-time website owners. When you run into something you are unsure about, CloudCareHost support can help you understand the next step.']
+                        ['Simple Domain Management', 'Manage your domain-related settings from your cloudcarehost account. This gives you a central place to handle your domains instead of having to keep track of different platforms for different services.'],
+                        ['Hosting & Website Solutions', 'A domain is only one part of a working website. cloudcarehost also provides hosting and website solutions, allowing you to keep your domain and the infrastructure behind your website within the same service ecosystem.'],
+                        ['Expert Assistance', 'Domains can involve details such as DNS records, nameservers, transfers, and renewals that are unfamiliar to first-time website owners. When you run into something you are unsure about, cloudcarehost support can help you understand the next step.']
                     ] as $tag)
                     <div class="b-panel !p-6 flex flex-col items-start border-t-2 border-t-sky-500/50">
                         <i class="fas fa-check-circle text-sky-400 !text-sky-400 text-xl mb-3"></i>
@@ -685,8 +685,8 @@
                         ['Can I buy a domain without web hosting?', 'Yes. A domain and web hosting are separate services, so you can register a domain without purchasing hosting at the same time. You can connect the domain to a hosting service later when you are ready to launch your website.'],
                         ['How long can I register a domain for?', 'The registration period depends on the domain extension and its registry rules. Many common domain extensions can be registered for periods of one year or more, subject to the applicable extension requirements.'],
                         ['What happens when my domain expires?', 'When a domain expires, it may stop working, which can affect your website and email services connected to it. Depending on the extension and registrar, there may be a grace or redemption period during which you can renew it. If it is not renewed within the applicable period, the domain can eventually become available for someone else to register.'],
-                        ['Can I transfer my domain to CloudCareHost?', 'Yes, eligible domains can be transferred to CloudCareHost. You generally need to unlock the domain with your current registrar, obtain its authorization or EPP code, and submit the transfer request. Some domains may have additional transfer requirements.'],
-                        ['Do I need a .com domain?', 'No. .com is not required for a website. It is a widely recognised choice, but extensions such as .in, .net, .org, .io, .co, .shop, and .online may be more appropriate depending on your audience, organisation, industry, or website purpose.'],
+                        ['Can I transfer my domain to cloudcarehost?', 'Yes, eligible domains can be transferred to cloudcarehost. You generally need to unlock the domain with your current registrar, obtain its authorization or EPP code, and submit the transfer request. Some domains may have additional transfer requirements.'],
+                        ['Do I need a .com domain?', 'No. .com is not required for a website. It is a widely recognized choice, but extensions such as .in, .net, .org, .io, .co, .shop, and .online may be more appropriate depending on your audience, organization, industry, or website purpose.'],
                         ['What is the difference between a domain name and a website?', 'A domain name is the address people use to reach your website, while a website is the collection of pages, files, content, and functionality visitors access through that address. Web hosting provides the server infrastructure that makes the website available online.'],
                         ['Can I connect my domain to WordPress?', 'Yes. You can connect a registered domain to a WordPress website by configuring the domain\'s DNS records or nameservers to point to the hosting environment where WordPress is installed. Once the connection and DNS changes are in place, your WordPress website can be accessed through your domain.']
                     ] as $faq)

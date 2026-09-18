@@ -4,7 +4,7 @@
 
             {{-- Logo --}}
             <a href="{{ url('/') }}" class="flex items-center justify-center shrink-0 ml-4 md:ml-8 xl:ml-16">
-                <img src="{{ asset('images/cloudcarehost-logo.jpeg') }}" alt="CloudCareHost Logo"
+                <img src="{{ asset('images/cloudcarehost-logo.jpeg') }}" alt="cloudcarehost Logo"
                     class="h-14 md:h-[64px] w-auto object-contain transform hover:scale-105 transition-transform duration-300 relative -top-2.5">
             </a>
 

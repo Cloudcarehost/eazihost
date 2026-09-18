@@ -126,9 +126,9 @@ class PlanCollectionService
         ];
     }
 
-    public function legacyPage(string $collectionSlug): array
+    public function legacyPage(string $collectionSlug, ?string $currencyCode = null): array
     {
-        $result = $this->get($collectionSlug);
+        $result = $this->get($collectionSlug, $currencyCode);
 
         return [
             'billing_cycles' => $result['billing_cycles'],
@@ -136,9 +136,9 @@ class PlanCollectionService
         ];
     }
 
-    public function legacyPlans(string $collectionSlug): Collection
+    public function legacyPlans(string $collectionSlug, ?string $currencyCode = null): Collection
     {
-        $result = $this->get($collectionSlug);
+        $result = $this->get($collectionSlug, $currencyCode);
 
         return $this->toLegacyPlans($result['plans'], $result['currency']);
     }

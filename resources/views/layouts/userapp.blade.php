@@ -7,11 +7,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="canonical" href="{{ url()->current() }}">
 
-    <title>@yield('title', 'Cloud Care Host')</title>
+    <title>@yield('title', 'cloudcarehost')</title>
     <meta name="description"
-        content="@yield('meta_description', 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.')">
-    <meta name="author" content="@yield('meta_author', 'Cloud Care Host')">
-    <meta name="title" content="@yield('meta_title', 'Cloud Care Host')">
+        content="@yield('meta_description', 'cloudcarehost provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with cloudcarehost.')">
+    <meta name="author" content="@yield('meta_author', 'cloudcarehost')">
+    <meta name="title" content="@yield('meta_title', 'cloudcarehost')">
 
     <link rel="icon" href="{{ asset('images/cloudcare-favicon.png') }}?v={{ time() }}" type="image/png">
 
@@ -115,10 +115,10 @@
         {
           "@@context": "https://schema.org",
           "@@type": "Organization",
-          "name": "CloudCareHost",
+          "name": "cloudcarehost",
           "url": "{{ url('/') }}",
           "logo": "{{ asset('images/cloudcarehost-logo.jpeg') }}",
-          "description": "CloudCareHost is a next-generation hosting provider delivering fast, secure and affordable hosting solutions worldwide.",
+          "description": "cloudcarehost is a next-generation hosting provider delivering fast, secure and affordable hosting solutions worldwide.",
           "address": {
             "@@type": "PostalAddress",
             "streetAddress": "Plot No H 16, MIDC Rd, Near Ambad Gaon",
@@ -134,7 +134,7 @@
             "availableLanguage": ["English", "Hindi"]
           },
           "sameAs": [
-            "https://www.facebook.com/people/Cloudcarehost/61582345975481/?rdid=fdB1s43WYREAAgv2&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BYMmk2GUJ%2F",
+            "https://www.facebook.com/people/cloudcarehost/61582345975481/?rdid=fdB1s43WYREAAgv2&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BYMmk2GUJ%2F",
             "https://www.instagram.com/cloudcarehost/",
             "https://www.linkedin.com/company/cloud-care-host/"
           ]

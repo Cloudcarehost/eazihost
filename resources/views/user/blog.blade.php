@@ -9,7 +9,7 @@
             <div class="max-w-4xl mx-auto text-center">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-sm font-medium mb-6">
                     <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                    Latest from CloudCareHost
+                    Latest from cloudcarehost
                 </div>
                 <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight leading-tight">
                     Insights for the <br>
