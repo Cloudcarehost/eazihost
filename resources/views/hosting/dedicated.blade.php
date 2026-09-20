@@ -795,6 +795,7 @@
                     <i class="fas fa-globe-americas text-6xl text-sky-400 mb-6 drop-shadow-[0_0_15px_rgba(56,189,248,0.5)] block"></i>
                     <h3 class="text-2xl font-bold mb-4 text-slate-900">Secure Data Centers</h3>
                     <p class="text-slate-500 font-medium leading-relaxed">Our global network of state-of-the-art data centers ensures your dedicated servers are hosted in secure, redundant environments designed for maximum uptime.</p>
+                    <div class="mt-8 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg"></div>
                 </div>
                 <div class="p-8 lg:p-14">
                     <i class="fas fa-headset text-6xl text-emerald-400 mb-6 drop-shadow-[0_0_15px_rgba(52,211,153,0.5)] block"></i>

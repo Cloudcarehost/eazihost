@@ -33,8 +33,8 @@ foreach($data as $plan) {
 @endphp
 
 <x-hosting-layout title="Fast, Secure & Affordable Shared Hosting" description="Step into the online world with hosting optimized for performance and user-friendliness.">
-@section('title', 'Shared Hosting from '.13/mo | No Hidden Costs')
-@section('meta_description', 'Cheap shared hosting without the surprises. Start at '.13/mo with free SSL, daily backups, fast performance & reliable support for your website.')
+@section('title', 'Shared Hosting from $1.13/mo | No Hidden Costs')
+@section('meta_description', 'Cheap shared hosting without the surprises. Start at $1.13/mo with free SSL, daily backups, fast performance & reliable support for your website.')
 @section('meta_keywords', 'shared hosting, cpanel hosting, best shared hosting, affordable shared hosting, fast shared hosting')
 @section('meta_author', 'cloudcarehost')
 
@@ -337,7 +337,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 4. PLANS & PRICING --}}
-    <section class="section-spacing" id="plansData" style="background-color:#f3f6fa;">
+    <section class="section-spacing" id="plansData" class="bg-white">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Shared Hosting Plan That Fits Your Website</h2>
@@ -833,6 +833,7 @@ foreach($data as $plan) {
                     <i class="fas fa-globe-americas text-4xl text-sky-400 mb-4"></i>
                     <h3 class="text-2xl font-bold mb-4">Secure & Fast Infrastructure</h3>
                     <p class="text-slate-400 font-medium leading-relaxed mb-6">Our network of data centers ensures your shared hosting is delivered securely, with continuous performance monitoring and low latency connectivity to keep your website fast for visitors around the world.</p>
+                    <div class="mt-8 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg"></div>
                 </div>
             </div>
         </div>

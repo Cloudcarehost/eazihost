@@ -196,7 +196,7 @@
     </section>
 
     {{-- PLANS (existing pricing + billing cycles) --}}
-    <section class="py-14 lg:py-20" style="background-color:#f3f6fa;">
+    <section class="py-14 lg:py-20" class="bg-white">
         <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-black text-center text-gray-900 mb-4">WooCommerce Hosting Plans</h2>
             <p class="text-gray-600 text-lg text-center max-w-3xl mx-auto mb-8">Choose a WooCommerce hosting plan with the right performance, resources, and flexibility to support your store at every stage of growth.</p>
@@ -808,6 +808,7 @@
                 <h2 class="text-3xl md:text-4xl font-black mb-4 text-white">Global Data Centers</h2>
                 <h3 class="text-xl font-black text-sky-300 mb-4">Secure &amp; Fast Infrastructure</h3>
                 <p class="text-slate-200 text-lg leading-relaxed">Our network of data centers is built to keep WooCommerce stores available and responsive. Professional facilities, redundancy, and continuous monitoring help deliver secure hosting with low-latency connectivity for customers shopping from different regions.</p>
+                <div class="mt-8 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg border border-slate-700"></div>
             </div>
 
             <div class="bg-white rounded-[2rem] shadow-[0_20px_60px_rgba(15,23,42,0.18)] overflow-hidden">

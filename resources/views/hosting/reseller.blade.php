@@ -201,7 +201,7 @@ foreach($data as $plan) {
 </section>
 
 {{-- 3. PLANS --}}
-<section id="plansData" class="py-16 lg:py-20" style="background-color:#f3f6fa;">
+<section id="plansData" class="py-16 lg:py-20" class="bg-white">
     <div class="container max-w-screen-xl mx-auto px-4">
         <div class="text-center max-w-3xl mx-auto mb-10">
             <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Choose the Right Reseller Hosting Plan for Your Business</h2>
@@ -728,6 +728,7 @@ foreach($data as $plan) {
             <span class="text-xs font-bold uppercase tracking-wide bg-white border border-sky-100 text-sky-700 px-3 py-1.5 rounded-lg">Low-latency network</span>
             <span class="text-xs font-bold uppercase tracking-wide bg-white border border-sky-100 text-sky-700 px-3 py-1.5 rounded-lg">Enterprise infrastructure</span>
         </div>
+        <div class="mt-12 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg border border-sky-100"></div>
     </div>
 </section>
 

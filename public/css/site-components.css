@@ -525,7 +525,7 @@ section:has(.plan-card),
 #plansData:has(.plan-card),
 #plans-section:has(.plan-card),
 #plans:has(.plan-card) {
-    background-color: #f3f6fa !important;
+    background-color: #ffffff !important;
 }
 
 /* Exact AI Builder .clay-btn */

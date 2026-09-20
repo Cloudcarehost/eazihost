@@ -1021,6 +1021,9 @@
                 <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-10">
                     Common Data Center section: secure infrastructure with reliable performance so your WooCommerce store stays responsive across regions.
                 </p>
+                <div class="mb-14 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg border border-slate-200"></div>
+                <p class="hidden">
+                </p>
 
                 <div class="rounded-3xl border border-slate-200 bg-white p-8 mb-14">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
