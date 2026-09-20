@@ -78,12 +78,8 @@ foreach($data as $plan) {
     position: relative;
 }
 
-/* Crisp Ambient Background Details */
-.sh-page::before {
-    content: ''; position: absolute; top: -5%; left: 0%; width: 100%; height: 80vh;
-    background: linear-gradient(180deg, #f0f9ff 0%, rgba(255,255,255,0) 100%);
-    z-index: 0; pointer-events: none;
-}
+
+
 
 /* Ensure Text Stays Dark & Readable */
 .sh-page h1, .sh-page h2, .sh-page h3, .sh-page h4, .sh-page h5, .sh-page h6 { color: #0f172a !important; }
@@ -139,7 +135,7 @@ foreach($data as $plan) {
 }
 
 /* Standardizing the Colors for Light Background */
-.bg-sky-100, .bg-sky-50, .bg-emerald-100, .bg-emerald-50, .bg-indigo-100, .bg-indigo-50, .bg-rose-100, .bg-rose-50, .bg-amber-100, .bg-amber-50 {
+.bg-sky-100, .bg-white, .bg-emerald-100, .bg-emerald-50, .bg-indigo-100, .bg-indigo-50, .bg-rose-100, .bg-rose-50, .bg-amber-100, .bg-amber-50 {
     background: #f8fafc !important;
     border: 1px solid #f1f5f9;
 }
@@ -308,7 +304,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 3. EVERYTHING YOU NEED TO HOST YOUR WEBSITE --}}
-    <section class="section-spacing bg-sky-50 border-b border-white">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6">Everything You Need to Host Your Website</h2>
@@ -337,7 +333,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 4. PLANS & PRICING --}}
-    <section class="section-spacing" id="plansData" class="bg-white">
+    <section id="plansData" class="section-spacing bg-white">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Shared Hosting Plan That Fits Your Website</h2>
@@ -382,7 +378,7 @@ foreach($data as $plan) {
         </div>
     </section>
     {{-- 5. WHAT IS SHARED HOSTING --}}
-    <section class="section-spacing bg-white border-t border-slate-100 overflow-hidden">
+    <section class="section-spacing bg-white  overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">What Is Shared Hosting?</h2>
             <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-6">Shared hosting is a type of web hosting where multiple websites use the resources of the same physical server. Instead of paying for an entire server, you share the server infrastructure with other websites, which makes shared hosting a practical and affordable choice for personal websites, blogs, startups, and small businesses.</p>
@@ -443,7 +439,7 @@ foreach($data as $plan) {
                     ['Startups', 'fa-rocket', 'Get your new business online without committing to the higher cost and complexity of a dedicated server from day one.'],
                     ['WordPress Websites', 'fab fa-wordpress', 'Run WordPress websites with the hosting environment and management tools needed for installation, updates, databases, files, and everyday website administration.']
                 ] as $item)
-                <div class="flex items-start gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                <div class="flex items-start gap-4 bg-white p-6 rounded-2xl border border-slate-100">
                     <div class="w-12 h-12 rounded-xl bg-white flex justify-center items-center text-sky-500 shadow-sm shrink-0 text-lg mt-1">
                         <i class="fas {{ $item[1] }}"></i>
                     </div>
@@ -457,12 +453,12 @@ foreach($data as $plan) {
         </div>
     </section>
     {{-- 7. POWERFUL FEATURES & PERFORMANCE & SECURITY & MANAGEMENT --}}
-    <section class="section-spacing bg-slate-50 border-t border-slate-200">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             
             {{-- Powerful Features --}}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
-                <div class="order-2 lg:order-1 flex justify-center p-8 bg-sky-50 rounded-[3rem] border border-sky-100 shadow-sm relative overflow-hidden">
+                <div class="order-2 lg:order-1 flex justify-center p-8 bg-white rounded-[3rem] border border-sky-100 shadow-sm relative overflow-hidden">
                     <div class="absolute inset-0 bg-[radial-gradient(#bae6fd_1px,transparent_1px)] [background-size:20px_20px] opacity-30"></div>
                     <x-site-image media-key="shared-hosting.features.performance" id="features" class="w-full max-w-md relative z-10 drop-shadow-xl animate-float" />
                 </div>
@@ -503,7 +499,7 @@ foreach($data as $plan) {
                             ['Content Delivery Support', 'Visitors may come from different cities or countries, so distance can affect how quickly website content reaches them. Content delivery support helps serve static website assets such as images, CSS, and JavaScript from locations closer to your visitors.']
                         ] as $index => $item)
                         <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-full bg-sky-500 text-white flex justify-center items-center font-bold shrink-0">{{ $index + 1 }}</div>
+                            <div class="w-8 h-8 rounded-full bg-white0 text-white flex justify-center items-center font-bold shrink-0">{{ $index + 1 }}</div>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
                                 <p class="text-sm text-slate-600">{{ $item[1] }}</p>
@@ -545,7 +541,7 @@ foreach($data as $plan) {
                             ['DDoS Protection', 'fa-network-wired', 'Filter malicious traffic and keep legitimate requests flowing.'],
                             ['Regular Backups', 'fa-history', 'Keep copies of your website data to restore when needed.']
                         ] as $item)
-                        <div class="flex gap-4 p-4 organic-panel border-none shadow-none hover:bg-slate-50 transition-colors">
+                        <div class="flex gap-4 p-4 organic-panel border-none shadow-none hover:bg-white transition-colors">
                             <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-500 flex justify-center items-center shrink-0 border border-emerald-100">
                                 <i class="fas {{ $item[1] }} text-xl"></i>
                             </div>
@@ -584,7 +580,7 @@ foreach($data as $plan) {
                     </div>
                 </div>
 
-                <div class="glass-box bg-sky-50 border-sky-100 p-8 lg:p-12 rounded-[2rem]">
+                <div class="glass-box bg-white border-sky-100 p-8 lg:p-12 rounded-[2rem]">
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Launch Your Website in 4 Simple Steps</h2>
                     <p class="text-slate-600 mb-8 text-sm">Getting a website online does not have to involve complicated server setup. With cloudcarehost shared hosting, you can go from choosing your plan to publishing your website in a few straightforward steps.</p>
                     
@@ -614,7 +610,7 @@ foreach($data as $plan) {
         </div>
     </section>
     {{-- 12. SHARED VS OTHER TYPES --}}
-    <section class="section-spacing bg-white border-y border-slate-200">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Shared Hosting vs Other Types of Web Hosting</h2>
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-12">Not every website needs the same level of hosting resources. Shared hosting, WordPress hosting, VPS hosting, and dedicated servers are designed for different workloads, budgets, and levels of technical control.</p>
@@ -659,17 +655,17 @@ foreach($data as $plan) {
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100">
+                <div class="p-6 bg-white rounded-xl border border-slate-100">
                     <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs VPS Hosting</h4>
                     <p class="text-sm text-slate-600 mb-3">Shared hosting places multiple websites on the same server, while VPS hosting gives your website a dedicated portion of virtualized server resources.</p>
                     <p class="text-sm text-slate-600">Choose shared hosting when you want an affordable, easy-to-manage environment for a personal website, blog, portfolio, or small business site.</p>
                 </div>
-                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100">
+                <div class="p-6 bg-white rounded-xl border border-slate-100">
                     <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs Dedicated Server</h4>
                     <p class="text-sm text-slate-600 mb-3">With shared hosting, server resources are shared among multiple hosting accounts. A dedicated server gives you an entire physical server for your website or applications.</p>
                     <p class="text-sm text-slate-600">Shared hosting is usually the better starting point when keeping costs and technical management low matters.</p>
                 </div>
-                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100">
+                <div class="p-6 bg-white rounded-xl border border-slate-100">
                     <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs WordPress Hosting</h4>
                     <p class="text-sm text-slate-600 mb-3">Shared hosting is a general-purpose hosting environment that can support different website platforms and applications. WordPress hosting is specifically configured around WordPress websites.</p>
                     <p class="text-sm text-slate-600">Choose shared hosting for flexibility and affordability. Choose WordPress hosting for a WordPress-focused environment.</p>
@@ -679,7 +675,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 13. WHEN TO UPGRADE --}}
-    <section class="section-spacing bg-sky-50 -mt-8 rounded-t-[3rem] relative z-10 overflow-hidden border-b border-sky-100">
+    <section class="section-spacing bg-white -mt-8 rounded-t-[3rem] relative z-10 overflow-hidden ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16">
                 <div>
@@ -695,7 +691,7 @@ foreach($data as $plan) {
                             'Your Website Requires Custom Configurations'
                         ] as $item)
                         <li class="flex items-center gap-4 bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-100 hover:border-sky-300 transition-colors">
-                            <div class="w-8 h-8 rounded-full bg-sky-50 flex items-center justify-center text-sky-500"><i class="fas fa-arrow-up"></i></div>
+                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-sky-500"><i class="fas fa-arrow-up"></i></div>
                             <span class="text-slate-800 font-bold text-sm">{{ $item }}</span>
                         </li>
                         @endforeach
@@ -711,7 +707,7 @@ foreach($data as $plan) {
                     <h3 class="text-2xl font-bold mb-2 text-slate-900">A Simple Upgrade Path</h3>
                     <p class="text-slate-600 text-sm max-w-md">Start with shared hosting while your website has modest requirements. Move to VPS hosting when you need additional resources and control. Consider a dedicated server for maximum capacity.</p>
                 </div>
-                <div class="flex flex-wrap justify-center items-center gap-3 bg-slate-50 px-6 md:px-8 py-4 rounded-full border border-slate-200">
+                <div class="flex flex-wrap justify-center items-center gap-3 bg-white px-6 md:px-8 py-4 rounded-full border border-slate-200">
                     <span class="font-bold text-slate-800 text-sm md:text-base">Shared</span>
                     <i class="fas fa-chevron-right text-sky-500"></i>
                     <span class="font-bold text-sky-600 text-sm md:text-base">VPS</span>
@@ -723,7 +719,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 14. WHY CHOOSE CLOUDCAREHOST --}}
-    <section class="section-spacing bg-white border-b border-slate-100">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-6">Why Choose cloudcarehost for Shared Hosting?</h2>
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">Finding the right shared hosting provider is about more than server space. You need an environment that is easy to use, performs well, provides essential security, and gives you access to help when something goes wrong. cloudcarehost brings these essentials together in one hosting platform.</p>
@@ -746,7 +742,7 @@ foreach($data as $plan) {
         </div>
     </section>
     {{-- 15. MOVE YOUR WEBSITE --}}
-    <section class="section-spacing bg-white border-b border-slate-100">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             
             <div class="glass-box p-8 lg:p-12 mb-16 bg-gradient-to-tr from-emerald-50 to-white">
@@ -784,7 +780,7 @@ foreach($data as $plan) {
                     ['Basic Configuration Support', 'Get assistance with essential hosting settings needed for setup.'],
                     ['Post-Migration Verification', 'The website is checked after migration to identify common issues.']
                 ] as $item)
-                <div class="bg-slate-50 p-4 rounded-xl text-center border border-slate-100">
+                <div class="bg-white p-4 rounded-xl text-center border border-slate-100">
                     <h5 class="font-bold text-slate-900 text-sm mb-2">{{ $item[0] }}</h5>
                     <p class="text-xs text-slate-600">{{ $item[1] }}</p>
                 </div>
@@ -795,7 +791,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 16. HOSTING SUPPORT WHEN YOU NEED IT --}}
-    <section class="section-spacing bg-white border-t border-slate-100">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
                 <div class="lg:col-span-1">
@@ -811,7 +807,7 @@ foreach($data as $plan) {
                         ['Migration Assistance', 'fa-exchange-alt', 'Moving from another hosting provider? Get assistance with the migration process, including website files, databases, and basic configuration.'],
                         ['Hosting Account Support', 'fa-user', 'Need help managing your hosting account or understanding a hosting feature? Our team can assist with account-related questions and everyday tasks.']
                     ] as $item)
-                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex gap-4">
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 flex gap-4">
                         <i class="fas {{ $item[1] }} text-sky-500 text-xl mt-1 shrink-0"></i>
                         <div>
                             <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
@@ -840,7 +836,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 18. TESTIMONIALS --}}
-    <section class="section-spacing bg-white border-y border-slate-200">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4 text-center">
             <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">What Our Customers Say</h2>
             <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-12">Real hosting experiences come from different kinds of websites, businesses, and projects.</p>
@@ -878,7 +874,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 19. HOW TO CHOOSE THE RIGHT PLAN --}}
-    <section class="section-spacing bg-sky-50 border-b border-sky-100">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">How to Choose the Right Shared Hosting Plan</h2>
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">The cheapest shared hosting plan is not always the right one. Your choice should match the number of websites you want to run, the storage you need, your expected traffic, and the features you will actually use. A little planning now can save you from upgrading sooner than expected.</p>
@@ -906,11 +902,11 @@ foreach($data as $plan) {
     </section>
 
     {{-- 20. SUPPORT & CONTACT (SIMULATED) --}}
-    <section class="section-spacing bg-white border-b border-slate-100">
+    <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4 text-center">
             <h2 class="text-3xl font-extrabold text-slate-900 mb-8">Need Help Deciding?</h2>
             <div class="flex flex-col md:flex-row justify-center items-center gap-6">
-                <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl max-w-md w-full">
+                <div class="p-6 bg-white border border-slate-200 rounded-xl max-w-md w-full">
                     <i class="fas fa-headset text-3xl text-sky-500 mb-4"></i>
                     <h3 class="text-xl font-bold mb-2">24/7 Expert Support</h3>
                     <p class="text-slate-600 text-sm mb-4">Our support team is available around the clock to help with any questions you have.</p>
@@ -941,7 +937,7 @@ foreach($data as $plan) {
                     ['What is the difference between shared hosting and VPS hosting?', 'Shared hosting places multiple websites on the same server and is generally easier and more affordable to manage. VPS hosting provides dedicated virtual resources and greater server control, making it better suited to websites with higher resource requirements or custom configurations.']
                 ] as $index => $faq)
                 <div class="organic-panel !p-0 overflow-hidden border-slate-200">
-                    <button class="sh-faq-toggle w-full px-6 py-5 flex items-center justify-between text-left font-bold text-slate-900 hover:bg-slate-50 transition-colors">
+                    <button class="sh-faq-toggle w-full px-6 py-5 flex items-center justify-between text-left font-bold text-slate-900 hover:bg-white transition-colors">
                         <span class="pr-8">{{ $faq[0] }}</span>
                         <i class="fas fa-plus text-sky-500 transition-transform duration-300"></i>
                     </button>
@@ -963,7 +959,7 @@ foreach($data as $plan) {
         billingBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 billingBtns.forEach(b => {
-                    b.classList.remove('bg-[#0EA5E9]', 'bg-sky-500', 'bg-primary-hover', 'text-white');
+                    b.classList.remove('bg-[#0EA5E9]', 'bg-white0', 'bg-primary-hover', 'text-white');
                     b.classList.add('bg-transparent', 'text-slate-600', 'text-gray-600');
                 });
                 btn.classList.remove('bg-transparent', 'text-slate-600', 'text-gray-600');
