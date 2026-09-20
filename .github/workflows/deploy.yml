@@ -19,6 +19,8 @@ jobs:
   deploy-staging:
     if: github.ref == 'refs/heads/staging' || (github.event_name == 'workflow_dispatch' && inputs.target == 'staging')
     runs-on: ubuntu-latest
+    environment:
+      name: staging
     steps:
       - name: Deploy to Staging
         uses: appleboy/ssh-action@v1.0.3
