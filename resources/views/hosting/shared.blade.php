@@ -259,7 +259,7 @@ foreach($data as $plan) {
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
-                    <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Shared Web Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 leading-tight">Fast, Secure & Affordable <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-indigo-600">Shared Hosting</span></h2>
+                    <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Shared Web Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight text-gray-900 leading-tight">Fast, Secure & Affordable Shared Hosting</h2>
                     <p class="text-lg md:text-xl text-slate-700 mb-10 leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
                         Launch your website with reliable shared web hosting built for speed, security, and simplicity. Get cPanel, free SSL, fast SSD-powered performance, daily backups, and 24/7 expert support, all at a price that fits your budget.
                     </p>
@@ -741,54 +741,7 @@ foreach($data as $plan) {
             </div>
         </div>
     </section>
-    {{-- 15. MOVE YOUR WEBSITE --}}
-    <section class="section-spacing bg-white ">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            
-            <div class="glass-box p-8 lg:p-12 mb-16 bg-gradient-to-tr from-emerald-50 to-white">
-                <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Move Your Website to cloudcarehost with Confidence</h2>
-                <p class="text-center font-medium text-slate-700 max-w-2xl mx-auto mb-10">Changing web hosts can feel complicated when your website already has files, databases, email accounts, and settings in place. cloudcarehost helps make the transition easier with free website migration assistance.</p>
-                
-                <h3 class="text-xl font-bold text-center mb-10">How Website Migration Works</h3>
-                <div class="flex flex-col md:flex-row items-baseline justify-between gap-6 relative">
-                    <div class="hidden md:block absolute top-[25%] left-10 right-10 h-1 bg-emerald-200 border-t border-dashed border-emerald-400 z-0"></div>
-                    
-                    @foreach([
-                        ['fa-edit', 'Submit Request', 'Tell our team about your existing website and hosting setup.'],
-                        ['fa-search', 'Website Review', 'We review the website, files, databases, and hosting requirements.'],
-                        ['fa-exchange-alt', 'Migration', 'Your website files and required databases are securely transferred.'],
-                        ['fa-check-circle', 'Testing', 'We check the migrated website to ensure essential functions work.'],
-                        ['fa-rocket', 'Go Live', 'Once verified, point the domain and begin serving visitors.']
-                    ] as $index => $item)
-                    <div class="bg-white border text-center p-6 rounded-2xl shadow-sm z-10 w-full md:w-1/5 relative border-emerald-100 flex-1">
-                        <div class="w-12 h-12 mx-auto bg-emerald-100 rounded-full flex justify-center items-center text-emerald-500 text-xl mb-4"><i class="fas {{ $item[0] }}"></i></div>
-                        <h4 class="font-bold text-slate-900 text-sm mb-2">{{ $item[1] }}</h4>
-                        <p class="text-[11px] text-slate-600">{{ $item[2] }}</p>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
-
-            <div class="mt-16 text-center max-w-3xl mx-auto mb-8">
-                <h3 class="text-2xl font-bold text-slate-900 mb-4">What Can Be Migrated?</h3>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                @foreach([
-                    ['Existing Website Migration', 'Move an existing website from another hosting provider to cloudcarehost.'],
-                    ['Database Migration', 'Transfer databases for WordPress, PHP websites, and ecommerce stores.'],
-                    ['File Transfer', 'Move your website files, folders, images, scripts, and other required content.'],
-                    ['Basic Configuration Support', 'Get assistance with essential hosting settings needed for setup.'],
-                    ['Post-Migration Verification', 'The website is checked after migration to identify common issues.']
-                ] as $item)
-                <div class="bg-white p-4 rounded-xl text-center border border-slate-100">
-                    <h5 class="font-bold text-slate-900 text-sm mb-2">{{ $item[0] }}</h5>
-                    <p class="text-xs text-slate-600">{{ $item[1] }}</p>
-                </div>
-                @endforeach
-            </div>
-
-        </div>
-    </section>
+@include('partials.free-website-migration')
 
     {{-- 16. HOSTING SUPPORT WHEN YOU NEED IT --}}
     <section class="section-spacing bg-white ">
@@ -820,58 +773,11 @@ foreach($data as $plan) {
         </div>
     </section>
 
-    {{-- 17. DATACENTER --}}
-    <section class="section-spacing bg-slate-900 text-white border-t border-slate-800">
-        <div class="container max-w-screen-xl mx-auto px-4 text-center">
-            <h2 class="text-3xl lg:text-4xl font-extrabold mb-8">Global Data Centers</h2>
-            <div class="max-w-3xl mx-auto">
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
-                    <i class="fas fa-globe-americas text-4xl text-sky-400 mb-4"></i>
-                    <h3 class="text-2xl font-bold mb-4">Secure & Fast Infrastructure</h3>
-                    <p class="text-slate-400 font-medium leading-relaxed mb-6">Our network of data centers ensures your shared hosting is delivered securely, with continuous performance monitoring and low latency connectivity to keep your website fast for visitors around the world.</p>
-                    <div class="mt-8 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg"></div>
-                </div>
-            </div>
-        </div>
-    </section>
+@include('partials.global-datacenters-contact')
 
     {{-- 18. TESTIMONIALS --}}
-    <section class="section-spacing bg-white ">
-        <div class="container max-w-screen-xl mx-auto px-4 text-center">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">What Our Customers Say</h2>
-            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-12">Real hosting experiences come from different kinds of websites, businesses, and projects.</p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-                <div class="organic-panel p-6 border-t-4 border-sky-500">
-                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;Using cloudcarehost for around four months for my AI agent. The uptime has been good so far, and whenever I needed help, the support team responded quickly. Overall, the experience has been smooth.&quot;</p>
-                    <div class="font-bold text-slate-900 text-sm">Yash Patil</div>
-                    <div class="text-xs text-sky-600 font-bold">AI Developer | India</div>
-                </div>
-                
-                <div class="organic-panel p-6 border-t-4 border-indigo-500">
-                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I moved my small online store because I wanted something easier to manage. The setup was straightforward, and having the hosting, email, and website management in one place has made things much simpler for me.&quot;</p>
-                    <div class="font-bold text-slate-900 text-sm">Aisha Rahman</div>
-                    <div class="text-xs text-indigo-600 font-bold">Online Store Owner | United Kingdom</div>
-                </div>
+    @include('partials.customer-testimonials')
 
-                <div class="organic-panel p-6 border-t-4 border-emerald-500">
-                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
-                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I use cloudcarehost for a few smaller client websites. What I like most is that I can manage the usual hosting tasks without spending a lot of time dealing with the server itself. Support has also been helpful when I’ve had questions.&quot;</p>
-                    <div class="font-bold text-slate-900 text-sm">Kenji Nakamura</div>
-                    <div class="text-xs text-emerald-600 font-bold">Freelance Web Developer | Japan</div>
-                </div>
-
-                <div class="organic-panel p-6 border-t-4 border-rose-500">
-                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I was looking for affordable hosting for my blog without going for a VPS. WordPress setup was easy, the control panel is familiar, and the website has been running well for my current traffic. It has been a good fit for what I need right now.&quot;</p>
-                    <div class="font-bold text-slate-900 text-sm">Arjun Mehta</div>
-                    <div class="text-xs text-rose-600 font-bold">WordPress Blogger | India</div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     {{-- 19. HOW TO CHOOSE THE RIGHT PLAN --}}
     <section class="section-spacing bg-white ">
@@ -901,20 +807,6 @@ foreach($data as $plan) {
         </div>
     </section>
 
-    {{-- 20. SUPPORT & CONTACT (SIMULATED) --}}
-    <section class="section-spacing bg-white ">
-        <div class="container max-w-screen-xl mx-auto px-4 text-center">
-            <h2 class="text-3xl font-extrabold text-slate-900 mb-8">Need Help Deciding?</h2>
-            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
-                <div class="p-6 bg-white border border-slate-200 rounded-xl max-w-md w-full">
-                    <i class="fas fa-headset text-3xl text-sky-500 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">24/7 Expert Support</h3>
-                    <p class="text-slate-600 text-sm mb-4">Our support team is available around the clock to help with any questions you have.</p>
-                    <a href="{{ route('contact') }}" class="sh-btn text-sm w-full font-bold justify-center border-transparent !py-2.5">Contact Us</a>
-                </div>
-            </div>
-        </div>
-    </section>
 
     {{-- 21. FAQS --}}
     <section class="section-spacing bg-white">

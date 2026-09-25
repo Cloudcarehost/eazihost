@@ -140,14 +140,11 @@
             <div class="wcpm-container py-16 lg:py-24">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-7">
-                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 border border-sky-200 shadow-sm mb-6">
-                            <i class="fas fa-cube text-sky-500"></i>
-                            <span class="text-sm font-bold text-slate-800">WooCommerce-Optimized Infrastructure</span>
-                        </div>
+                        <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>WooCommerce-Optimized Infrastructure</h1>
 
-                        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-5">
+                        <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-5 text-gray-900">
                             Fast &amp; Reliable WooCommerce Hosting
-                        </h1>
+                        </h2>
                         <p class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed max-w-2xl">
                             Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance. cloudcarehost gives your store the reliable infrastructure and support it needs to deliver a smooth shopping experience.
                         </p>
@@ -1017,65 +1014,11 @@
         {{-- Data Center + Testimonials + Launch + Support + FAQs --}}
         <section class="py-16 lg:py-24">
             <div class="wcpm-container">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-4">Global Data Centers</h2>
-                <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-10">
-                    Common Data Center section: secure infrastructure with reliable performance so your WooCommerce store stays responsive across regions.
-                </p>
-                <div class="mb-14 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg border border-slate-200"></div>
-                <p class="hidden">
-                </p>
-
-                <div class="rounded-3xl border border-slate-200 bg-white p-8 mb-14">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                        <div class="lg:col-span-7">
-                            <h3 class="text-2xl font-extrabold mb-3">Secure, monitored infrastructure</h3>
-                            <p class="text-slate-600 leading-relaxed text-lg">
-                                cloudcarehost uses modern hosting infrastructure and continuous monitoring practices to help reduce downtime and improve store responsiveness. With fast storage, optimized server tech, and global delivery support, your storefront can stay ready for customers.
-                            </p>
-                        </div>
-                        <div class="lg:col-span-5 rounded-3xl bg-slate-950 text-white p-7 border border-white/10">
-                            <h4 class="text-xl font-extrabold mb-3">24/7 Support</h4>
-                            <p class="text-slate-200 leading-relaxed text-sm mb-6">
-                                Friendly human technical support that helps with hosting questions, migration needs, and store performance concerns.
-                            </p>
-                            <a href="{{ route('contact') }}" class="wcpm-btn !px-6 !py-3 text-sm">
-                                Contact Us
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl md:text-4xl font-extrabold mb-4">What Store Owners Say</h2>
-                    <p class="text-lg text-slate-600 max-w-3xl mx-auto">
-                        Real feedback from store owners who moved to cloudcarehost.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    @foreach([
-                        ['A much smoother move than expected','We moved our WooCommerce store to cloudcarehost and the whole process was surprisingly straightforward. The migration support took a lot of pressure off our team, and the store has been running smoothly since.','Emily Carter','London, UK'],
-                        ['The support has been genuinely helpful','What stood out for us was the support. Whenever we had a hosting-related question, we got a clear answer instead of being sent through endless help articles. That makes a big difference when you\'re running an online store.','Daniel Wong','Singapore'],
-                        ['Our store feels noticeably quicker','We were looking for better performance without making our setup overly complicated. After moving to cloudcarehost, our WooCommerce store feels much more responsive, especially when browsing products and moving through the site.','Sofia Martinez','Madrid, Spain'],
-                        ['A solid hosting setup for a growing store','Our store has been growing steadily, so we needed hosting that could keep up without becoming difficult to manage. cloudcarehost has given us the performance and flexibility we were looking for, along with support when we need it.','Liam Thompson','Melbourne, Australia'],
-                    ] as $t)
-                        <div class="rounded-3xl border border-slate-200 bg-white p-7 relative overflow-hidden">
-                            <div class="absolute -top-10 -left-10 w-24 h-24 rounded-full bg-sky-500/10"></div>
-                            <div class="relative">
-                                <div class="text-amber-500 mb-3">
-                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                                </div>
-                                <div class="font-extrabold text-slate-900 mb-3">{{ $t[0] }}</div>
-                                <p class="text-slate-600 leading-relaxed text-sm md:text-base mb-5">{{ $t[1] }}</p>
-                                <div class="font-bold text-slate-900">{{ $t[2] }}</div>
-                                <div class="text-sm text-slate-500 font-semibold">{{ $t[3] }}</div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+@include('partials.global-datacenters-contact')
             </div>
         </section>
+@include('partials.customer-testimonials')
+
 
         {{-- More Than Hosting + Launch --}}
         <section class="wcpm-paper py-16 lg:py-24">
@@ -1188,28 +1131,6 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 rounded-3xl bg-slate-950 text-white p-8 border border-white/10">
-                        <h2 class="text-3xl font-extrabold mb-3">Contact Us Section</h2>
-                        <p class="text-slate-200 text-lg leading-relaxed mb-7">
-                            Common Contact us section: tell us what you need and we will guide you to the right WooCommerce hosting plan and migration path.
-                        </p>
-
-                        <div class="space-y-4 text-sm">
-                            @foreach(['Quick answers for hosting questions','Free WooCommerce migration support','Plan recommendations for your store stage'] as $k)
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-check text-sky-300 mt-1"></i>
-                                    <span class="font-semibold">{{ $k }}</span>
-                                </div>
-                            @endforeach
-                        </div>
-
-                        <div class="mt-8">
-                            <a href="{{ route('contact') }}" class="wcpm-btn !px-6 !py-3 text-sm">
-                                Contact cloudcarehost
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>

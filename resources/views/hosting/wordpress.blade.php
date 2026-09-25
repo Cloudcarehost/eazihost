@@ -123,8 +123,7 @@
                 <h1
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
                     <span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Managed WordPress Hosting</h1>
-                <h2 class="text-4xl lg:text-5xl font-bold font-poppins mb-6 text-gray-900 leading-tight"> <span
-                        class="gradient-text">Managed WordPress Hosting</span> That Just Works </h2>
+                <h2 class="text-4xl lg:text-5xl font-bold font-poppins mb-6 text-gray-900 leading-tight"> Managed WordPress Hosting That Just Works </h2>
                 <p class="text-xl text-gray-600 mb-8 leading-relaxed"> Fast, secure WordPress hosting with the technical
                     work handled for you. cloudcarehost keeps your website optimized, protected, updated, and ready for
                     your visitors. </p>
@@ -158,9 +157,9 @@
                         Developers</span> </div>
             </div>
             <div class="relative flex w-full justify-center items-center mt-12 lg:mt-0">
-                <div class="absolute inset-0 bg-primary/10 blur-[80px] rounded-full"></div> <x-vector-illustration
-                    name="wordpress-hosting" alt="WordPress Hosting"
-                    class="relative z-10 w-full max-w-lg object-contain filter drop-shadow-[0_0_30px_rgba(168,85,247,0.2)] hover-lift" />
+                <div class="absolute inset-0 bg-primary/10 blur-[80px] rounded-full"></div> <img
+                    src="{{ asset('images/wordpress-hero.webp') }}" alt="WordPress hosting with a site editor, performance, security, and room to grow" width="1024" height="682"
+                    class="relative z-10 w-full max-w-2xl h-auto object-contain drop-shadow-[0_18px_40px_rgba(15,23,42,0.12)]" loading="eager" decoding="async">
             </div>
         </div>
     </section>
@@ -181,7 +180,7 @@
         <div class="container mx-auto px-4 max-w-screen-xl relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span
-                    class="inline-block py-1 px-3 rounded-full bg-blue-50 text-blue-600 font-bold text-xs uppercase tracking-wider mb-4 border border-gray-200 border-blue-100">
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>
                     Enterprise Infrastructure
                 </span>
                 <h2 class="text-3xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">
@@ -530,7 +529,7 @@
     <section class="bg-white py-10 lg:py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16"> <span
-                    class="inline-block py-1 px-3 rounded-full bg-blue-50 text-blue-600 font-bold text-xs uppercase tracking-wider mb-4 border border-gray-200 border-blue-100">
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>
                     The Better Way to Host </span>
                 <h2 class="text-3xl md:text-4xl font-bold font-poppins text-gray-900 mb-4">Why Choose Managed WordPress
                     Hosting?</h2>
@@ -765,7 +764,7 @@
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="text-center mb-20 max-w-3xl mx-auto">
                 <span
-                    class="inline-block py-1 px-3 rounded-full bg-blue-50 text-blue-600 font-bold text-xs uppercase tracking-wider mb-4 border border-gray-200 border-blue-100">
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>
                     Complete Stack
                 </span>
                 <h2 class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">Everything Your
@@ -1053,7 +1052,7 @@
             <!-- Top Title -->
             <div class="text-center mb-16 max-w-3xl mx-auto">
                 <span
-                    class="inline-block py-1 px-3 rounded-full bg-indigo-50 text-indigo-600 font-bold text-xs uppercase tracking-wider mb-4 border border-gray-200 border-indigo-100">
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>
                     Core Foundation
                 </span>
                 <h2 class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">Fast. Secure.
@@ -1277,7 +1276,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
                     <div class="lg:col-span-5">
                         <div
-                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-gray-200 border-blue-100 text-blue-600 text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
                             <i class="fas fa-magic"></i> Hands-Off Management
                         </div>
                         <h2 class="text-3xl lg:text-4xl font-bold mb-6 font-poppins text-gray-900 leading-tight">A Fully
@@ -1328,65 +1327,10 @@
                 </div>
             </div>
 
-            <!-- Migration (VPS Page Style) -->
-            <div
-                class="bg-white border border-gray-200 border-gray-100 rounded-[2.5rem] p-8 md:p-12 lg:p-16 flex flex-col md:flex-row items-center gap-12 lg:gap-16 shadow-[0_8px_30px_rgb(0,0,0,0.05)] relative overflow-hidden group hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all">
-                <div class="md:w-1/2 relative z-10">
-                    <span
-                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-50 text-green-600 font-bold text-xs uppercase tracking-wider mb-6 border border-gray-200 border-green-100 shadow-sm">
-                        <i class="fas fa-truck-moving"></i> Seamless Transition
-                    </span>
-                    <h3 class="text-4xl lg:text-5xl font-bold mb-6 text-gray-900 font-poppins">Free WordPress Migration
-                    </h3>
-                    <p class="text-gray-600 text-lg mb-8 leading-relaxed max-w-lg">Moving a website should not feel like
-                        starting from scratch. Our migration specialists handle the transfer process carefully. We
-                        migrate files, database, and configuration natively with zero downtime.</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-4 text-sm text-blue-600 font-bold mb-10">
-                        <div class="flex items-center mt-12 lg:mt-0"><i class="far fa-check-circle mr-3 text-lg"></i>
-                            File & Database transfer</div>
-                        <div class="flex items-center mt-12 lg:mt-0"><i class="far fa-check-circle mr-3 text-lg"></i>
-                            Environment optimization</div>
-                        <div class="flex items-center mt-12 lg:mt-0"><i class="far fa-check-circle mr-3 text-lg"></i>
-                            Post-migration testing</div>
-                        <div class="flex items-center mt-12 lg:mt-0"><i class="far fa-check-circle mr-3 text-lg"></i>
-                            Absolutely Zero downtime</div>
-                    </div>
-                    <a href="#plansData"
-                        class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-8 rounded-xl transition-all shadow-lg hover:shadow-blue-600/30 hover:-translate-y-1">
-                        Migrate Your Website <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-
-                <!-- Right Image / Graphics -->
-                <div class="md:w-1/2 flex justify-center md:justify-end relative z-10 w-full">
-                    <div class="relative w-full max-w-[450px]">
-                        <!-- Background abstract block -->
-                        <div
-                            class="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 rounded-[2rem] transform translate-x-6 translate-y-6 -z-10 border border-gray-200 border-blue-200 group-hover:translate-x-8 group-hover:translate-y-8 transition-transform duration-500">
-                        </div>
-                        <!-- Hero Image -->
-                        <div
-                            class="w-full h-[320px] lg:h-[350px] bg-white rounded-[2rem] border-[6px] border-white shadow-xl flex items-center justify-center overflow-hidden">
-                            <x-site-image media-key="wordpress-hosting.migration.primary" id="migration"
-                                class="w-full h-full object-contain p-6 hover:scale-105 transition-transform duration-700" />
-                        </div>
-                        <!-- Floating Badge -->
-                        <div class="absolute -left-6 lg:-left-12 top-1/2 transform -translate-y-1/2 bg-white border border-gray-200 border-gray-100 p-4 lg:p-5 rounded-2xl shadow-2xl flex items-center gap-4 animate-bounce hover:scale-105 transition-transform"
-                            style="animation-duration: 4s;">
-                            <div
-                                class="w-12 h-12 lg:w-14 lg:h-14 bg-green-50 border-2 border-green-500 rounded-full flex items-center justify-center text-green-500 text-xl lg:text-2xl">
-                                <i class="fas fa-check"></i></div>
-                            <div>
-                                <div class="text-gray-900 text-sm lg:text-base font-bold">Migration</div>
-                                <div class="text-gray-500 text-xs lg:text-sm font-medium">Completed</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </section>
+
+    @include('partials.free-website-migration')
 
     <!-- 14. Is Managed WordPress Hosting Right for You? -->
     <section class="bg-white py-10 lg:py-24 relative z-10  overflow-hidden">
@@ -1732,7 +1676,7 @@
     <section class="bg-white py-10 lg:py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 text-center">
             <div
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-gray-200 border-primary/20 text-primary text-sm font-bold uppercase tracking-wider mb-6 shadow-lg shadow-purple-500/10">
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
                 <i class="fas fa-robot"></i> AI-Powered Management </div>
             <h2 class="text-3xl md:text-4xl font-bold mb-6 font-poppins text-gray-900">Build Smarter WordPress Websites
                 With AI</h2>
@@ -1758,110 +1702,10 @@
             </div>
         </div>
     </section> <!-- 17. Data Centers -->
-    <section class="bg-white py-16 relative z-10 border-y border-primary/10">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div
-                class="bg-primary/5 backdrop-blur-lg border border-gray-200 border-primary/20 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 shadow-2xl relative overflow-hidden">
-                <div class="absolute inset-0 bg-primary/5"></div>
-                <div class="md:w-2/3 relative z-10">
-                    <h2 class="text-3xl font-bold mb-4 font-poppins text-gray-900">Choose Your Data Center</h2>
-                    <h3 class="text-xl font-bold text-primary mb-2">Global Data Centers for Faster WordPress Performance
-                    </h3>
-                    <p class="text-gray-700 text-sm mb-6 leading-relaxed max-w-2xl">Host your WordPress website closer
-                        to your audience with data centers in <span class="text-primary font-bold">New York
-                            (USA)</span>, <span class="text-primary font-bold">London (UK)</span>, <span
-                            class="text-primary font-bold">Singapore</span>, and <span
-                            class="text-primary font-bold">Mumbai (India)</span>. A nearby location can help reduce
-                        latency and improve website responsiveness, backed by high-speed connectivity, redundant power
-                        and networking, and high-availability infrastructure.</p>
-                    <div class="flex flex-wrap gap-4"> <span
-                            class="bg-blue-50 text-primary px-3 py-1 rounded text-xs font-bold border border-gray-200 border-primary/30">New
-                            York, USA</span> <span
-                            class="bg-blue-50 text-primary px-3 py-1 rounded text-xs font-bold border border-gray-200 border-primary/30">London,
-                            UK</span> <span
-                            class="bg-blue-50 text-primary px-3 py-1 rounded text-xs font-bold border border-gray-200 border-primary/30"><span
-                                class="text-primary font-bold">Singapore</span> <span
-                                class="bg-blue-50 text-primary px-3 py-1 rounded text-xs font-bold border border-gray-200 border-primary/30">Mumbai,
-                                India</span> </div>
-                </div>
-                <div class="md:w-1/3 flex justify-center relative z-10"> <img
-                        src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy"
-                        class="w-full max-w-full h-auto"> </div>
-            </div>
-        </div>
-    </section> <!-- 18. Testimonials -->
-    <section class="bg-white py-10 lg:py-20 relative z-10">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold mb-4 font-poppins text-gray-900">What Our Customers Say</h2>
-                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Good hosting is important, but good support makes a
-                    real difference when something goes wrong. Here’s what customers have to say about their experience
-                    with cloudcarehost.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> <!-- Review 1 -->
-                <div
-                    class="border border-gray-200 border-primary/10 bg-white p-6 rounded-xl flex flex-col relative overflow-hidden">
-                    <div class="flex text-primary mb-4 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-gray-600 text-sm italic mb-6 flex-grow">“I’ve been using cloudcarehost for my website
-                        and the service has been good so far. The support team is quick to respond on chat and they
-                        helped me sort out my issue without making things complicated.”</p>
-                    <div>
-                        <h4 class="font-bold text-gray-900 text-sm">Rahul M.</h4>
-                    </div>
-                </div> <!-- Review 2 -->
-                <div
-                    class="border border-gray-200 border-primary/10 bg-white p-6 rounded-xl flex flex-col relative overflow-hidden">
-                    <div class="flex text-primary mb-4 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-gray-600 text-sm italic mb-6 flex-grow">“The support has been really helpful. I had a
-                        problem with my WordPress website and contacted the team through chat. They checked it and
-                        helped me fix it quite quickly. Good service overall.”</p>
-                    <div>
-                        <h4 class="font-bold text-gray-900 text-sm">Omar K.</h4>
-                    </div>
-                </div> <!-- Review 3 -->
-                <div
-                    class="border border-gray-200 border-primary/10 bg-white p-6 rounded-xl flex flex-col relative overflow-hidden">
-                    <div class="flex text-primary mb-4 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-gray-600 text-sm italic mb-6 flex-grow">“I moved my website to cloudcarehost recently
-                        and the process was quite smooth. I’ve also contacted support a couple of times and they have
-                        been quick and helpful each time. Happy with the service.”</p>
-                    <div>
-                        <h4 class="font-bold text-gray-900 text-sm">James T.</h4>
-                    </div>
-                </div> <!-- Review 4 -->
-                <div
-                    class="border border-gray-200 border-primary/10 bg-white p-6 rounded-xl flex flex-col relative overflow-hidden">
-                    <div class="flex text-primary mb-4 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-gray-600 text-sm italic mb-6 flex-grow">“What I like most is the support. Whenever I
-                        have a hosting problem, I can just open the chat and get help. The team understands the issue
-                        and doesn’t make you wait around for a simple solution.”</p>
-                    <div>
-                        <h4 class="font-bold text-gray-900 text-sm">Priya S.</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> <!-- 19. Contact Our Team (Common) -->
-    <section class="bg-white py-16 relative z-10 border-t border-primary/10">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-3xl font-bold mb-4 font-poppins text-gray-900">Contact Our Team</h2>
-                <p class="text-gray-600 text-sm mb-8">Every project has unique requirements, and our team is here to
-                    help you choose the right solution. Whether you need hosting advice, migration assistance, or a
-                    custom setup, we'll guide you every step of the way.</p>
-                <div class="flex flex-wrap justify-center gap-6 mb-8"> <a href="mailto:support@cloudcarehost.com"
-                        class="flex items-center gap-2 text-gray-900 bg-white hover:bg-gray-700 px-6 py-3 rounded-full transition-colors border border-gray-200"><i
-                            class="fas fa-envelope text-primary"></i> support@cloudcarehost.com</a> <button
-                        onclick="window.Tawk_API ? Tawk_API.toggle() : false"
-                        class="flex items-center gap-2 text-gray-900 bg-primary hover:bg-primary px-6 py-3 rounded-full transition-colors font-bold shadow-lg shadow-primary/30"><i
-                            class="fas fa-comments"></i> 24/7 Live Chat</button> </div>
-            </div>
-        </div>
-    </section> <!-- 20. FAQ Section -->
+
+    @include('partials.global-datacenters-contact')
+    @include('partials.customer-testimonials')
+ <!-- 19. Contact Our Team (Common) -->
     <section class="bg-white py-10 lg:py-20 relative z-10">
         <div class="container max-w-screen-md mx-auto px-4">
             <h2 class="text-3xl font-bold mb-10 text-center font-poppins text-gray-900">Frequently Asked Questions</h2>

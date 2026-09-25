@@ -651,28 +651,8 @@
         </section>
 
         <!-- Section 18: Testimonials -->
-        <section class="s-padding">
-            <div class="container mx-auto px-4 max-w-screen-xl text-center">
-                <h2 class="text-4xl font-black mb-12">Customer Success Stories</h2>
-                <div class="grid md:grid-cols-3 gap-8 text-left">
-                    <div class="b-panel bg-white/5">
-                        <div class="flex gap-1 text-yellow-500 mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                        <p class="mb-4 italic">"I registered my agency domain and the DNS was propagated nearly instantly. Support is blazing fast."</p>
-                        <h4 class="font-bold text-white">— Jessica T.</h4>
-                    </div>
-                    <div class="b-panel bg-white/5">
-                        <div class="flex gap-1 text-yellow-500 mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                        <p class="mb-4 italic">"Their pricing transparency is what kept me here. No sneaky second year price hikes on my domains."</p>
-                        <h4 class="font-bold text-white">— Marcus R.</h4>
-                    </div>
-                    <div class="b-panel bg-white/5">
-                        <div class="flex gap-1 text-yellow-500 mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                        <p class="mb-4 italic">"Moved 40 domains over to their portal. The bulk transfer tool actually works flawlessly."</p>
-                        <h4 class="font-bold text-white">— David K.</h4>
-                    </div>
-                </div>
-            </div>
-        </section>
+        @include('partials.customer-testimonials')
+
 
         <!-- Section 19: FAQ -->
         <section class="s-padding">

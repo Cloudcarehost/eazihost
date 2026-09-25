@@ -85,7 +85,7 @@
 
         <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
             <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-gray-900 mb-6 leading-tight font-poppins">
-                About <span class="gradient-text">cloudcarehost</span>
+                About cloudcarehost
             </h1>
             <h2 class="text-2xl md:text-3xl text-gray-800 font-semibold mb-6">
                 Hosting Built Around Your Digital Journey
