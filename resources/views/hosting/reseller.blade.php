@@ -677,85 +677,12 @@ foreach($data as $plan) {
 </section>
 
 {{-- 16. MIGRATION --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="rounded-[2rem] bg-slate-900 text-white p-8 md:p-14">
-            <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-4 max-w-3xl">Already Reselling Hosting? Move Your Business to cloudcarehost.</h2>
-            <p class="text-slate-300 mb-10 max-w-3xl">Switch your existing hosting business to cloudcarehost with a simple, organized migration process. Our team reviews your current setup, plans the transfer, and helps move eligible accounts to your new reseller environment.</p>
-            <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-                @foreach([
-                    ['Share Your Hosting Details', 'Tell us about your current server, control panel, accounts, domains, and hosting requirements.'],
-                    ['Review Your Setup', 'We assess your environment and identify the websites, emails, databases, and accounts ready for migration.'],
-                    ['Plan the Migration', 'We prepare the transfer based on your account structure and hosting requirements.'],
-                    ['Move Eligible Accounts', 'Your approved hosting accounts and associated data are transferred to cloudcarehost.'],
-                    ['Test & Verify', 'Websites, databases, email services, and other key components are checked after migration.'],
-                    ['Go Live', 'Complete the required DNS or nameserver updates and start managing your hosting business with cloudcarehost.']
-                    ] as $i => $step)
-                <li class="flex gap-3 items-start bg-slate-800 p-4 rounded-xl border border-slate-700">
-                    <span class="text-sky-400 font-black mt-1">{{ sprintf('%02d', $i + 1) }}</span>
-                    <div>
-                        <span class="font-bold text-white block mb-1">{{ $step[0] }}</span>
-                        <span class="text-sm text-slate-400">{{ $step[1] }}</span>
-                    </div>
-                </li>
-                @endforeach
-            </ol>
-            <a href="{{ route('website-migration') }}" class="inline-block bg-[#0EA5E9] hover:bg-[#0284c7] text-white font-bold px-8 py-3.5 rounded-xl border border-[#0EA5E9]">Talk to Our Migration Team</a>
-        </div>
-    </div>
-</section>
+@include('partials.free-website-migration')
 
-{{-- 17. DATA CENTERS --}}
-<section class="bg-sky-50 py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl font-extrabold font-poppins text-gray-900 mb-3">Global Data Centers for Better Performance</h2>
-        <p class="text-gray-600 mb-10 max-w-2xl">Place client sites closer to their visitors. Locations are selected for connectivity and low-latency access, with DDoS protection on the network layer.</p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            @foreach([
-                ['New York', 'USA'],
-                ['London', 'UK'],
-                ['Singapore', 'APAC'],
-                ['Mumbai', 'India'],
-            ] as $dc)
-            <div class="bg-white rounded-2xl border border-sky-100 p-6 text-center">
-                <p class="text-xs uppercase tracking-widest text-sky-500 font-bold mb-1">{{ $dc[1] }}</p>
-                <p class="text-xl font-extrabold text-gray-900">{{ $dc[0] }}</p>
-            </div>
-            @endforeach
-        </div>
-        <div class="flex flex-wrap gap-3 mt-8">
-            <span class="text-xs font-bold uppercase tracking-wide bg-white border border-sky-100 text-sky-700 px-3 py-1.5 rounded-lg">Built-in DDoS protection</span>
-            <span class="text-xs font-bold uppercase tracking-wide bg-white border border-sky-100 text-sky-700 px-3 py-1.5 rounded-lg">Low-latency network</span>
-            <span class="text-xs font-bold uppercase tracking-wide bg-white border border-sky-100 text-sky-700 px-3 py-1.5 rounded-lg">Enterprise infrastructure</span>
-        </div>
-        <div class="mt-12 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg border border-sky-100"></div>
-    </div>
-</section>
+@include('partials.global-datacenters-contact')
 
 {{-- 18. TESTIMONIALS --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-            <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Trusted by Businesses Building with cloudcarehost</h2>
-            <p class="text-gray-600 text-lg">Hosting businesses, agencies, and independent professionals choose cloudcarehost for reliable infrastructure, straightforward management, and responsive support.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            @foreach([
-                ['Getting started was much easier than I expected. I was able to set up my hosting packages and start managing client accounts without spending days figuring everything out.', 'Aarav Mehta', 'India'],
-                ['I wanted to add hosting to my web development services, and the reseller setup made the process pretty straightforward. The support team has also been helpful whenever I had a question.', 'Daniel Brooks', 'United Kingdom'],
-                ['What I like most is having everything in one place. Managing different client accounts is simple, and I can focus more on the business instead of dealing with server administration.', 'Michael Carter', 'United States'],
-                ['We started with a small reseller plan and have gradually added more customers. The setup has been smooth, and having room to increase our resources has been useful as the business grows.', 'Lucas Ferreira', 'Brazil'],
-            ] as $t)
-            <blockquote class="bg-slate-50 border border-slate-100 rounded-2xl p-6 relative">
-                <i class="fas fa-quote-left text-sky-200 text-3xl absolute top-4 right-4"></i>
-                <p class="text-gray-700 italic mb-6 relative z-10">“{{ $t[0] }}”</p>
-                <footer class="text-sm font-bold text-gray-900">{{ $t[1] }}</footer>
-                <p class="text-xs text-gray-500">{{ $t[2] }}</p>
-            </blockquote>
-            @endforeach
-        </div>
-    </div>
-</section>
+@include('partials.customer-testimonials')
 
 {{-- 19 + 20. SUPPORT + CONTACT --}}
 <section class="bg-slate-50 py-16 lg:py-20 border-t border-slate-100">
@@ -769,15 +696,6 @@ foreach($data as $plan) {
                     <li>Guides for WHM, DNS, and common client requests</li>
                     <li>Migration assistance for eligible accounts</li>
                 </ul>
-            </div>
-            <div>
-                <h2 class="text-3xl font-extrabold font-poppins text-gray-900 mb-4">Contact Our Team</h2>
-                <p class="text-gray-600 mb-6">Need help choosing a reseller pool, nameservers, or a move from another provider? Reach us before you buy or after you are live.</p>
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="mailto:support@cloudcarehost.com" class="cch-btn cch-btn-outline text-center">support@cloudcarehost.com</a>
-                    <button type="button" onclick="window.Tawk_API ? Tawk_API.toggle() : false" class="cch-btn text-center">24/7 Live Chat</button>
-                </div>
-                <a href="{{ route('contact') }}" class="inline-block mt-4 text-sky-600 font-semibold">Open the contact form →</a>
             </div>
         </div>
     </div>

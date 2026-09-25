@@ -1,21 +1,18 @@
 <x-user-layout>
     <!-- Hero Section -->
-    <section class="bg-gray-900 relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-gray-800">
+    <section class="bg-white relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-gray-200">
         <!-- Abstract gradient blobs -->
         <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
         
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="max-w-4xl mx-auto text-center">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-sm font-medium mb-6">
-                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                    Latest from cloudcarehost
-                </div>
-                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight leading-tight">
+                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>Latest from cloudcarehost</h1>
+                <h2 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight leading-tight">
                     Insights for the <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-blue-300">Modern Web</span>
-                </h1>
-                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                    Modern Web
+                </h2>
+                <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
                     Expert tutorials, tech insights, and product updates to help you build and scale faster.
                 </p>
                 
@@ -25,7 +22,7 @@
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fas fa-search text-gray-400 group-focus-within:text-primary transition-colors"></i>
                         </div>
-                        <input type="text" name="search" placeholder="Search insights, tutorials, updates..." value="{{ request('search') }}" class="w-full pl-12 pr-4 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white/10 transition-all backdrop-blur-sm shadow-2xl">
+                        <input type="text" name="search" placeholder="Search insights, tutorials, updates..." value="{{ request('search') }}" class="w-full pl-12 pr-4 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm">
                         @if(request('category'))
                             <input type="hidden" name="category" value="{{ request('category') }}">
                         @endif

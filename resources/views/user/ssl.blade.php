@@ -8,9 +8,9 @@
         <div class="container mx-auto px-6 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                 <div class="max-w-2xl">
-                    <h1 class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-4 border border-primary/20">Secure Your Website</h1>
-                    <h2 class="text-4xl md:text-6xl font-bold font-poppins mb-6 leading-tight">
-                        SSL Certificates for <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-primary">Secure Websites</span>
+                    <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>Secure Your Website</h1>
+                    <h2 class="text-4xl md:text-6xl font-bold font-poppins mb-6 leading-tight text-gray-900">
+                        SSL Certificates for Secure Websites
                     </h2>
                     <p class="text-lg text-gray-600 mb-8 leading-relaxed">
                         Protect website data, enable HTTPS, and give visitors confidence with SSL certificates from cloudcarehost. Secure connections help keep sensitive information encrypted while displaying the HTTPS padlock that visitors expect from a trustworthy website.
@@ -809,16 +809,7 @@
         </div>
     </section>
 
-    <!-- Shared Contact Us Section -->
-    <section class="py-20 bg-white text-center relative overflow-hidden">
-        <div class="container mx-auto px-6 relative z-10">
-            <h2 class="text-3xl md:text-5xl font-bold font-poppins mb-6 text-gray-900">Need Help with Your SSL?</h2>
-            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-10">Our expert support team is available 24/7 to assist you with installation, configuration, and any questions you might have.</p>
-            <a href="{{ route('contact') }}" class="btn-accent bg-primary text-white hover:bg-primary-hover px-8 py-4 rounded-xl font-bold transition-all shadow-md inline-flex items-center text-lg">
-                Contact Us <i class="fas fa-envelope ml-3"></i>
-            </a>
-        </div>
-    </section>
+@include('partials.global-datacenters-contact')
 
     <style>
         details > summary::-webkit-details-marker { display: none; }

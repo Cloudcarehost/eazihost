@@ -32,7 +32,7 @@ foreach($data as $plan) {
 } 
 @endphp
 
-<x-hosting-layout title="High Availability Cloud Provider" description="Step into the online world with hosting optimized for performance and user-friendliness."> @section('title', 'Node.js Hosting | Deploy Faster, Build Without Limits') @section('meta_description', 'Built for Node.js developers. Launch apps faster with optimized hosting, easy deployment, scalable resources, free SSL & dependable performance.') @section('meta_keywords', 'node.js hosting, node.js server hosting, scalable node hosting, deploy node apps, fast node.js hosting, affordable node.js hosting') @section('meta_author', 'cloudcarehost') <div class="mb-12"> <!-- Hero Section --> <section class="bg-white relative overflow-hidden py-18" > <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div> <div class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10"> <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown"> <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Fast &amp; Scalable Node.js Hosting</h1> <h2 class="text-3xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight"> Blazing Fast & Developer-Friendly</h2> <h2 class="text-gray-900">Up to 75% Off on the Fastest Node.js Hosting</h2> <p class="text-lg text-gray-600 mb-8 animate__animated animate__fadeInDown animate__delay-1s"> Experience lightning-fast performance, seamless app deployment, and expert support built for JavaScript developers worldwide. Perfect for production apps, testing environments, or high-traffic projects. </p> <!-- <div class="max-w-lg mx-auto lg:mx-0 mb-6 animate__animated animate__fadeInUp animate__delay-1s"> <form class="flex flex-col sm:flex-row gap-0 sm:gap-0 shadow-xl rounded-lg overflow-hidden"> <input type="text" placeholder="Find your perfect domain name..." class="flex-grow px-5 py-4 focus:outline-none text-gray-700"> <button type="submit" class="bg-primary-hover hover:bg-orange-700 text-gray-900 px-6 py-4 font-medium transition-colors">Search</button> </form> </div> --> <div class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s"> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Instant Node.js App Deployment</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Latest Versions: 16.x, 18.x, 20.x, 22.x, 24.x</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Git Integration for Seamless Deployments</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Full Terminal & SSH Access</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Expert Node.js Support 24×7</span> <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> --> </div> @php $startingPrice = null; $maxDiscount = 0; $currencyPrefix = '$'; foreach($data as $plan) { $price = null; $discount = 0; if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { $price = $plan->usd_triennially / 36; $discount = $plan->usd_discounted_triennially ?? 0; } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { $price = $plan->usd_biennially / 24; $discount = $plan->usd_discounted_biennially ?? 0; } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { $price = $plan->usd_annually / 12; $discount = $plan->usd_discounted_annually ?? 0; } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { $price = $plan->usd_monthly; $discount = 0; } if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { $startingPrice = $price; $maxDiscount = $discount; $currencyPrefix = $plan->usd_prefix; } } @endphp @if($startingPrice !== null) <div class="mb-6 text-left"> <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span> <div class="flex items-baseline gap-2 flex-wrap"> <span class="text-3xl font-extrabold text-gray-900 font-poppins"> {!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span> </span> @if($maxDiscount > 0) <span class="bg-primary/10 text-primary text-xs font-semibold px-2.5 py-1 rounded-full border border-gray-200 border-primary/20"> Save {{ $maxDiscount }}% </span> @endif </div> </div> @endif <a href="#plansData" class="btn-accent text-white block w-47 text-gray-900 text-center py-2 px-4 rounded-lg font-medium transition-colors"> View Hosting Plans </a> </div> <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s"> <x-vector-illustration name="nodejs-hosting" alt="Cloud Hosting Illustration" class="max-w-full animate-float" /> </div> </div> </section> <!-- Billing Toggle --> <section class="py-10 lg:py-20" class="bg-white"> <div id="plansData" class="container max-w-screen-xl mx-auto px-4"> <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-gray-900">Host Your Node.js Apps Without Limits</h2> <p class="text-gray-600 text-lg text-center max-w-2xl mx-auto mb-8"> Experience lightning-fast performance, full control, and rock-solid reliability. cloudcarehost gives developers the freedom and support to focus on building, not troubleshooting. </p> <div id="plans" class="flex justify-center mb-8"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> @include('components.billing-cycle-buttons') </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
+<x-hosting-layout title="High Availability Cloud Provider" description="Step into the online world with hosting optimized for performance and user-friendliness."> @section('title', 'Node.js Hosting | Deploy Faster, Build Without Limits') @section('meta_description', 'Built for Node.js developers. Launch apps faster with optimized hosting, easy deployment, scalable resources, free SSL & dependable performance.') @section('meta_keywords', 'node.js hosting, node.js server hosting, scalable node hosting, deploy node apps, fast node.js hosting, affordable node.js hosting') @section('meta_author', 'cloudcarehost') <div class="mb-12"> <!-- Hero Section --> <section class="bg-white relative overflow-hidden py-12 md:py-16 lg:py-24" > <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div> <div class="container max-w-screen-xl mx-auto px-4 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center relative z-10"> <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown"> <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Fast &amp; Scalable Node.js Hosting</h1> <h2 class="text-3xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight"> Blazing Fast & Developer-Friendly</h2> <h2 class="text-gray-900">Up to 75% Off on the Fastest Node.js Hosting</h2> <p class="text-lg text-gray-600 mb-8 animate__animated animate__fadeInDown animate__delay-1s"> Experience lightning-fast performance, seamless app deployment, and expert support built for JavaScript developers worldwide. Perfect for production apps, testing environments, or high-traffic projects. </p> <!-- <div class="max-w-lg mx-auto lg:mx-0 mb-6 animate__animated animate__fadeInUp animate__delay-1s"> <form class="flex flex-col sm:flex-row gap-0 sm:gap-0 shadow-xl rounded-lg overflow-hidden"> <input type="text" placeholder="Find your perfect domain name..." class="flex-grow px-5 py-4 focus:outline-none text-gray-700"> <button type="submit" class="bg-primary-hover hover:bg-orange-700 text-gray-900 px-6 py-4 font-medium transition-colors">Search</button> </form> </div> --> <div class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s"> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Instant Node.js App Deployment</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" > Latest Versions: 16.x, 18.x, 20.x, 22.x, 24.x</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Git Integration for Seamless Deployments</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Full Terminal & SSH Access</span> <span class="px-4 py-2 rounded-full text-sm font-medium text-gray-700" >Expert Node.js Support 24×7</span> <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> --> </div> @php $startingPrice = null; $maxDiscount = 0; $currencyPrefix = '$'; foreach($data as $plan) { $price = null; $discount = 0; if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { $price = $plan->usd_triennially / 36; $discount = $plan->usd_discounted_triennially ?? 0; } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { $price = $plan->usd_biennially / 24; $discount = $plan->usd_discounted_biennially ?? 0; } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { $price = $plan->usd_annually / 12; $discount = $plan->usd_discounted_annually ?? 0; } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { $price = $plan->usd_monthly; $discount = 0; } if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { $startingPrice = $price; $maxDiscount = $discount; $currencyPrefix = $plan->usd_prefix; } } @endphp @if($startingPrice !== null) <div class="mb-6 text-center lg:text-left"> <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span> <div class="flex items-baseline gap-2 flex-wrap justify-center lg:justify-start"> <span class="text-3xl font-extrabold text-gray-900 font-poppins"> {!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span> </span> @if($maxDiscount > 0) <span class="inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded"> Save {{ $maxDiscount }}% </span> @endif </div> </div> @endif <a href="#plansData" class="btn-accent text-white inline-block text-gray-900 text-center py-3 px-6 rounded-lg font-medium transition-colors"> View Hosting Plans </a> </div> <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s"> <x-vector-illustration name="nodejs-hosting" alt="Cloud Hosting Illustration" class="max-w-full animate-float" /> </div> </div> </section> <!-- Billing Toggle --> <section class="bg-white py-12 lg:py-20"> <div id="plansData" class="container max-w-screen-xl mx-auto px-4"> <h2 class="text-3xl md:text-4xl font-bold font-poppins text-center mb-4 text-gray-900">Host Your Node.js Apps Without Limits</h2> <p class="text-gray-600 text-lg text-center max-w-2xl mx-auto mb-8"> Experience lightning-fast performance, full control, and rock-solid reliability. cloudcarehost gives developers the freedom and support to focus on building, not troubleshooting. </p> <div id="plans" class="flex justify-center mb-8"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> @include('components.billing-cycle-buttons') </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
 <div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
     @if(!empty($plan->is_featured) && !empty($plan->badge_text))
     <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span></div>
@@ -60,22 +60,23 @@ foreach($data as $plan) {
     </a>
 </div>
 @endforeach </div> </div> </section> <script> document.addEventListener('DOMContentLoaded', function () { const billingButtons = document.querySelectorAll('.billing-btn'); const defaultPeriod = billingButtons[0]?.dataset.period; // Function to safely get element or return null function safeQuerySelector(selector, parent = document) { try { return parent.querySelector(selector); } catch (e) { console.error('Error selecting element:', e); return null; } } // Function to update all plan prices function updatePrices(period) { // Update button styles billingButtons.forEach(btn => { if (btn && btn.dataset.period === period) { btn.classList.remove('bg-transparent', 'text-gray-600', 'bg-primary-hover', 'bg-primary', 'text-white'); btn.classList.add('bg-primary-hover', 'text-white'); } else if (btn) { btn.classList.remove('bg-primary', 'bg-primary-hover', 'text-white'); btn.classList.remove('bg-primary', 'bg-primary-hover', 'text-white'); btn.classList.add('bg-transparent', 'text-gray-600'); } }); // Update plan prices - safely handle cases where elements might not exist const planCards = document.querySelectorAll('.plan-card'); planCards.forEach(card => { if (!card) return; const priceElement = safeQuerySelector('.plan-price', card); const totalElement = safeQuerySelector('.plan-total', card); const originalPriceElement = safeQuerySelector('.original-price', card); const discountBadge = safeQuerySelector('.discount-badge', card); // Check if all required elements exist if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) { console.warn('Missing pricing elements in plan card'); return; } // Get the price data from data attributes const curr = priceElement.dataset.curr; const monthlyPrice = parseFloat(priceElement.dataset.monthly); const periodPrice = parseFloat(priceElement.dataset[period]); console.log("Hitesh", curr); // Validate prices if (isNaN(monthlyPrice) || isNaN(periodPrice)) { console.error('Invalid price data for period:', period); return; } // Calculate the equivalent monthly price for display const activeButton = Array.from(billingButtons).find(button => button.dataset.period === period); const months = Number(activeButton?.dataset.months) || 1; const equivalentMonthlyPrice = (periodPrice / months).toFixed(2); // Update the displayed price priceElement.textContent = `${curr}${equivalentMonthlyPrice}`; // Update the billing description if (totalElement.dataset[period]) { totalElement.textContent = totalElement.dataset[period]; } // Update the original price if applicable if (originalPriceElement.dataset[period]) { originalPriceElement.textContent = originalPriceElement.dataset[period]; } else { originalPriceElement.textContent = ''; } // Show/hide discount badge for non-monthly periods if (period === 'monthly') { discountBadge.classList.add('hidden'); } else { // Calculate the actual discount percentage const fullPrice = monthlyPrice * months; const discountPercent = Math.round((1 - (periodPrice / fullPrice)) * 100); const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge); if (discountPercentElement) { discountPercentElement.textContent = discountPercent; } if (discountPercent > 0) { discountBadge.classList.remove('hidden'); } else { discountBadge.classList.add('hidden'); } } }); } 
-        // Set up click events for billing period buttons billingButtons.forEach(button => { if (button) { button.addEventListener('click', function () { const period = this.dataset.period; updatePrices(period); }); } }); // Initialize with default period only if we have billing buttons if (defaultPeriod) { updatePrices(defaultPeriod); } }); // Handle currency API errors gracefully if (typeof loadCurrencies === 'function') { // Wrap the currency loading in a try-catch try { loadCurrencies(); } catch (e) { console.error('Error loading currencies:', e); // You might want to hide currency switcher or show a message const currencySwitcher = document.querySelector('.currency-switcher'); if (currencySwitcher) { currencySwitcher.style.display = 'none'; } } } </script> <style> .discount-badge.hidden { display: none !important; } </style> <!-- Section 1: Hero/Intro Section --> <section class="bg-white py-16" > <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.06) 0%, transparent 70%);"></div> <div class="container mx-auto px-4 max-w-6xl relative z-10"> <div class="flex flex-col md:flex-row items-center"> <div class="md:w-1/2 mb-10 md:mb-0"> <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight text-gray-900">Deploy Your Node.js App Effortlessly</h1> <p class="text-lg md:text-xl mb-8 text-gray-600">cloudcarehost makes Node.js hosting simple and powerful. Upload your app or connect from Git, install dependencies in a few clicks, and get your project live instantly. Enjoy blazing-fast performance, full control, and built-in tools like PM2, SSL, and caching, all designed so you can focus on building, not configuring.</p> <!-- <button class="bg-primary hover:bg-primary text-gray-900 font-bold py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105">Get Started Now</button> --> </div> <div class="md:w-1/2 flex justify-center"> <div class="rounded-xl p-8 w-full max-w-md" > <div class="rounded-lg p-6 mb-4" > <div class="flex items-center mb-4"> <div class="w-3 h-3 rounded-full bg-primary mr-2"></div> <div class="w-3 h-3 rounded-full bg-primary mr-2"></div> <div class="w-3 h-3 rounded-full bg-primary"></div> </div> <div class="bg-white rounded p-4 font-mono text-sm text-primary"> <p>$ npm start</p> <p class="">Server running on port 3000</p> <p class="text-gray-500">> Your app is live!</p> </div> </div> </div> </div> </div> </div> </section>
+        // Set up click events for billing period buttons billingButtons.forEach(button => { if (button) { button.addEventListener('click', function () { const period = this.dataset.period; updatePrices(period); }); } }); // Initialize with default period only if we have billing buttons if (defaultPeriod) { updatePrices(defaultPeriod); } }); // Handle currency API errors gracefully if (typeof loadCurrencies === 'function') { // Wrap the currency loading in a try-catch try { loadCurrencies(); } catch (e) { console.error('Error loading currencies:', e); // You might want to hide currency switcher or show a message const currencySwitcher = document.querySelector('.currency-switcher'); if (currencySwitcher) { currencySwitcher.style.display = 'none'; } } } </script> <style> .discount-badge.hidden { display: none !important; } </style> <!-- Section 1: Hero/Intro Section --> <section class="bg-white relative overflow-hidden py-12 lg:py-20" > <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.06) 0%, transparent 70%);"></div> <div class="container mx-auto px-4 max-w-6xl relative z-10"> <div class="flex flex-col md:flex-row items-center"> <div class="md:w-1/2 mb-10 md:mb-0"> <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight text-gray-900">Deploy Your Node.js App Effortlessly</h1> <p class="text-lg md:text-xl mb-8 text-gray-600">cloudcarehost makes Node.js hosting simple and powerful. Upload your app or connect from Git, install dependencies in a few clicks, and get your project live instantly. Enjoy blazing-fast performance, full control, and built-in tools like PM2, SSL, and caching, all designed so you can focus on building, not configuring.</p> <!-- <button class="bg-primary hover:bg-primary text-gray-900 font-bold py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105">Get Started Now</button> --> </div> <div class="md:w-1/2 flex justify-center"> <div class="rounded-xl p-8 w-full max-w-md" > <div class="rounded-lg p-6 mb-4" > <div class="flex items-center mb-4"> <div class="w-3 h-3 rounded-full bg-primary mr-2"></div> <div class="w-3 h-3 rounded-full bg-primary mr-2"></div> <div class="w-3 h-3 rounded-full bg-primary"></div> </div> <div class="bg-white rounded p-4 font-mono text-sm text-primary"> <p>$ npm start</p> <p class="">Server running on port 3000</p> <p class="text-gray-500">> Your app is live!</p> </div> </div> </div> </div> </div> </div> </section>
 <!-- Section 2: Features Section -->
 <section class="bg-gray-50 py-10 lg:py-24 border-y border-gray-200/80 relative overflow-hidden z-10">
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none"></div>
     <div class="container mx-auto px-4 max-w-screen-xl relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-bold text-xs uppercase tracking-wider mb-4 border border-gray-200 border-primary/20">
+        <div class="text-center max-w-3xl mx-auto">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>
                 JavaScript Optimized
             </span>
             <h2 class="text-3xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">
-                Developer-Friendly <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">Hosting Environment</span>
+                Developer-Friendly Hosting Environment
             </h2>
             <p class="text-lg text-gray-600 leading-relaxed">
                 Everything you need to write, host, and scale Node.js applications with zero friction.
             </p>
         </div>
+    </div>
     </section>
 
     {{-- 5. WHY CHOOSE NODE.JS HOSTING --}}
@@ -88,14 +89,14 @@ foreach($data as $plan) {
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 @foreach([
-                    ['Run Node.js Applications in a Production Environment', 'fa-server', 'sky', 'Move Node.js projects beyond local development and run them in a hosting environment built for live applications. Get the server environment needed to keep websites, APIs, and backend services accessible to users.', 'md:col-span-2 md:row-span-2'],
-                    ['Choose the Node.js Version Your Application Needs', 'fa-code-branch', 'emerald', 'Different applications can depend on different Node.js releases. Version flexibility helps developers select the runtime their project requires and maintain compatibility with its frameworks, packages, and dependencies.', 'md:col-span-1 md:row-span-2'],
-                    ['Deploy npm-Based Applications Easily', 'fa-box-open', 'indigo', 'Node.js projects often rely on npm packages for essential functionality. A suitable hosting environment makes it easier to install dependencies, manage packages, and get npm-based applications ready for deployment.', 'md:col-span-1 md:row-span-2'],
-                    ['Host APIs and Backend Applications', 'fa-network-wired', 'rose', 'Node.js is well suited to backend development, from REST APIs and authentication services to application logic and database-driven systems.', 'md:col-span-1 md:row-span-1'],
-                    ['Support Real-Time Applications', 'fa-bolt', 'amber', 'Applications that depend on live communication need more than traditional request-and-response hosting. Node.js works well for real-time experiences such as chat platforms, notifications, collaboration tools, and live dashboards.', 'md:col-span-1 md:row-span-2'],
-                    ['Scale as Your Application Grows', 'fa-arrow-up', 'sky', 'As an application attracts more users and handles more requests, its hosting needs can change.', 'md:col-span-2 md:row-span-1']
+                    ['Run Node.js Applications in a Production Environment', 'fa-server', 'sky', 'Move Node.js projects beyond local development and run them in a hosting environment built for live applications. Get the server environment needed to keep websites, APIs, and backend services accessible to users.', 'xl:col-span-2'],
+                    ['Choose the Node.js Version Your Application Needs', 'fa-code-branch', 'emerald', 'Different applications can depend on different Node.js releases. Version flexibility helps developers select the runtime their project requires and maintain compatibility with its frameworks, packages, and dependencies.', 'col-span-1'],
+                    ['Deploy npm-Based Applications Easily', 'fa-box-open', 'indigo', 'Node.js projects often rely on npm packages for essential functionality. A suitable hosting environment makes it easier to install dependencies, manage packages, and get npm-based applications ready for deployment.', 'col-span-1'],
+                    ['Host APIs and Backend Applications', 'fa-network-wired', 'rose', 'Node.js is well suited to backend development, from REST APIs and authentication services to application logic and database-driven systems.', 'col-span-1'],
+                    ['Support Real-Time Applications', 'fa-bolt', 'amber', 'Applications that depend on live communication need more than traditional request-and-response hosting. Node.js works well for real-time experiences such as chat platforms, notifications, collaboration tools, and live dashboards.', 'col-span-1'],
+                    ['Scale as Your Application Grows', 'fa-arrow-up', 'sky', 'As an application attracts more users and handles more requests, its hosting needs can change.', 'xl:col-span-2']
                 ] as $item)
                 <div class="organic-panel {{ $item[4] }} p-8 text-left group border border-slate-200 bg-white hover:bg-{{ $item[2] }}-50 transition-colors duration-300 flex flex-col justify-between overflow-hidden relative">
                     <div class="absolute -right-6 -top-6 text-{{ $item[2] }}-100 opacity-50 group-hover:opacity-100 transition-opacity">
@@ -169,7 +170,7 @@ foreach($data as $plan) {
                     ['Reliable Server Uptime', 'Keep applications available for customers and users with infrastructure built around dependable server operation and consistent availability.', 'fa-shield-alt']
                 ] as $index => $item)
                 <div class="flex flex-col md:flex-row items-center gap-8 {{ $index % 2 == 1 ? 'md:flex-row-reverse' : '' }}">
-                    <div class="w-full md:w-1/2 flex {{ $index % 2 == 1 ? 'justify-start' : 'justify-end' }}">
+                    <div class="w-full md:w-1/2 flex justify-center {{ $index % 2 == 1 ? 'md:justify-start' : 'md:justify-end' }}">
                         <div class="w-24 h-24 bg-white shadow-xl rounded-3xl flex items-center justify-center text-4xl text-sky-500 border border-slate-100 rotate-3 hover:rotate-0 transition-transform">
                             <i class="fas {{ $item[2] }}"></i>
                         </div>
@@ -264,7 +265,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 10. WHAT CAN YOU HOST --}}
-    <section class="section-spacing bg-white border-t border-slate-100 relative">
+    <section class="section-spacing bg-white border-t border-slate-100 relative overflow-hidden">
         <div class="absolute top-0 right-0 w-96 h-96 bg-purple-100 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
         <div class="absolute bottom-0 left-0 w-96 h-96 bg-sky-100 rounded-full blur-3xl opacity-50 translate-y-1/2 -translate-x-1/2"></div>
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
@@ -306,7 +307,7 @@ foreach($data as $plan) {
                     Node.js hosting is a strong fit for anyone building applications that rely on server-side JavaScript, APIs, dynamic functionality, or real-time communication.
                 </p>
             </div>
-            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="overflow-x-auto max-w-full rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <table class="w-full text-left border-collapse min-w-[700px]">
                     <thead>
                         <tr class="border-b border-slate-200 bg-slate-50">
@@ -520,49 +521,7 @@ foreach($data as $plan) {
         </div>
     </section>
 
-    {{-- 16. MIGRATION --}}
-    <section class="section-spacing bg-white border-b border-slate-100 relative overflow-hidden">
-        <div class="absolute right-0 top-0 w-1/2 h-full bg-slate-50/50 -skew-x-12 translate-x-20"></div>
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 tracking-tight">Move Your Node.js Application to cloudcarehost</h2>
-                <p class="text-lg text-slate-600 mb-8 font-medium">
-                    Already running a Node.js application elsewhere? Move it to cloudcarehost without starting over. The migration process covers the key steps involved in transferring your application.
-                </p>
-                <div class="inline-flex items-center gap-3 bg-gradient-to-r from-sky-50 to-indigo-50 px-6 py-4 rounded-full shadow-sm border border-sky-100/50 hover:shadow-md transition-shadow">
-                    <div class="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-inner">
-                        <i class="fas fa-gift text-lg"></i>
-                    </div>
-                    <div class="text-left">
-                        <span class="block font-bold text-slate-800 text-sm">Free Migration Assistance:</span>
-                        <span class="text-slate-600 text-xs font-medium">Available for eligible customers.</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="max-w-5xl mx-auto relative">
-                <!-- Connecting Line -->
-                <div class="absolute top-[45px] left-8 right-8 h-1 bg-slate-100 hidden md:block rounded-full"></div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 lg:gap-8">
-                    @foreach([
-                        ['Share Details', 'Provide the information needed to access your existing environment.', 'fa-clipboard-list'],
-                        ['Transfer App', 'Files and supported database data are moved to our server.', 'fa-exchange-alt'],
-                        ['Go Live', 'Test the application and update your domain\'s DNS records.', 'fa-rocket']
-                    ] as $index => $item)
-                    <div class="relative text-center group">
-                        <div class="w-24 h-24 mx-auto bg-white rounded-full border-8 border-slate-50 flex items-center justify-center text-3xl text-slate-300 group-hover:text-sky-500 group-hover:border-sky-50 transition-all duration-300 relative z-10 shadow-sm group-hover:shadow-lg mb-6">
-                            <i class="fas {{ $item[2] }}"></i>
-                            <div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-sky-500 text-white flex items-center justify-center text-sm font-bold border-2 border-white shadow-sm">{{ $index + 1 }}</div>
-                        </div>
-                        <h5 class="font-bold text-slate-900 mb-3 text-lg">{{ $item[0] }}</h5>
-                        <p class="text-sm text-slate-600 font-medium px-4">{{ $item[1] }}</p>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-    </section>
+@include('partials.free-website-migration')
 
     {{-- 17. WHY CHOOSE CLOUDCAREHOST --}}
     <section class="section-spacing bg-slate-50 border-b border-slate-200">
@@ -594,39 +553,7 @@ foreach($data as $plan) {
         </div>
     </section>
 
-    {{-- 18. DATACENTER --}}
-    <section class="section-spacing relative bg-white border-b border-slate-100 overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl bg-sky-100/50 blur-[100px] rounded-full pointer-events-none"></div>
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10 text-center">
-            <div class="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-600 font-bold text-sm mb-6 uppercase tracking-widest"><i class="fas fa-globe-americas mr-2"></i>Global Network</div>
-            <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-12 tracking-tight">Data Centers Built for Speed</h2>
-
-            <div class="max-w-4xl mx-auto relative group">
-                <div class="absolute inset-0 bg-gradient-to-r from-sky-200 via-indigo-200 to-purple-200 rounded-3xl blur opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
-                <div class="bg-white/80 backdrop-blur-xl border border-slate-200 rounded-3xl p-10 md:p-16 relative overflow-hidden shadow-xl">
-                    <div class="absolute -right-20 -top-20 text-slate-50"><i class="fas fa-server text-[200px]"></i></div>
-                    <div class="flex flex-col md:flex-row items-center gap-10 relative z-10">
-                        <div class="w-32 h-32 shrink-0 bg-gradient-to-br from-sky-100 to-indigo-100 rounded-full flex items-center justify-center p-1 shadow-sm animate-[spin_10s_linear_infinite] border border-slate-200">
-                            <div class="w-full h-full bg-white rounded-full flex items-center justify-center animate-[spin_10s_linear_infinite_reverse] shadow-inner">
-                                <i class="fas fa-network-wired text-4xl text-sky-500"></i>
-                            </div>
-                        </div>
-                        <div class="text-center md:text-left">
-                            <h3 class="text-2xl font-bold text-slate-900 mb-4">Secure & Fast Infrastructure</h3>
-                            <p class="text-slate-600 font-medium text-lg leading-relaxed mb-6">Our network of data centers ensures your Node.js hosting is delivered securely, with continuous performance monitoring and low latency connectivity to keep your applications fast for users around the world.</p>
-                            <div class="mt-8 flex justify-center"><img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full max-w-full h-auto rounded-xl shadow-lg"></div>
-                            <div class="flex flex-wrap justify-center md:justify-start gap-3">
-                                <span class="px-3 py-1 bg-slate-50 rounded-lg text-sm text-sky-600 border border-slate-200 font-medium"><i class="fas fa-check mr-1"></i> Low Latency</span>
-                                <span class="px-3 py-1 bg-slate-50 rounded-lg text-sm text-sky-600 border border-slate-200 font-medium"><i class="fas fa-check mr-1"></i> 24/7 Monitoring</span>
-                                <span class="px-3 py-1 bg-slate-50 rounded-lg text-sm text-sky-600 border border-slate-200 font-medium"><i class="fas fa-check mr-1"></i> Redundant Power</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+@include('partials.global-datacenters-contact')
 
     {{-- 19. WHICH PLAN --}}
     <section class="section-spacing bg-white border-b border-slate-100">
@@ -657,65 +584,8 @@ foreach($data as $plan) {
     </section>
 
     {{-- 20. TESTIMONIALS --}}
-    <section class="section-spacing bg-slate-50 border-y border-slate-200 overflow-hidden relative">
-        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent"></div>
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">What Customers Say</h2>
-                <p class="text-lg text-slate-600 font-medium">Hear from developers and businesses using our Node.js hosting platform.</p>
-            </div>
+    @include('partials.customer-testimonials')
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow lg:translate-y-8">
-                    <div class="flex text-amber-400 mb-5 text-sm gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-slate-600 font-medium mb-6 text-sm leading-relaxed">&quot;I moved a small Node.js application to cloudcarehost and the setup was fairly straightforward. I mainly appreciate that I can manage the application without having to spend time dealing with server configuration.&quot;</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold">D</div>
-                        <div>
-                            <div class="font-bold text-slate-900 text-sm">Daniel M.</div>
-                            <div class="text-xs text-sky-600 font-bold uppercase tracking-wider">United Kingdom</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow lg:-translate-y-4">
-                    <div class="flex text-amber-400 mb-5 text-sm gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-slate-600 font-medium mb-6 text-sm leading-relaxed">&quot;Our team needed a simple environment for a Node.js based internal application. The hosting has been stable so far, and support was helpful when we had a configuration question during setup.&quot;</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">P</div>
-                        <div>
-                            <div class="font-bold text-slate-900 text-sm">Priya S.</div>
-                            <div class="text-xs text-indigo-600 font-bold uppercase tracking-wider">India</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow lg:translate-y-12">
-                    <div class="flex text-amber-400 mb-5 text-sm gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
-                    <p class="text-slate-600 font-medium mb-6 text-sm leading-relaxed">&quot;I was looking for something between basic web hosting and managing a VPS myself. cloudcarehost gave us the Node.js environment we needed without adding a lot of server administration to our workload.&quot;</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">M</div>
-                        <div>
-                            <div class="font-bold text-slate-900 text-sm">Michael R.</div>
-                            <div class="text-xs text-emerald-600 font-bold uppercase tracking-wider">United States</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow">
-                    <div class="flex text-amber-400 mb-5 text-sm gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-slate-600 font-medium mb-6 text-sm leading-relaxed">&quot;We migrated an existing Node.js project and the process went smoothly. The application was tested before we switched the domain, which made the move much less stressful than I expected.&quot;</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold">L</div>
-                        <div>
-                            <div class="font-bold text-slate-900 text-sm">Lucas T.</div>
-                            <div class="text-xs text-rose-600 font-bold uppercase tracking-wider">Germany</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     {{-- 21. SUPPORT --}}
     <section class="section-spacing bg-white border-t border-slate-100 relative">
@@ -761,27 +631,6 @@ foreach($data as $plan) {
         </div>
     </section>
 
-    {{-- 22. CONTACT US --}}
-    <section class="section-spacing bg-white border-t border-slate-100">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="bg-gradient-to-r from-sky-50 to-indigo-50 border border-slate-200 rounded-3xl p-10 md:p-16 text-center text-slate-900 shadow-sm relative overflow-hidden group">
-                <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+CjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiBmaWxsPSJyZ2JhKDAsMCwwLDAuMDMpIiAvPjwvc3ZnPg==')] opacity-50 group-hover:opacity-100 transition-opacity duration-700"></div>
-                <div class="absolute -right-20 -top-20 w-64 h-64 bg-white/50 rounded-full blur-3xl"></div>
-                <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-white/50 rounded-full blur-3xl"></div>
-
-                <div class="relative z-10 max-w-3xl mx-auto">
-                    <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center text-4xl text-sky-500 mx-auto mb-8 border border-slate-200 shadow-sm group-hover:scale-110 transition-transform">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h2 class="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight text-slate-900">Need Help Deciding?</h2>
-                    <p class="text-slate-600 text-lg md:text-xl mb-10 leading-relaxed font-medium">Our expert support team is available around the clock to help with any questions you have about our Node.js hosting plans.</p>
-                    <a href="{{ route('contact') }}" class="inline-flex items-center gap-3 bg-sky-500 text-white px-8 py-4 rounded-full font-bold text-lg shadow-md hover:shadow-xl hover:-translate-y-1 hover:bg-sky-600 transition-all">
-                        Contact Us Today <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
 
     {{-- 23. FAQS --}}
     <section class="section-spacing bg-slate-50 relative overflow-hidden">
@@ -918,6 +767,15 @@ document.addEventListener('DOMContentLoaded', function () {
 <style>
 .discount-badge.hidden {
     display: none !important;
+}
+.section-spacing {
+    padding: 3.5rem 0;
+    position: relative;
+}
+@media (min-width: 1024px) {
+    .section-spacing {
+        padding: 6rem 0;
+    }
 }
 </style>
 

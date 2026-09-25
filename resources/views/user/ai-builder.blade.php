@@ -100,14 +100,12 @@
             </div>
 
             <div class="max-w-6xl mx-auto text-center relative">
-                <span
-                    class="clay-pill px-6 py-2 text-[#0EA5E9] font-bold text-sm uppercase tracking-widest mb-6 inline-block">The
-                    Future of Web Design</span>
+                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>The Future of Web Design</h1>
 
-                <h1 class="text-5xl md:text-7xl font-black mb-8 leading-[1.15] tracking-tight">
+                <h2 class="text-5xl md:text-7xl font-black mb-8 leading-[1.15] tracking-tight text-gray-900">
                     AI Website Builder <br class="hidden md:block" />
-                    <span class="gradient-text">- Create a Website with AI</span>
-                </h1>
+                    - Create a Website with AI
+                </h2>
 
                 <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
                     Build a professional website in minutes with cloudcarehost’s AI Website Builder. Describe your idea,
@@ -941,115 +939,12 @@
             </div>
         </section>
 
-        <!-- Data Center Section -->
-        <section class="py-24 px-4 bg-white/40 backdrop-blur-lg border-y border-white/50 relative z-10">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
-                <div class="md:w-2/3">
-                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Choose Your Data Center</h2>
-                    <h3 class="text-xl font-bold text-[#0EA5E9] mb-4">Global Data Centers for Faster Performance</h3>
-                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
-                        Host your website closer to your audience with data centers in <span
-                            class="font-bold text-gray-800">New York (USA)</span>, <span
-                            class="font-bold text-gray-800">London (UK)</span>, <span
-                            class="font-bold text-gray-800">Singapore</span>, and <span
-                            class="font-bold text-gray-800">Mumbai (India)</span>. A nearby location can help reduce
-                        latency and improve website responsiveness.
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                        <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">New York, USA</span>
-                        <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">London, UK</span>
-                        <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">Singapore</span>
-                        <span class="clay-pill px-6 py-2 text-sm font-bold text-gray-800">Mumbai, India</span>
-                    </div>
-                </div>
-                <div class="md:w-1/3 flex justify-center relative z-10">
-                    <img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy"
-                        class="w-full max-w-full h-auto">
-                </div>
-            </div>
-        </section>
+@include('partials.global-datacenters-contact')
 
         <!-- Testimonials -->
-        <section class="py-24 relative z-10">
-            <div class="max-w-6xl mx-auto px-4">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">What Our Customers Say</h2>
-                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choosing a website builder is easier when you can
-                        see how other customers actually use it. Here are a few examples of the kind of feedback you can
-                        feature from verified cloudcarehost customers.</p>
-                </div>
+        @include('partials.customer-testimonials')
 
-                <div class="grid md:grid-cols-3 gap-8 mb-16">
-                    <div class="clay-card p-8 flex flex-col relative group">
-                        <div class="text-yellow-400 mb-4 text-sm flex gap-1"><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i></div>
-                        <p class="text-gray-600 italic mb-6 leading-relaxed flex-grow">“I wanted a basic website for my
-                            business and didn't want to spend time learning how to code. The AI builder gave me a useful
-                            starting point, and I could make the changes I needed myself.”</p>
-                        <div class="font-bold text-gray-900">Alex <span
-                                class="font-normal text-sm text-gray-500 block">Small Business Owner</span></div>
-                    </div>
-                    <div class="clay-card p-8 flex flex-col relative group">
-                        <div class="text-yellow-400 mb-4 text-sm flex gap-1"><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i></div>
-                        <p class="text-gray-600 italic mb-6 leading-relaxed flex-grow">“The main advantage for me was
-                            having the website and hosting together. I could make updates without having to manage
-                            several different services.”</p>
-                        <div class="font-bold text-gray-900">Priya <span
-                                class="font-normal text-sm text-gray-500 block">Freelancer</span></div>
-                    </div>
-                    <div class="clay-card p-8 flex flex-col relative group">
-                        <div class="text-yellow-400 mb-4 text-sm flex gap-1"><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i></div>
-                        <p class="text-gray-600 italic mb-6 leading-relaxed flex-grow">“I used the builder to put
-                            together a simple portfolio site. The first version wasn't exactly what I wanted, but being
-                            able to edit the pages made it easy to adjust.”</p>
-                        <div class="font-bold text-gray-900">Asim <span
-                                class="font-normal text-sm text-gray-500 block">Designer</span></div>
-                    </div>
-                </div>
 
-                <div
-                    class="flex items-center justify-center gap-4 bg-white/40 rounded-full p-4 mx-auto max-w-sm clay-pill hover:scale-105 transition-transform cursor-pointer mb-16">
-                    <div class="text-3xl font-black text-gray-900">4.8/5</div>
-                    <div class="text-sm text-gray-600 leading-tight text-left">
-                        <div class="text-yellow-400 flex gap-1 mb-1"><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i></div>
-                        Based on verified customer reviews
-                    </div>
-                </div>
-
-                <div class="clay-card p-10 text-center max-w-4xl mx-auto bg-blue-50/50">
-                    <h2 class="text-3xl font-black text-gray-900 mb-4">Real Websites. Real Experiences.</h2>
-                    <p class="text-gray-600 max-w-2xl mx-auto">Feature verified customer stories that show what was
-                        built, why the customer chose cloudcarehost, and how they use their website today. Keep each
-                        story specific and factual rather than relying on broad claims.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Support & Contact Us -->
-        <section class="py-24 bg-white/30 backdrop-blur-md relative z-10 border-t border-white/50">
-            <div class="max-w-4xl mx-auto px-4 text-center">
-                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Contact Our Team</h2>
-                <p class="text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
-                    Every project has unique requirements, and our team is here to help you choose the right solution.
-                    Whether you need hosting advice or migration assistance, we'll guide you every step of the way.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center gap-6">
-                    <a href="mailto:support@cloudcarehost.com"
-                        class="clay-pill px-8 py-4 font-bold text-gray-800 text-lg flex items-center justify-center gap-3 hover:bg-white transition-colors"><i
-                            class="fas fa-envelope text-[#0EA5E9]"></i> support@cloudcarehost.com</a>
-                    <button onclick="window.Tawk_API ? Tawk_API.toggle() : false"
-                        class="clay-btn px-8 py-4 text-lg flex items-center justify-center gap-3 hover:translate-y-[-2px] transition-transform"><i
-                            class="fas fa-comments"></i> 24/7 Live Chat</button>
-                </div>
-            </div>
-        </section>
 
         <!-- FAQ Section -->
         <section class="py-24 relative z-10">
