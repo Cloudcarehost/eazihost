@@ -859,30 +859,27 @@
     </div>
 
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-        <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-900/10 text-blue-600 font-bold text-xs tracking-wider uppercase border border-blue-200/80 mb-4">
-          <i class="fas fa-server"></i> Infrastructure
-        </div>
-        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins leading-[1.2]">Enterprise
-          Infrastructure <br class="hidden sm:inline">You Can Trust</h2>
-        <p class="text-lg font-medium text-neutral-600 mt-4 leading-relaxed">Behind every website is an infrastructure that matters.
-          cloudcarehost uses performance-focused hosting infrastructure designed to provide dependable
-          resources, stable connectivity, and the foundation websites need to stay available.</p>
-      </div>
+      <!-- Section Header & Data Center Map -->
+      <div class="relative w-full rounded-3xl border border-slate-200/80 bg-white p-6 md:p-10 lg:p-12 shadow-[0_10px_30px_rgba(0,0,0,0.04)] mb-8 md:mb-10 overflow-hidden flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+        <div class="w-full lg:w-1/2 text-center lg:text-left">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-900/10 text-blue-600 font-bold text-xs tracking-wider uppercase border border-blue-200/80 mb-4">
+            <i class="fas fa-server"></i> Infrastructure
+          </div>
+          <h2 class="text-3xl md:text-4xl xl:text-5xl font-extrabold text-gray-900 font-poppins leading-[1.2]">Enterprise
+            Infrastructure <br class="hidden sm:inline">You Can Trust</h2>
+          <p class="text-base md:text-lg font-medium text-neutral-600 mt-4 leading-relaxed">Behind every website is an infrastructure that matters.
+            cloudcarehost uses performance-focused hosting infrastructure designed to provide dependable
+            resources, stable connectivity, and the foundation websites need to stay available.</p>
 
-      <!-- Panoramic Data Center Map Showcase -->
-      <div class="relative w-full rounded-3xl border border-slate-200/80 bg-white p-3 sm:p-5 lg:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.04)] mb-8 md:mb-10 overflow-hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-2">
-          <div class="inline-flex items-center gap-2.5">
+          <div class="inline-flex items-center gap-2.5 mt-6 mb-3">
             <span class="relative flex h-2.5 w-2.5">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
             <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Global Server Network</span>
           </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-semibold text-slate-600">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>New York</span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>London</span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Mumbai</span>
@@ -890,97 +887,119 @@
           </div>
         </div>
 
-        <div class="relative rounded-2xl overflow-hidden bg-white border border-slate-100 flex items-center justify-center">
-          <img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy" class="w-full h-auto object-contain max-h-[540px] rounded-2xl block mx-auto" width="1600" height="800">
+        <div class="w-full lg:w-1/2 flex justify-center">
+          <img src="{{ asset('images/cloudcarehost-global-data-centers.webp') }}" srcset="{{ asset('images/cloudcarehost-global-data-centers.webp') }} 707w, {{ asset('images/cloudcarehost-global-data-centers@2x.webp') }} 1414w" sizes="(min-width: 1024px) 560px, 92vw" alt="CloudCareHost data centers in New York, London, Mumbai, and Singapore" title="CloudCareHost Global Data Centers" loading="lazy" decoding="async" class="w-full max-w-[640px] h-auto" width="707" height="353">
         </div>
       </div>
 
-      <!-- 7 Infrastructure Pillars Grid -->
-      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <li class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-start">
-          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-3 shadow-xs border border-blue-100">
-            <i class="fas fa-server"></i>
-          </div>
-          <div>
-            <strong class="text-gray-900 block font-bold text-base">Premium Data Centers</strong>
-            <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Host websites on professionally managed data center
-              infrastructure built to provide dependable server performance and reliable access to
-              hosted services.</span>
-          </div>
-        </li>
+      <!-- 7 Infrastructure Pillars (Glassmorphic Bento) -->
+      <div class="relative">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div class="absolute -top-12 left-[12%] w-72 h-72 rounded-full bg-blue-400/25 blur-3xl"></div>
+          <div class="absolute top-1/3 right-[8%] w-80 h-80 rounded-full bg-sky-300/30 blur-3xl"></div>
+          <div class="absolute -bottom-16 left-[40%] w-72 h-72 rounded-full bg-violet-300/20 blur-3xl"></div>
+        </div>
 
-        <li class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-start">
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3 shadow-xs border border-emerald-100">
-            <i class="fas fa-building"></i>
-          </div>
-          <div>
-            <strong class="text-gray-900 block font-bold text-base">Tier III Infrastructure</strong>
-            <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Tier III data center infrastructure is designed with redundancy
-              and maintainability in mind, helping keep critical systems available during
-              maintenance and infrastructure changes.</span>
-          </div>
-        </li>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-blue-500/15 via-white/60 to-white/40 backdrop-blur-xl p-7 md:p-8 shadow-[0_8px_32px_rgba(15,23,42,0.07)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(37,99,235,0.16)] sm:col-span-2">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <i aria-hidden="true" class="fas fa-server pointer-events-none absolute -right-6 -top-6 text-[11rem] text-blue-500/10 transition-transform duration-500 group-hover:scale-105"></i>
+            <div class="relative w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl mb-5 shadow-lg shadow-blue-600/30">
+              <i class="fas fa-server"></i>
+            </div>
+            <div class="relative">
+              <strong class="text-gray-900 block font-extrabold font-poppins text-2xl md:text-3xl leading-tight">Premium Data Centers</strong>
+              <span class="text-base text-neutral-600 leading-relaxed block mt-3 max-w-md">Host websites on professionally managed data center
+                infrastructure built to provide dependable server performance and reliable access to
+                hosted services.</span>
+            </div>
+          </li>
 
-        <li class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-start">
-          <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-3 shadow-xs border border-purple-100">
-            <i class="fas fa-network-wired"></i>
-          </div>
-          <div>
-            <strong class="text-gray-900 block font-bold text-base">Redundant Network</strong>
-            <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Network redundancy provides alternative paths for data traffic,
-              helping maintain connectivity and reduce the impact of individual network component
-              failures.</span>
-          </div>
-        </li>
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 backdrop-blur-xl p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 hover:shadow-[0_16px_40px_rgba(16,185,129,0.14)]">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <div class="relative">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-building"></i>
+              </div>
+              <strong class="text-gray-900 block font-bold text-base">Tier III Infrastructure</strong>
+              <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Tier III data center infrastructure is designed with redundancy
+                and maintainability in mind, helping keep critical systems available during
+                maintenance and infrastructure changes.</span>
+            </div>
+          </li>
 
-        <li class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-start">
-          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-3 shadow-xs border border-amber-100">
-            <i class="fas fa-microchip"></i>
-          </div>
-          <div>
-            <strong class="text-gray-900 block font-bold text-base">Enterprise Hardware</strong>
-            <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Reliable server hardware provides the processing power, memory,
-              and storage performance needed to support websites, applications, databases, and
-              business workloads.</span>
-          </div>
-        </li>
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 backdrop-blur-xl p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 hover:shadow-[0_16px_40px_rgba(139,92,246,0.14)]">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <div class="relative">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 ring-1 ring-purple-500/20 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-network-wired"></i>
+              </div>
+              <strong class="text-gray-900 block font-bold text-base">Redundant Network</strong>
+              <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Network redundancy provides alternative paths for data traffic,
+                helping maintain connectivity and reduce the impact of individual network component
+                failures.</span>
+            </div>
+          </li>
 
-        <li class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-start">
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3 shadow-xs border border-emerald-100">
-            <i class="fas fa-plug"></i>
-          </div>
-          <div>
-            <strong class="text-gray-900 block font-bold text-base">Multiple Power Sources</strong>
-            <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Redundant power arrangements help protect critical hosting
-              equipment against individual power-related disruptions and support continued
-              operation of the infrastructure.</span>
-          </div>
-        </li>
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 backdrop-blur-xl p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 hover:shadow-[0_16px_40px_rgba(245,158,11,0.14)]">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <div class="relative">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-microchip"></i>
+              </div>
+              <strong class="text-gray-900 block font-bold text-base">Enterprise Hardware</strong>
+              <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Reliable server hardware provides the processing power, memory,
+                and storage performance needed to support websites, applications, databases, and
+                business workloads.</span>
+            </div>
+          </li>
 
-        <li class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-start">
-          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-3 shadow-xs border border-blue-100">
-            <i class="fas fa-check-circle"></i>
-          </div>
-          <div>
-            <strong class="text-gray-900 block font-bold text-base">99.9% Uptime</strong>
-            <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">A 99.9% uptime commitment gives businesses a clear availability
-              benchmark and reflects the importance of keeping websites accessible to their
-              visitors.</span>
-          </div>
-        </li>
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 backdrop-blur-xl p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 hover:shadow-[0_16px_40px_rgba(16,185,129,0.14)]">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <div class="relative">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-plug"></i>
+              </div>
+              <strong class="text-gray-900 block font-bold text-base">Multiple Power Sources</strong>
+              <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Redundant power arrangements help protect critical hosting
+                equipment against individual power-related disruptions and support continued
+                operation of the infrastructure.</span>
+            </div>
+          </li>
 
-        <li class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300 sm:col-span-2 lg:col-span-2 flex flex-col sm:flex-row sm:items-start gap-4">
-          <div class="w-11 h-11 shrink-0 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg shadow-xs border border-sky-100">
-            <i class="fas fa-globe-americas"></i>
-          </div>
-          <div>
-            <strong class="text-gray-900 block font-bold text-base">Global Connectivity</strong>
-            <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Well-connected hosting infrastructure helps websites serve
-              visitors across different locations while providing dependable network access for
-              everyday browsing and online services.</span>
-          </div>
-        </li>
-      </ul>
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-emerald-400/15 via-white/60 to-white/40 backdrop-blur-xl p-6 md:p-7 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(16,185,129,0.16)] lg:col-span-2 flex flex-col justify-center">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <i aria-hidden="true" class="fas fa-check-circle pointer-events-none absolute -right-4 -bottom-6 text-[8rem] text-emerald-500/10 transition-transform duration-500 group-hover:scale-105"></i>
+            <div class="relative flex flex-col sm:flex-row sm:items-start gap-4">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 flex items-center justify-center text-lg">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div>
+                <strong class="text-gray-900 block font-extrabold font-poppins text-xl">99.9% Uptime</strong>
+                <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5 max-w-lg">A 99.9% uptime commitment gives businesses a clear availability
+                  benchmark and reflects the importance of keeping websites accessible to their
+                  visitors.</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-sky-400/15 via-white/60 to-white/40 backdrop-blur-xl p-6 md:p-7 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(14,165,233,0.16)] lg:col-span-4">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <i aria-hidden="true" class="fas fa-globe-americas pointer-events-none absolute -right-4 -bottom-6 text-[8rem] text-sky-500/10 transition-transform duration-500 group-hover:scale-105"></i>
+            <div class="relative flex flex-col sm:flex-row sm:items-start gap-4">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-sky-500/10 text-sky-600 ring-1 ring-sky-500/20 flex items-center justify-center text-lg">
+                <i class="fas fa-globe-americas"></i>
+              </div>
+              <div>
+                <strong class="text-gray-900 block font-extrabold font-poppins text-xl">Global Connectivity</strong>
+                <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5 max-w-3xl">Well-connected hosting infrastructure helps websites serve
+                  visitors across different locations while providing dependable network access for
+                  everyday browsing and online services.</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 

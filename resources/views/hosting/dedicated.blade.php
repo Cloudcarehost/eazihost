@@ -664,42 +664,11 @@
                 </div>
             </div>
             
-            <div class="text-center max-w-4xl mx-auto">
-                <h2 class="d-title-md mb-6 pt-10 text-gray-900">Choose Your Preferred Server Environment</h2>
-                <p class="text-lg text-slate-500 mb-16">Your operating system and software stack should match the applications you plan to run. cloudcarehost dedicated server configurations can be tailored around your preferred environment and workload requirements.</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                    <div class="d-glass-card !p-8 border-b-4 border-b-emerald-500">
-                        <h3 class="font-bold text-xl mb-6 text-gray-900 border-b border-slate-300 pb-4"><i class="fab fa-linux text-gray-900 text-3xl mb-3 block"></i> Linux OS</h3>
-                        <ul class="text-sm text-slate-500 space-y-4 font-medium">
-                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> Ubuntu</li>
-                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> Debian</li>
-                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> AlmaLinux</li>
-                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> Rocky Linux</li>
-                            <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-3"></i> Other supported distributions</li>
-                        </ul>
-                    </div>
-                    <div class="d-glass-card !p-8 border-b-4 border-b-sky-500">
-                        <h3 class="font-bold text-xl mb-6 text-gray-900 border-b border-slate-300 pb-4"><i class="fab fa-windows text-sky-400 text-3xl mb-3 block"></i> Windows Server</h3>
-                        <p class="text-sm text-slate-500 font-medium mb-6">Windows Server is suited to workloads that depend on Microsoft technologies, Windows-based applications, and compatible enterprise software.</p>
-                        <ul class="text-sm text-slate-500 space-y-4 font-medium">
-                            <li class="flex items-center"><i class="fas fa-check text-sky-400 mr-3"></i> Windows Server editions</li>
-                        </ul>
-                    </div>
-                    <div class="d-glass-card !p-8 border-b-4 border-b-purple-500">
-                        <h3 class="font-bold text-xl mb-6 text-gray-900 border-b border-slate-300 pb-4"><i class="fas fa-cogs text-purple-400 text-3xl mb-3 block"></i> Software & Control Panels</h3>
-                        <ul class="text-sm text-slate-500 space-y-4 font-medium">
-                            <li><strong class="text-gray-900">cPanel:</strong> Manage websites, domains, databases through a familiar interface.</li>
-                            <li><strong class="text-gray-900">Plesk:</strong> Centralized management for websites and applications.</li>
-                            <li><strong class="text-gray-900">DirectAdmin:</strong> Lightweight control panel for hosting accounts.</li>
-                            <li><strong class="text-gray-900">Custom Stack:</strong> Install frameworks and services required by your application.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
+            
         </div>
     </section>
+
+    @include('partials.os-control-panels')
 
     {{-- 11. HOW IT WORKS & MIGRATION --}}
     <section class="d-section bg-white relative">
@@ -729,7 +698,7 @@
         </div>
     </section>
 
-    @include('partials.free-website-migration')
+    @include('partials.free-website-migration', ['showCustomConfig' => true])
 
     {{-- TESTIMONIALS --}}
     @include('partials.customer-testimonials')
