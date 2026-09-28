@@ -132,8 +132,8 @@
                             connectivity and lower latency.
                         </p>
                         <div class="mt-8">
-                            <img src="{{ asset('images/cch dc.jpeg') }}" alt="CloudCareHost Global Data Centers - High Performance Web Hosting Infrastructure" title="CloudCareHost Global Data Centers" loading="lazy"
-                                class="w-full max-w-full h-auto">
+                            <img src="{{ asset('images/cloudcarehost-global-data-centers.webp') }}" srcset="{{ asset('images/cloudcarehost-global-data-centers.webp') }} 707w, {{ asset('images/cloudcarehost-global-data-centers@2x.webp') }} 1414w" sizes="(min-width: 1024px) 560px, 92vw" alt="CloudCareHost data centers in New York, London, Mumbai, and Singapore" title="CloudCareHost Global Data Centers" loading="lazy" decoding="async"
+                                width="707" height="353" class="w-full max-w-[707px] h-auto">
                         </div>
                         <p>
                             We combine modern infrastructure with customer-focused support to give every website a

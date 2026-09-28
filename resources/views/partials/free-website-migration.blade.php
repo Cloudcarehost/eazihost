@@ -29,6 +29,7 @@
 </div>
 </div>
 </div>
+@if ($showCustomConfig ?? false)
 <!-- Custom Configuration Separate Box -->
 <div class="bg-white border border-gray-200 rounded-[2rem] p-8 md:p-16 text-center max-w-5xl mx-auto shadow-2xl relative overflow-hidden">
 <div class="absolute inset-0 /5 to-transparent"></div>
@@ -51,5 +52,6 @@
 </div>
 </div>
 </div>
+@endif
 </div>
 </section>

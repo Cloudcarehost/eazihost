@@ -245,8 +245,12 @@ foreach($data as $plan) {
 }
 
 /* Custom Table Adjustments */
-.table-custom th { background: #f8fafc !important; color: #0f172a !important; border-bottom: 2px solid #e2e8f0; }
-.table-custom td { background: #ffffff !important; border-bottom: 1px solid #f1f5f9 !important; }
+.table-custom { width: 100%; border-collapse: separate; border-spacing: 0; }
+.table-custom th { background: #f8fafc !important; color: #334155 !important; border-bottom: 1px solid #e2e8f0; padding: 1rem 1.5rem; text-align: left; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.table-custom td { background: #ffffff !important; border-bottom: 1px solid #f1f5f9 !important; padding: 1.25rem 1.5rem; font-size: .9375rem; line-height: 1.6; color: #475569; vertical-align: middle; }
+.table-custom tbody tr:last-child td { border-bottom: 0 !important; }
+.table-custom tbody tr:hover td { background: #f8fafc !important; }
+.table-custom tbody tr.is-current td { background: #f0f9ff !important; }
 
 /* Global Section Spacing */
 .section-spacing { padding: 6rem 0; position: relative; z-index: 10; border: none !important; }
@@ -612,11 +616,17 @@ foreach($data as $plan) {
     {{-- 12. SHARED VS OTHER TYPES --}}
     <section class="section-spacing bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Shared Hosting vs Other Types of Web Hosting</h2>
-            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-12">Not every website needs the same level of hosting resources. Shared hosting, WordPress hosting, VPS hosting, and dedicated servers are designed for different workloads, budgets, and levels of technical control.</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-5 text-center leading-tight">Shared Hosting vs Other Types of Web Hosting</h2>
+            <p class="text-center text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto mb-12 md:mb-14">Not every website needs the same level of hosting resources. Shared hosting, WordPress hosting, VPS hosting, and dedicated servers are designed for different workloads, budgets, and levels of technical control.</p>
             
-            <div class="overflow-x-auto mb-16 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto">
-                <table class="table-custom min-w-[700px]">
+            <div class="overflow-x-auto mb-14 md:mb-20 bg-white rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgba(15,23,42,0.06)] max-w-5xl mx-auto">
+                <table class="table-custom min-w-[760px]">
+                    <colgroup>
+                        <col class="w-[22%]">
+                        <col class="w-[36%]">
+                        <col class="w-[24%]">
+                        <col class="w-[18%]">
+                    </colgroup>
                     <thead>
                         <tr>
                             <th>Hosting Type</th>
@@ -626,26 +636,26 @@ foreach($data as $plan) {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="font-bold text-sky-600">Shared Hosting</td>
+                        <tr class="is-current">
+                            <td class="font-bold !text-sky-600">Shared Hosting</td>
                             <td>Personal sites, blogs, small businesses, portfolios</td>
                             <td>Shared server resources</td>
                             <td>Easy</td>
                         </tr>
                         <tr>
-                            <td class="font-bold text-slate-700">WordPress Hosting</td>
+                            <td class="font-bold !text-slate-900">WordPress Hosting</td>
                             <td>WordPress websites</td>
                             <td>Optimized for WordPress</td>
                             <td>Easy</td>
                         </tr>
                         <tr>
-                            <td class="font-bold text-slate-700">VPS Hosting</td>
+                            <td class="font-bold !text-slate-900">VPS Hosting</td>
                             <td>Growing websites, applications, higher-traffic projects</td>
                             <td>Dedicated virtual resources</td>
                             <td>Moderate to advanced</td>
                         </tr>
                         <tr>
-                            <td class="font-bold text-slate-700">Dedicated Server</td>
+                            <td class="font-bold !text-slate-900">Dedicated Server</td>
                             <td>Large websites and demanding applications</td>
                             <td>Entire physical server</td>
                             <td>Advanced</td>
@@ -654,21 +664,24 @@ foreach($data as $plan) {
                 </table>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-6 bg-white rounded-xl border border-slate-100">
-                    <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs VPS Hosting</h4>
-                    <p class="text-sm text-slate-600 mb-3">Shared hosting places multiple websites on the same server, while VPS hosting gives your website a dedicated portion of virtualized server resources.</p>
-                    <p class="text-sm text-slate-600">Choose shared hosting when you want an affordable, easy-to-manage environment for a personal website, blog, portfolio, or small business site.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="h-full p-7 lg:p-8 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-sky-200 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100 flex items-center justify-center text-lg mb-5"><i class="fas fa-server" aria-hidden="true"></i></div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-4 leading-snug">Shared Hosting vs VPS Hosting</h4>
+                    <p class="text-[15px] text-slate-600 leading-relaxed mb-4">Shared hosting places multiple websites on the same server, while VPS hosting gives your website a dedicated portion of virtualized server resources.</p>
+                    <p class="text-[15px] text-slate-600 leading-relaxed pt-4 border-t border-slate-100">Choose shared hosting when you want an affordable, easy-to-manage environment for a personal website, blog, portfolio, or small business site.</p>
                 </div>
-                <div class="p-6 bg-white rounded-xl border border-slate-100">
-                    <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs Dedicated Server</h4>
-                    <p class="text-sm text-slate-600 mb-3">With shared hosting, server resources are shared among multiple hosting accounts. A dedicated server gives you an entire physical server for your website or applications.</p>
-                    <p class="text-sm text-slate-600">Shared hosting is usually the better starting point when keeping costs and technical management low matters.</p>
+                <div class="h-full p-7 lg:p-8 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-sky-200 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100 flex items-center justify-center text-lg mb-5"><i class="fas fa-hdd" aria-hidden="true"></i></div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-4 leading-snug">Shared Hosting vs Dedicated Server</h4>
+                    <p class="text-[15px] text-slate-600 leading-relaxed mb-4">With shared hosting, server resources are shared among multiple hosting accounts. A dedicated server gives you an entire physical server for your website or applications.</p>
+                    <p class="text-[15px] text-slate-600 leading-relaxed pt-4 border-t border-slate-100">Shared hosting is usually the better starting point when keeping costs and technical management low matters.</p>
                 </div>
-                <div class="p-6 bg-white rounded-xl border border-slate-100">
-                    <h4 class="font-bold text-slate-900 mb-3">Shared Hosting vs WordPress Hosting</h4>
-                    <p class="text-sm text-slate-600 mb-3">Shared hosting is a general-purpose hosting environment that can support different website platforms and applications. WordPress hosting is specifically configured around WordPress websites.</p>
-                    <p class="text-sm text-slate-600">Choose shared hosting for flexibility and affordability. Choose WordPress hosting for a WordPress-focused environment.</p>
+                <div class="h-full p-7 lg:p-8 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-sky-200 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100 flex items-center justify-center text-lg mb-5"><i class="fab fa-wordpress" aria-hidden="true"></i></div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-4 leading-snug">Shared Hosting vs WordPress Hosting</h4>
+                    <p class="text-[15px] text-slate-600 leading-relaxed mb-4">Shared hosting is a general-purpose hosting environment that can support different website platforms and applications. WordPress hosting is specifically configured around WordPress websites.</p>
+                    <p class="text-[15px] text-slate-600 leading-relaxed pt-4 border-t border-slate-100">Choose shared hosting for flexibility and affordability. Choose WordPress hosting for a WordPress-focused environment.</p>
                 </div>
             </div>
         </div>
@@ -752,22 +765,54 @@ foreach($data as $plan) {
                     <p class="text-slate-600 mb-8 leading-relaxed">Good web hosting is not only about the server. When you have a question, face a hosting issue, or need help with a website move, having access to useful support can save time and frustration.</p>
                     <p class="text-slate-600 mb-8 leading-relaxed">cloudcarehost provides support resources and technical assistance to help you manage your hosting account with greater confidence.</p>
                 </div>
-                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    @foreach([
-                        ['24/7 Support', 'fa-clock', 'Get help around the clock when you need assistance with your hosting account, website setup, configuration, or common hosting-related issues.'],
-                        ['Knowledge Base', 'fa-book', 'Find practical guides and answers for common hosting tasks, troubleshooting steps, website management, and other frequently asked questions.'],
-                        ['Technical Assistance', 'fa-tools', 'When a hosting issue requires more than a quick guide, our support team can help investigate the problem and guide you toward a solution.'],
-                        ['Migration Assistance', 'fa-exchange-alt', 'Moving from another hosting provider? Get assistance with the migration process, including website files, databases, and basic configuration.'],
-                        ['Hosting Account Support', 'fa-user', 'Need help managing your hosting account or understanding a hosting feature? Our team can assist with account-related questions and everyday tasks.']
-                    ] as $item)
-                    <div class="bg-white p-6 rounded-xl border border-slate-100 flex gap-4">
-                        <i class="fas {{ $item[1] }} text-sky-500 text-xl mt-1 shrink-0"></i>
-                        <div>
-                            <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
-                            <p class="text-sm text-slate-600">{{ $item[2] }}</p>
-                        </div>
+                <div class="lg:col-span-2 relative">
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+                        <div class="absolute -top-10 left-[10%] w-64 h-64 rounded-full bg-sky-300/30 blur-3xl"></div>
+                        <div class="absolute top-1/3 right-0 w-72 h-72 rounded-full bg-blue-300/25 blur-3xl"></div>
+                        <div class="absolute -bottom-12 left-1/3 w-64 h-64 rounded-full bg-violet-300/20 blur-3xl"></div>
                     </div>
-                    @endforeach
+
+                    <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        @foreach([
+                            ['24/7 Support', 'fa-clock', 'Get help around the clock when you need assistance with your hosting account, website setup, configuration, or common hosting-related issues.', 'sky'],
+                            ['Knowledge Base', 'fa-book', 'Find practical guides and answers for common hosting tasks, troubleshooting steps, website management, and other frequently asked questions.', 'indigo'],
+                            ['Technical Assistance', 'fa-tools', 'When a hosting issue requires more than a quick guide, our support team can help investigate the problem and guide you toward a solution.', 'amber'],
+                            ['Migration Assistance', 'fa-exchange-alt', 'Moving from another hosting provider? Get assistance with the migration process, including website files, databases, and basic configuration.', 'emerald'],
+                            ['Hosting Account Support', 'fa-user', 'Need help managing your hosting account or understanding a hosting feature? Our team can assist with account-related questions and everyday tasks.', 'violet']
+                        ] as $index => $item)
+                        @php
+                            $tones = [
+                                'sky' => 'bg-sky-500/10 text-sky-600 ring-sky-500/20',
+                                'indigo' => 'bg-indigo-500/10 text-indigo-600 ring-indigo-500/20',
+                                'amber' => 'bg-amber-500/10 text-amber-600 ring-amber-500/20',
+                                'emerald' => 'bg-emerald-500/10 text-emerald-600 ring-emerald-500/20',
+                                'violet' => 'bg-violet-500/10 text-violet-600 ring-violet-500/20',
+                            ];
+                            $featured = $index === 0;
+                        @endphp
+                        <div class="group relative overflow-hidden rounded-3xl border border-white/70 backdrop-blur-xl ring-1 ring-slate-900/5 shadow-[0_8px_32px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(14,165,233,0.14)] {{ $featured ? 'sm:col-span-2 p-7 md:p-8 bg-gradient-to-br from-sky-400/20 via-white/60 to-white/40' : 'p-6 bg-white/55 hover:bg-white/70' }}">
+                            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+                            @if ($featured)
+                                <i aria-hidden="true" class="fas fa-headset pointer-events-none absolute -right-4 -top-4 text-[9rem] text-sky-500/10 transition-transform duration-500 group-hover:scale-105"></i>
+                            @endif
+                            <div class="relative {{ $featured ? 'flex flex-col sm:flex-row sm:items-center gap-5' : '' }}">
+                                @if ($featured)
+                                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-xl shadow-lg shadow-sky-500/30">
+                                        <i class="fas {{ $item[1] }}"></i>
+                                    </div>
+                                @else
+                                    <div class="w-12 h-12 rounded-2xl ring-1 flex items-center justify-center text-lg mb-4 {{ $tones[$item[3]] }}">
+                                        <i class="fas {{ $item[1] }}"></i>
+                                    </div>
+                                @endif
+                                <div>
+                                    <h4 class="font-bold text-slate-900 {{ $featured ? '!text-xl md:!text-2xl font-extrabold mb-2' : 'mb-2' }}">{{ $item[0] }}</h4>
+                                    <p class="text-slate-600 leading-relaxed {{ $featured ? 'text-[15px] max-w-xl' : 'text-sm' }}">{{ $item[2] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>
