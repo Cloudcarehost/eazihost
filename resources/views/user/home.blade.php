@@ -1180,7 +1180,7 @@
   <!-- 12. TESTIMONIALS (Glassmorphic Marquee) -->
   @include('partials.customer-testimonials')
 
-@include('partials.global-datacenters-contact')
+@include('partials.global-datacenters-contact', ['showDatacenters' => false])
 
   <!-- 15. NUMBERS THAT BUILD TRUST (Oversized typography) -->
   <section class="py-5 md:py-14 bg-white  relative z-20">

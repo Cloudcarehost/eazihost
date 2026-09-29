@@ -151,7 +151,7 @@
                         </div>
                 </div> @endif <div class="flex flex-col sm:flex-row gap-4 items-center mt-12 lg:mt-0"> <a
                         href="#plansData"
-                        class="inline-block bg-primary hover:bg-primary text-gray-900 font-semibold py-4 px-10 rounded-xl transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] text-center w-full sm:w-auto">
+                        class="inline-block bg-primary hover:bg-primary !text-white hover:!text-white font-semibold py-4 px-10 rounded-xl transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] text-center w-full sm:w-auto">
                         Get Started Now </a> <span class="text-sm text-gray-600"><i
                             class="fas fa-check-circle text-primary mr-2"></i> Trusted by Businesses, Agencies &
                         Developers</span> </div>
