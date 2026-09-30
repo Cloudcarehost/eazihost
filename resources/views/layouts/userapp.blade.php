@@ -22,7 +22,7 @@
     <meta name="author" content="@yield('meta_author', 'cloudcarehost')">
     <meta name="title" content="@yield('meta_title', 'cloudcarehost')">
 
-    <link rel="icon" href="{{ asset('images/cloudcare-favicon.png') }}?v={{ time() }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/fevicon new 1.png') }}?v={{ time() }}" type="image/png">
 
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">

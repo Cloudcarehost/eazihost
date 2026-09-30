@@ -524,7 +524,7 @@
                         <p class="text-slate-500 text-base leading-relaxed mb-6 max-w-lg">Launch a professional online store without taking on unnecessary hosting complexity.</p>
                         <div class="flex flex-wrap gap-2">
                             @foreach(['Ideal for first launches','Simple setup','Managed environment','Room to grow'] as $tag)
-                                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 text-sky-700 text-xs font-bold"><i class="fas fa-check text-[10px]"></i>{{ $tag }}</span>
+                                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm"><i class="fas fa-check text-[10px]"></i>{{ $tag }}</span>
                             @endforeach
                         </div>
                     </div>

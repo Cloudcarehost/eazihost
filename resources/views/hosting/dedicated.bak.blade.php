@@ -142,7 +142,7 @@
         <div class="absolute top-20 -left-20 w-[500px] h-[500px] bg-indigo-200 rounded-full blur-[120px] opacity-40 mix-blend-multiply pointer-events-none"></div>
 
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 text-center">
-            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-100 text-sky-700 font-bold text-sm mb-6 border border-sky-200 shadow-sm">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm mb-6">
                 <i class="fas fa-server"></i> Bare-Metal Performance
             </span>
             <h1 class="text-4xl lg:text-6xl font-black text-slate-900 mb-6 tracking-tight leading-tight max-w-4xl mx-auto">

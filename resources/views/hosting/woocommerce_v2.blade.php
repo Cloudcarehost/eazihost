@@ -207,7 +207,7 @@
             <div class="wcpm-container py-10">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm">
                             <i class="fas fa-bolt text-sky-300"></i>
                             <span class="font-bold text-sm uppercase tracking-wider">WooCommerce Hosting Highlights</span>
                         </div>
@@ -403,7 +403,7 @@
                     <div class="lg:col-span-5 bg-slate-950 text-white rounded-3xl p-8 relative overflow-hidden">
                         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-500/25 via-transparent to-transparent"></div>
                         <div class="relative">
-                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm">
                                 <i class="fas fa-database text-sky-300"></i>
                                 <span class="font-bold text-sm uppercase tracking-wider">Store workloads, not just pages</span>
                             </div>
@@ -746,7 +746,7 @@
 
                     <div class="lg:col-span-5">
                         <div class="rounded-3xl bg-slate-950 text-white p-8 border border-white/10">
-                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm">
                                 <i class="fas fa-user-tie text-sky-300"></i>
                                 <span class="font-bold text-sm uppercase tracking-wider">Free Migration Assistance</span>
                             </div>
@@ -843,7 +843,7 @@
                         ['Dedicated Server','Very high-traffic ecommerce stores','Large and resource-intensive databases','Enterprise WooCommerce workloads','Businesses requiring maximum dedicated server resources','Dedicated hosting provides an entire physical server for your business, making it suitable for stores with substantial traffic and consistently demanding workloads.']
                     ] as $col)
                         <div class="rounded-3xl border border-slate-200 bg-white p-8">
-                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-50 border border-slate-200">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm">
                                 <i class="fas fa-layer-group text-sky-500"></i>
                                 <span class="font-extrabold text-slate-900 text-sm">{{ $col[0] }}</span>
                             </div>
@@ -1094,7 +1094,7 @@
                         <div class="rounded-3xl border border-slate-200 bg-white p-8 relative overflow-hidden">
                             <div class="absolute -top-12 right-6 w-24 h-24 bg-sky-500/10 rounded-full"></div>
                             <div class="relative">
-                                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-50 border border-slate-200">
+                                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm">
                                     <i class="fas {{ $s[3] }} text-sky-500"></i>
                                     <span class="font-black text-slate-900 text-sm">{{ $s[1] }}</span>
                                 </div>
