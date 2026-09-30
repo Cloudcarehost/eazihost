@@ -610,7 +610,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 lg:gap-10 items-start">
         <div class="space-y-8">
           <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-900/30 text-blue-400 font-bold text-sm tracking-wider uppercase border border-blue-800/50">
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm">
             <i class="fas fa-tachometer-alt"></i> Performance
           </div>
           <h2 class="text-4xl md:text-5xl font-extrabold font-poppins leading-[1.2]">Built for Speed <br>from
@@ -863,7 +863,7 @@
       <div class="relative w-full rounded-3xl border border-slate-200/80 bg-white p-6 md:p-10 lg:p-12 shadow-[0_10px_30px_rgba(0,0,0,0.04)] mb-8 md:mb-10 overflow-hidden flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
         <div class="w-full lg:w-1/2 text-center lg:text-left">
           <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-900/10 text-blue-600 font-bold text-xs tracking-wider uppercase border border-blue-200/80 mb-4">
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm mb-4">
             <i class="fas fa-server"></i> Infrastructure
           </div>
           <h2 class="text-3xl md:text-4xl xl:text-5xl font-extrabold text-gray-900 font-poppins leading-[1.2]">Enterprise
