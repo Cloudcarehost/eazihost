@@ -40,6 +40,12 @@ foreach($data as $plan) {
 
 <style>
     html { scroll-behavior: smooth; }
+    .rs-page { background: #ffffff; }
+    .rs-page > section:not(.rs-hero) {
+        background: #ffffff !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
     .rs-spine { position: relative; }
     .rs-spine::before {
         content: '';
@@ -119,7 +125,8 @@ foreach($data as $plan) {
 @endphp
 
 {{-- 1. HERO — branded storefront mock, not a standard two-column vector --}}
-<section class="bg-hero-gradient relative border-b border-sky-100">
+<div class="rs-page">
+<section class="rs-hero bg-hero-gradient relative border-b border-sky-100">
     <div class="container max-w-screen-xl mx-auto px-4 py-10 md:py-12 lg:py-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6 text-center lg:text-left">
@@ -201,7 +208,7 @@ foreach($data as $plan) {
 </section>
 
 {{-- 3. PLANS --}}
-<section id="plansData" class="py-16 lg:py-20" class="bg-white">
+<section id="plansData" class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <div class="text-center max-w-3xl mx-auto mb-10">
             <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Choose the Right Reseller Hosting Plan for Your Business</h2>
@@ -277,7 +284,7 @@ foreach($data as $plan) {
 </section>
 
 {{-- 5. WHY CHOOSE — numbered manifesto rows, not a 6-card grid --}}
-<section class="bg-sky-50/60 py-16 lg:py-20 border-y border-sky-100">
+<section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-12 max-w-3xl">Build a Hosting Business Without Managing Servers</h2>
         <div class="divide-y divide-sky-100 bg-white rounded-3xl border border-sky-100 overflow-hidden">
@@ -372,7 +379,7 @@ foreach($data as $plan) {
 </section>
 
 {{-- 7. WHM + CPANEL — dual console mock --}}
-<section class="bg-slate-50 py-16 lg:py-20">
+<section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-12 text-center">Manage Your Reseller Hosting Business with cPanel &amp; WHM</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -460,10 +467,10 @@ foreach($data as $plan) {
 </section>
 
 {{-- 9. SECURITY — concentric rings, not 6 cards --}}
-<section class="bg-slate-900 text-white py-16 lg:py-20">
+<section class="bg-white text-slate-900 py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-4">Keep Your Customers’ Websites Protected</h2>
-        <p class="text-slate-300 text-lg mb-12 max-w-3xl">A dependable hosting business starts with a secure foundation. cloudcarehost Reseller Hosting includes essential security and reliability features that help safeguard customer websites, hosting accounts, and data while supporting a stable hosting environment.</p>
+        <p class="text-slate-600 text-lg mb-12 max-w-3xl">A dependable hosting business starts with a secure foundation. cloudcarehost Reseller Hosting includes essential security and reliability features that help safeguard customer websites, hosting accounts, and data while supporting a stable hosting environment.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
             @foreach([
                 ['Free SSL Certificates', 'Help your customers secure website connections with SSL certificates, providing encrypted communication between their websites and visitors.'],
@@ -475,7 +482,7 @@ foreach($data as $plan) {
             ] as $item)
             <div class="border-l-2 border-sky-400 pl-5">
                 <h3 class="font-bold text-lg mb-2">{{ $item[0] }}</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">{{ $item[1] }}</p>
+                <p class="text-slate-600 text-sm leading-relaxed">{{ $item[1] }}</p>
             </div>
             @endforeach
         </div>
@@ -509,7 +516,7 @@ foreach($data as $plan) {
 </section>
 
 {{-- 11. WHO SHOULD USE — constellation of roles --}}
-<section class="bg-sky-50 py-16 lg:py-20">
+<section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 text-center">Who Should Use Reseller Hosting?</h2>
         <p class="text-gray-600 text-center max-w-3xl mx-auto mb-10 text-lg">Reseller hosting is a practical choice for businesses and professionals who want to offer web hosting as part of their services. It is especially useful when you manage websites for multiple customers and want hosting, website services, and client management under one business.</p>
@@ -573,7 +580,7 @@ foreach($data as $plan) {
 </section>
 
 {{-- 13. RESELLER VS OWN SERVER — two ledgers --}}
-<section class="bg-slate-50 py-16 lg:py-20">
+<section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 text-center">Why Use Reseller Hosting Instead of Managing Your Own Servers?</h2>
         <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto text-lg">Launching a hosting business is easier when the infrastructure is already in place. With cloudcarehost Reseller Hosting, you can build your hosting brand, create your own plans, and manage customer accounts without taking on the full responsibility of running a server environment.<br><br>Instead of investing your time and budget into server infrastructure, you can put your attention where it matters most: attracting customers, delivering great service, and growing your business.</p>
@@ -649,7 +656,7 @@ foreach($data as $plan) {
 </section>
 
 {{-- 15. WHY CLOUDCAREHOST — editorial list --}}
-<section class="bg-sky-50 py-16 lg:py-20">
+<section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div class="lg:col-span-4">
@@ -685,7 +692,7 @@ foreach($data as $plan) {
 @include('partials.customer-testimonials')
 
 {{-- 19 + 20. SUPPORT + CONTACT --}}
-<section class="bg-slate-50 py-16 lg:py-20 border-t border-slate-100">
+<section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
@@ -703,7 +710,7 @@ foreach($data as $plan) {
 
 {{-- 21. FAQ --}}
 <section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-3xl mx-auto px-4">
+    <div class="max-w-3xl mx-auto px-4">
         <h2 class="text-3xl font-extrabold font-poppins text-gray-900 mb-10 text-center">Frequently Asked Questions</h2>
         <div class="space-y-3">
             @foreach([
@@ -815,4 +822,5 @@ foreach($data as $plan) {
 </script>
 @endpush
 @include('hosting.partials.collection-plans')
+</div>
 </x-hosting-layout>
