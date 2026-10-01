@@ -157,36 +157,11 @@ foreach($data as $plan) {
             </div>
 
             <div class="lg:col-span-6">
-                <x-site-image media-key="reseller-hosting.hero.primary" id="hero"
-                    class="w-full max-h-[480px] object-contain animate-float" loading="eager">
-                <div class="bg-white rounded-[1.75rem] border border-sky-100 shadow-[0_24px_60px_rgba(14,165,233,0.12)] overflow-hidden">
-                    <div class="flex items-center justify-between px-5 py-3 bg-slate-900 text-white">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-                            <span class="text-sm font-bold tracking-wide">YOURBRAND.host</span>
-                        </div>
-                        <span class="text-[10px] uppercase tracking-widest text-sky-300 font-semibold">Client portal</span>
-                    </div>
-                    <div class="p-5 space-y-3">
-                        <div class="flex items-center justify-between text-xs text-gray-400 font-semibold uppercase tracking-wider px-1">
-                            <span>Package</span><span>Accounts</span>
-                        </div>
-                        @foreach([['Starter Sites', '18 live'], ['Business Plus', '9 live'], ['Agency Bundle', '4 live']] as $row)
-                        <div class="flex items-center justify-between rounded-xl bg-sky-50/70 border border-sky-100 px-4 py-3">
-                            <div>
-                                <p class="font-bold text-gray-900 text-sm">{{ $row[0] }}</p>
-                                <p class="text-xs text-gray-500">Sold under your brand</p>
-                            </div>
-                            <span class="text-sky-600 font-bold text-sm">{{ $row[1] }}</span>
-                        </div>
-                        @endforeach
-                        <div class="flex items-center justify-between pt-2">
-                            <span class="text-xs text-gray-500">WHM · cPanel · Private NS</span>
-                            <span class="text-xs font-bold text-emerald-600">Online</span>
-                        </div>
-                    </div>
-                </div>
-                </x-site-image>
+                <img id="hero" src="{{ asset('images/cloudcarehost-reseller-hosting-whm-hero.webp') }}"
+                    alt="Hosting business owner with a WHM dashboard for client accounts, white-label packages, DNS, and security"
+                    width="1448" height="1086"
+                    class="w-full max-w-[540px] h-auto object-contain mx-auto"
+                    loading="eager" fetchpriority="high" decoding="async" />
             </div>
         </div>
     </div>
