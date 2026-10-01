@@ -127,7 +127,7 @@ foreach($data as $plan) {
 
 /* Wide Glass Bento Boxes */
 .glass-box {
-    background: rgba(248, 250, 252, 0.7) !important;
+    background: #ffffff !important;
     backdrop-filter: blur(20px);
     border: 1px solid #0EA5E9 !important;
     border-radius: 32px !important;
@@ -135,9 +135,29 @@ foreach($data as $plan) {
 }
 
 /* Standardizing the Colors for Light Background */
-.bg-sky-100, .bg-white, .bg-emerald-100, .bg-emerald-50, .bg-indigo-100, .bg-indigo-50, .bg-rose-100, .bg-rose-50, .bg-amber-100, .bg-amber-50 {
+.sh-page .bg-sky-100, .sh-page .bg-emerald-100, .sh-page .bg-emerald-50, .sh-page .bg-indigo-100, .sh-page .bg-indigo-50, .sh-page .bg-rose-100, .sh-page .bg-rose-50, .sh-page .bg-amber-100, .sh-page .bg-amber-50 {
     background: #f8fafc !important;
-    border: 1px solid #f1f5f9;
+}
+
+/* White content canvas; section boundaries are defined by spacing. */
+.sh-page .bg-white,
+.sh-page .sh-support-card {
+    background: #ffffff !important;
+}
+
+.sh-page > section:not(.sh-hero-bg) {
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Tighten the transition from contact details to customer reviews. */
+.sh-page > section:has(+ .cch-reviews) {
+    padding-bottom: 1rem;
+}
+
+.sh-page > .cch-reviews {
+    padding-top: 1rem;
 }
 
 /* Shared-hosting plan carousel (desktop only). */
@@ -253,13 +273,13 @@ foreach($data as $plan) {
 .table-custom tbody tr.is-current td { background: #f0f9ff !important; }
 
 /* Global Section Spacing */
-.section-spacing { padding: 6rem 0; position: relative; z-index: 10; border: none !important; }
+.pt-6 pb-10 md:pt-8 md:pb-16 { padding: 6rem 0; position: relative; z-index: 10; border: none !important; }
 
 </style>
 
-<div class="sh-page">
+<div class="sh-page bg-white">
     {{-- 1. HERO SECTION --}}
-    <section class="sh-hero-bg pt-8 md:pt-12 pb-10 md:pb-14">
+    <section class="bg-hero-gradient section-hero sh-hero-bg pt-8 md:pt-12 pb-10 md:pb-14">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
@@ -308,7 +328,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 3. EVERYTHING YOU NEED TO HOST YOUR WEBSITE --}}
-    <section class="section-spacing bg-white ">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6">Everything You Need to Host Your Website</h2>
@@ -337,7 +357,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 4. PLANS & PRICING --}}
-    <section id="plansData" class="section-spacing bg-white">
+    <section id="plansData" class="pt-2 pb-16 md:pt-4 md:pb-24 bg-white">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Shared Hosting Plan That Fits Your Website</h2>
@@ -382,7 +402,7 @@ foreach($data as $plan) {
         </div>
     </section>
     {{-- 5. WHAT IS SHARED HOSTING --}}
-    <section class="section-spacing bg-white  overflow-hidden">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white  overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">What Is Shared Hosting?</h2>
             <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-6">Shared hosting is a type of web hosting where multiple websites use the resources of the same physical server. Instead of paying for an entire server, you share the server infrastructure with other websites, which makes shared hosting a practical and affordable choice for personal websites, blogs, startups, and small businesses.</p>
@@ -457,7 +477,7 @@ foreach($data as $plan) {
         </div>
     </section>
     {{-- 7. POWERFUL FEATURES & PERFORMANCE & SECURITY & MANAGEMENT --}}
-    <section class="section-spacing bg-white ">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             
             {{-- Powerful Features --}}
@@ -576,7 +596,7 @@ foreach($data as $plan) {
                             ['Email Management', 'Create professional email accounts using your domain and manage mailboxes from your hosting panel.'],
                             ['Domain Management', 'Manage the domains and website addresses connected to your hosting account from one place. Add domains, configure settings, and keep your web presence organized.']
                         ] as $item)
-                        <div class="bg-slate-100 p-5 rounded-xl">
+                        <div class="bg-white border border-gray-200 shadow-sm p-5 rounded-xl">
                             <h5 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h5>
                             <p class="text-xs text-slate-600">{{ $item[1] }}</p>
                         </div>
@@ -614,7 +634,7 @@ foreach($data as $plan) {
         </div>
     </section>
     {{-- 12. SHARED VS OTHER TYPES --}}
-    <section class="section-spacing bg-white ">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-5 text-center leading-tight">Shared Hosting vs Other Types of Web Hosting</h2>
             <p class="text-center text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto mb-12 md:mb-14">Not every website needs the same level of hosting resources. Shared hosting, WordPress hosting, VPS hosting, and dedicated servers are designed for different workloads, budgets, and levels of technical control.</p>
@@ -688,7 +708,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 13. WHEN TO UPGRADE --}}
-    <section class="section-spacing bg-white -mt-8 rounded-t-[3rem] relative z-10 overflow-hidden ">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white -mt-8 rounded-t-[3rem] relative z-10 overflow-hidden ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16">
                 <div>
@@ -732,7 +752,7 @@ foreach($data as $plan) {
     </section>
 
     {{-- 14. WHY CHOOSE CLOUDCAREHOST --}}
-    <section class="section-spacing bg-white ">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-6">Why Choose cloudcarehost for Shared Hosting?</h2>
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">Finding the right shared hosting provider is about more than server space. You need an environment that is easy to use, performs well, provides essential security, and gives you access to help when something goes wrong. cloudcarehost brings these essentials together in one hosting platform.</p>
@@ -757,7 +777,7 @@ foreach($data as $plan) {
 @include('partials.free-website-migration')
 
     {{-- 16. HOSTING SUPPORT WHEN YOU NEED IT --}}
-    <section class="section-spacing bg-white ">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
                 <div class="lg:col-span-1">
@@ -766,12 +786,6 @@ foreach($data as $plan) {
                     <p class="text-slate-600 mb-8 leading-relaxed">cloudcarehost provides support resources and technical assistance to help you manage your hosting account with greater confidence.</p>
                 </div>
                 <div class="lg:col-span-2 relative">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-                        <div class="absolute -top-10 left-[10%] w-64 h-64 rounded-full bg-sky-300/30 blur-3xl"></div>
-                        <div class="absolute top-1/3 right-0 w-72 h-72 rounded-full bg-blue-300/25 blur-3xl"></div>
-                        <div class="absolute -bottom-12 left-1/3 w-64 h-64 rounded-full bg-violet-300/20 blur-3xl"></div>
-                    </div>
-
                     <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-5">
                         @foreach([
                             ['24/7 Support', 'fa-clock', 'Get help around the clock when you need assistance with your hosting account, website setup, configuration, or common hosting-related issues.', 'sky'],
@@ -790,7 +804,7 @@ foreach($data as $plan) {
                             ];
                             $featured = $index === 0;
                         @endphp
-                        <div class="group relative overflow-hidden rounded-3xl border border-white/70 backdrop-blur-xl ring-1 ring-slate-900/5 shadow-[0_8px_32px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(14,165,233,0.14)] {{ $featured ? 'sm:col-span-2 p-7 md:p-8 bg-gradient-to-br from-sky-400/20 via-white/60 to-white/40' : 'p-6 bg-white/55 hover:bg-white/70' }}">
+                        <div class="sh-support-card group relative overflow-hidden rounded-3xl border border-white/70 backdrop-blur-xl ring-1 ring-slate-900/5 shadow-[0_8px_32px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(14,165,233,0.14)] {{ $featured ? 'sm:col-span-2 p-7 md:p-8' : 'p-6' }}">
                             <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
                             @if ($featured)
                                 <i aria-hidden="true" class="fas fa-headset pointer-events-none absolute -right-4 -top-4 text-[9rem] text-sky-500/10 transition-transform duration-500 group-hover:scale-105"></i>
@@ -825,7 +839,7 @@ foreach($data as $plan) {
 
 
     {{-- 19. HOW TO CHOOSE THE RIGHT PLAN --}}
-    <section class="section-spacing bg-white ">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">How to Choose the Right Shared Hosting Plan</h2>
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">The cheapest shared hosting plan is not always the right one. Your choice should match the number of websites you want to run, the storage you need, your expected traffic, and the features you will actually use. A little planning now can save you from upgrading sooner than expected.</p>
@@ -846,7 +860,7 @@ foreach($data as $plan) {
                 @endforeach
             </div>
 
-            <div class="bg-indigo-50 border border-indigo-100 p-6 rounded-2xl text-center max-w-4xl mx-auto shadow-sm">
+            <div class="bg-white border border-gray-200 p-6 rounded-2xl text-center max-w-4xl mx-auto shadow-sm">
                 <p class="font-bold text-slate-800 text-sm"><i class="fas fa-lightbulb text-amber-500 mr-2 text-lg"></i> <span class="uppercase tracking-wider text-xs">Quick Tip:</span> Choose a plan based on your website's actual workload, not simply the lowest price or the largest storage number. The right shared hosting plan should give you enough resources for your current needs while leaving a sensible path for growth.</p>
             </div>
         </div>
@@ -854,8 +868,8 @@ foreach($data as $plan) {
 
 
     {{-- 21. FAQS --}}
-    <section class="section-spacing bg-white">
-        <div class="container max-w-screen-md mx-auto px-4">
+    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white">
+        <div class="max-w-3xl mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Frequently Asked Questions</h2>
             </div>

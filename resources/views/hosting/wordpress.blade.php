@@ -12,6 +12,21 @@
             color: #111827;
         }
 
+        /* Keep the content below the hero on a seamless white canvas. */
+        .wp-page {
+            background: #ffffff;
+        }
+
+        .wp-page > section:not(.section-hero) {
+            background: #ffffff !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .wp-page > section:not(.section-hero) > .absolute.inset-0.pointer-events-none {
+            display: none;
+        }
+
         .gradient-text {
             background: linear-gradient(135deg, var(--color-primary), #60A5FA);
             -webkit-background-clip: text;
@@ -116,7 +131,8 @@
     } @endphp
     <div class="blob-1"></div>
     <div class="blob-2"></div> <!-- 1. Hero Section -->
-    <section class="bg-white pt-6 lg:pt-10 pb-10 sm:pb-12 lg:pb-16 relative overflow-hidden">
+    <div class="wp-page">
+    <section class="bg-hero-gradient section-hero pt-6 lg:pt-10 pb-10 sm:pb-12 lg:pb-16 relative overflow-hidden">
         <div
             class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-12 lg:mt-0">
             <div>
@@ -176,7 +192,7 @@
         </div>
     </section>
     <!-- 2. Built-in reliability Section -->
-    <section class="bg-white py-10 lg:py-24 relative z-10 overflow-hidden border-y border-gray-200/50">
+    <section class="bg-white py-10 lg:py-24 relative z-10 overflow-hidden">
         <div class="container mx-auto px-4 max-w-screen-xl relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span
@@ -407,8 +423,7 @@
             </div>
         </div>
     </section>
-    <!-- 3. Plans Section -->-> <section id="plansData" class="py-10 lg:py-20 relative z-10"
-        class="bg-white">
+    <!-- 3. Plans Section --> <section id="plansData" class="bg-white py-10 lg:py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-gray-900">Choose the Right Managed
@@ -473,7 +488,7 @@
             </div>
         </div>
     </section> <!-- 4. What Is Managed WordPress Hosting? -->
-    <section class="bg-white py-10 lg:py-20 relative z-10 border-y border-primary/10">
+    <section class="bg-white py-10 lg:py-20 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="flex flex-col md:flex-row gap-12 items-center mt-12 lg:mt-0">
                 <div class="md:w-1/2">
@@ -760,7 +775,7 @@
             </div>
         </div>
     </section> <!-- 8. Everything Your WordPress Website Needs -->
-    <section class="bg-white py-10 lg:py-24 relative z-10 border-y border-gray-100 overflow-hidden">
+    <section class="bg-white py-10 lg:py-24 relative z-10 overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="text-center mb-20 max-w-3xl mx-auto">
                 <span
@@ -1461,7 +1476,7 @@
     </section>
 
     <!-- 15. Managed WordPress Hosting for Every Website Type (Sticky Magazine Layout) -->
-    <section class="bg-gray-50 py-10 lg:py-24 relative z-10 border-y border-gray-200/50 overflow-hidden">
+    <section class="bg-white py-10 lg:py-24 relative z-10 overflow-hidden">
         <div
             class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-blue-100/40 via-transparent to-transparent pointer-events-none">
         </div>
@@ -1707,7 +1722,7 @@
     @include('partials.customer-testimonials')
  <!-- 19. Contact Our Team (Common) -->
     <section class="bg-white py-10 lg:py-20 relative z-10">
-        <div class="container max-w-screen-md mx-auto px-4">
+        <div class="max-w-3xl mx-auto px-4">
             <h2 class="text-3xl font-bold mb-10 text-center font-poppins text-gray-900">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <div class="border border-gray-200 border-primary/10 bg-white rounded-lg overflow-hidden"> <button
@@ -1907,4 +1922,5 @@
         if (defaultBillingButton) updatePrices(defaultBillingButton.dataset.period);
     </script>
     @include('hosting.partials.collection-plans')
+    </div>
 </x-hosting-layout>

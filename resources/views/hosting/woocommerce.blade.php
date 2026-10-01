@@ -85,7 +85,23 @@
     .wcm-s-help { background: #0b1220; color: #fff; }
     .wcm-s-faq { background: #ffffff; }
 
-    .wcm-glass { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 1.5rem; backdrop-filter: blur(12px); }
+    /* Seamless white content sections below the existing hero. */
+    .wcm-page > section:not(.section-hero) {
+        background: #ffffff !important;
+        color: #0f172a;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    .wcm-page > section:not(.section-hero) h2,
+    .wcm-page > section:not(.section-hero) h3 {
+        color: #0f172a !important;
+    }
+    .wcm-page > section:not(.section-hero) .text-violet-100,
+    .wcm-page > section:not(.section-hero) .text-slate-200 {
+        color: #475569 !important;
+    }
+
+    .wcm-glass { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.5rem; }
     .wcm-faq-item { border: 1px solid #0EA5E9; border-radius: 1rem; margin-bottom: 10px; background: #f8fafc; overflow: hidden; }
     .wcm-faq-btn { width: 100%; text-align: left; padding: 16px 18px; display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
     .wcm-faq-content { display: none; padding: 0 18px 18px; color: #475569; }
@@ -101,7 +117,7 @@
 <div class="wcm-page">
 
     {{-- HERO --}}
-    <section class="wcm-hero">
+    <section class="bg-hero-gradient section-hero wcm-hero">
         <div class="wcm-wrap py-10 md:py-12 lg:py-14">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6">
@@ -196,7 +212,7 @@
     </section>
 
     {{-- PLANS (existing pricing + billing cycles) --}}
-    <section class="py-14 lg:py-20" class="bg-white">
+    <section class="bg-white py-14 lg:py-20">
         <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-black text-center text-gray-900 mb-4">WooCommerce Hosting Plans</h2>
             <p class="text-gray-600 text-lg text-center max-w-3xl mx-auto mb-8">Choose a WooCommerce hosting plan with the right performance, resources, and flexibility to support your store at every stage of growth.</p>
@@ -433,7 +449,7 @@
                         @endforeach
                     </ul>
                 </div>
-                <div class="rounded-3xl bg-slate-950 text-white p-8">
+                <div class="rounded-3xl bg-white text-slate-900 p-8">
                     <h3 class="text-2xl font-black mb-3">Secure Hosting for Your WooCommerce Store</h3>
                     <p class="text-violet-100 mb-6 leading-relaxed">Protect your store, customer data, and business operations with multiple layers of security built into your cloudcarehost hosting environment.</p>
                     {{-- Vector 2: brutalist shield --}}
@@ -531,10 +547,10 @@
                     <a href="#plansData" class="mt-8 inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-[#0EA5E9] text-[#0EA5E9] font-bold hover:bg-sky-50 transition-colors w-fit">Get Started</a>
                 </div>
 
-                <div class="xl:col-span-2 bg-gradient-to-br from-indigo-600 to-sky-500 rounded-[1.75rem] p-7 text-white shadow-xl shadow-indigo-900/30 min-h-[200px] flex flex-col">
-                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-4"><i class="fas fa-chart-line text-xl"></i></div>
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 text-slate-900 shadow-xl shadow-black/20 min-h-[200px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4"><i class="fas fa-chart-line text-xl"></i></div>
                     <h3 class="text-xl font-black mb-2">Growing Ecommerce Stores</h3>
-                    <p class="text-indigo-50 text-sm leading-relaxed flex-1">Support increasing products, visitors, orders, and resource requirements as your business expands.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed flex-1">Support increasing products, visitors, orders, and resource requirements as your business expands.</p>
                 </div>
 
                 <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 shadow-xl shadow-black/20 min-h-[200px] flex flex-col">
@@ -549,10 +565,10 @@
                     <p class="text-slate-500 text-sm leading-relaxed">Manage large product collections with hosting suited to database-driven WooCommerce websites.</p>
                 </div>
 
-                <div class="xl:col-span-2 bg-slate-900 rounded-[1.75rem] p-7 text-white shadow-xl shadow-black/40 min-h-[210px] flex flex-col border border-white/10">
-                    <div class="w-12 h-12 rounded-2xl bg-sky-500/20 text-sky-300 flex items-center justify-center mb-4"><i class="fas fa-file-arrow-down text-xl"></i></div>
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 text-slate-900 shadow-xl shadow-black/20 min-h-[210px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4"><i class="fas fa-file-arrow-down text-xl"></i></div>
                     <h3 class="text-xl font-black mb-2">Digital Product Stores</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">Sell downloads, memberships, courses, software, and other digital products through WooCommerce.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">Sell downloads, memberships, courses, software, and other digital products through WooCommerce.</p>
                 </div>
 
                 <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 shadow-xl shadow-black/20 min-h-[210px] flex flex-col">
@@ -651,14 +667,14 @@
                 <div class="rounded-3xl bg-slate-950 text-white p-8">
                     <div class="wcm-stamp mb-5">Maximum isolation</div>
                     <h3 class="text-2xl font-black mb-4">Dedicated Server</h3>
-                    <p class="text-xs font-extrabold uppercase tracking-widest mb-3 text-amber-300">Best for</p>
-                    <ul class="space-y-2 text-sm text-violet-100 mb-6">
+                    <p class="text-xs font-extrabold uppercase tracking-widest mb-3 text-slate-900">Best for</p>
+                    <ul class="space-y-2 text-sm text-slate-600 mb-6">
                         <li>Very high-traffic ecommerce stores</li>
                         <li>Large and resource-intensive databases</li>
                         <li>Enterprise WooCommerce workloads</li>
                         <li>Businesses requiring maximum dedicated server resources</li>
                     </ul>
-                    <p class="text-sm leading-relaxed text-violet-100">Dedicated hosting provides an entire physical server for your business, making it suitable for stores with substantial traffic and consistently demanding workloads.</p>
+                    <p class="text-sm leading-relaxed text-slate-600">Dedicated hosting provides an entire physical server for your business, making it suitable for stores with substantial traffic and consistently demanding workloads.</p>
                 </div>
             </div>
             <p class="mt-10 max-w-3xl mx-auto text-center text-slate-600 text-lg leading-relaxed">For most small and growing stores, specialized WooCommerce hosting offers a simpler starting point. As traffic, orders, and resource requirements increase, moving to VPS or dedicated hosting can provide additional capacity and control.</p>
@@ -685,15 +701,15 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="lg:col-span-7 rounded-3xl bg-slate-950 text-white p-8">
+                <div class="lg:col-span-7 rounded-3xl bg-white text-slate-900 p-8">
                     <h3 class="text-2xl font-black mb-4">Hosting foundation → shopping experience</h3>
                     <x-site-image media-key="woocommerce-hosting.performance.primary" id="performance" class="w-full h-auto mb-8" />
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                        <div class="border-2 border-white/20 p-5">
+                        <div class="border-2 border-slate-200 p-5">
                             <h4 class="font-black mb-2">Mobile Performance</h4>
                             <p class="text-sm text-violet-100 leading-relaxed">Many customers browse and shop from smartphones, making mobile performance particularly important for ecommerce. A fast server, CDN, caching, optimized images, and a responsive website can work together to create a smoother mobile shopping experience.</p>
                         </div>
-                        <div class="border-2 border-white/20 p-5">
+                        <div class="border-2 border-slate-200 p-5">
                             <h4 class="font-black mb-2">Website Availability</h4>
                             <p class="text-sm text-violet-100 leading-relaxed">An online store needs to be accessible when customers are ready to shop. Reliable infrastructure, monitoring, security protection, and appropriate resources can help reduce unexpected downtime and keep your WooCommerce store available.</p>
                         </div>
