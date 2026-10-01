@@ -731,7 +731,7 @@
 
     {{-- 12. FAQS --}}
     <section class="c-section">
-        <div class="container max-w-screen-md mx-auto px-4">
+        <div class="max-w-3xl mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Frequently Asked Questions</h2>
                 <p class="text-lg text-slate-600">Common questions about Dedicated Server Hosting.</p>

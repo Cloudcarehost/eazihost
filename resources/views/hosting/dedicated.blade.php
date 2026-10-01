@@ -167,7 +167,7 @@
 <div class="d-page">
 
     {{-- 1. HERO SECTION --}}
-    <section class="relative pt-8 pb-12 md:pt-12 lg:pb-20 overflow-hidden border-b border-slate-200">
+    <section class="bg-hero-gradient section-hero relative pt-8 pb-12 md:pt-12 lg:pb-20 overflow-hidden border-b border-slate-200">
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-sky-100/50 via-white to-white -z-10"></div>
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center gap-12">
             
@@ -708,7 +708,7 @@
 
     {{-- 12. FAQS --}}
     <section class="d-section border-t border-slate-200 bg-white relative z-20">
-        <div class="container max-w-screen-md mx-auto px-4">
+        <div class="max-w-3xl mx-auto px-4">
             <div class="text-center mb-16">
                 <h2 class="d-title-md text-gray-900 mb-4">Frequently Asked Questions</h2>
                 <p class="text-lg text-slate-500">Common questions about Dedicated Server Hosting.</p>

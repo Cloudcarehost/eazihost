@@ -760,7 +760,7 @@
     </div>
   </section>
   <!-- 7. SECURITY (Glassmorphism Layout) -->
-  <section class="py-8 md:py-24 relative overflow-hidden bg-white">
+  <section class="pt-4 pb-8 md:pt-8 md:pb-24 relative overflow-hidden bg-white">
 
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
       <div class="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-12 mb-12 rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] relative overflow-hidden">
@@ -853,7 +853,7 @@
   </section>
 
   <!-- 8. INFRASTRUCTURE (Tech-focused Glassmorphic) -->
-  <section class="py-10 md:py-20 bg-slate-50/50 relative overflow-hidden text-gray-700 border-b border-gray-100">
+  <section class="pt-4 pb-10 md:pt-8 md:pb-20 bg-white relative overflow-hidden text-gray-700">
     <div class="absolute inset-0 opacity-20 pointer-events-none"
       style="background-image: linear-gradient(rgba(37,99,235,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.08) 1px, transparent 1px); background-size: 50px 50px;">
     </div>
@@ -1004,7 +1004,7 @@
   </section>
 
   <!-- 9. INDUSTRIES / USE CASES (Soft Neumorphic Masonry) -->
-  <section class="py-6 md:py-16 bg-white ">
+  <section class="pt-2 pb-6 md:pt-4 md:pb-16 bg-white ">
     <div class="container max-w-screen-xl mx-auto px-4">
       <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-4 text-center">Hosting
         Solutions for Every Industry</h2>
@@ -1083,7 +1083,7 @@
 @include('partials.free-website-migration')
 
   <!-- 11. COMPARISON TABLE -->
-  <section class="py-6 md:py-16 bg-white border-t ">
+  <section class="py-6 md:py-16 bg-white">
     <div class="container max-w-screen-lg mx-auto px-4">
       <div class="text-center mb-10 md:mb-8 md:mb-10">
         <h2 class="text-4xl font-extrabold text-gray-900 font-poppins mb-4">Hosting Features at a Glance</h2>
@@ -1183,7 +1183,7 @@
 @include('partials.global-datacenters-contact', ['showDatacenters' => false])
 
   <!-- 15. NUMBERS THAT BUILD TRUST (Oversized typography) -->
-  <section class="py-5 md:py-14 bg-white  relative z-20">
+  <section class="pt-2 pb-5 md:pt-4 md:pb-14 bg-white relative z-20">
     <div class="container max-w-screen-xl mx-auto px-4">
       <div class="text-center max-w-3xl mx-auto mb-10">
         <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 font-poppins mb-4">Growing With Websites
@@ -1242,21 +1242,21 @@
   </section>
 
   <!-- 16. FAQ SECTION (Clean Minimalist Accordion) -->
-  <section class="py-6 md:py-16 bg-white ">
-    <div class="container max-w-screen-md mx-auto px-4">
-      <div class="text-center mb-8 md:mb-10 space-y-4">
+  <section class="pt-4 pb-10 md:pt-6 md:pb-16 bg-white ">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="text-center mb-6 space-y-3">
         <h2 class="text-4xl font-extrabold text-gray-900 font-poppins">Frequently Asked Questions About
           cloudcarehost Hosting</h2>
       </div>
 
-      <div class="space-y-4">
+      <div class="space-y-2.5">
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
-          <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
             <span class="font-bold text-gray-900 text-lg">Which hosting should I choose for my
               website?</span>
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
-          <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
             The right hosting depends on your website's size, traffic, technical requirements, and expected
             growth. Shared hosting suits smaller websites, while WordPress, VPS, cloud, and dedicated
             hosting provide different levels of performance, resources, and control.
@@ -1264,12 +1264,12 @@
         </div>
 
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
-          <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
             <span class="font-bold text-gray-900 text-lg">Does cloudcarehost provide free website
               migration?</span>
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
-          <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
             Yes, cloudcarehost offers free migration assistance for eligible websites. The migration team
             can help transfer your website and hosting data to cloudcarehost and check the setup before the
             final switch.
@@ -1277,12 +1277,12 @@
         </div>
 
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
-          <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
             <span class="font-bold text-gray-900 text-lg">Is SSL included with cloudcarehost
               hosting?</span>
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
-          <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
             Yes, SSL is included with eligible cloudcarehost hosting plans. An SSL certificate encrypts the
             connection between your website and visitors and enables HTTPS, helping protect information
             exchanged through your website.
@@ -1290,11 +1290,11 @@
         </div>
 
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
-          <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
             <span class="font-bold text-gray-900 text-lg">Can I upgrade my hosting plan later?</span>
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
-          <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
             Yes, you can upgrade your hosting as your website grows. Moving to a plan with more resources
             can provide additional capacity when your traffic, applications, storage requirements, or
             overall hosting needs increase.
@@ -1302,23 +1302,23 @@
         </div>
 
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
-          <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
             <span class="font-bold text-gray-900 text-lg">Do you support WordPress websites?</span>
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
-          <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
             Yes, cloudcarehost supports WordPress websites and offers WordPress hosting designed for users
             who want a hosting environment suited to running and managing WordPress.
           </div>
         </div>
 
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
-          <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
             <span class="font-bold text-gray-900 text-lg">What is the difference between VPS and shared
               hosting?</span>
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
-          <div class="faq-content hidden px-6 pb-6 text-neutral-500 leading-relaxed font-medium">
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
             Shared hosting places multiple websites on the same server environment, making it suitable for
             many smaller websites. VPS hosting provides dedicated portions of server resources and greater
             control, making it a better fit for websites with higher resource requirements or specific

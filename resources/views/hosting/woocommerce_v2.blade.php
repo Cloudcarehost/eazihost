@@ -136,7 +136,7 @@
 
     <div class="wcpm-page">
         {{-- HERO (Minimalism) --}}
-        <section class="wcpm-hero-bg">
+        <section class="bg-hero-gradient section-hero wcpm-hero-bg">
             <div class="wcpm-container py-16 lg:py-24">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-7">
@@ -1137,7 +1137,7 @@
 
         {{-- FAQS --}}
         <section class="py-16 lg:py-24">
-            <div class="wcpm-container">
+            <div class="max-w-3xl mx-auto px-4">
                 <div class="text-center mb-12">
                     <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Frequently Asked Questions</h2>
                     <p class="text-lg text-slate-600 max-w-3xl mx-auto">

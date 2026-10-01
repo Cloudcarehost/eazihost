@@ -156,36 +156,11 @@
                     </div>
                 </div>
                 <div class="lg:col-span-6 flex justify-center">
-                    <x-site-image media-key="woocommerce-hosting.hero.primary" id="hero"
-                        class="w-full max-w-[540px] max-h-[480px] object-contain drop-shadow-xl" loading="eager">
-                    {{-- Vector 1: modern storefront --}}
-                    <svg viewBox="0 0 640 480" class="w-full max-w-[540px] h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="wcmHeroA" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#0EA5E9"/>
-                                <stop offset="100%" stop-color="#0ea5e9"/>
-                            </linearGradient>
-                        </defs>
-                        <rect x="48" y="80" width="340" height="260" rx="28" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
-                        <rect x="48" y="80" width="340" height="70" rx="28" fill="url(#wcmHeroA)"/>
-                        <rect x="48" y="120" width="340" height="30" fill="url(#wcmHeroA)"/>
-                        <text x="78" y="125" font-family="Poppins, sans-serif" font-size="20" font-weight="700" fill="#fff">STOREFRONT</text>
-                        <rect x="80" y="178" width="120" height="120" rx="18" fill="#eef2ff"/>
-                        <rect x="224" y="178" width="120" height="120" rx="18" fill="#e0f2fe"/>
-                        <circle cx="140" cy="228" r="20" fill="#fff" stroke="#0EA5E9" stroke-width="4"/>
-                        <rect x="246" y="208" width="76" height="10" rx="5" fill="#94a3b8"/>
-                        <rect x="246" y="230" width="56" height="10" rx="5" fill="#94a3b8"/>
-                        <rect x="246" y="252" width="66" height="10" rx="5" fill="#0ea5e9"/>
-                        <rect x="300" y="48" width="260" height="180" rx="24" fill="#0f172a"/>
-                        <rect x="324" y="72" width="212" height="132" rx="16" fill="#1e293b"/>
-                        <path d="M348 168h36l16-42h86l20 42h28" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-                        <circle cx="398" cy="186" r="12" fill="#0EA5E9"/>
-                        <circle cx="482" cy="186" r="12" fill="#0EA5E9"/>
-                        <rect x="430" y="280" width="160" height="100" rx="20" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
-                        <text x="454" y="328" font-family="Poppins, sans-serif" font-size="15" font-weight="700" fill="#0f172a">CHECKOUT</text>
-                        <text x="454" y="354" font-family="Poppins, sans-serif" font-size="12" fill="#0EA5E9">Fast · Encrypted</text>
-                    </svg>
-                    </x-site-image>
+                    <img id="hero" src="{{ asset('images/cloudcarehost-woocommerce-hero.webp') }}"
+                        alt="Ecommerce entrepreneur managing a WooCommerce store with secure hosting and sales tools"
+                        width="1448" height="1086"
+                        class="w-full max-w-[540px] h-auto object-contain" loading="eager"
+                        fetchpriority="high" decoding="async" />
                 </div>
             </div>
         </div>

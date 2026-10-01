@@ -635,7 +635,7 @@ foreach($data as $plan) {
     {{-- 23. FAQS --}}
     <section class="section-spacing bg-slate-50 relative overflow-hidden">
         <div class="absolute top-0 right-0 w-1/2 h-full bg-white -skew-x-12 translate-x-20"></div>
-        <div class="container max-w-screen-md mx-auto px-4 relative z-10">
+        <div class="max-w-3xl mx-auto px-4 relative z-10">
             <div class="text-center mb-16">
                 <div class="inline-block px-4 py-1.5 rounded-full bg-slate-200 text-slate-600 font-bold text-sm mb-4 uppercase tracking-widest border border-slate-300">Got Questions?</div>
                 <h2 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Frequently Asked Questions</h2>
