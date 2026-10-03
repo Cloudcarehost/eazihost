@@ -1100,97 +1100,94 @@
   </section>
 @include('partials.free-website-migration')
 
-  <!-- 11. COMPARISON TABLE -->
-  <section class="py-6 md:py-16 bg-white">
-    <div class="container max-w-screen-lg mx-auto px-4">
-      <div class="text-center mb-10 md:mb-8 md:mb-10">
-        <h2 class="text-4xl font-extrabold text-gray-900 font-poppins mb-4">Hosting Features at a Glance</h2>
-        <p class="text-neutral-500 text-lg font-medium max-w-2xl mx-auto">See what comes with cloudcarehost
-          hosting and how each feature supports a faster, safer, and easier website management experience.</p>
+  <!-- 11. HOSTING FEATURE COMPARISON -->
+  <style>
+    .home-features { padding: 2rem 0 3rem; background: #fff; }
+    .home-features-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 1.75rem; }
+    .home-features-eyebrow { display: block; color: var(--color-primary); font-size: .6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: .75rem; }
+    .home-features-heading h2 { margin: 0; color: #0f172a; font-size: clamp(1.875rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
+    .home-features-heading p { margin: 0; max-width: 360px; color: #64748b; font-size: .9375rem; line-height: 1.7; }
+    .home-features-panel { border: 1px solid #e2e8f0; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 36px rgba(15,23,42,.05); }
+    .home-features-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .home-features-table thead th { padding: 1.25rem 1.5rem; font-size: .8125rem; font-weight: 600; color: #64748b; background: #f8fafc; }
+    .home-features-table thead th:first-child { width: 30%; }
+    .home-features-table thead th:nth-child(2) { width: 25%; }
+    .home-features-table thead th:last-child { width: 45%; color: #fff; background: var(--color-primary); }
+    .home-features-brand { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: #fff; font-size: 1.125rem; font-weight: 700; }
+    .home-features-brand span { font-size: .625rem; font-weight: 600; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: .25rem .5rem; }
+    .home-features-table tbody th, .home-features-table tbody td { padding: 1rem 1.5rem; border-top: 1px solid #edf2f7; font-size: .875rem; line-height: 1.5; vertical-align: middle; }
+    .home-features-table tbody th { font-weight: 600; color: #1e293b; }
+    .home-features-table tbody td { color: #64748b; }
+    .home-features-table tbody td:last-child { color: #334155; background: #f5f9ff; }
+    .home-feature-name { display: flex; align-items: center; gap: .75rem; }
+    .home-feature-icon { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; color: var(--color-primary); background: #f1f5fc; }
+    .home-feature-benefit { display: flex; align-items: center; gap: .625rem; }
+    .home-feature-benefit > svg { color: var(--color-primary); flex-shrink: 0; }
+    .home-features-table tbody tr:hover th, .home-features-table tbody tr:hover td:not(:last-child) { background: #fafcff; }
+    @media (max-width: 767px) {
+      .home-features-heading { display: block; } .home-features-heading p { max-width: none; margin-top: 1rem; }
+      .home-features-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+      .home-features-table, .home-features-table tbody { display: block; }
+      .home-features-table tr { display: grid; grid-template-columns: 1fr; border-top: 1px solid #e2e8f0; padding: 1rem 1.25rem; }
+      .home-features-table tr:first-child { border-top: 0; }
+      .home-features-table tbody th, .home-features-table tbody td { display: block; padding: .375rem 0; border: 0; }
+      .home-features-table tbody td:last-child { background: transparent; }
+      .home-features-table tbody td::before { content: attr(data-label); display: block; color: #64748b; font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .25rem; }
+      .home-features-table tbody td:last-child::before { color: var(--color-primary); font-weight: 700; }
+    }
+  </style>
+  <section class="home-features" aria-labelledby="home-features-title">
+    <div class="container max-w-screen-xl mx-auto px-4">
+      <div class="home-features-heading">
+        <div><span class="home-features-eyebrow">The details that make a difference</span><h2 id="home-features-title" class="font-poppins">Hosting Features at a Glance</h2></div>
+        <p>Compare the essentials for a faster, safer, and simpler hosting experience.</p>
       </div>
-
-      <div class="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full min-w-[600px] text-left border-collapse">
-            <thead>
-              <tr>
-                <th class="p-6 text-xl font-bold text-gray-900 w-1/3 bg-gray-50 border-b border-r border-gray-200">
-                  Feature Highlight</th>
-                <th
-                  class="p-6 text-center text-lg font-bold text-neutral-500 bg-gray-50 border-b border-r border-gray-200 w-1/3">
-                  Traditional Hosts</th>
-                <th
-                  class="p-6 text-center text-xl font-black text-blue-600 bg-blue-50 border-b border-blue-100 w-1/3 shadow-[inset_0_4px_0_#2563eb]">
-                  cloudcarehost</th>
-              </tr>
-            </thead>
-            <tbody class="text-sm font-medium">
-              <tr>
-                <td class="p-5 border-b border-r border-gray-100 text-gray-700">NVMe SSD Storage</td>
-                <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Standard
-                  SATA/SSD</td>
-                <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 text-gray-900 font-bold">
-                  Fast NVMe storage helps websites access files and data quickly for smoother
-                  performance.</td>
-              </tr>
-              <tr>
-                <td class="p-5 border-b border-r border-gray-100 text-gray-700">LiteSpeed</td>
-                <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Apache /
-                  Nginx</td>
-                <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 text-gray-900 font-bold">
-                  LiteSpeed web server technology helps process requests efficiently and deliver
-                  website content faster.</td>
-              </tr>
-              <tr>
-                <td class="p-5 border-b border-r border-gray-100 text-gray-700">Free SSL</td>
-                <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Paid
-                  Add-ons</td>
-                <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600">
-                  Free SSL encrypts visitor connections and helps keep website data protected over
-                  HTTPS.</td>
-              </tr>
-              <tr>
-                <td class="p-5 border-b border-r border-gray-100 text-gray-700">Daily Backup</td>
-                <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Weekly /
-                  Manual</td>
-                <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600">
-                  Daily backups create recent copies of website data for added recovery and peace of
-                  mind.</td>
-              </tr>
-              <tr>
-                <td class="p-5 border-b border-r border-gray-100 text-gray-700">Malware Protection</td>
-                <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Limited
-                  / Optional</td>
-                <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600">
-                  Malware protection helps detect and reduce common threats that can put website files
-                  at risk.</td>
-              </tr>
-              <tr>
-                <td class="p-5 border-b border-r border-gray-100 text-gray-700">Free Migration</td>
-                <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">
-                  Time-consuming DIY</td>
-                <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 font-bold text-emerald-600">
-                  Free migration assistance makes moving an existing website to cloudcarehost simpler
-                  and less stressful.</td>
-              </tr>
-              <tr>
-                <td class="p-5 border-b border-r border-gray-100 text-gray-700">24/7 Support</td>
-                <td class="p-5 text-center border-b border-r border-gray-100 text-neutral-400">Limited
-                  Hours</td>
-                <td class="p-5 text-center border-b border-blue-50 bg-blue-50/50 text-gray-900 font-bold">
-                  24/7 support gives customers access to technical assistance whenever hosting issues
-                  need attention.</td>
-              </tr>
-              <tr>
-                <td class="p-5 border-r border-gray-100 text-gray-700">One-Click Apps</td>
-                <td class="p-5 text-center border-r border-gray-100 text-neutral-400">Manual Setup</td>
-                <td class="p-5 text-center bg-blue-50/50 text-gray-900 font-bold">One-click app
-                  installation makes it easier to deploy popular applications without complicated
-                  manual setup.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="home-features-panel">
+        <table class="home-features-table">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Traditional Hosts</th><th scope="col"><div class="home-features-brand">cloudcarehost <span>Our advantage</span></div></th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h.01M11 15h6"/></svg></span>NVMe SSD Storage</span></th>
+              <td data-label="Traditional Hosts">Standard SATA / SSD</td>
+              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Fast NVMe storage for quicker data access.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span>LiteSpeed</span></th>
+              <td data-label="Traditional Hosts">Apache / Nginx</td>
+              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Efficient requests. Faster content delivery.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Free SSL</span></th>
+              <td data-label="Traditional Hosts">Paid add-ons</td>
+              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Encrypted connections with free SSL.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2"/></svg></span>Daily Backup</span></th>
+              <td data-label="Traditional Hosts">Weekly / manual</td>
+              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Recent website copies, ready for recovery.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span>Malware Protection</span></th>
+              <td data-label="Traditional Hosts">Limited / optional</td>
+              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Protection to detect and reduce common threats.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg></span>Free Migration</span></th>
+              <td data-label="Traditional Hosts">Time-consuming DIY</td>
+              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Expert help to move your existing website.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M20 17v1a3 3 0 0 1-3 3h-3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg></span>24/7 Support</span></th>
+              <td data-label="Traditional Hosts">Limited hours</td>
+              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Technical help, whenever you need it.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17 14v7m-3-3h7"/></svg></span>One-Click Apps</span></th>
+              <td data-label="Traditional Hosts">Manual setup</td>
+              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Deploy popular apps with a simpler setup.</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>

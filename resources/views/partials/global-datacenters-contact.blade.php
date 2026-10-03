@@ -65,7 +65,7 @@
         </div>
     </div>
     <div class="cch-contact-visual">
-        <img class="cch-contact-photo" src="{{ asset('images/cloudcarehost-support-team.webp') }}" alt="Illustrative photo of technical support professionals working together in a bright office" width="960" height="640" loading="lazy" decoding="async">
+        <img class="cch-contact-photo" src="{{ asset('images/friendly-24-7-customer-support-contact-graphic.webp') }}" alt="Friendly 24/7 Customer Support Graphic" width="960" height="640" loading="lazy" decoding="async">
         <div class="cch-contact-caption">
             <span class="cch-contact-caption-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M20 17v1a3 3 0 0 1-3 3h-3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg></span>
             <div><strong>Real conversations. Helpful guidance.</strong><small>Hosting support, whenever you need it.</small></div>

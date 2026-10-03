@@ -17,7 +17,7 @@
 <!-- Right Image / Graphics -->
 <div class="md:w-1/2 flex justify-end relative z-10">
 <div class="relative w-full max-w-lg">
-<img src="{{ asset('images/wordpress-migration.webp') }}" alt="Hosting specialist helping with a website migration" width="1024" height="682" class="w-full h-auto drop-shadow-[0_18px_40px_rgba(15,23,42,0.12)]" loading="lazy" decoding="async">
+<img src="{{ asset('images/wordpress-migration-enhanced-v2.webp') }}" srcset="{{ asset('images/wordpress-migration-enhanced-v2.webp') }} 768w, {{ asset('images/wordpress-migration-enhanced-v2@2x.webp') }} 1536w" sizes="(min-width: 1024px) 512px, (min-width: 768px) 45vw, 92vw" alt="Hosting specialist helping with a website migration" width="1536" height="1024" class="w-full h-auto drop-shadow-[0_18px_40px_rgba(15,23,42,0.12)]" loading="lazy" decoding="async">
 <!-- Floating Badge -->
 <div class="absolute left-2 bottom-4 bg-white border border-gray-200 border-primary/20 p-3 rounded-xl shadow-lg flex items-center gap-3">
 <div class="w-12 h-12 bg-primary/10 border-2 border-primary rounded-full flex items-center justify-center text-primary text-xl"><i class="fas fa-check"></i></div>

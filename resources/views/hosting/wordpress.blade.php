@@ -174,7 +174,7 @@
             </div>
             <div class="relative flex w-full justify-center items-center mt-12 lg:mt-0">
                 <div class="absolute inset-0 bg-primary/10 blur-[80px] rounded-full"></div> <img
-                    src="{{ asset('images/wordpress-hero.webp') }}" alt="WordPress hosting with a site editor, performance, security, and room to grow" width="1024" height="682"
+                    src="{{ asset('images/wordpress-hero-enhanced-v2.webp') }}" srcset="{{ asset('images/wordpress-hero-enhanced-v2.webp') }} 768w, {{ asset('images/wordpress-hero-enhanced-v2@2x.webp') }} 1536w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, (min-width: 768px) 672px, 92vw" fetchpriority="high" alt="WordPress hosting with a site editor, performance, security, and room to grow" width="1536" height="1024"
                     class="relative z-10 w-full max-w-2xl h-auto object-contain drop-shadow-[0_18px_40px_rgba(15,23,42,0.12)]" loading="eager" decoding="async">
             </div>
         </div>
