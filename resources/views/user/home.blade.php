@@ -906,7 +906,7 @@
         </div>
 
         <div class="w-full lg:w-1/2 flex justify-center">
-          <img src="{{ asset('images/cloudcarehost-global-data-centers.webp') }}" srcset="{{ asset('images/cloudcarehost-global-data-centers.webp') }} 707w, {{ asset('images/cloudcarehost-global-data-centers@2x.webp') }} 1414w" sizes="(min-width: 1024px) 560px, 92vw" alt="CloudCareHost data centers in New York, London, Mumbai, and Singapore" title="CloudCareHost Global Data Centers" loading="lazy" decoding="async" class="w-full max-w-[640px] h-auto" width="707" height="353">
+          <img src="{{ asset('images/cloudcarehost-global-data-centers-map.svg') }}" alt="CloudCareHost data centers in New York, London, Mumbai, and Singapore" title="CloudCareHost Global Data Centers" loading="lazy" decoding="async" class="w-full max-w-[640px] h-auto" width="1000" height="600">
         </div>
       </div>
 

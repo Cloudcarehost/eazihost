@@ -13,7 +13,7 @@
 </div>
 </div>
 <div class="md:w-1/2 lg:w-2/5 flex justify-center">
-<img src="{{ asset('images/cloudcarehost-global-data-centers.webp') }}" srcset="{{ asset('images/cloudcarehost-global-data-centers.webp') }} 707w, {{ asset('images/cloudcarehost-global-data-centers@2x.webp') }} 1414w" sizes="(min-width: 1024px) 460px, 92vw" alt="CloudCareHost data centers in New York, London, Mumbai, and Singapore" title="CloudCareHost Global Data Centers" loading="lazy" decoding="async" width="707" height="353" class="w-full max-w-[707px] h-auto">
+<img src="{{ asset('images/cloudcarehost-global-data-centers-map.svg') }}" alt="CloudCareHost data centers in New York, London, Mumbai, and Singapore" title="CloudCareHost Global Data Centers" loading="lazy" decoding="async" width="1000" height="600" class="w-full max-w-[707px] h-auto">
 </div>
 </div>
 @endif
