@@ -1,0 +1,4 @@
+Generated using the built-in image_gen tool.
+Final asset: cloudcarehost-support-team.webp (960 × 640).
+
+Prompt: Use case: photorealistic-natural. Asset: premium hosting website Contact Our Team section. Realistic editorial photograph of two friendly Indian technical support professionals, a woman in the foreground wearing a subtle wireless headset and a man colleague seated slightly behind, working at laptops in a bright contemporary office. Authentic approachable expressions, natural skin texture, smart casual navy and soft blue clothing. Soft daylight, tasteful green plant, clean light neutral office, monitors blurred with no readable screen text. Landscape 3:2 composition, medium shot, people centered with comfortable safe margins. Professional and reassuring, natural candid photography, no exaggerated stock-photo gestures, no logos, no words, no watermark. Image is illustrative, not a portrait of any specific company employees.

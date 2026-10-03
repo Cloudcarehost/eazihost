@@ -763,13 +763,31 @@
   <section class="pt-4 pb-8 md:pt-8 md:pb-24 relative overflow-hidden bg-white">
 
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-      <div class="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-12 mb-12 rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] relative overflow-hidden">
-        <h2 class="text-3xl md:text-5xl font-extrabold font-poppins tracking-tight text-gray-900 relative z-10">
-          Security That Protects Your Business</h2>
-        <p class="text-lg md:text-xl text-gray-700 mt-4 max-w-3xl relative z-10">Your website holds more than pages and files. It
-          can carry customer information, business data, emails, and important account details. cloudcarehost
-          brings multiple layers of protection together to help keep your website and hosting environment
-          safer.</p>
+      <style>
+        .home-security-intro { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 2rem; padding: 2rem 2.5rem; margin-bottom: 2rem; border: 1px solid #edf2f7; border-radius: 28px; background: #fff; box-shadow: 0 8px 32px rgba(31,38,135,.06); }
+        .home-security-art { position: relative; width: 100%; max-width: 400px; justify-self: center; }
+        .home-security-art img { display: block; width: 100%; height: 270px; object-fit: contain; }
+        .home-security-badge { position: absolute; display: inline-flex; align-items: center; gap: .5rem; padding: .625rem .875rem; border: 1px solid #fff; border-radius: 14px; background: #f5f8ff; color: #334155; font-size: .75rem; font-weight: 600; box-shadow: 5px 5px 12px rgba(148,163,184,.2), -4px -4px 10px #fff, inset 1px 1px 2px #fff; animation: home-security-float 6s ease-in-out infinite; }
+        .home-security-badge svg { color: var(--color-primary); flex-shrink: 0; }
+        .home-security-badge--ssl { top: 1rem; left: 0; }
+        .home-security-badge--threats { top: 6rem; right: 0; animation-delay: -2s; }
+        .home-security-badge--backups { bottom: .25rem; left: 1.5rem; animation-delay: -4s; }
+        @keyframes home-security-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @media (max-width: 1023px) { .home-security-intro { padding: 1.75rem; gap: 1rem; } .home-security-art img { height: 240px; } }
+        @media (max-width: 767px) { .home-security-intro { grid-template-columns: 1fr; padding: 1.5rem; } .home-security-art { max-width: 340px; } }
+        @media (prefers-reduced-motion: reduce) { .home-security-badge { animation: none; } }
+      </style>
+      <div class="home-security-intro">
+        <div>
+          <h2 class="text-3xl md:text-5xl font-extrabold font-poppins tracking-tight text-gray-900">Security That Protects Your Business</h2>
+          <p class="text-lg text-gray-700 mt-4 leading-relaxed">Your website holds more than pages and files. It can carry customer information, business data, emails, and important account details. cloudcarehost brings multiple layers of protection together to help keep your website and hosting environment safer.</p>
+        </div>
+        <div class="home-security-art">
+          <img src="{{ asset('images/cloudcarehost-security-clay.webp') }}" alt="Blue security shield protecting a website and hosting servers" width="800" height="600" loading="lazy" decoding="async">
+          <span class="home-security-badge home-security-badge--ssl"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>SSL Encryption</span>
+          <span class="home-security-badge home-security-badge--threats"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg>Threat Filtering</span>
+          <span class="home-security-badge home-security-badge--backups"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2"/></svg>Daily Backups</span>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
@@ -853,7 +871,7 @@
   </section>
 
   <!-- 8. INFRASTRUCTURE (Tech-focused Glassmorphic) -->
-  <section class="pt-4 pb-10 md:pt-8 md:pb-20 bg-white relative overflow-hidden text-gray-700">
+  <section class="pt-0 pb-10 md:pt-4 md:pb-20 bg-white relative overflow-hidden text-gray-700">
     <div class="absolute inset-0 opacity-20 pointer-events-none"
       style="background-image: linear-gradient(rgba(37,99,235,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.08) 1px, transparent 1px); background-size: 50px 50px;">
     </div>

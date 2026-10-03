@@ -192,7 +192,7 @@
         </div>
     </section>
     <!-- 2. Built-in reliability Section -->
-    <section class="bg-white py-10 lg:py-24 relative z-10 overflow-hidden">
+    <section class="bg-white py-8 lg:py-16 !pt-8 relative z-10 overflow-hidden">
         <div class="container mx-auto px-4 max-w-screen-xl relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span
@@ -423,7 +423,7 @@
             </div>
         </div>
     </section>
-    <!-- 3. Plans Section --> <section id="plansData" class="bg-white py-10 lg:py-20 relative z-10">
+    <!-- 3. Plans Section --> <section id="plansData" class="bg-white py-8 lg:py-16 !pt-8 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-gray-900">Choose the Right Managed
@@ -541,7 +541,7 @@
             </div>
         </div>
     </section> <!-- 5. Why Businesses Prefer & Why cloudcarehost -->
-    <section class="bg-white py-10 lg:py-20 relative z-10">
+    <section class="bg-white py-8 lg:py-16 !pt-8 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16"> <span
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>
@@ -633,7 +633,7 @@
             </div>
         </div>
     </section> <!-- 6. How Managed WordPress Hosting Works -->
-    <section class="bg-white py-10 lg:py-24 relative z-10">
+    <section class="bg-white py-8 lg:py-16 !pt-4 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl font-bold mb-6 text-center font-poppins text-gray-900">How Managed WordPress Hosting
                 Works</h2>
@@ -707,7 +707,7 @@
             </div>
         </div>
     </section> <!-- 7. Why Choose cloudcarehost (Detailed) -->
-    <section class="bg-white py-10 lg:py-20 relative z-10">
+    <section class="bg-white py-8 lg:py-16 !pt-4 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold font-poppins text-gray-900 mb-4">Why Choose cloudcarehost?
@@ -775,201 +775,74 @@
             </div>
         </div>
     </section> <!-- 8. Everything Your WordPress Website Needs -->
-    <section class="bg-white py-10 lg:py-24 relative z-10 overflow-hidden">
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="text-center mb-20 max-w-3xl mx-auto">
-                <span
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>
-                    Complete Stack
-                </span>
-                <h2 class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">Everything Your
-                    WordPress Website Needs</h2>
-                <p class="text-gray-600 text-lg leading-relaxed">Good hosting is not just about having more features.
-                    What matters is how those features work together to make your website faster, safer, easier to
-                    manage, and more dependable.</p>
-            </div>
-
-            <div class="relative max-w-5xl mx-auto">
-                <!-- Central Line for Desktop, Left Line for Mobile -->
-                <div
-                    class="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-100 via-blue-200 to-transparent transform md:-translate-x-1/2 rounded-full">
+    <style>
+        .wp-suite { padding: 2rem 0 3rem; background: #fff; }
+        .wp-suite-shell { display: grid; grid-template-columns: .85fr 2fr; border: 1px solid #e6edf5; border-radius: 32px; background: #f7f9fc; box-shadow: 12px 12px 32px rgba(148,163,184,.16), -8px -8px 24px #fff, inset 2px 2px 3px #fff, inset -2px -2px 5px rgba(148,163,184,.1); overflow: hidden; }
+        .wp-suite-intro { padding: 2.5rem 2rem; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+        .wp-suite-eyebrow { color: var(--color-primary); text-transform: uppercase; letter-spacing: .14em; font-size: .6875rem; font-weight: 700; margin-bottom: 1rem; }
+        .wp-suite-intro h2 { color: #0f172a; font-size: clamp(1.6rem, 2.3vw, 2.15rem); line-height: 1.22; font-weight: 700; letter-spacing: -.035em; margin: 0 0 1rem; }
+        .wp-suite-intro p { font-size: .875rem; color: #64748b; line-height: 1.7; margin: 0; }
+        .wp-suite-emblem { width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; color: var(--color-primary); background: #edf4fd; border: 1px solid rgba(255,255,255,.9); box-shadow: 7px 7px 14px rgba(148,163,184,.25), -6px -6px 14px #fff, inset 3px 3px 6px #fff, inset -3px -3px 6px rgba(148,163,184,.18); margin-bottom: 1.75rem; transform: rotate(-6deg); }
+        .wp-suite-emblem svg { transform: rotate(6deg); }
+        .wp-suite-features { padding: 1.5rem 2rem; }
+        .wp-suite-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; margin: 0; padding: 0; list-style: none; }
+        .wp-suite-feature { display: flex; align-items: flex-start; gap: .875rem; padding: 1.125rem 0; border-bottom: 1px solid #e2e8f0; }
+        .wp-suite-icon { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border-radius: 13px; color: var(--color-primary); background: #f2f6fc; box-shadow: 4px 4px 8px rgba(148,163,184,.2), -4px -4px 8px #fff, inset 1px 1px 2px #fff; transition: transform .2s; }
+        .wp-suite-feature:hover .wp-suite-icon { transform: translateY(-2px); }
+        .wp-suite-feature h3 { margin: 0 0 .25rem; color: #1e293b; font-size: .9375rem; font-weight: 700; line-height: 1.4; }
+        .wp-suite-feature p { margin: 0; color: #64748b; font-size: .8125rem; line-height: 1.6; }
+        .wp-suite-note { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; color: #475569; font-size: .75rem; line-height: 1.6; }
+        .wp-suite-note svg { flex-shrink: 0; color: var(--color-primary); }
+        @media (max-width: 1023px) { .wp-suite-shell { grid-template-columns: 1fr; } .wp-suite-intro { border-right: 0; border-bottom: 1px solid #e2e8f0; padding: 1.75rem 2rem; } .wp-suite-emblem { display: none; } .wp-suite-intro h2 { max-width: 600px; } }
+        @media (max-width: 639px) { .wp-suite-shell { border-radius: 24px; } .wp-suite-intro { padding: 1.5rem; } .wp-suite-features { padding: .5rem 1.5rem 1.5rem; } .wp-suite-list { grid-template-columns: 1fr; } .wp-suite-feature { padding: 1rem 0; } .wp-suite-note { align-items: flex-start; } }
+        @media (prefers-reduced-motion: reduce) { .wp-suite-icon { transition: none; } .wp-suite-feature:hover .wp-suite-icon { transform: none; } }
+    </style>
+    <section class="wp-suite relative z-10" aria-labelledby="wp-suite-title">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="wp-suite-shell">
+                <div class="wp-suite-intro">
+                    <div class="wp-suite-emblem" aria-hidden="true">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+                    </div>
+                    <span class="wp-suite-eyebrow">The complete WordPress stack</span>
+                    <h2 id="wp-suite-title" class="font-poppins">Everything Your WordPress Website Needs</h2>
+                    <p>Speed, security, and everyday simplicity. Every layer works together so you can focus on your website.</p>
                 </div>
-
-                <div class="space-y-12">
-                    <!-- Item 1 (Left on Desktop) -->
-                    <div
-                        class="flex flex-col md:flex-row items-start md:items-center justify-between w-full relative group">
-                        <!-- Icon node -->
-                        <div
-                            class="absolute left-8 md:left-1/2 top-4 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2 w-16 h-16 bg-white rounded-full border-4 border-blue-100 shadow-xl flex items-center justify-center z-10 group-hover:border-blue-500 group-hover:scale-110 transition-all duration-500">
-                            <i class="fas fa-bolt text-2xl text-blue-600"></i>
-                        </div>
-
-                        <!-- Content Card -->
-                        <div
-                            class="w-full md:w-[45%] pl-24 md:pl-0 md:pr-16 text-left md:text-right group-hover:-translate-y-2 transition-transform duration-300">
-                            <div
-                                class="bg-white p-8 rounded-3xl border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-shadow">
-                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wider mb-2">LiteSpeed &
-                                    NVMe SSD</p>
-                                <h4 class="text-xl font-bold text-gray-900 mb-3">Lightning-Fast Website Performance</h4>
-                                <p class="text-gray-600 leading-relaxed text-sm">Give your WordPress website a faster
-                                    foundation with high-speed NVMe storage and LiteSpeed technology to load quickly and
-                                    keep responsive.</p>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:w-[45%]"></div>
-                    </div>
-
-                    <!-- Item 2 (Right on Desktop) -->
-                    <div
-                        class="flex flex-col md:flex-row-reverse items-start md:items-center justify-between w-full relative group">
-                        <div
-                            class="absolute left-8 md:left-1/2 top-4 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2 w-16 h-16 bg-white rounded-full border-4 border-blue-100 shadow-xl flex items-center justify-center z-10 group-hover:border-blue-500 group-hover:scale-110 transition-all duration-500">
-                            <i class="fas fa-shield-virus text-2xl text-blue-600"></i>
-                        </div>
-                        <div
-                            class="w-full md:w-[45%] pl-24 md:pl-16 md:pr-0 text-left group-hover:-translate-y-2 transition-transform duration-300">
-                            <div
-                                class="bg-white p-8 rounded-3xl border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-shadow">
-                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wider mb-2">Free SSL &
-                                    Malware Protection</p>
-                                <h4 class="text-xl font-bold text-gray-900 mb-3">Advanced Security & Data Protection
-                                </h4>
-                                <p class="text-gray-600 leading-relaxed text-sm">Protect connections and prevent threats
-                                    before they become problems with robust safeguards that seamlessly layer over your
-                                    website.</p>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:w-[45%]"></div>
-                    </div>
-
-                    <!-- Item 3 (Left on Desktop) -->
-                    <div
-                        class="flex flex-col md:flex-row items-start md:items-center justify-between w-full relative group">
-                        <div
-                            class="absolute left-8 md:left-1/2 top-4 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2 w-16 h-16 bg-white rounded-full border-4 border-blue-100 shadow-xl flex items-center justify-center z-10 group-hover:border-blue-500 group-hover:scale-110 transition-all duration-500">
-                            <i class="fas fa-history text-2xl text-blue-600"></i>
-                        </div>
-                        <div
-                            class="w-full md:w-[45%] pl-24 md:pl-0 md:pr-16 text-left md:text-right group-hover:-translate-y-2 transition-transform duration-300">
-                            <div
-                                class="bg-white p-8 rounded-3xl border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-shadow">
-                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wider mb-2">Daily Backups
-                                </p>
-                                <h4 class="text-xl font-bold text-gray-900 mb-3">Reliable Backups & Easy Recovery</h4>
-                                <p class="text-gray-600 leading-relaxed text-sm">An extra layer of protection against
-                                    accidental changes or unexpected updates, ensuring a recent functional copy is
-                                    always available.</p>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:w-[45%]"></div>
-                    </div>
-
-                    <!-- Item 4 (Right on Desktop) -->
-                    <div
-                        class="flex flex-col md:flex-row-reverse items-start md:items-center justify-between w-full relative group">
-                        <div
-                            class="absolute left-8 md:left-1/2 top-4 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2 w-16 h-16 bg-white rounded-full border-4 border-blue-100 shadow-xl flex items-center justify-center z-10 group-hover:border-blue-500 group-hover:scale-110 transition-all duration-500">
-                            <i class="fas fa-globe text-2xl text-blue-600"></i>
-                        </div>
-                        <div
-                            class="w-full md:w-[45%] pl-24 md:pl-16 md:pr-0 text-left group-hover:-translate-y-2 transition-transform duration-300">
-                            <div
-                                class="bg-white p-8 rounded-3xl border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-shadow">
-                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wider mb-2">CDN & HTTP/3
-                                </p>
-                                <h4 class="text-xl font-bold text-gray-900 mb-3">Faster Content Delivery</h4>
-                                <p class="text-gray-600 leading-relaxed text-sm">Deliver website content efficiently
-                                    across different locations globally using modern connection speed protocols.</p>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:w-[45%]"></div>
-                    </div>
-
-                    <!-- Item 5 (Left on Desktop) -->
-                    <div
-                        class="flex flex-col md:flex-row items-start md:items-center justify-between w-full relative group">
-                        <div
-                            class="absolute left-8 md:left-1/2 top-4 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2 w-16 h-16 bg-white rounded-full border-4 border-blue-100 shadow-xl flex items-center justify-center z-10 group-hover:border-blue-500 group-hover:scale-110 transition-all duration-500">
-                            <i class="fas fa-microchip text-2xl text-blue-600"></i>
-                        </div>
-                        <div
-                            class="w-full md:w-[45%] pl-24 md:pl-0 md:pr-16 text-left md:text-right group-hover:-translate-y-2 transition-transform duration-300">
-                            <div
-                                class="bg-white p-8 rounded-3xl border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-shadow">
-                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wider mb-2">Redis Object
-                                    Cache</p>
-                                <h4 class="text-xl font-bold text-gray-900 mb-3">Smarter Performance Optimization</h4>
-                                <p class="text-gray-600 leading-relaxed text-sm">Reduce unnecessary database work and
-                                    speed up repeated requests to help dynamic WordPress websites respond more
-                                    efficiently.</p>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:w-[45%]"></div>
-                    </div>
-
-                    <!-- Item 6 (Right on Desktop) -->
-                    <div
-                        class="flex flex-col md:flex-row-reverse items-start md:items-center justify-between w-full relative group">
-                        <div
-                            class="absolute left-8 md:left-1/2 top-4 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2 w-16 h-16 bg-white rounded-full border-4 border-blue-100 shadow-xl flex items-center justify-center z-10 group-hover:border-blue-500 group-hover:scale-110 transition-all duration-500">
-                            <i class="fas fa-code text-2xl text-blue-600"></i>
-                        </div>
-                        <div
-                            class="w-full md:w-[45%] pl-24 md:pl-16 md:pr-0 text-left group-hover:-translate-y-2 transition-transform duration-300">
-                            <div
-                                class="bg-white p-8 rounded-3xl border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-shadow">
-                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wider mb-2">Modern PHP &
-                                    MariaDB</p>
-                                <h4 class="text-xl font-bold text-gray-900 mb-3">Modern Development Environment</h4>
-                                <p class="text-gray-600 leading-relaxed text-sm">Run your WordPress website on a modern
-                                    software stack with current support and reliable database technologies naturally
-                                    built-in.</p>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:w-[45%]"></div>
-                    </div>
-
-                    <!-- Item 7 (Left on Desktop) -->
-                    <div
-                        class="flex flex-col md:flex-row items-start md:items-center justify-between w-full relative group">
-                        <div
-                            class="absolute left-8 md:left-1/2 top-4 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2 w-16 h-16 bg-white rounded-full border-4 border-blue-100 shadow-xl flex items-center justify-center z-10 group-hover:border-blue-500 group-hover:scale-110 transition-all duration-500">
-                            <i class="fas fa-cogs text-2xl text-blue-600"></i>
-                        </div>
-                        <div
-                            class="w-full md:w-[45%] pl-24 md:pl-0 md:pr-16 text-left md:text-right group-hover:-translate-y-2 transition-transform duration-300">
-                            <div
-                                class="bg-white p-8 rounded-3xl border border-gray-200 border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group-hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-shadow">
-                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wider mb-2">Management
-                                    Tools</p>
-                                <h4 class="text-xl font-bold text-gray-900 mb-3">Simple Website Management</h4>
-                                <p class="text-gray-600 leading-relaxed text-sm">Manage important hosting and website
-                                    tasks from a familiar control panel. Make everyday administration drastically
-                                    simpler.</p>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:w-[45%]"></div>
-                    </div>
-
+                <div class="wp-suite-features">
+                    <ul class="wp-suite-list">
+                        <li class="wp-suite-feature">
+                            <span class="wp-suite-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span>
+                            <div><h3>LiteSpeed & NVMe SSD</h3><p>A faster foundation for responsive pages and smooth browsing.</p></div>
+                        </li>
+                        <li class="wp-suite-feature">
+                            <span class="wp-suite-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span>
+                            <div><h3>SSL & malware protection</h3><p>Secure connections and safeguards against website threats.</p></div>
+                        </li>
+                        <li class="wp-suite-feature">
+                            <span class="wp-suite-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2"/></svg></span>
+                            <div><h3>Daily backups</h3><p>Keep recent copies ready for recovery after unexpected changes.</p></div>
+                        </li>
+                        <li class="wp-suite-feature">
+                            <span class="wp-suite-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span>
+                            <div><h3>CDN & HTTP/3</h3><p>Deliver content efficiently to visitors across different locations.</p></div>
+                        </li>
+                        <li class="wp-suite-feature">
+                            <span class="wp-suite-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span>
+                            <div><h3>Modern PHP & MariaDB</h3><p>A dependable software stack for your WordPress applications.</p></div>
+                        </li>
+                        <li class="wp-suite-feature">
+                            <span class="wp-suite-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
+                            <div><h3>Simple management tools</h3><p>Handle everyday hosting tasks from a familiar control panel.</p></div>
+                        </li>
+                    </ul>
+                    <p class="wp-suite-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Built together for a fast, secure, and dependable WordPress website.</p>
                 </div>
-            </div>
-
-            <div
-                class="mt-20 text-center max-w-3xl mx-auto bg-blue-50 p-8 rounded-3xl border border-gray-200 border-blue-100 shadow-sm relative overflow-hidden">
-                <h4 class="text-2xl font-bold text-gray-900 mb-3 relative z-10">Built for Reliable Website Delivery</h4>
-                <p class="text-gray-700 text-lg relative z-10">From storing data to delivering pages to visitors, each
-                    part of the hosting environment consistently works toward the same goal: a fast, accessible
-                    WordPress website.</p>
-                <i
-                    class="fab fa-wordpress text-9xl text-blue-500/10 absolute -right-4 -bottom-4 z-0 pointer-events-none transform -rotate-12"></i>
             </div>
         </div>
     </section>
 
     <!-- 9. Managed vs Shared -->
-    <section class="bg-white py-10 lg:py-20 relative z-10">
+    <section class="bg-white py-8 lg:py-16 !pt-8 relative z-10">
         <div class="container max-w-screen-lg mx-auto px-4">
             <h2 class="text-3xl font-bold mb-6 text-center font-poppins text-gray-900">Managed WordPress Hosting vs
                 Shared Hosting</h2>
@@ -1061,7 +934,7 @@
             </div>
         </div>
     </section> <!-- 10. Performance Optimization & 11. Security -->
-    <section class="bg-white py-10 lg:py-24 relative z-10  overflow-hidden">
+    <section class="bg-white py-8 lg:py-16 !pt-8 relative z-10  overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
 
             <!-- Top Title -->
@@ -1201,13 +1074,13 @@
 
                         <!-- 3. Backups (HERO CARD - Spans 2 Rows, Col 1-2) -->
                         <div
-                            class="md:col-span-2 md:row-span-2 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden group hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-600/20 transition-all flex flex-col justify-end">
+                            class="md:col-span-2 md:row-span-2 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden group hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-600/20 transition-all flex flex-col justify-start">
                             <div
                                 class="absolute -right-4 -bottom-4 opacity-[0.08] transform group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-700">
                                 <i class="fas fa-history text-9xl"></i>
                             </div>
                             <div
-                                class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xl mb-auto relative z-10">
+                                class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xl mb-4 relative z-10">
                                 <i class="fas fa-sync"></i></div>
                             <div class="relative z-10 mt-6">
                                 <h4 class="font-bold text-2xl mb-2">Automated Backups</h4>
@@ -1348,129 +1221,97 @@
     @include('partials.free-website-migration')
 
     <!-- 14. Is Managed WordPress Hosting Right for You? -->
-    <section class="bg-white py-10 lg:py-24 relative z-10  overflow-hidden">
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="text-center mb-16 max-w-3xl mx-auto">
-                <h2 class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">Is Managed
-                    WordPress Hosting Right for You?</h2>
-                <p class="text-gray-600 text-lg leading-relaxed">Managed WordPress hosting makes sense when your website
-                    matters enough that you'd rather not spend time maintaining the hosting environment yourself.</p>
+    <style>
+        .wp-audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+        .wp-audience { padding: 1rem; border-radius: 28px; background: #111827; box-shadow: 0 10px 24px rgba(15,23,42,.12); height: 350px; overflow: hidden; }
+        .wp-audience:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+        .wp-audience-image { height: 242px; overflow: hidden; background: #fff; border-radius: 18px; transition: height .3s ease; }
+        .wp-audience-image img { width: 100%; height: 100%; object-fit: contain; }
+        .wp-audience-copy { padding: 1rem .375rem 0; }
+        .wp-audience h3 { margin: 0; color: #fff; font-size: 1.375rem; line-height: 1.35; font-weight: 700; }
+        .wp-audience-description { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s ease, opacity .3s ease; }
+        .wp-audience-description > div { overflow: hidden; }
+        .wp-audience-description p { margin: .5rem 0 0; color: #d1d5db; font-size: .875rem; line-height: 1.6; }
+        .wp-audience:hover .wp-audience-image, .wp-audience:focus .wp-audience-image { height: 180px; }
+        .wp-audience:hover .wp-audience-description, .wp-audience:focus .wp-audience-description { grid-template-rows: 1fr; opacity: 1; }
+        @media (max-width: 1023px) { .wp-audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 639px) { .wp-audience-grid { grid-template-columns: 1fr; gap: 1rem; } }
+        @media (hover: none) { .wp-audience { height: auto; } .wp-audience .wp-audience-image { height: 210px; } .wp-audience-description { grid-template-rows: 1fr; opacity: 1; } .wp-audience-copy { padding-bottom: .5rem; } }
+        @media (prefers-reduced-motion: reduce) { .wp-audience-image, .wp-audience-description { transition: none; } }
+    </style>
+    <section id="audiences" class="bg-white py-8 lg:py-16 !pt-10 relative z-10" aria-labelledby="wp-audiences-title">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center mb-10 max-w-3xl mx-auto">
+                <h2 id="wp-audiences-title" class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">Is Managed WordPress Hosting Right for You?</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">Managed WordPress hosting makes sense when your website matters enough that you'd rather not spend time maintaining the hosting environment yourself.</p>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Role 1 -->
-                <div
-                    class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    <x-site-image media-key="wordpress-hosting.audiences.bloggers" id="audiences"
-                        class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
-                    <div
-                        class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors">
-                            <i class="fas fa-pen-nib"></i></div>
-                        <h3 class="text-3xl font-bold text-white mb-2 font-poppins drop-shadow-md">Bloggers</h3>
-                        <p
-                            class="text-gray-300 text-sm leading-relaxed opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-300 delay-100">
-                            Spend profoundly more time writing and publishing instead of dealing with updates, backups,
-                            and hosting maintenance.</p>
+            <div class="wp-audience-grid">
+                <article class="wp-audience" tabindex="0" aria-labelledby="wp-audience-bloggers">
+                    <div class="wp-audience-image">
+                        <x-site-image media-key="wordpress-hosting.audiences.bloggers" fallback="images/wordpress-audiences/bloggers.webp" alt="A blogger writing an article at a laptop" width="768" height="512">
+                            <img src="{{ asset('images/wordpress-audiences/bloggers.webp') }}" alt="A blogger writing an article at a laptop" width="768" height="512" loading="lazy" decoding="async">
+                        </x-site-image>
                     </div>
-                </div>
-
-                <!-- Role 2 -->
-                <div
-                    class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    <x-site-image media-key="wordpress-hosting.audiences.small-businesses"
-                        class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
-                    <div
-                        class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors">
-                            <i class="fas fa-store"></i></div>
-                        <h3 class="text-3xl font-bold text-white mb-2 font-poppins drop-shadow-md">Small Businesses</h3>
-                        <p
-                            class="text-gray-300 text-sm leading-relaxed opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-300 delay-100">
-                            Your website drives crucial enquiries and appointments. We consistently keep the technical
-                            side completely under robust control.</p>
+                    <div class="wp-audience-copy">
+                        <h3 id="wp-audience-bloggers" class="font-poppins">Bloggers</h3>
+                        <div class="wp-audience-description"><div><p>Spend more time writing and publishing while we handle updates, backups, and hosting maintenance.</p></div></div>
                     </div>
-                </div>
-
-                <!-- Role 3 -->
-                <div
-                    class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    <x-site-image media-key="wordpress-hosting.audiences.agencies"
-                        class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
-                    <div
-                        class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors">
-                            <i class="fas fa-building"></i></div>
-                        <h3 class="text-3xl font-bold text-white mb-2 font-poppins drop-shadow-md">Agencies</h3>
-                        <p
-                            class="text-gray-300 text-sm leading-relaxed opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-300 delay-100">
-                            Simplify massive routine administration and get a much more consistent environment for
-                            multiple client WordPress projects rapidly.</p>
+                </article>
+                <article class="wp-audience" tabindex="0" aria-labelledby="wp-audience-small-businesses">
+                    <div class="wp-audience-image">
+                        <x-site-image media-key="wordpress-hosting.audiences.small-businesses" fallback="images/wordpress-audiences/small-businesses.webp" alt="A small business owner managing their shop website" width="768" height="512">
+                            <img src="{{ asset('images/wordpress-audiences/small-businesses.webp') }}" alt="A small business owner managing their shop website" width="768" height="512" loading="lazy" decoding="async">
+                        </x-site-image>
                     </div>
-                </div>
-
-                <!-- Role 4 -->
-                <div
-                    class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    <x-site-image media-key="wordpress-hosting.audiences.developers"
-                        class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
-                    <div
-                        class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors">
-                            <i class="fas fa-code"></i></div>
-                        <h3 class="text-3xl font-bold text-white mb-2 font-poppins drop-shadow-md">Developers</h3>
-                        <p
-                            class="text-gray-300 text-sm leading-relaxed opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-300 delay-100">
-                            Developers effectively need robust room to natively build. We seamlessly take care of
-                            operations while leaving you direct full control.</p>
+                    <div class="wp-audience-copy">
+                        <h3 id="wp-audience-small-businesses" class="font-poppins">Small Businesses</h3>
+                        <div class="wp-audience-description"><div><p>Keep enquiries and appointments flowing with dependable hosting and less technical work.</p></div></div>
                     </div>
-                </div>
-
-                <!-- Role 5 -->
-                <div
-                    class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    <x-site-image media-key="wordpress-hosting.audiences.stores"
-                        class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
-                    <div
-                        class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors">
-                            <i class="fas fa-shopping-cart"></i></div>
-                        <h3 class="text-3xl font-bold text-white mb-2 font-poppins drop-shadow-md">WooCommerce</h3>
-                        <p
-                            class="text-gray-300 text-sm leading-relaxed opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-300 delay-100">
-                            Intensive online stores undeniably need significantly dependable performance. We flawlessly
-                            provide the exact uncompromising security required.</p>
+                </article>
+                <article class="wp-audience" tabindex="0" aria-labelledby="wp-audience-agencies">
+                    <div class="wp-audience-image">
+                        <x-site-image media-key="wordpress-hosting.audiences.agencies" fallback="images/wordpress-audiences/agencies.webp" alt="An agency team planning client websites" width="768" height="512">
+                            <img src="{{ asset('images/wordpress-audiences/agencies.webp') }}" alt="An agency team planning client websites" width="768" height="512" loading="lazy" decoding="async">
+                        </x-site-image>
                     </div>
-                </div>
-
-                <!-- Role 6 -->
-                <div
-                    class="group relative rounded-[2.5rem] overflow-hidden bg-gray-900 h-[340px] flex items-end shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    <x-site-image media-key="wordpress-hosting.audiences.enterprises"
-                        class="absolute inset-0 w-full h-full object-contain p-8 opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
-                    <div
-                        class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:bg-blue-500 transition-colors">
-                            <i class="fas fa-city"></i></div>
-                        <h3 class="text-3xl font-bold text-white mb-2 font-poppins drop-shadow-md">Enterprises</h3>
-                        <p
-                            class="text-gray-300 text-sm leading-relaxed opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100 transition-opacity duration-300 delay-100">
-                            Acutely reduce day-to-day operational workload while gracefully providing a deeply
-                            structured environment perfectly suited for heavily loaded important websites.</p>
+                    <div class="wp-audience-copy">
+                        <h3 id="wp-audience-agencies" class="font-poppins">Agencies</h3>
+                        <div class="wp-audience-description"><div><p>Simplify routine administration and manage client WordPress projects in a consistent environment.</p></div></div>
                     </div>
-                </div>
+                </article>
+                <article class="wp-audience" tabindex="0" aria-labelledby="wp-audience-developers">
+                    <div class="wp-audience-image">
+                        <x-site-image media-key="wordpress-hosting.audiences.developers" fallback="images/wordpress-audiences/developers.webp" alt="A developer working on code at a desk" width="768" height="512">
+                            <img src="{{ asset('images/wordpress-audiences/developers.webp') }}" alt="A developer working on code at a desk" width="768" height="512" loading="lazy" decoding="async">
+                        </x-site-image>
+                    </div>
+                    <div class="wp-audience-copy">
+                        <h3 id="wp-audience-developers" class="font-poppins">Developers</h3>
+                        <div class="wp-audience-description"><div><p>Focus on building and customizing your website while we take care of hosting operations.</p></div></div>
+                    </div>
+                </article>
+                <article class="wp-audience" tabindex="0" aria-labelledby="wp-audience-woocommerce">
+                    <div class="wp-audience-image">
+                        <x-site-image media-key="wordpress-hosting.audiences.stores" fallback="images/wordpress-audiences/woocommerce.webp" alt="An online shop owner preparing customer orders" width="768" height="512">
+                            <img src="{{ asset('images/wordpress-audiences/woocommerce.webp') }}" alt="An online shop owner preparing customer orders" width="768" height="512" loading="lazy" decoding="async">
+                        </x-site-image>
+                    </div>
+                    <div class="wp-audience-copy">
+                        <h3 id="wp-audience-woocommerce" class="font-poppins">WooCommerce</h3>
+                        <div class="wp-audience-description"><div><p>Support your online store with reliable performance, secure connections, and daily backups.</p></div></div>
+                    </div>
+                </article>
+                <article class="wp-audience" tabindex="0" aria-labelledby="wp-audience-enterprises">
+                    <div class="wp-audience-image">
+                        <x-site-image media-key="wordpress-hosting.audiences.enterprises" fallback="images/wordpress-audiences/enterprises.webp" alt="An enterprise team with connected business infrastructure" width="768" height="512">
+                            <img src="{{ asset('images/wordpress-audiences/enterprises.webp') }}" alt="An enterprise team with connected business infrastructure" width="768" height="512" loading="lazy" decoding="async">
+                        </x-site-image>
+                    </div>
+                    <div class="wp-audience-copy">
+                        <h3 id="wp-audience-enterprises" class="font-poppins">Enterprises</h3>
+                        <div class="wp-audience-description"><div><p>Reduce day-to-day hosting work for demanding business websites and important applications.</p></div></div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -1502,8 +1343,10 @@
                         <div
                             class="absolute inset-0 bg-blue-600 rounded-[2.5rem] transform -rotate-3 scale-[0.98] -z-10 opacity-10">
                         </div>
-                        <x-site-image media-key="wordpress-hosting.use-cases.primary" id="use-cases"
-                            class="w-full h-full object-contain p-6 rounded-[2rem]" />
+                        <img src="{{ asset('images/managed-wordpress-hosting.webp') }}"
+                            alt="Managed WordPress Hosting for Every Website Type"
+                            class="w-full h-full object-cover rounded-[2.2rem]"
+                            loading="lazy" decoding="async">
 
                         <div
                             class="absolute top-8 right-8 w-16 h-16 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-blue-600 text-3xl shadow-xl border border-gray-200 border-white">
@@ -1688,7 +1531,7 @@
     </section>
 
     <!-- 16. AI-Powered WordPress Management -->
-    <section class="bg-white py-10 lg:py-20 relative z-10">
+    <section class="bg-white py-8 lg:py-16 !pt-8 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 text-center">
             <div
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
