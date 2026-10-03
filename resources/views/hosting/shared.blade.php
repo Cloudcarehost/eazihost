@@ -401,78 +401,122 @@ foreach($data as $plan) {
             </div>
         </div>
     </section>
-    {{-- 5. WHAT IS SHARED HOSTING --}}
-    <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white  overflow-hidden">
+        {{-- 5. WHAT IS SHARED HOSTING --}}
+    <section class="py-16 md:py-24 bg-white relative overflow-hidden">
+        <!-- Abstract background elements -->
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-sky-50 rounded-full blur-3xl opacity-60 -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-50 rounded-full blur-3xl opacity-60 translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">What Is Shared Hosting?</h2>
-            <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-6">Shared hosting is a type of web hosting where multiple websites use the resources of the same physical server. Instead of paying for an entire server, you share the server infrastructure with other websites, which makes shared hosting a practical and affordable choice for personal websites, blogs, startups, and small businesses.</p>
-            <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto mb-16">With cloudcarehost, the technical side is handled for you, so you can focus on building and managing your website rather than maintaining a server.</p>
+            <!-- Header section redesigned -->
+            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-16 mb-24 max-w-6xl mx-auto">
+                <!-- Left: Heading -->
+                <div class="lg:w-5/12 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-50 border border-sky-100 text-sm font-bold text-sky-600 mb-6 shadow-sm">
+                        <i class="fas fa-server"></i> The Basics
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-slate-900 leading-[1.15]">What Is<br class="hidden lg:block"/> Shared Hosting?</h2>
+                </div>
+                
+                <!-- Right: Text with styled elements -->
+                <div class="lg:w-7/12 relative">
+                    <div class="absolute -left-8 top-2 bottom-2 w-1.5 bg-gradient-to-b from-sky-400 to-indigo-500 rounded-full hidden lg:block"></div>
+                    <p class="text-lg text-slate-700 leading-relaxed mb-6 font-medium text-center lg:text-left">
+                        <strong class="text-slate-900 text-xl block mb-2">The concept is simple:</strong> 
+                        Shared hosting is a type of web hosting where multiple websites use the resources of the same physical server. Instead of paying for an entire server, you share the server infrastructure with other websites.
+                    </p>
+                    <div class="bg-white border-2 border-slate-100 p-6 rounded-2xl shadow-[0_8px_30px_rgba(15,23,42,0.04)] relative">
+                        <div class="absolute -top-3 -right-3 text-sky-200 text-4xl opacity-50"><i class="fas fa-quote-right"></i></div>
+                        <p class="text-base text-slate-600 leading-relaxed relative z-10 text-center lg:text-left">
+                            This makes shared hosting a practical and affordable choice for <span class="text-sky-600 font-semibold">personal websites, blogs, startups, and small businesses</span>. With cloudcarehost, the technical side is handled for you, so you can focus on building your website.
+                        </p>
+                    </div>
+                </div>
+            </div>
             
-            <div class="glass-box p-8 lg:p-12 mb-16 bg-gradient-to-tr from-sky-50 to-white">
-                <h3 class="text-xl font-bold text-center mb-10">How Does Shared Hosting Work?</h3>
-                <p class="text-center text-sm mb-8 text-slate-600">Think of shared hosting like an apartment building. The building provides the main infrastructure, while each resident has their own private space.</p>
-                <div class="flex flex-col md:flex-row items-baseline justify-between gap-6 relative">
-                    <div class="hidden md:block absolute top-[25%] left-10 right-10 h-1 bg-sky-200 border-t border-dashed border-sky-400 z-0"></div>
+            <!-- How it works: Premium Step-by-Step Box -->
+            <div class="bg-slate-900 rounded-[2rem] p-8 lg:p-12 mb-24 relative overflow-hidden shadow-2xl border border-slate-800">
+                <!-- Decorative Glows -->
+                <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-indigo-500/10 blur-[80px] rounded-full pointer-events-none"></div>
+                
+                <div class="relative z-10 text-center mb-12">
+                    <h3 class="text-2xl lg:text-3xl font-bold text-white mb-4">How Does Shared Hosting Work?</h3>
+                    <p class="text-white text-sm lg:text-base max-w-2xl mx-auto">Think of shared hosting like an apartment building. The building provides the main infrastructure, while each resident has their own private space and locked door.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
+                    <!-- Connecting Line for Desktop -->
+                    <div class="hidden md:block absolute top-[40%] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-transparent via-slate-700 to-transparent z-0"></div>
                     
                     @foreach([
-                        ['fa-server', '1. Server', 'A physical server provides the computing power, storage, network connection, and other resources needed to run websites.'],
-                        ['fa-microchip', '2. Shared Resources', 'The server\'s resources are distributed among multiple hosting accounts according to the hosting setup and plan.'],
-                        ['fa-globe', '3. Multiple Websites', 'Different websites can operate on the same server while keeping their files, databases, email accounts, and settings separate.'],
-                        ['fa-users', '4. Individual Hosting Accounts', 'Each customer gets their own hosting account and management tools to control their website without managing the entire server.']
+                        ['fa-hdd', '1. The Server', 'A powerful physical server provides the computing power and network connection.'],
+                        ['fa-cubes', '2. Shared Resources', 'Resources are distributed safely among multiple isolated hosting accounts.'],
+                        ['fa-globe', '3. Multiple Websites', 'Websites operate smoothly side-by-side without seeing each other\'s files.'],
+                        ['fa-user-shield', '4. Individual Control', 'You get your own control panel to manage just your website securely.']
                     ] as $index => $item)
-                    <div class="bg-white border text-center p-6 rounded-2xl shadow-sm z-10 w-full md:w-1/4 relative border-sky-100 flex-1">
-                        <div class="w-16 h-16 mx-auto bg-sky-100 rounded-full flex justify-center items-center text-sky-500 text-2xl mb-4"><i class="fas {{ $item[0] }}"></i></div>
-                        <h4 class="font-bold text-slate-900 mb-2">{{ $item[1] }}</h4>
-                        <p class="text-xs text-slate-600">{{ $item[2] }}</p>
+                    <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700 text-center p-6 rounded-2xl z-10 hover:-translate-y-2 hover:border-sky-500/50 hover:shadow-[0_10px_30px_rgba(14,165,233,0.15)] transition-all duration-300 group">
+                        <div class="w-16 h-16 mx-auto bg-slate-900 border border-slate-700 rounded-full flex justify-center items-center text-slate-300 text-2xl mb-4 group-hover:text-sky-400 group-hover:border-sky-500/30 transition-colors shadow-inner relative z-10">
+                            <i class="fas {{ $item[0] }}"></i>
+                        </div>
+                        <h4 class="font-bold text-white mb-2">{{ $item[1] }}</h4>
+                        <p class="text-xs text-white leading-relaxed">{{ $item[2] }}</p>
                     </div>
                     @endforeach
                 </div>
             </div>
 
-            <div class="text-center max-w-3xl mx-auto mb-16 mt-24">
-                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Why Is Shared Hosting Affordable?</h2>
-                <p class="text-slate-600">Shared hosting keeps costs lower because you are not paying for an entire server by yourself.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-                @foreach([
-                    ['Infrastructure costs are shared', 'The cost of server hardware, networking, data center facilities, and other infrastructure is spread across multiple hosting accounts.'],
-                    ['Server management is handled by the provider', 'cloudcarehost takes care of essential server maintenance, allowing you to manage your website without becoming a server administrator.'],
-                    ['No dedicated hardware is required', 'You get the hosting resources needed for your website without the expense of renting a complete physical server.'],
-                    ['No advanced server administration is required', 'You can manage common website tasks through the hosting control panel instead of dealing with complex server commands and configurations.']
-                ] as $item)
-                <div class="flex items-start gap-4">
-                    <i class="fas fa-check-circle text-sky-500 mt-1 text-xl"></i>
-                    <div>
-                        <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
-                        <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+            <!-- Why Is Shared Hosting Affordable & Is it Right For You -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-7xl mx-auto">
+                <!-- Left: Affordable -->
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Why Is Shared Hosting Affordable?</h2>
+                    <p class="text-slate-600 mb-8">By sharing infrastructure, we keep costs low while maintaining premium performance.</p>
+                    <div class="space-y-6">
+                        @foreach([
+                            ['Infrastructure costs are shared', 'The cost of server hardware, networking, data center facilities, and other infrastructure is spread across multiple hosting accounts.'],
+                            ['Server management is handled by us', 'cloudcarehost takes care of essential server maintenance, allowing you to manage your website without becoming an administrator.'],
+                            ['No dedicated hardware is required', 'You get the hosting resources needed for your website without the massive expense of renting a complete physical server.'],
+                            ['No advanced administration needed', 'You can manage common website tasks through our intuitive control panel instead of dealing with complex server commands.']
+                        ] as $item)
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl hover:border-sky-300 hover:shadow-md transition-all duration-300 flex items-start gap-4 group">
+                            <div class="w-10 h-10 bg-white rounded-lg border border-slate-200 shadow-sm flex items-center justify-center flex-shrink-0 group-hover:bg-sky-50 group-hover:border-sky-200 transition-colors">
+                                <i class="fas fa-check text-sky-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">{{ $item[1] }}</p>
+                            </div>
+                        </div>
+                        @endforeach
                     </div>
                 </div>
-                @endforeach
-            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-24">
-                <div class="lg:col-span-3 text-center mb-6">
-                    <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Is Shared Hosting Right for You?</h2>
-                    <p class="text-slate-600">Shared hosting is a good starting point when you need dependable website hosting without the cost or technical work of managing a VPS or dedicated server.</p>
-                </div>
-                @foreach([
-                    ['Personal Websites', 'fa-user', 'Create a website for your portfolio, personal projects, hobbies, or online presence without paying for resources you may not need.'],
-                    ['Blogs', 'fa-pen', 'Publish articles, guides, news, or other content with hosting that is simple to manage and easy to scale as your audience grows.'],
-                    ['Small Business Websites', 'fa-store', 'Give your business a professional online presence with hosting for company websites, service pages, contact forms, and business email.'],
-                    ['Freelancers', 'fa-code', 'Host portfolio websites and client projects in an environment that keeps website management straightforward.'],
-                    ['Startups', 'fa-rocket', 'Get your new business online without committing to the higher cost and complexity of a dedicated server from day one.'],
-                    ['WordPress Websites', 'fab fa-wordpress', 'Run WordPress websites with the hosting environment and management tools needed for installation, updates, databases, files, and everyday website administration.']
-                ] as $item)
-                <div class="flex items-start gap-4 bg-white p-6 rounded-2xl border border-slate-100">
-                    <div class="w-12 h-12 rounded-xl bg-white flex justify-center items-center text-sky-500 shadow-sm shrink-0 text-lg mt-1">
-                        <i class="fas {{ $item[1] }}"></i>
+                <!-- Right: Right for You -->
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Is Shared Hosting Right for You?</h2>
+                    <p class="text-slate-600 mb-8">A good starting point when you need dependable website hosting without the cost or technical work of a VPS.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        @foreach([
+                            ['Personal Websites', 'fa-user', 'Create a website for your portfolio, personal projects, or hobbies.'],
+                            ['Blogs', 'fa-pen', 'Publish articles and content with hosting that is simple to manage.'],
+                            ['Small Business', 'fa-store', 'Professional online presence with hosting for company websites.'],
+                            ['Freelancers', 'fa-code', 'Host portfolio websites and client projects straightforwardly.'],
+                            ['Startups', 'fa-rocket', 'Get your new business online without committing to high costs.'],
+                            ['WordPress', 'fab fa-wordpress', 'Run WordPress websites with tools needed for installation.']
+                        ] as $item)
+                        <div class="flex flex-col items-start gap-3 bg-white p-6 rounded-2xl border border-slate-200 hover:border-sky-300 hover:shadow-md transition-all duration-300">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 flex justify-center items-center text-sky-600 shadow-sm shrink-0">
+                                <i class="fas {{ $item[1] }}"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1 text-sm">{{ $item[0] }}</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">{{ $item[2] }}</p>
+                            </div>
+                        </div>
+                        @endforeach
                     </div>
-                    <div>
-                        <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">{{ $item[2] }}</p>
-                    </div>
                 </div>
-                @endforeach
             </div>
         </div>
     </section>
