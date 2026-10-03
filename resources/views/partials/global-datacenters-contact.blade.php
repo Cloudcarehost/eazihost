@@ -1,5 +1,5 @@
 <!-- 15. Global Data Centers & Contact -->
-<section class="bg-white pt-2 pb-10 lg:pt-6 lg:pb-20 relative z-10">
+<section class="bg-white pt-2 pb-8 lg:pt-6 lg:pb-12 relative z-10">
 <div class="container max-w-screen-xl mx-auto px-4">
 @if ($showDatacenters ?? true)
 <div class="/40 border border-gray-200 border-primary/20 rounded-3xl p-8 md:p-12 mb-12 flex flex-col md:flex-row items-center gap-8 shadow-2xl">
@@ -21,7 +21,7 @@
 <h2 class="text-3xl font-bold mb-4 font-poppins text-gray-900">Contact Our Team</h2>
 <p class="text-gray-600 text-sm mb-8">Every project has unique requirements, and our team is here to help you choose the right solution. Whether you need hosting advice, migration assistance, or a custom setup, we'll guide you every step of the way.</p>
 <div class="flex flex-wrap justify-center gap-6 mb-8">
-<a href="mailto:support@cloudcarehost.com" class="flex items-center gap-2 text-gray-900 bg-white hover:bg-gray-700 px-6 py-3 rounded-full transition-colors border border-gray-200"><i class="fas fa-envelope text-primary"></i> support@cloudcarehost.com</a>
+<a href="mailto:support@cloudcarehost.com" class="flex items-center gap-2 text-gray-900 bg-white hover:bg-gray-50 hover:border-gray-300 px-6 py-3 rounded-full transition-colors border border-gray-200"><i class="fas fa-envelope text-primary"></i> support@cloudcarehost.com</a>
 <button onclick="window.Tawk_API ? Tawk_API.toggle() : false" class="flex items-center gap-2 text-white bg-primary-hover hover:bg-primary px-6 py-3 rounded-full transition-colors font-bold shadow-lg shadow-primary-hover/30" style="color: #ffffff !important;"><i class="fas fa-comments"></i> 24/7 Live Chat</button>
 </div>
 </div>

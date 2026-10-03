@@ -132,7 +132,7 @@
     }
     @keyframes shine { to { background-position: 200% center; } }
     
-    .d-section { padding: 6rem 0; position: relative; z-index: 10; }
+    .d-section { padding: 4rem 0; position: relative; z-index: 10; }
     
     .d-title-lg { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
     .d-title-md { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
@@ -167,7 +167,7 @@
 <div class="d-page">
 
     {{-- 1. HERO SECTION --}}
-    <section class="bg-hero-gradient section-hero relative pt-8 pb-12 md:pt-12 lg:pb-20 overflow-hidden border-b border-slate-200">
+    <section class="bg-hero-gradient section-hero relative pt-8 pb-12 md:pt-12 lg:pb-20 overflow-hidden">
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-sky-100/50 via-white to-white -z-10"></div>
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center gap-12">
             
@@ -225,7 +225,7 @@
             <div class="d-glass-card border-l-4 border-l-cyan-400 p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-visible">
                 <div class="lg:w-1/2 relative">
                     <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-xl rounded-full z-0"></div>
-                    <x-site-image media-key="dedicated-server.infrastructure.primary" id="infrastructure" class="w-full max-w-md mx-auto relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
+                    <img src="{{ asset('images/What Is Dedicated Server Hosting.webp') }}" alt="What Is Dedicated Server Hosting?" width="800" height="600" class="w-full h-auto max-w-lg mx-auto relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:-translate-y-2 transition-transform duration-500" loading="lazy" decoding="async">
                 </div>
                 <div class="lg:w-1/2 text-left">
                     <h2 class="d-title-md mb-6">What Is Dedicated <span class="text-gray-900">Server Hosting?</span></h2>
@@ -243,13 +243,13 @@
     {{-- 3. PLANS --}}
     <section id="plans" class="d-section relative z-20">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="d-title-md mb-6">Choose the Right <span>Dedicated Server</span> for Your Workload</h2>
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <h2 class="d-title-md mb-4">Choose the Right <span>Dedicated Server</span> for Your Workload</h2>
                 <p class="text-lg text-slate-500">Scale vertically with our fully customizable bare-metal setups.</p>
             </div>
 
             <!-- Billing Toggle -->
-            <div class="flex justify-center mb-12">
+            <div class="flex justify-center mb-8">
                 <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
                     @include('components.billing-cycle-buttons', [
                         'buttonClass' => 'clay-billing-btn px-4 py-2 rounded-md font-medium',
@@ -411,7 +411,7 @@
     </section>
 
     {{-- 6. ENTERPRISE HARDWARE --}}
-    <section class="d-section relative py-20 border-y border-slate-200 bg-white">
+    <section class="d-section relative bg-white">
         <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-[500px] bg-cyan-500/10 blur-[150px] rounded-full pointer-events-none"></div>
         
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
@@ -440,7 +440,7 @@
                 <!-- Center Image -->
                 <div class="lg:col-span-4 rounded-3xl overflow-hidden border border-slate-300 relative shadow-[0_0_50px_rgba(0,240,255,0.2)]">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] to-transparent z-10"></div>
-                        <x-site-image media-key="dedicated-server.hardware.primary" id="hardware" class="w-full h-auto object-cover relative z-0 transform hover:scale-110 transition-transform duration-1000" />
+                        <img src="{{ asset('images/Enterprise Grade Hardware.webp') }}" alt="Enterprise Grade Hardware" width="800" height="600" class="w-full h-full object-cover relative z-0 transform hover:scale-110 transition-transform duration-1000" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Right Features -->
@@ -505,7 +505,7 @@
     <section class="d-section bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-blue-900/10 via-transparent to-transparent">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="d-title-md mb-6 pt-10">Dedicated Servers for <span class="text-gray-900">High-Demand Applications</span> and Workloads</h2>
+                <h2 class="d-title-md mb-6">Dedicated Servers for <span class="text-gray-900">High-Demand Applications</span> and Workloads</h2>
                 <p class="text-lg text-slate-500">A dedicated server gives demanding workloads access to an entire physical machine. Whether you are running a busy online store, managing large databases, or building business applications, dedicated infrastructure provides the resources and control these environments often require.</p>
             </div>
             
@@ -535,7 +535,7 @@
     </section>
 
     {{-- 9. MANAGED VS UNMANAGED & COMPARISONS --}}
-    <section class="d-section relative bg-white">
+    <section class="d-section relative bg-white !pt-4">
         <div class="absolute right-0 bottom-0 w-[500px] h-[500px] bg-indigo-500/10 blur-[130px] rounded-full point-events-none"></div>
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             
@@ -616,7 +616,7 @@
     </section>
 
     {{-- 10. SECURITY, PERFORMANCE, ENVIRONMENT --}}
-    <section class="d-section overflow-hidden">
+    <section class="d-section overflow-hidden !pb-4">
         <div class="container max-w-screen-xl mx-auto px-4">
             
             <div class="flex flex-col lg:flex-row gap-16 mb-24 items-center">
@@ -671,12 +671,12 @@
     @include('partials.os-control-panels')
 
     {{-- 11. HOW IT WORKS & MIGRATION --}}
-    <section class="d-section bg-white relative">
+    <section class="d-section bg-white relative !pt-8 !pb-4">
         <div class="absolute left-0 top-1/4 w-[400px] h-[400px] bg-pink-500/10 blur-[130px] rounded-full pointer-events-none"></div>
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <h2 class="d-title-md text-gray-900 mb-16 text-center">How <span>Dedicated Server Hosting</span> Works</h2>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24 relative">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 relative">
                 <!-- Abstract glowing path -->
                 <div class="hidden lg:block absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-sky-500/0 via-purple-500/10 to-pink-500/0 -z-10 -translate-y-1/2"></div>
                 @foreach([
@@ -707,7 +707,7 @@
 @include('partials.global-datacenters-contact')
 
     {{-- 12. FAQS --}}
-    <section class="d-section border-t border-slate-200 bg-white relative z-20">
+    <section class="d-section bg-white relative z-20 !pt-8">
         <div class="max-w-3xl mx-auto px-4">
             <div class="text-center mb-16">
                 <h2 class="d-title-md text-gray-900 mb-4">Frequently Asked Questions</h2>
@@ -741,17 +741,21 @@
     </section>
 
     {{-- CTA --}}
-    <section class="d-section pb-24 relative overflow-hidden bg-white">
+    <section class="d-section relative overflow-hidden bg-white">
         <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-t from-cyan-500/20 to-transparent blur-[100px] pointer-events-none"></div>
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] bg-cover relative rounded-[3rem] p-12 lg:p-20 text-center border-y border border-cyan-500/30 overflow-hidden shadow-[0_0_60px_rgba(0,240,255,0.1)] bg-white">
-                <div class="absolute inset-0 bg-gradient-to-r from-emerald-100/40 via-white to-cyan-100/40 opacity-80 mix-blend-overlay"></div>
+            <div class="relative rounded-[3rem] p-12 lg:p-20 text-center border border-indigo-500/30 overflow-hidden shadow-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900">
+                <!-- Decorative elements inside card -->
+                <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
+                <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/20 blur-[100px] rounded-full pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/20 blur-[100px] rounded-full pointer-events-none"></div>
+                
                 <div class="relative z-10">
-                    <h2 class="text-4xl lg:text-6xl font-extrabold mb-8 text-gray-900 drop-shadow-md tracking-tight">Ready to Experience True <span>Bare-Metal Power?</span></h2>
-                    <p class="text-xl text-slate-600 mb-12 max-w-3xl mx-auto font-medium">Join the businesses that trust cloudcarehost for their mission-critical applications and high-traffic websites.</p>
+                    <h2 class="text-4xl lg:text-6xl font-extrabold mb-8 text-white drop-shadow-md tracking-tight">Ready to Experience True <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Bare-Metal Power?</span></h2>
+                    <p class="text-xl text-slate-300 mb-12 max-w-3xl mx-auto font-medium">Join the businesses that trust cloudcarehost for their mission-critical applications and high-traffic websites.</p>
                     <div class="flex flex-col sm:flex-row justify-center gap-6 items-center">
                         <a href="#plans" class="d-neon-btn text-lg !px-10">View Dedicated Plans</a>
-                        <a href="{{ route('contact') }}" class="px-8 py-3 rounded-full text-lg font-bold text-gray-900 border-2 border-slate-400 hover:border-white hover:bg-white hover:text-gray-900 transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-white/30">Talk to Sales</a>
+                        <a href="{{ route('contact') }}" class="px-8 py-3 rounded-full text-lg font-bold text-white border-2 border-slate-600 hover:border-white hover:bg-white hover:text-slate-900 transition-all shadow-lg">Talk to Sales</a>
                     </div>
                 </div>
             </div>

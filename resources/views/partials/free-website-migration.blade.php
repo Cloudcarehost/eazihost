@@ -1,5 +1,5 @@
 <!-- 14. Free Website Migration & Custom Config (Banner Layouts like Screenshot 3) -->
-<section class="bg-white py-10 lg:py-20 relative z-10">
+<section class="bg-white py-8 lg:py-12 !pt-4 relative z-10">
 <div class="container max-w-screen-xl mx-auto px-4 space-y-16">
 <!-- Migration Banner -->
 <div class="bg-white border border-gray-200 rounded-[2rem] p-8 md:p-16 flex flex-col md:flex-row items-center gap-10 shadow-2xl relative overflow-hidden">
