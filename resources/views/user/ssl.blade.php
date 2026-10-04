@@ -3,6 +3,8 @@
     @section('meta_description', 'Protect your website data, enable HTTPS, and give visitors confidence with SSL certificates from cloudcarehost.')
     @section('meta_keywords', 'buy ssl certificate, website ssl security, ssl for website, https ssl certificate, affordable ssl certificates, wildcard ssl, trusted ssl provider')
 
+    <link rel="stylesheet" href="{{ asset('css/service-page-spacing.css') }}?v=20261004">
+    <div class="cch-ssl-page cch-spacing-page">
     <!-- Hero Section -->
     <section class="relative bg-white text-gray-900 overflow-hidden pt-4 pb-16 lg:pt-8 lg:pb-24">
         <div class="container mx-auto px-6 relative z-10">
@@ -840,4 +842,5 @@
     @endpush
 
     @include('hosting.partials.collection-plans')
+    </div>
 </x-user-layout>

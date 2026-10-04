@@ -48,7 +48,7 @@ for(const path of paths){
   await page.evaluate(() => document.querySelectorAll('img').forEach(img => img.loading = 'eager'));
   await page.waitForTimeout(2500);
   await page.evaluate(() => document.querySelectorAll('img').forEach(img => img.loading = 'eager'));
-  await page.waitForFunction(() => [...document.images].every(img => img.complete), { timeout: 10000 }).catch(() => {});
+  await page.waitForFunction(() => [...document.images].every(img => img.complete), undefined, { timeout: 10000 }).catch(() => {});
   if(process.env.CCH_PREVIEW==='1') await page.evaluate(() => document.querySelector('main')?.classList.add('cch-public-content'));
   if(process.env.CCH_PREVIEW==='1') await page.addStyleTag({content:fs.readFileSync(root+'/public/css/mobile-responsive.css','utf8')});
   for(const width of [320,375,390,768,1024,1440]){
