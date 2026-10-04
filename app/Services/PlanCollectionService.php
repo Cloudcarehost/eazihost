@@ -144,6 +144,7 @@ class PlanCollectionService
         $result = $this->get($collectionSlug, $currencyCode);
 
         return [
+            'seo_plan_data' => $result,
             'billing_cycles' => $result['billing_cycles'],
             'default_billing_cycle' => $result['default_billing_cycle'],
             'starting_price' => $result['starting_price'],

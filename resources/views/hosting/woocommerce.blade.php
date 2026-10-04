@@ -426,12 +426,10 @@
                 </div>
                 <div class="rounded-3xl bg-white text-slate-900 p-8">
                     <h3 class="text-2xl font-black mb-3">Secure Hosting for Your WooCommerce Store</h3>
-                    <p class="text-violet-100 mb-6 leading-relaxed">Protect your store, customer data, and business operations with multiple layers of security built into your cloudcarehost hosting environment.</p>
-                    {{-- Vector 2: brutalist shield --}}
-                    <svg viewBox="0 0 420 160" class="w-full h-auto mb-6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M210 12l130 40v48c0 52-48 78-130 96C128 178 80 152 80 100V52L210 12z" fill="#7c3aed" stroke="#fde68a" stroke-width="6"/>
-                        <path d="M162 88l28 28 68-72" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="square"/>
-                    </svg>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Protect your store, customer data, and business operations with multiple layers of security built into your cloudcarehost hosting environment.</p>
+                    <img src="{{ asset('images/vectors/woocommerce-secure-store.svg') }}"
+                         alt="Online storefront protected by an encrypted connection and security lock"
+                         width="640" height="320" loading="lazy" class="w-full h-auto mb-6 rounded-2xl">
                     <ul class="space-y-4 text-sm">
                         @foreach([
                             ['Free SSL Certificate','Encrypt customer data and create a secure connection across your WooCommerce store.'],
@@ -442,7 +440,7 @@
                             ['Automated Backups','Keep regular copies of your website data so your store can be restored when needed.'],
                             ['Account & Website Isolation','Help contain security issues by keeping websites and hosting accounts separated from one another.']
                         ] as $s)
-                            <li><strong class="block text-amber-300">{{ $s[0] }}</strong><span class="text-violet-100">{{ $s[1] }}</span></li>
+                            <li><strong class="block text-slate-900">{{ $s[0] }}</strong><span class="text-slate-600">{{ $s[1] }}</span></li>
                         @endforeach
                     </ul>
                 </div>
@@ -678,18 +676,22 @@
                 </div>
                 <div class="lg:col-span-7 rounded-3xl bg-white text-slate-900 p-8">
                     <h3 class="text-2xl font-black mb-4">Hosting foundation → shopping experience</h3>
-                    <x-site-image media-key="woocommerce-hosting.performance.primary" id="performance" class="w-full h-auto mb-8" />
+                    <x-site-image media-key="woocommerce-hosting.performance.primary" id="performance" class="w-full h-auto mb-8 rounded-2xl">
+                        <img src="{{ asset('images/woocommerce-hosting-shopping-experience.webp') }}"
+                             alt="Hosting servers, CDN and caching connect with website optimization to support fast, stable and responsive mobile shopping"
+                             width="1536" height="1024" loading="lazy" decoding="async" class="w-full h-auto mb-8 rounded-2xl">
+                    </x-site-image>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                         <div class="border-2 border-slate-200 p-5">
                             <h4 class="font-black mb-2">Mobile Performance</h4>
-                            <p class="text-sm text-violet-100 leading-relaxed">Many customers browse and shop from smartphones, making mobile performance particularly important for ecommerce. A fast server, CDN, caching, optimized images, and a responsive website can work together to create a smoother mobile shopping experience.</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">Many customers browse and shop from smartphones, making mobile performance particularly important for ecommerce. A fast server, CDN, caching, optimized images, and a responsive website can work together to create a smoother mobile shopping experience.</p>
                         </div>
                         <div class="border-2 border-slate-200 p-5">
                             <h4 class="font-black mb-2">Website Availability</h4>
-                            <p class="text-sm text-violet-100 leading-relaxed">An online store needs to be accessible when customers are ready to shop. Reliable infrastructure, monitoring, security protection, and appropriate resources can help reduce unexpected downtime and keep your WooCommerce store available.</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">An online store needs to be accessible when customers are ready to shop. Reliable infrastructure, monitoring, security protection, and appropriate resources can help reduce unexpected downtime and keep your WooCommerce store available.</p>
                         </div>
                     </div>
-                    <p class="text-violet-100 leading-relaxed">cloudcarehost provides the hosting foundation your WooCommerce store needs to deliver a fast, stable, and dependable shopping experience, while your website's theme, plugins, content, and optimization determine how that foundation performs in practice.</p>
+                    <p class="text-slate-600 leading-relaxed">cloudcarehost provides the hosting foundation your WooCommerce store needs to deliver a fast, stable, and dependable shopping experience, while your website's theme, plugins, content, and optimization determine how that foundation performs in practice.</p>
                     <a href="#plansData" class="wcm-cta mt-7">Get WooCommerce Hosting <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>

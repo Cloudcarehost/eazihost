@@ -3,12 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Services\PlanCollectionService;
+use App\Services\HostingSeoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PlanController extends Controller
 {
-    public function __construct(private readonly PlanCollectionService $planCollections)
+    public function __construct(
+        private readonly PlanCollectionService $planCollections,
+        private readonly HostingSeoService $seo
+    )
     {
     }
 
@@ -56,6 +60,11 @@ class PlanController extends Controller
             'default_billing_cycle' => $result['default_billing_cycle'],
             'starting_price' => $result['starting_price'],
             'plans' => $result['plans'],
+            'offer_catalog' => $this->seo->catalog(
+                $collectionSlug,
+                $result,
+                $this->seo->pageUrl($request, $collectionSlug)
+            ),
         ]);
     }
 }

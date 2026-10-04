@@ -48,7 +48,8 @@ Route::get('/sitemap', function () {
 })->name('sitemap');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.xml');
 Route::get('/robots.txt', function () {
-    return response("User-agent: *\nAllow: /\nSitemap: ".route('sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain']);
+    // The global SearchEngineIndexing middleware serves this per request host.
+    return response('', 404);
 })->name('robots');
 
 Route::get('/contact', function () {

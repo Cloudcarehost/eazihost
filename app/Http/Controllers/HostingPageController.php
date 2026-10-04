@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\PlanCollectionService;
 use App\Services\SiteMediaService;
+use App\Services\HostingSeoService;
 use Illuminate\Support\Facades\DB;
 
 class HostingPageController extends Controller
@@ -32,7 +33,8 @@ class HostingPageController extends Controller
 
     public function __construct(
         private readonly PlanCollectionService $plans,
-        private readonly SiteMediaService $siteMedia
+        private readonly SiteMediaService $siteMedia,
+        private readonly HostingSeoService $seo
     ) {}
 
     public function show(string $page)
@@ -55,13 +57,15 @@ class HostingPageController extends Controller
         );
         $blogs = DB::table('blogs')->orderByDesc('id')->limit(4)->get();
 
-        return view($view, compact(
+        $html = view($view, compact(
             'data',
             'billingCycles',
             'defaultBillingCycle',
             'heroImage',
             'blogs',
             'collectionSlug'
-        ));
+        ))->render();
+
+        return response($this->seo->render($html, $collectionSlug, $pageData['seo_plan_data'], request()));
     }
 }

@@ -106,6 +106,19 @@
         }
 
         function applyPlans(response) {
+            const schemaElement = document.getElementById('hosting-schema');
+            if (schemaElement && response.offer_catalog) {
+                const schema = JSON.parse(schemaElement.textContent);
+                const service = schema['@graph'].find(node => node['@type'] === 'Service');
+                if (service) {
+                    if (response.offer_catalog.itemListElement.length) {
+                        service.hasOfferCatalog = response.offer_catalog;
+                    } else {
+                        delete service.hasOfferCatalog;
+                    }
+                    schemaElement.textContent = JSON.stringify(schema);
+                }
+            }
             plans = Array.isArray(response.plans) ? response.plans : [];
             currency = response.currency || currency;
             billingCycles = Array.isArray(response.billing_cycles) ? response.billing_cycles : billingCycles;
