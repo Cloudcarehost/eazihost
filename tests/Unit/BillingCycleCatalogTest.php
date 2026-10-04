@@ -2,6 +2,21 @@
 
 use App\Support\BillingCycleCatalog;
 
+it('defaults to the longest available duration regardless of display order', function () {
+    $cycles = collect([
+        (object) ['code' => 'annually', 'months' => 12],
+        (object) ['code' => 'triennially', 'months' => 36],
+        (object) ['code' => 'monthly', 'months' => 1],
+        (object) ['code' => 'biennially', 'months' => 24],
+    ]);
+
+    expect(BillingCycleCatalog::longestAvailable($cycles)->code)->toBe('triennially')
+        ->and(BillingCycleCatalog::longestAvailable($cycles->reject(fn ($cycle) => $cycle->months === 36))->code)->toBe('biennially')
+        ->and(BillingCycleCatalog::longestAvailable($cycles->filter(fn ($cycle) => $cycle->months === 1))->code)->toBe('monthly')
+        ->and(BillingCycleCatalog::longestAvailable(collect()))->toBeNull()
+        ->and($cycles->first()->code)->toBe('annually');
+});
+
 it('maps WHMCS billing cycle keys to generic month labels', function () {
     $labels = array_map(
         static fn (array $definition): array => [

@@ -41,7 +41,7 @@
     @include('user.partials.top-bar')
     @include('user.partials.navigation')
 
-    <main>{{ $slot }}</main>
+    <main class="cch-public-content">{{ $slot }}</main>
 
     @include('user.partials.footer')
 

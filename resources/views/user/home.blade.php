@@ -1103,10 +1103,10 @@
   <!-- 11. HOSTING FEATURE COMPARISON -->
   <style>
     .home-features { padding: 2rem 0 3rem; background: #fff; }
-    .home-features-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 1.75rem; }
+    .home-features-heading { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
     .home-features-eyebrow { display: block; color: var(--color-primary); font-size: .6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: .75rem; }
     .home-features-heading h2 { margin: 0; color: #0f172a; font-size: clamp(1.875rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
-    .home-features-heading p { margin: 0; max-width: 360px; color: #64748b; font-size: .9375rem; line-height: 1.7; }
+    .home-features-heading p { margin: 0; max-width: 600px; color: #64748b; font-size: .9375rem; line-height: 1.7; }
     .home-features-panel { border: 1px solid #e2e8f0; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 36px rgba(15,23,42,.05); }
     .home-features-table { width: 100%; border-collapse: collapse; text-align: left; }
     .home-features-table thead th { padding: 1.25rem 1.5rem; font-size: .8125rem; font-weight: 600; color: #64748b; background: #f8fafc; }
@@ -1210,7 +1210,7 @@
       <div class="grid grid-cols-2 md:grid-cols-5 gap-8 divide-x divide-gray-200">
         <div class="text-center px-4">
           <div
-            class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200 mb-2 font-poppins">
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
             5,000+</div>
           <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Websites
             Hosted</div>
@@ -1219,7 +1219,7 @@
         </div>
         <div class="text-center px-4">
           <div
-            class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-200 mb-2 font-poppins">
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
             99.9%</div>
           <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Uptime</div>
           <p class="text-xs text-neutral-400 mt-2 hidden md:block">A strong uptime record helps businesses
@@ -1227,7 +1227,7 @@
         </div>
         <div class="text-center px-4">
           <div
-            class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-sky-200 mb-2 font-poppins">
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
             24/7</div>
           <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Support</div>
           <p class="text-xs text-neutral-400 mt-2 hidden md:block">Hosting does not follow a 9-to-5 schedule,
@@ -1235,7 +1235,7 @@
         </div>
         <div class="text-center px-4">
           <div
-            class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-200 mb-2 font-poppins">
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
             15+</div>
           <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Hosting
             Solutions</div>
@@ -1244,7 +1244,7 @@
         </div>
         <div class="text-center px-4 col-span-2 md:col-span-1">
           <div
-            class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-200 mb-2 font-poppins">
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
             10+</div>
           <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Countries
             Served</div>
@@ -1371,15 +1371,15 @@
       const apiUrl =
         '{{ url('/api/plans') }}';
 
-      let currentPlans = [];
+      let currentPlans = @json($data ?? []);
       let currentBillingCycles = @json($billingCycles);
 
-      let currentCurrency = {
-        code: 'USD',
-        symbol: '$'
-      };
+      let currentCurrency = @json(data_get($data->first(), 'currency') ?? ['code' => 'USD', 'symbol' => '$']);
 
-      let currentPeriod = currentBillingCycles[0]?.code || '';
+      const longestAvailableCycle = cycles => cycles.reduce((longest, cycle) =>
+        !longest || Number(cycle.months) > Number(longest.months) ? cycle : longest, null);
+      let currentPeriod = longestAvailableCycle(currentBillingCycles)?.code || '';
+      let customerSelectedPeriod = false;
 
 
       /*
@@ -1390,6 +1390,7 @@
       function setActiveBillingButton(period) {
 
         billingButtons.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.period === period));
 
           if (btn.dataset.period === period) {
 
@@ -1689,8 +1690,7 @@
        */
       function updatePrices(period) {
 
-        // FRONTEND CHANGE: wait for normalized API data before applying prices.
-        // This keeps the existing server-rendered cards visible during the initial load.
+        // Initial normalized data is server-rendered; API responses refresh it.
         if (currentPlans.length === 0) {
           return;
         }
@@ -1722,47 +1722,13 @@
               return;
             }
 
-            const periodPrice =
-              parseFloat(
-                priceElement.dataset[period]
-              );
-
-            /*
-             * HTML data-* attributes containing hyphens are exposed
-             * through getAttribute(), not dataset["key-with-hyphens"].
-             *
-             * The previous code used:
-             *   dataset["equivalent-monthly"]
-             * which returns undefined because the real DOM property
-             * is camel-cased. That made effectiveMonthly = NaN and
-             * every plan display N/A even though the API returned
-             * valid INR/USD prices.
-             */
-            const effectiveMonthly =
-              parseFloat(
-                priceElement.getAttribute(
-                  `data-equivalent-${period}`
-                )
-              );
-
-            const standardPeriodPrice =
-              parseFloat(
-                priceElement.getAttribute(
-                  `data-standard-${period}`
-                )
-              );
-
-            const discountValue =
-              parseFloat(
-                priceElement.getAttribute(
-                  `data-discount-${period}`
-                )
-              );
-
-            const saveLabel =
-              priceElement.getAttribute(
-                `data-save-label-${period}`
-              ) || '';
+            const plan = currentPlans.find(item => String(item.slug) === String(card.dataset.plan));
+            const periodPrice = parseFloat(plan?.prices?.[period]);
+            const effectiveMonthly = parseFloat(plan?.monthly_equivalents?.[period]
+              ?? (periodPrice / periodMonths(period)));
+            const standardPeriodPrice = parseFloat(plan?.standard_period_prices?.[period]);
+            const discountValue = parseFloat(plan?.discounts?.[period]);
+            const saveLabel = plan?.save_labels?.[period] || '';
 
             /*
              * FRONTEND CHANGE:
@@ -1795,9 +1761,9 @@
             priceElement.textContent =
               `${currentCurrency.symbol || ''}${effectiveMonthly.toFixed(2)}`;
 
-            totalElement.textContent =
-              totalElement.dataset[period] ||
-              '';
+            totalElement.textContent = period === 'monthly'
+              ? 'Billed monthly'
+              : `${currentCurrency.symbol || ''}${periodPrice.toFixed(2)} billed every ${periodMonths(period)} months`;
 
             originalPriceElement.textContent =
               period === 'monthly' || Number.isNaN(standardPeriodPrice) ?
@@ -1864,9 +1830,15 @@
           ? response.billing_cycles
           : currentBillingCycles;
 
-        if (!currentBillingCycles.some(cycle => cycle.code === currentPeriod)) {
-          currentPeriod = currentBillingCycles[0]?.code || '';
+        if (!customerSelectedPeriod || !currentBillingCycles.some(cycle => cycle.code === currentPeriod)) {
+          currentPeriod = longestAvailableCycle(currentBillingCycles)?.code || '';
         }
+
+        billingButtons.forEach(button => {
+          const available = currentBillingCycles.find(cycle => cycle.code === button.dataset.period);
+          button.classList.toggle('hidden', !available);
+          if (available) button.dataset.months = available.months;
+        });
 
         currentCurrency = {
           code: response.currency?.code ||
@@ -2091,7 +2063,8 @@
         button.addEventListener(
           'click',
           function () {
-
+            if (!currentBillingCycles.some(cycle => cycle.code === this.dataset.period)) return;
+            customerSelectedPeriod = true;
             updatePrices(
               this.dataset.period
             );

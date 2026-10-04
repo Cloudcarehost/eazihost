@@ -40,7 +40,7 @@ foreach($data as $plan) {
   <section class="nj-hero" aria-labelledby="nodejs-title">
     <div class="nj-wrap nj-hero-grid">
       <div>
-        <span class="nj-kicker">Node.js hosting / built for developers</span>
+        <span class="nj-kicker">Node.js hosting built for developers</span>
         <h1 id="nodejs-title">Fast, Reliable <br><em>Node.js Hosting</em></h1>
         <p class="nj-lead">Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.</p>
         <div class="nj-hero-actions"><a href="#plansData" class="nj-btn">Get Started <span aria-hidden="true">↗</span></a><a href="#nodejs-deploy" class="nj-btn nj-btn-outline">See how deployment works</a></div>
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     buttons.forEach(button => button.addEventListener('click', () => updateNodePrices(button)));
-    const initial = buttons.find(button => button.dataset.period === 'triennially') || buttons[0];
+    const initial = buttons.find(button => button.dataset.defaultBillingCycle === 'true') || buttons[0];
     if (initial) updateNodePrices(initial);
 });
 </script>
