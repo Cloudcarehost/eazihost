@@ -457,9 +457,9 @@ return [
         ],
         'woocommerce-hosting.performance.primary' => [
             'page_label' => 'WooCommerce Hosting', 'section_label' => 'Performance', 'label' => 'WooCommerce Performance Image',
-            'description' => 'Performance chart displayed in the WooCommerce shopping experience section.', 'fallback_path' => 'images/vectors/woocommerce-performance.svg',
-            'default_alt' => 'WooCommerce hosting performance chart', 'page_url' => '/woocommerce-hosting', 'anchor' => 'performance',
-            'recommended_width' => 1240, 'recommended_height' => 440, 'sort_order' => 441,
+            'description' => 'Illustration connecting hosting infrastructure and website optimization with the shopping experience.', 'fallback_path' => 'images/woocommerce-hosting-shopping-experience.webp',
+            'default_alt' => 'Hosting and website optimization support a fast, stable and responsive shopping experience', 'page_url' => '/woocommerce-hosting', 'anchor' => 'performance',
+            'recommended_width' => 1536, 'recommended_height' => 1024, 'sort_order' => 441,
         ],
         'backups-security.hero.primary' => [
             'page_label' => 'Backups & Security', 'section_label' => 'Hero', 'label' => 'Backups and Security Hero Image',

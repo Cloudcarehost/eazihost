@@ -1,0 +1,7 @@
+Use case: ads-marketing
+Asset type: WooCommerce hosting website explanatory illustration, wide landscape 3:2 composition displayed in a 600px content card.
+Primary request: Show how a dependable hosting foundation and optimized website combine to provide a smooth online shopping experience.
+Style: premium polished 3D editorial illustration, softly rounded physical forms, clean crisp render, subtle studio shadows, white and very pale sky-blue background, cyan and sky blue with small violet and green accents matching a hosting website.
+Composition: three clearly spaced connected stages from left to right with slim blue directional arrows. Left: compact server stack and database cylinder, small cloud/network motif, caption exactly "Hosting". Center: floating ecommerce browser window with product cards, image thumbnail and a small settings/caching symbol, caption exactly "Optimization". Right: prominent smartphone showing the same store with product, cart and green checkout confirmation, caption exactly "Shopping". Make the objects substantial and visually engaging, generous spacing, all within frame.
+Below each caption, single secondary label in readable dark slate sans serif: left "Server • CDN • Cache", center "Images • Theme • Plugins", right "Fast • Stable • Responsive".
+Constraints: only these six text strings, no additional text, no numerical performance claims, no logos or watermark, no graphs. Emphasize hosting plus site optimization working together, not guaranteeing metrics. Keep typography clear at small website display sizes.

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <rect width="640" height="320" rx="24" fill="#F0F9FF"/>
+  <circle cx="320" cy="160" r="136" fill="#E0F2FE"/>
+  <path d="M104 240H540" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>
+  <!-- A hosted storefront with products and an encrypted connection. -->
+  <rect x="92" y="54" width="358" height="212" rx="16" fill="white" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M93 90H449" stroke="#E2E8F0" stroke-width="2"/>
+  <circle cx="112" cy="72" r="4" fill="#7DD3FC"/>
+  <circle cx="126" cy="72" r="4" fill="#7DD3FC"/>
+  <circle cx="140" cy="72" r="4" fill="#7DD3FC"/>
+  <rect x="174" y="62" width="188" height="20" rx="10" fill="#F1F5F9"/>
+  <path d="M188 71V68a3 3 0 0 1 6 0v3" stroke="#0284C7" stroke-width="1.5"/>
+  <rect x="186" y="71" width="10" height="7" rx="2" fill="#0284C7"/>
+  <path d="M207 72H340" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M121 119H419L408 145H132L121 119Z" fill="#0EA5E9"/>
+  <path d="M161 119L156 145M201 119L198 145M241 119V145M281 119V145M321 119L324 145M361 119L366 145" stroke="#BAE6FD" stroke-width="14"/>
+  <path d="M132 145V239H408V145" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="150" y="162" width="65" height="56" rx="8" fill="#F0F9FF"/>
+  <path d="M170 178L177 171H189L196 178L190 185V205H176V185L170 178Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="233" y="162" width="65" height="56" rx="8" fill="#F0F9FF"/>
+  <rect x="252" y="180" width="28" height="26" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+  <path d="M259 180V176a7 7 0 0 1 14 0v4" stroke="#0284C7" stroke-width="2"/>
+  <rect x="316" y="162" width="65" height="56" rx="8" fill="#F0F9FF"/>
+  <path d="M334 201H366L359 192H340L334 201Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M157 230H207M241 230H291M324 230H374" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+  <!-- Padlock protects the store and customer transactions. -->
+  <circle cx="470" cy="192" r="76" fill="#E0F2FE" stroke="white" stroke-width="6"/>
+  <path d="M444 175V153a26 26 0 0 1 52 0v22" stroke="#0369A1" stroke-width="12" stroke-linecap="round"/>
+  <rect x="428" y="171" width="84" height="70" rx="14" fill="#0EA5E9"/>
+  <circle cx="470" cy="196" r="8" fill="white"/>
+  <path d="M470 201V216" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="532" cy="242" r="22" fill="#059669" stroke="white" stroke-width="4"/>
+  <path d="M522 242L529 249L542 235" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -228,24 +228,23 @@ class SiteMediaService
             return $this->publicUrl($fallbackPath);
         }
 
-        return Cache::rememberForever('site_media.url.v2.'.$mediaKey, function () use ($mediaKey, $fallbackPath) {
-            $media = $this->cachedRecord($mediaKey);
-            $disk = $media['disk'] ?? 'public';
+        // Cache media metadata, not complete URLs. A URL cached by a CLI
+        // command can contain APP_URL (including localhost) and be served
+        // indefinitely to visitors on another domain.
+        $media = $this->cachedRecord($mediaKey);
+        $disk = $media['disk'] ?? 'public';
 
-            if (($media['is_active'] ?? false) && ($media['path'] ?? null)
-                && Storage::disk($disk ?: 'public')->exists($media['path'])) {
-                // Serve managed overrides through the application. Some Hestia
-                // deployments do not preserve Laravel's public/storage symlink,
-                // even though the upload itself succeeds in storage/app/public.
-                return ($disk ?: 'public') === 'public'
-                    ? $this->managedUrl($media['path'])
-                    : Storage::disk($disk)->url($media['path']);
-            }
+        if (($media['is_active'] ?? false) && ($media['path'] ?? null)
+            && Storage::disk($disk ?: 'public')->exists($media['path'])) {
+            // Serve public uploads without depending on a storage symlink.
+            return ($disk ?: 'public') === 'public'
+                ? $this->managedUrl($media['path'])
+                : Storage::disk($disk)->url($media['path']);
+        }
 
-            $fallback = ($media['fallback_path'] ?? null) ?: $fallbackPath;
+        $fallback = ($media['fallback_path'] ?? null) ?: $fallbackPath;
 
-            return $this->publicUrl($fallback);
-        });
+        return $this->publicUrl($fallback);
     }
 
     /** @return array{url: ?string, alt_text: string, has_override: bool} */
