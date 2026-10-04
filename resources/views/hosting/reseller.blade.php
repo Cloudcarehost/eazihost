@@ -38,6 +38,7 @@ foreach($data as $plan) {
 @section('meta_keywords', 'reseller hosting, white label reseller hosting, start hosting business, WHM cPanel reseller, sell web hosting, cloudcarehost reseller')
 @section('meta_author', 'cloudcarehost')
 
+<link rel="stylesheet" href="{{ asset('css/service-page-spacing.css') }}?v=20261004">
 <style>
     html { scroll-behavior: smooth; }
     .rs-page { background: #ffffff; }
@@ -125,7 +126,7 @@ foreach($data as $plan) {
 @endphp
 
 {{-- 1. HERO — branded storefront mock, not a standard two-column vector --}}
-<div class="rs-page">
+<div class="rs-page cch-spacing-page">
 <section class="rs-hero bg-hero-gradient relative border-b border-sky-100">
     <div class="container max-w-screen-xl mx-auto px-4 py-10 md:py-12 lg:py-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

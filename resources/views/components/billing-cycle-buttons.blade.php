@@ -3,7 +3,7 @@
     $activeExtraClass = $activeExtraClass ?? '';
     $compactMobile = $compactMobile ?? false;
     $defaultBillingCycleCode = data_get($defaultBillingCycle ?? null, 'code')
-        ?? data_get($billingCycles->first(), 'code');
+        ?? data_get(\App\Support\BillingCycleCatalog::longestAvailable($billingCycles), 'code');
 @endphp
 
 @foreach($billingCycles as $billingCycle)
@@ -22,6 +22,7 @@
         type="button"
         data-period="{{ $billingCycle->code }}"
         data-months="{{ $billingCycle->months }}"
+        aria-pressed="{{ $isDefault ? 'true' : 'false' }}"
         @if($isDefault) data-default-billing-cycle="true" @endif
         class="{{ $buttonClass }} {{ $isDefault ? 'bg-primary-hover text-white '.$activeExtraClass : 'bg-transparent text-gray-600' }}{{ $responsiveClass }}"
     >

@@ -6,7 +6,9 @@
 <article class="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
     <a href="{{ $route }}" class="block">
         @if($content->thumbnail)
-            <img src="{{ asset($content->thumbnail) }}" alt="{{ $content->title }}" class="h-48 w-full object-cover" loading="lazy">
+            <img src="{{ asset($content->thumbnail) }}" alt="{{ $content->title }}" class="h-48 w-full object-cover" loading="lazy"
+                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden flex h-48 items-end bg-gradient-to-br from-blue-700 via-sky-500 to-cyan-300 p-6" role="img" aria-label="{{ $content->title }} — article thumbnail unavailable"><span class="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-900">CloudCareHost</span></div>
         @else
             <div class="flex h-48 items-end bg-gradient-to-br from-blue-700 via-sky-500 to-cyan-300 p-6"><span class="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-900">CloudCareHost</span></div>
         @endif

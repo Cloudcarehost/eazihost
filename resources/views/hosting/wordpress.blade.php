@@ -1761,7 +1761,7 @@
 
         document.querySelectorAll('.group').forEach(el => { el.addEventListener('click', function () { this.classList.toggle('is-active'); }); });
         const defaultBillingButton = Array.from(billingBtns)
-            .find(button => button.dataset.period === 'annually') || billingBtns[0];
+            .find(button => button.dataset.defaultBillingCycle === 'true') || billingBtns[0];
         if (defaultBillingButton) updatePrices(defaultBillingButton.dataset.period);
     </script>
     @include('hosting.partials.collection-plans')

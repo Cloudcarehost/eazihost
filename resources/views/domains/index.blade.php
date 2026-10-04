@@ -2,7 +2,8 @@
     @section('title', 'Domain Names | Register & Manage Domains - cloudcarehost')
     @section('meta_description', 'Search and register your perfect domain name. See our transparent domain pricing, easy management tools, and free 24/7 expert support.')
 
-    <style>
+    <link rel="stylesheet" href="{{ asset('css/service-page-spacing.css') }}?v=20261004">
+<style>
         /* Ultra Premium Design System */
         .page-domains-unique, 
         .page-domains-unique h1, .page-domains-unique h2, .page-domains-unique h3, 
@@ -138,7 +139,7 @@
         /* FAQ component uses inline Tailwind utility classes */
     </style>
 
-    <div class="page-domains-unique">
+    <div class="page-domains-unique cch-spacing-page">
 
         <!-- Background Orbs -->
         <div class="ambient-orb" style="top: 10%; left: -10%; width: 50vw; height: 50vw; background: #3b82f6;"></div>

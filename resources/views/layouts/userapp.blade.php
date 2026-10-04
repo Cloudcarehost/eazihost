@@ -28,7 +28,7 @@
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700,800,900" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
     @include('partials.design-system-head')
@@ -41,7 +41,9 @@
     @include('user.partials.top-bar')
     @include('user.partials.navigation')
 
-    <main>{{ $slot }}</main>
+    <main class="cch-public-content {{ request()->routeIs('domain-name') ? 'cch-domain-page' : '' }}">{!! app(\App\Services\PublicPagePresentationService::class)->prepare((string) $slot) !!}</main>
+    <link rel="stylesheet" href="{{ asset('css/public-page-consistency.css') }}?v=20261004">
+    <script src="{{ asset('js/public-page-contrast.js') }}?v=20261004" defer></script>
 
     @include('user.partials.footer')
 

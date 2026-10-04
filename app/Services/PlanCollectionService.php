@@ -130,10 +130,7 @@ class PlanCollectionService
         return [
             'currency' => $currency,
             'billing_cycles' => $billingCycles,
-            'default_billing_cycle' => $this->defaultBillingCycle(
-                $collectionSlug,
-                $billingCycles
-            ),
+            'default_billing_cycle' => BillingCycleCatalog::longestAvailable($billingCycles),
             'starting_price' => $this->startingPrice($plans),
             'plans' => $plans,
         ];
@@ -257,21 +254,6 @@ class PlanCollectionService
         }
 
         return $starting;
-    }
-
-    private function defaultBillingCycle(string $collectionSlug, Collection $availableCycles): ?object
-    {
-        if ($availableCycles->isEmpty()) {
-            return null;
-        }
-
-        $configuredId = DB::table('plan_collections')
-            ->where('slug', $collectionSlug)
-            ->value('default_billing_cycle_id');
-
-        return $availableCycles->first(
-            static fn (object $cycle): bool => (int) $cycle->id === (int) $configuredId
-        ) ?? $availableCycles->first();
     }
 
     private function currency(?string $code): ?object

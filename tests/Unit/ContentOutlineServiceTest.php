@@ -2,6 +2,18 @@
 
 use App\Services\ContentOutlineService;
 
+it('separates legacy prose from headings while preserving article text', function () {
+    [$html, $items] = (new ContentOutlineService())->build(
+        '<h2><strong>Introduction</strong><br><br>Opening paragraph.<br><br><strong>Features</strong><br><br>Feature details.</h2>'
+    );
+
+    expect($html)->toContain('<h2 id="introduction"><strong>Introduction</strong></h2>')
+        ->toContain('<p>Opening paragraph.</p>')
+        ->toContain('<h2 id="features"><strong>Features</strong></h2>')
+        ->toContain('<p>Feature details.</p>')
+        ->and(array_column($items, 'text'))->toBe(['Introduction', 'Features']);
+});
+
 it('builds a usable table of contents and unique heading anchors', function () {
     [$html, $items] = (new ContentOutlineService())->build(
         '<h2>Getting Started</h2><p>Intro</p><h3>Install it</h3><h2>Getting Started</h2>'

@@ -1,5 +1,5 @@
 <!-- 15. Global Data Centers & Contact -->
-<section class="bg-white pt-2 pb-8 lg:pt-6 lg:pb-12 relative z-10">
+<section class="bg-white pt-0 pb-8 lg:pt-2 lg:pb-12 relative z-10">
 <div class="container max-w-screen-xl mx-auto px-4">
 @if ($showDatacenters ?? true)
 <div class="/40 border border-gray-200 border-primary/20 rounded-3xl p-8 md:p-12 mb-20 flex flex-col md:flex-row items-center gap-8 shadow-2xl">
@@ -40,7 +40,7 @@
 .cch-contact-caption strong { display: block; color: #0f172a; font-size: .875rem; line-height: 1.4; }
 .cch-contact-caption small { display: block; color: #64748b; font-size: .75rem; margin-top: .125rem; }
 @media (max-width: 1023px) { .cch-contact { gap: 1.5rem; padding: 1.5rem; } .cch-contact-copy { padding: 0; } }
-@media (max-width: 767px) { .cch-contact { grid-template-columns: 1fr; padding: 1.25rem; border-radius: 24px; } .cch-contact-description { max-width: none; } .cch-contact-photo { border-radius: 18px; } .cch-contact-caption { bottom: .75rem; left: .75rem; right: .75rem; padding: .75rem; } }
+@media (max-width: 767px) { .cch-contact { grid-template-columns: 1fr; padding: 1.25rem; border-radius: 24px; } .cch-contact-description { max-width: none; } .cch-contact-photo { border-radius: 18px; } .cch-contact-caption { position: relative; bottom: auto; left: auto; right: auto; margin-top: 1rem; padding: 1rem; box-shadow: 0 4px 12px rgba(15,23,42,.05); border: 1px solid #e2e8f0; } }
 @media (prefers-reduced-motion: reduce) { .cch-contact-chat { transition: none; } .cch-contact-chat:hover { transform: none; } }
 </style>
 <div class="cch-contact" aria-labelledby="cch-contact-title">

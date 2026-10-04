@@ -25,12 +25,7 @@
         font-weight: 700; font-size: 12px; letter-spacing: .04em;
         padding: 6px 14px; border: 1px solid #0EA5E9;
     }
-    .wcm-hero {
-        background:
-            radial-gradient(900px 380px at 0% 0%, rgba(14,165,233,.12), transparent 55%),
-            radial-gradient(700px 360px at 100% 10%, rgba(14,165,233,.12), transparent 50%),
-            linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    }
+
     .wcm-usp {
         background: #ffffff;
         color: #0f172a;
@@ -117,8 +112,8 @@
 <div class="wcm-page">
 
     {{-- HERO --}}
-    <section class="bg-hero-gradient section-hero wcm-hero">
-        <div class="wcm-wrap py-10 md:py-12 lg:py-14">
+    <section class="bg-hero-gradient section-hero">
+        <div class="wcm-wrap pt-4 pb-4 md:pt-6 md:pb-6 lg:pt-8 lg:pb-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6">
                     <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> WooCommerce Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-[56px] font-black leading-[1.08] tracking-tight mb-6 text-gray-900">Fast &amp; Reliable WooCommerce Hosting</h2>
@@ -187,7 +182,7 @@
     </section>
 
     {{-- PLANS (existing pricing + billing cycles) --}}
-    <section class="bg-white py-14 lg:py-20">
+    <section class="bg-white pt-6 pb-14 lg:pt-10 lg:pb-20">
         <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-black text-center text-gray-900 mb-4">WooCommerce Hosting Plans</h2>
             <p class="text-gray-600 text-lg text-center max-w-3xl mx-auto mb-8">Choose a WooCommerce hosting plan with the right performance, resources, and flexibility to support your store at every stage of growth.</p>
@@ -283,7 +278,7 @@
     </script>
 
     {{-- WHAT IS WOOCOMMERCE HOSTING — BENTO --}}
-    <section class="wcm-s-what py-16 lg:py-24">
+    <section class="wcm-s-what pt-10 pb-16 lg:pt-14 lg:pb-24">
         <div class="wcm-wrap">
             <div class="max-w-3xl mb-12">
                 <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-indigo-600 mb-3">The foundation</p>
@@ -307,8 +302,8 @@
                     <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-5">
                         <i class="fas fa-bag-shopping text-xl"></i>
                     </div>
-                    <h3 class="text-xl md:text-2xl font-black mb-3">WooCommerce Compatibility</h3>
-                    <p class="text-indigo-50 text-sm md:text-base leading-relaxed">WooCommerce adds ecommerce functionality such as product catalogs, shopping carts, checkout, orders, and inventory management. WooCommerce hosting provides an environment suited to these dynamic operations, helping stores remain responsive as their product catalog and customer activity increase.</p>
+                    <h3 class="text-xl md:text-2xl font-black !text-white mb-3">WooCommerce Compatibility</h3>
+                    <p class="text-indigo-50 text-sm md:text-base leading-relaxed">WooCommerce adds ecommerce functionality such as product catalogs, shopping carts, checkout, orders, and inventory management.</p>
                 </div>
 
                 <div class="xl:col-span-2 bg-white rounded-[1.75rem] border border-slate-200/80 p-7 shadow-sm min-h-[200px]">
@@ -331,7 +326,7 @@
                     <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center mb-4">
                         <i class="fas fa-gauge-high"></i>
                     </div>
-                    <h3 class="text-xl font-black mb-2">Performance</h3>
+                    <h3 class="text-xl font-black !text-white mb-2">Performance</h3>
                     <p class="text-sm text-slate-300 leading-relaxed">A fast WooCommerce store creates less friction between browsing and buying. NVMe SSD storage, LiteSpeed, caching, CDN delivery, and a well-configured server can reduce loading times and help pages respond smoothly as visitors browse products or move through checkout.</p>
                 </div>
 
@@ -355,7 +350,7 @@
     </section>
 
     {{-- WHY SPECIALIZED --}}
-    <section class="wcm-s-special py-16 lg:py-24">
+    <section class="wcm-s-special pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <div class="max-w-3xl mb-12">
                 <h2 class="text-3xl md:text-4xl font-black mb-5">Why Does Your WooCommerce Store Need Specialized Hosting?</h2>
@@ -379,7 +374,7 @@
     </section>
 
     {{-- WHY CHOOSE --}}
-    <section class="wcm-s-choose py-16 lg:py-24">
+    <section class="wcm-s-choose pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <h2 class="text-3xl md:text-4xl font-black mb-4">Why Choose cloudcarehost for WooCommerce Hosting?</h2>
@@ -449,7 +444,7 @@
     </section>
 
     {{-- EVERYTHING YOU NEED --}}
-    <section class="wcm-s-manage py-16 lg:py-24">
+    <section class="wcm-s-manage pt-4 pb-16 lg:pt-6 lg:pb-24">
         <div class="wcm-wrap">
             <div class="max-w-3xl mb-12">
                 <h2 class="text-3xl md:text-4xl font-black mb-4">Everything You Need to Manage Your WooCommerce Store</h2>
@@ -495,7 +490,7 @@
     </section>
 
     {{-- STORE TYPES — BENTO --}}
-    <section class="wcm-s-types py-16 lg:py-24">
+    <section class="wcm-s-types pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <h2 class="text-3xl md:text-4xl font-black mb-4 text-white">WooCommerce Hosting for Every Type of Online Store</h2>
@@ -568,7 +563,7 @@
 @include('partials.free-website-migration')
 
     {{-- VS REGULAR --}}
-    <section class="wcm-s-compare py-16 lg:py-24">
+    <section class="wcm-s-compare pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <h2 class="text-3xl md:text-4xl font-black text-center mb-4">WooCommerce Hosting vs Regular Web Hosting</h2>
             <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-10 leading-relaxed">Regular web hosting can be suitable for blogs, portfolios, and simple business websites. A WooCommerce store has different requirements because it handles products, customer accounts, orders, carts, checkout activity, and database-driven requests.</p>
@@ -606,7 +601,7 @@
     </section>
 
     {{-- VS VPS --}}
-    <section class="wcm-s-vps py-16 lg:py-24">
+    <section class="wcm-s-vps pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <h2 class="text-3xl md:text-4xl font-black text-center mb-4">WooCommerce Hosting vs VPS Hosting: Which Is Right for You?</h2>
             <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-12 leading-relaxed">The right hosting depends on your store's size, traffic, technical requirements, and how much server management you want to handle. WooCommerce hosting is usually the simpler choice for store owners, while VPS hosting offers greater control and dedicated resources for more demanding workloads.</p>
@@ -639,15 +634,15 @@
                 </div>
                 <div class="rounded-3xl bg-slate-950 text-white p-8">
                     <div class="wcm-stamp mb-5">Maximum isolation</div>
-                    <h3 class="text-2xl font-black mb-4">Dedicated Server</h3>
-                    <p class="text-xs font-extrabold uppercase tracking-widest mb-3 text-slate-900">Best for</p>
-                    <ul class="space-y-2 text-sm text-slate-600 mb-6">
+                    <h3 class="text-2xl font-black mb-4 !text-white">Dedicated Server</h3>
+                    <p class="text-xs font-extrabold uppercase tracking-widest mb-3 text-white">Best for</p>
+                    <ul class="space-y-2 text-sm text-white mb-6">
                         <li>Very high-traffic ecommerce stores</li>
                         <li>Large and resource-intensive databases</li>
                         <li>Enterprise WooCommerce workloads</li>
                         <li>Businesses requiring maximum dedicated server resources</li>
                     </ul>
-                    <p class="text-sm leading-relaxed text-slate-600">Dedicated hosting provides an entire physical server for your business, making it suitable for stores with substantial traffic and consistently demanding workloads.</p>
+                    <p class="text-sm leading-relaxed text-white">Dedicated hosting provides an entire physical server for your business, making it suitable for stores with substantial traffic and consistently demanding workloads.</p>
                 </div>
             </div>
             <p class="mt-10 max-w-3xl mx-auto text-center text-slate-600 text-lg leading-relaxed">For most small and growing stores, specialized WooCommerce hosting offers a simpler starting point. As traffic, orders, and resource requirements increase, moving to VPS or dedicated hosting can provide additional capacity and control.</p>
@@ -655,7 +650,7 @@
     </section>
 
     {{-- SEO / PERFORMANCE --}}
-    <section class="wcm-s-seo py-16 lg:py-24">
+    <section class="wcm-s-seo pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <h2 class="text-3xl md:text-4xl font-black text-center mb-4">How WooCommerce Hosting Affects SEO and Store Performance</h2>
             <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-6 leading-relaxed">WooCommerce hosting can influence SEO indirectly by affecting server response times, page performance, website availability, and the overall experience visitors have on your store. Hosting is not a standalone ranking shortcut, but a slow or unreliable server can make it harder to deliver a fast, accessible website.</p>
@@ -699,7 +694,7 @@
     </section>
 
     {{-- HOW TO CHOOSE --}}
-    <section class="wcm-s-checklist py-16 lg:py-24">
+    <section class="wcm-s-checklist pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <h2 class="text-3xl md:text-4xl font-black text-center mb-4">How to Choose the Best WooCommerce Hosting</h2>
             <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-12 leading-relaxed">Choosing WooCommerce hosting is about more than finding the cheapest plan. Your hosting should have enough resources for your store today, while giving you room to handle more products, visitors, and orders tomorrow. Use this checklist before choosing a provider.</p>
@@ -735,7 +730,7 @@
 
 
     {{-- MORE THAN HOSTING --}}
-    <section class="wcm-s-more py-16 lg:py-24">
+    <section class="wcm-s-more pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <h2 class="text-3xl md:text-4xl font-black mb-4 max-w-3xl">More Than Hosting for Your WooCommerce Store</h2>
             <p class="text-lg text-slate-600 max-w-3xl mb-10 leading-relaxed">Your hosting should make running an online store easier, not add another technical burden. cloudcarehost brings together the performance, security, reliability, and support WooCommerce stores need, with flexible resources that can keep pace as the business grows.</p>
@@ -759,7 +754,7 @@
     </section>
 
     {{-- 3 STEPS --}}
-    <section class="wcm-s-launch py-16 lg:py-24">
+    <section class="wcm-s-launch pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
             <h2 class="text-3xl md:text-4xl font-black text-center mb-4">Launch Your WooCommerce Store in 3 Simple Steps</h2>
             <p class="text-lg text-slate-600 text-center max-w-2xl mx-auto mb-12">Getting started doesn't need to be complicated. Choose your hosting, set up your store, and get ready to sell.</p>
@@ -782,23 +777,9 @@
         </div>
     </section>
 
-    {{-- SUPPORT + CONTACT --}}
-    <section class="wcm-s-help py-16 lg:py-20">
-        <div class="wcm-wrap grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="rounded-3xl border border-white/15 bg-white/5 p-8">
-                <h2 class="text-3xl font-black mb-3">24/7 Human Support</h2>
-                <p class="text-violet-100 leading-relaxed mb-6">Our support team is available around the clock for WooCommerce hosting questions, migration help, performance issues, and store configuration. You talk to people who understand ecommerce workloads—not a maze of canned articles.</p>
-                <ul class="space-y-2 text-sm text-violet-100">
-                    <li><i class="fas fa-check text-amber-300 mr-2"></i> Hosting and control-panel assistance</li>
-                    <li><i class="fas fa-check text-amber-300 mr-2"></i> Migration and go-live checks</li>
-                    <li><i class="fas fa-check text-amber-300 mr-2"></i> Speed, caching, and security guidance</li>
-                </ul>
-            </div>
-        </div>
-    </section>
 
     {{-- FAQS --}}
-    <section class="wcm-s-faq py-16 lg:py-24">
+    <section class="wcm-s-faq pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap max-w-3xl mx-auto">
             <h2 class="text-3xl md:text-4xl font-black text-center mb-10">Frequently Asked Questions</h2>
             <div>

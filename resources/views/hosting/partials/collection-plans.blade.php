@@ -2,30 +2,26 @@
     document.addEventListener('DOMContentLoaded', function () {
         const collectionSlug = @json($collectionSlug);
         const apiUrl = @json(url('/api/plans'));
-        let plans = [];
-        let currency = { symbol: '', decimal_places: 2 };
+        let plans = @json($data ?? []);
+        let currency = @json(data_get($data->first(), 'currency') ?? ['symbol' => '', 'decimal_places' => 2]);
         let billingCycles = @json($billingCycles);
-        let defaultBillingCycle = @json($defaultBillingCycle ?? null);
-        let activePeriod = defaultBillingCycle?.code || billingCycles[0]?.code || '';
+        let activePeriod = longestAvailableCycle(billingCycles)?.code || '';
+        let customerSelectedPeriod = false;
 
         const number = value => value === null || value === '' || Number.isNaN(Number(value))
             ? null
             : Number(value);
         const money = value => number(value)?.toFixed(Number(currency.decimal_places ?? 2)) ?? 'N/A';
 
-        function longestAvailablePeriod() {
-            for (const period of PERIOD_PRIORITY) {
-                const hasPrice = plans.some(plan => number(plan.prices?.[period]) !== null);
-                if (!hasPrice) continue;
-                const btn = document.querySelector(`.billing-btn[data-period="${period}"], .clay-billing-btn[data-period="${period}"]`);
-                if (btn && !btn.classList.contains('hidden')) return period;
-            }
-            return 'monthly';
+        function longestAvailableCycle(cycles) {
+            return cycles.reduce((longest, cycle) =>
+                !longest || Number(cycle.months) > Number(longest.months) ? cycle : longest, null);
         }
 
         function setActiveBillingButton(period) {
             document.querySelectorAll('.billing-btn[data-period], .clay-billing-btn[data-period]').forEach(btn => {
                 const active = btn.dataset.period === period;
+                btn.setAttribute('aria-pressed', String(active));
                 btn.classList.toggle('active', active);
                 btn.classList.toggle('bg-primary-hover', active);
                 btn.classList.toggle('bg-primary', active);
@@ -98,6 +94,7 @@
 
         function applyPeriod(period) {
             activePeriod = period;
+            setActiveBillingButton(period);
             const bySlug = new Map(plans.map(plan => [String(plan.slug), plan]));
             document.querySelectorAll('.plan-card[data-plan], .plan-row[data-plan]').forEach(card => {
                 const plan = bySlug.get(String(card.dataset.plan));
@@ -122,7 +119,6 @@
             plans = Array.isArray(response.plans) ? response.plans : [];
             currency = response.currency || currency;
             billingCycles = Array.isArray(response.billing_cycles) ? response.billing_cycles : billingCycles;
-            defaultBillingCycle = response.default_billing_cycle || defaultBillingCycle;
             const cyclesByCode = new Map(billingCycles.map(cycle => [String(cycle.code), cycle]));
 
             document.querySelectorAll('[data-hosting-starting-price]').forEach(wrapper => {
@@ -146,10 +142,8 @@
                 }
             });
 
-            if (defaultBillingCycle?.code && cyclesByCode.has(defaultBillingCycle.code)) {
-                activePeriod = defaultBillingCycle.code;
-            } else if (!cyclesByCode.has(activePeriod)) {
-                activePeriod = billingCycles[0]?.code || '';
+            if (!customerSelectedPeriod || !cyclesByCode.has(activePeriod)) {
+                activePeriod = longestAvailableCycle(billingCycles)?.code || '';
             }
 
             const cards = Array.from(document.querySelectorAll('.plan-card[data-plan], .plan-row[data-plan]'));
@@ -200,8 +194,13 @@
         document.addEventListener('click', function (event) {
             const button = event.target.closest('.billing-btn[data-period], .clay-billing-btn[data-period]');
             if (!button) return;
-            setTimeout(() => applyPeriod(button.dataset.period), 0);
+            if (!billingCycles.some(cycle => cycle.code === button.dataset.period)) return;
+            customerSelectedPeriod = true;
+            activePeriod = button.dataset.period;
+            setTimeout(() => applyPeriod(activePeriod), 0);
         });
+
+        if (activePeriod) applyPeriod(activePeriod);
 
         const storedCurrency = localStorage.getItem('cch_currency');
         const currencyReady = window.cchCurrencyReady && typeof window.cchCurrencyReady.then === 'function'

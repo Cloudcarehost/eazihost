@@ -2,8 +2,15 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Collection;
+
 final class BillingCycleCatalog
 {
+    public static function longestAvailable(Collection $cycles): ?object
+    {
+        return $cycles->sortByDesc('months')->first();
+    }
+
     /**
      * WHMCS GetProducts pricing keys mapped to generic month-based labels.
      *
