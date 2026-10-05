@@ -33,17 +33,17 @@ foreach($data as $plan) {
 @endphp
 <x-hosting-layout title="Node.js Hosting | Build, Deploy & Grow" description="Developer-friendly Node.js hosting with NVMe storage, npm support, SSL, flexible resources, and 24/7 technical assistance.">
 @section('title', 'Node.js Hosting | Deploy Faster, Build Without Limits')
-@section('meta_description', 'Launch Node.js apps with optimized hosting, npm support, flexible resources, free SSL and 24/7 support from cloudcarehost.')
+@section('meta_description', 'Launch Node.js apps with optimized hosting, npm support, flexible resources, free SSL and 24/7 support from CloudCareHost.')
 @section('meta_keywords', 'node.js hosting, node.js server hosting, scalable node hosting, deploy node apps')
 <link rel="stylesheet" href="{{ asset('css/nodejs-premium.css') }}?v=3">
 <div class="nj-page">
   <section class="nj-hero" aria-labelledby="nodejs-title">
     <div class="nj-wrap nj-hero-grid">
-      <div>
+      <div class="hosting-hero-copy text-left">
         <span class="nj-kicker">Node.js hosting built for developers</span>
         <h1 id="nodejs-title">Fast, Reliable <br><em>Node.js Hosting</em></h1>
         <p class="nj-lead">Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.</p>
-        <div class="nj-hero-actions"><a href="#plansData" class="nj-btn">Get Started <span aria-hidden="true">↗</span></a><a href="#nodejs-deploy" class="nj-btn nj-btn-outline">See how deployment works</a></div>
+        <div class="hosting-hero-actions nj-hero-actions justify-center"><a href="#plansData" class="nj-btn">Get Started <span aria-hidden="true">↗</span></a><a href="#nodejs-deploy" class="nj-btn nj-btn-outline">See how deployment works</a></div>
         @if($startingPrice !== null)
         <p class="nj-starting">Starting from <strong>{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}</strong> /mo @if($maxDiscount > 0)<span class="nj-save">Save {{ (int) round($maxDiscount) }}%</span>@endif</p>
         @endif

@@ -1,8 +1,8 @@
 <x-user-layout>
-    @section('title', 'About Us - cloudcarehost')
-    @section('meta_description', 'Learn more about cloudcarehost – our mission, vision, and how we deliver secure, affordable, and reliable hosting solutions.')
-    @section('meta_keywords', 'about cloudcarehost, web hosting company, hosting services, secure hosting')
-    @section('meta_author', 'cloudcarehost')
+    @section('title', 'About Us - CloudCareHost')
+    @section('meta_description', 'Learn more about CloudCareHost – our mission, vision, and how we deliver secure, affordable, and reliable hosting solutions.')
+    @section('meta_keywords', 'about CloudCareHost, web hosting company, hosting services, secure hosting')
+    @section('meta_author', 'CloudCareHost')
 
     <style>
         .gradient-text {
@@ -85,13 +85,13 @@
 
         <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
             <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-gray-900 mb-6 leading-tight font-poppins">
-                About cloudcarehost
+                About CloudCareHost
             </h1>
             <h2 class="text-2xl md:text-3xl text-gray-800 font-semibold mb-6">
                 Hosting Built Around Your Digital Journey
             </h2>
             <p class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-10">
-                cloudcarehost provides fast, secure, and scalable hosting solutions for individuals, developers, and
+                CloudCareHost provides fast, secure, and scalable hosting solutions for individuals, developers, and
                 businesses. With reliable infrastructure and responsive support, we make hosting simpler so customers
                 can focus on building and growing online.
             </p>
@@ -112,7 +112,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div class="relative">
                     <div class="organic-shape bg-sky-100 absolute inset-0 transform -translate-x-4 translate-y-4"></div>
-                    <img src="{{ asset('images/cloudcarehost-vps-hero.webp') }}" alt="cloudcarehost Technology"
+                    <img src="{{ asset('images/cloudcarehost-vps-hero.webp') }}" alt="CloudCareHost Technology"
                         class="relative z-10 rounded-3xl shadow-2xl w-full object-cover aspect-video"
                         onerror="this.src='https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=1000';">
                 </div>
@@ -122,12 +122,12 @@
                         You Can Rely On. Support You Can Count On.</h3>
                     <div class="space-y-4 text-lg text-gray-600">
                         <p>
-                            cloudcarehost delivers reliable hosting built for businesses, developers, and websites that
+                            CloudCareHost delivers reliable hosting built for businesses, developers, and websites that
                             need consistent performance. Our infrastructure is designed with speed, security, and
                             scalability in mind, backed by responsive support when it matters most.
                         </p>
                         <p>
-                            With data centers in <strong>New York, London, Singapore, and Mumbai</strong>, cloudcarehost
+                            With data centers in <strong>New York, London, Singapore, and Mumbai</strong>, CloudCareHost
                             helps businesses deploy websites and applications closer to their audiences for reliable
                             connectivity and lower latency.
                         </p>
@@ -164,7 +164,7 @@
                 </div>
                 <div class="relative z-10 space-y-6 text-xl text-gray-700 leading-relaxed text-left md:text-center">
                     <p>
-                        At cloudcarehost, our mission is simple: <strong>make reliable hosting accessible, effortless,
+                        At CloudCareHost, our mission is simple: <strong>make reliable hosting accessible, effortless,
                             and ready for growth.</strong>
                     </p>
                     <p>
@@ -196,7 +196,7 @@
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-4xl md:text-5xl font-bold mb-6 font-poppins text-gray-900">What Do You Get?</h2>
                 <p class="text-lg text-gray-600">
-                    With cloudcarehost, hosting comes with more than server space. Customers get dependable
+                    With CloudCareHost, hosting comes with more than server space. Customers get dependable
                     infrastructure, transparent pricing, strong security, and real human support whenever help is
                     needed.
                 </p>
@@ -264,7 +264,7 @@
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-gray-900">Hassle-Free Migration</h3>
                     <p class="text-gray-600 leading-relaxed">
-                        Moving to cloudcarehost does not have to be complicated. Our migration assistance helps transfer
+                        Moving to CloudCareHost does not have to be complicated. Our migration assistance helps transfer
                         websites with minimal disruption, so getting started is simple.
                     </p>
                 </div>
@@ -277,7 +277,7 @@
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-gray-900">Transparent Pricing</h3>
                     <p class="text-gray-600 leading-relaxed">
-                        What you see is what you pay. cloudcarehost believes in clear, straightforward pricing with no
+                        What you see is what you pay. CloudCareHost believes in clear, straightforward pricing with no
                         hidden costs or unexpected charges.
                     </p>
                 </div>
@@ -297,12 +297,12 @@
         </div>
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-sm font-bold tracking-widest text-sky-600 uppercase mb-3">What Defines cloudcarehost?
+                <h2 class="text-sm font-bold tracking-widest text-sky-600 uppercase mb-3">What Defines CloudCareHost?
                 </h2>
                 <h3 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6 font-poppins">Hosting Built to Keep Up With
                     You</h3>
                 <p class="text-lg text-gray-600">
-                    Your hosting should support your growth, not stand in its way. cloudcarehost provides flexible
+                    Your hosting should support your growth, not stand in its way. CloudCareHost provides flexible
                     hosting solutions built to handle everything from a new website to growing businesses and demanding
                     applications.
                 </p>
@@ -331,7 +331,7 @@
                     <div>
                         <h4 class="text-2xl font-bold text-gray-900 mb-3">Security You Can Count On</h4>
                         <p class="text-gray-600 leading-relaxed">From SSL protection to server-level security,
-                            cloudcarehost takes a proactive approach to protecting websites, applications, and data.</p>
+                            CloudCareHost takes a proactive approach to protecting websites, applications, and data.</p>
                     </div>
                 </div>
 
@@ -465,7 +465,7 @@
 
             <div class="text-lg md:text-xl text-gray-600 leading-relaxed space-y-6">
                 <p>
-                    cloudcarehost is committed to providing the reliable infrastructure, security, performance, and
+                    CloudCareHost is committed to providing the reliable infrastructure, security, performance, and
                     human support customers need to build with confidence.
                 </p>
                 <p>
@@ -489,7 +489,7 @@
                 </div>
 
                 <h2 class="text-3xl md:text-5xl font-bold mb-8 font-poppins relative z-10">Build With Confidence. <br
-                        class="hidden sm:block">Grow With cloudcarehost.</h2>
+                        class="hidden sm:block">Grow With CloudCareHost.</h2>
                 <a href="{{ route('hosting.index') }}"
                     class="inline-block bg-white text-sky-600 font-bold text-lg py-4 px-10 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 relative z-10">
                     Explore Hosting Plans
@@ -503,10 +503,10 @@
         {
           "@@context": "https://schema.org",
           "@@type": "Organization",
-          "name": "cloudcarehost",
+          "name": "CloudCareHost",
           "url": "{{ url('/') }}",
           "logo": "{{ asset('images/cloudcarehost-logo.jpeg') }}",
-          "description": "cloudcarehost provides fast, secure, and scalable hosting solutions for individuals, developers, and businesses.",
+          "description": "CloudCareHost provides fast, secure, and scalable hosting solutions for individuals, developers, and businesses.",
           "contactPoint": {
             "@@type": "ContactPoint",
             "telephone": "+91 8788217891",

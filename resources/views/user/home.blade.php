@@ -244,7 +244,7 @@
   <section class="bg-hero-gradient section-hero relative">
     <div class="container max-w-screen-xl mx-auto px-4">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
-        <div class="text-center lg:text-left">
+        <div class="hosting-hero-copy text-left">
           <h1
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
             <span class="w-2 h-2 bg-primary rounded-full"></span>
@@ -256,7 +256,7 @@
             Reliable Hosting for Every Website
           </h2>
 
-          <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto lg:mx-0 mb-8">
+          <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-0 mb-8">
             Build and grow online with fast, secure hosting, flexible resources, and dependable support
             designed to keep websites performing smoothly from day one.
           </p>
@@ -265,7 +265,7 @@
             <div class="mb-8">
               <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
               <div class="text-4xl font-extrabold text-gray-900 font-poppins">
-                <div class="flex items-center justify-center lg:justify-start gap-3">
+                <div class="hosting-hero-price flex items-center justify-start flex-wrap gap-3">
                   <div class="hero-price-container">
                     <span class="hero-currency">{!! $currencyPrefix !!}</span><span
                       class="hero-price">{{ number_format($startingPrice, 2) }}</span><span
@@ -280,7 +280,7 @@
             </div>
           @endif
 
-          <div class="flex justify-center lg:justify-start">
+          <div class="hosting-hero-actions flex justify-center">
             <a href="#plans" class="cch-btn cch-btn-lg">Get Started</a>
           </div>
         </div>
@@ -294,7 +294,7 @@
               class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
               aria-hidden="true"></div>
             <img src="{{ asset('images/cloudcarehost-homepage-hero.webp') }}"
-              alt="cloudcarehost hosting — grow without limits with fast, secure, and reliable infrastructure"
+              alt="CloudCareHost hosting — grow without limits with fast, secure, and reliable infrastructure"
               width="1672" height="941" class="home-hero-img relative z-10 animate-float" loading="eager"
               decoding="async" fetchpriority="high">
           </div>
@@ -421,7 +421,7 @@
   <section class="py-6 md:py-16 relative overflow-hidden bg-white ">
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
       <div class="text-center max-w-3xl mx-auto mb-10 md:mb-8 md:mb-10 space-y-4">
-        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Why Choose cloudcarehost?
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Why Choose CloudCareHost?
         </h2>
       </div>
 
@@ -473,7 +473,7 @@
       <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-4 text-center">Hosting
         Solutions for Every Website</h2>
       <p class="text-neutral-500 text-lg text-center max-w-3xl mx-auto mb-8 md:mb-10 font-medium">Whether it is a
-        new website, growing business, online store, or resource-heavy application, cloudcarehost offers hosting
+        new website, growing business, online store, or resource-heavy application, CloudCareHost offers hosting
         solutions suited to different website requirements.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -616,7 +616,7 @@
           <h2 class="text-4xl md:text-5xl font-extrabold font-poppins leading-[1.2]">Built for Speed <br>from
             the <span class="text-blue-500">Ground Up</span></h2>
           <p class="text-neutral-400 text-xl font-medium leading-relaxed">
-            A fast website starts with the infrastructure behind it. cloudcarehost combines modern server
+            A fast website starts with the infrastructure behind it. CloudCareHost combines modern server
             technology, efficient caching, and optimized delivery to help websites load smoothly and respond
             quickly.
           </p>
@@ -780,7 +780,7 @@
       <div class="home-security-intro">
         <div>
           <h2 class="text-3xl md:text-5xl font-extrabold font-poppins tracking-tight text-gray-900">Security That Protects Your Business</h2>
-          <p class="text-lg text-gray-700 mt-4 leading-relaxed">Your website holds more than pages and files. It can carry customer information, business data, emails, and important account details. cloudcarehost brings multiple layers of protection together to help keep your website and hosting environment safer.</p>
+          <p class="text-lg text-gray-700 mt-4 leading-relaxed">Your website holds more than pages and files. It can carry customer information, business data, emails, and important account details. CloudCareHost brings multiple layers of protection together to help keep your website and hosting environment safer.</p>
         </div>
         <div class="home-security-art">
           <img src="{{ asset('images/cloudcarehost-security-clay.webp') }}" alt="Blue security shield protecting a website and hosting servers" width="800" height="600" loading="lazy" decoding="async">
@@ -887,7 +887,7 @@
           <h2 class="text-3xl md:text-4xl xl:text-5xl font-extrabold text-gray-900 font-poppins leading-[1.2]">Enterprise
             Infrastructure <br class="hidden sm:inline">You Can Trust</h2>
           <p class="text-base md:text-lg font-medium text-neutral-600 mt-4 leading-relaxed">Behind every website is an infrastructure that matters.
-            cloudcarehost uses performance-focused hosting infrastructure designed to provide dependable
+            CloudCareHost uses performance-focused hosting infrastructure designed to provide dependable
             resources, stable connectivity, and the foundation websites need to stay available.</p>
 
           <div class="inline-flex items-center gap-2.5 mt-6 mb-3">
@@ -1027,7 +1027,7 @@
       <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-4 text-center">Hosting
         Solutions for Every Industry</h2>
       <p class="text-neutral-500 text-lg text-center max-w-3xl mx-auto mb-8 md:mb-10 font-medium">Different
-        websites come with different demands. cloudcarehost provides hosting options that can support everything
+        websites come with different demands. CloudCareHost provides hosting options that can support everything
         from simple business websites to growing online stores, professional projects, and resource-intensive
         applications.</p>
 
@@ -1144,47 +1144,47 @@
       </div>
       <div class="home-features-panel">
         <table class="home-features-table">
-          <thead><tr><th scope="col">Feature</th><th scope="col">Traditional Hosts</th><th scope="col"><div class="home-features-brand">cloudcarehost <span>Our advantage</span></div></th></tr></thead>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Traditional Hosts</th><th scope="col"><div class="home-features-brand">CloudCareHost <span>Our advantage</span></div></th></tr></thead>
           <tbody>
             <tr>
               <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h.01M11 15h6"/></svg></span>NVMe SSD Storage</span></th>
               <td data-label="Traditional Hosts">Standard SATA / SSD</td>
-              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Fast NVMe storage for quicker data access.</span></td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Fast NVMe storage for quicker data access.</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span>LiteSpeed</span></th>
               <td data-label="Traditional Hosts">Apache / Nginx</td>
-              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Efficient requests. Faster content delivery.</span></td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Efficient requests. Faster content delivery.</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Free SSL</span></th>
               <td data-label="Traditional Hosts">Paid add-ons</td>
-              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Encrypted connections with free SSL.</span></td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Encrypted connections with free SSL.</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2"/></svg></span>Daily Backup</span></th>
               <td data-label="Traditional Hosts">Weekly / manual</td>
-              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Recent website copies, ready for recovery.</span></td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Recent website copies, ready for recovery.</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span>Malware Protection</span></th>
               <td data-label="Traditional Hosts">Limited / optional</td>
-              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Protection to detect and reduce common threats.</span></td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Protection to detect and reduce common threats.</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg></span>Free Migration</span></th>
               <td data-label="Traditional Hosts">Time-consuming DIY</td>
-              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Expert help to move your existing website.</span></td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Expert help to move your existing website.</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M20 17v1a3 3 0 0 1-3 3h-3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg></span>24/7 Support</span></th>
               <td data-label="Traditional Hosts">Limited hours</td>
-              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Technical help, whenever you need it.</span></td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Technical help, whenever you need it.</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17 14v7m-3-3h7"/></svg></span>One-Click Apps</span></th>
               <td data-label="Traditional Hosts">Manual setup</td>
-              <td data-label="cloudcarehost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Deploy popular apps with a simpler setup.</span></td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Deploy popular apps with a simpler setup.</span></td>
             </tr>
           </tbody>
         </table>
@@ -1205,7 +1205,7 @@
           Around the World</h2>
         <p class="text-neutral-500 font-medium">Good hosting is measured by more than server specifications. It
           is about the websites hosted, customers supported, and trust built over time. Here are a few numbers
-          that show the reach of cloudcarehost.</p>
+          that show the reach of CloudCareHost.</p>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-5 gap-8 divide-x divide-gray-200">
         <div class="text-center px-4">
@@ -1215,7 +1215,7 @@
           <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Websites
             Hosted</div>
           <p class="text-xs text-neutral-400 mt-2 hidden md:block">Thousands of websites rely on
-            cloudcarehost to keep their online presence up and running.</p>
+            CloudCareHost to keep their online presence up and running.</p>
         </div>
         <div class="text-center px-4">
           <div
@@ -1248,7 +1248,7 @@
             10+</div>
           <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Countries
             Served</div>
-          <p class="text-xs text-neutral-400 mt-2 hidden md:block">cloudcarehost supports website owners and
+          <p class="text-xs text-neutral-400 mt-2 hidden md:block">CloudCareHost supports website owners and
             businesses across multiple countries, bringing its hosting services to a growing global
             audience.</p>
         </div>
@@ -1261,7 +1261,7 @@
     <div class="max-w-3xl mx-auto px-4">
       <div class="text-center mb-6 space-y-3">
         <h2 class="text-4xl font-extrabold text-gray-900 font-poppins">Frequently Asked Questions About
-          cloudcarehost Hosting</h2>
+          CloudCareHost Hosting</h2>
       </div>
 
       <div class="space-y-2.5">
@@ -1280,25 +1280,25 @@
 
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
           <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
-            <span class="font-bold text-gray-900 text-lg">Does cloudcarehost provide free website
+            <span class="font-bold text-gray-900 text-lg">Does CloudCareHost provide free website
               migration?</span>
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
-            Yes, cloudcarehost offers free migration assistance for eligible websites. The migration team
-            can help transfer your website and hosting data to cloudcarehost and check the setup before the
+            Yes, CloudCareHost offers free migration assistance for eligible websites. The migration team
+            can help transfer your website and hosting data to CloudCareHost and check the setup before the
             final switch.
           </div>
         </div>
 
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
           <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
-            <span class="font-bold text-gray-900 text-lg">Is SSL included with cloudcarehost
+            <span class="font-bold text-gray-900 text-lg">Is SSL included with CloudCareHost
               hosting?</span>
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
-            Yes, SSL is included with eligible cloudcarehost hosting plans. An SSL certificate encrypts the
+            Yes, SSL is included with eligible CloudCareHost hosting plans. An SSL certificate encrypts the
             connection between your website and visitors and enables HTTPS, helping protect information
             exchanged through your website.
           </div>
@@ -1322,7 +1322,7 @@
             <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
-            Yes, cloudcarehost supports WordPress websites and offers WordPress hosting designed for users
+            Yes, CloudCareHost supports WordPress websites and offers WordPress hosting designed for users
             who want a hosting environment suited to running and managing WordPress.
           </div>
         </div>
