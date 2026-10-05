@@ -12,7 +12,7 @@
 <div><i class="far fa-check-circle mr-2"></i> DNS & Server configuration review</div>
 <div><i class="far fa-check-circle mr-2"></i> Post-migration testing</div>
 </div>
-<a href="#plansData" class="inline-block border-2 border-primary hover:bg-primary hover:text-white text-primary font-bold py-2.5 px-8 rounded-lg transition-colors text-sm"> Get Started </a>
+<a href="{{ route('contact') }}" class="inline-block border-2 border-primary hover:bg-primary hover:text-white text-primary font-bold py-2.5 px-8 rounded-lg transition-colors text-sm"> Get Started </a>
 </div>
 <!-- Right Image / Graphics -->
 <div class="md:w-1/2 flex justify-end relative z-10">

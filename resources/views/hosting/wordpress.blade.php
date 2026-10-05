@@ -1,8 +1,8 @@
 <x-hosting-layout title="Managed WordPress Hosting That Just Works"
-    description="Fast, secure WordPress hosting with the technical work handled for you. cloudcarehost keeps your website optimized, protected, updated, and ready for your visitors.">
+    description="Fast, secure WordPress hosting with the technical work handled for you. CloudCareHost keeps your website optimized, protected, updated, and ready for your visitors.">
     @section('title', 'Cheap Managed WordPress Hosting | Fast & Secure')
     @section('meta_description', 'Looking for cheap managed WordPress hosting? Get hassle-free management, fast speeds, free SSL & reliable support to keep your site running smoothly.')
-    @section('meta_keywords', 'managed wordpress hosting, fast wordpress hosting, secure wordpress, woocommerce hosting, cloudcarehost')
+    @section('meta_keywords', 'managed wordpress hosting, fast wordpress hosting, secure wordpress, woocommerce hosting, CloudCareHost')
     <style>
         html {
             scroll-behavior: smooth;
@@ -135,13 +135,13 @@
     <section class="bg-hero-gradient section-hero pt-6 lg:pt-10 pb-10 sm:pb-12 lg:pb-16 relative overflow-hidden">
         <div
             class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-12 lg:mt-0">
-            <div>
+            <div class="hosting-hero-copy text-left">
                 <h1
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
                     <span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Managed WordPress Hosting</h1>
                 <h2 class="text-4xl lg:text-5xl font-bold font-poppins mb-6 text-gray-900 leading-tight"> Managed WordPress Hosting That Just Works </h2>
                 <p class="text-xl text-gray-600 mb-8 leading-relaxed"> Fast, secure WordPress hosting with the technical
-                    work handled for you. cloudcarehost keeps your website optimized, protected, updated, and ready for
+                    work handled for you. CloudCareHost keeps your website optimized, protected, updated, and ready for
                     your visitors. </p>
                 <ul class="feature-list text-gray-700 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
                     <li>Fully Managed WordPress</li>
@@ -152,7 +152,7 @@
                     <div class="mb-8"> <span
                             class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
                         <div class="text-4xl font-extrabold text-gray-900 font-poppins">
-                            <div class="flex items-center justify-center lg:justify-start gap-3">
+                            <div class="hosting-hero-price flex items-center justify-start flex-wrap gap-3">
                                 <div class="hero-price-container">
                                     <span class="hero-currency">{!! $currencyPrefix !!}</span><span
                                         class="hero-price">{{ number_format($startingPrice, 2) }}</span><span
@@ -165,10 +165,10 @@
                                 </div>
                             </div>
                         </div>
-                </div> @endif <div class="flex flex-col sm:flex-row gap-4 items-center mt-12 lg:mt-0"> <a
+                </div> @endif <div class="hosting-hero-actions flex flex-col gap-4 items-center justify-center mt-12 lg:mt-0"> <a
                         href="#plansData"
-                        class="inline-block bg-primary hover:bg-primary !text-white hover:!text-white font-semibold py-4 px-10 rounded-xl transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] text-center w-full sm:w-auto">
-                        Get Started Now </a> <span class="text-sm text-gray-600"><i
+                        class="inline-block bg-primary hover:bg-primary !text-white hover:!text-white font-semibold py-4 px-10 rounded-xl transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] text-center w-auto">
+                        Get Started Now </a> <span class="text-sm text-gray-600 self-start"><i
                             class="fas fa-check-circle text-primary mr-2"></i> Trusted by Businesses, Agencies &
                         Developers</span> </div>
             </div>
@@ -203,7 +203,7 @@
                     Built-in <span class="text-blue-600">Reliability & Performance</span>
                 </h2>
                 <p class="text-lg text-gray-600 leading-relaxed">
-                    Your WordPress website deserves hosting you can rely on every day. cloudcarehost combines dependable
+                    Your WordPress website deserves hosting you can rely on every day. CloudCareHost combines dependable
                     infrastructure, proactive management, and responsive support to keep websites running smoothly as
                     they grow.
                 </p>
@@ -540,7 +540,7 @@
                 </div>
             </div>
         </div>
-    </section> <!-- 5. Why Businesses Prefer & Why cloudcarehost -->
+    </section> <!-- 5. Why Businesses Prefer & Why CloudCareHost -->
     <section class="bg-white py-8 lg:py-16 !pt-8 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16"> <span
@@ -624,8 +624,8 @@
                     <i class="fab fa-wordpress text-8xl text-blue-600"></i>
                 </div>
                 <div class="relative z-10">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Why cloudcarehost?</h3>
-                    <p class="text-gray-700 text-lg leading-relaxed">cloudcarehost combines managed WordPress hosting,
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Why CloudCareHost?</h3>
+                    <p class="text-gray-700 text-lg leading-relaxed">CloudCareHost combines managed WordPress hosting,
                         reliable infrastructure, security, backups, migration assistance, and 24/7 expert support in one
                         simple hosting solution. You get the freedom of WordPress without having to manage every
                         technical detail behind your website.</p>
@@ -638,7 +638,7 @@
             <h2 class="text-3xl font-bold mb-6 text-center font-poppins text-gray-900">How Managed WordPress Hosting
                 Works</h2>
             <p class="text-gray-600 text-center text-lg mb-16 max-w-3xl mx-auto">Getting started is simple. Choose your
-                plan, launch your WordPress website, and let cloudcarehost take care of the technical work behind it.
+                plan, launch your WordPress website, and let CloudCareHost take care of the technical work behind it.
             </p>
 
             <div class="relative">
@@ -685,7 +685,7 @@
                         <div
                             class="bg-gray-50/50 hover:bg-white p-6 rounded-2xl border border-gray-200 border-gray-100 shadow-lg hover:shadow-xl group-hover:border-primary/30 transition-all w-full h-full">
                             <h3 class="font-bold text-gray-900 text-lg mb-3">We Handle the Technical Work</h3>
-                            <p class="text-sm text-gray-600">cloudcarehost helps manage updates, security, backups,
+                            <p class="text-sm text-gray-600">CloudCareHost helps manage updates, security, backups,
                                 performance, and routine hosting tasks.</p>
                         </div>
                     </div>
@@ -706,11 +706,11 @@
                 </div>
             </div>
         </div>
-    </section> <!-- 7. Why Choose cloudcarehost (Detailed) -->
+    </section> <!-- 7. Why Choose CloudCareHost (Detailed) -->
     <section class="bg-white py-8 lg:py-16 !pt-4 relative z-10">
         <div class="container max-w-screen-xl mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-gray-900 mb-4">Why Choose cloudcarehost?
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins text-gray-900 mb-4">Why Choose CloudCareHost?
                 </h2>
                 <p class="text-gray-600 text-lg max-w-3xl mx-auto">Choosing a WordPress host is about more than
                     comparing storage, bandwidth, and monthly prices. The real difference shows up when your website is
@@ -722,7 +722,7 @@
                     <i
                         class="fab fa-wordpress text-4xl text-primary mb-6 group-hover:text-gray-900 transition-colors"></i>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">WordPress-Focused Hosting</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">cloudcarehost provides hosting specifically suited
+                    <p class="text-gray-600 text-sm leading-relaxed">CloudCareHost provides hosting specifically suited
                         to WordPress websites, with an environment designed around the way WordPress sites are built,
                         managed, and used.</p>
                 </div>
@@ -731,7 +731,7 @@
                     <i
                         class="fas fa-tachometer-alt text-4xl text-primary mb-6 group-hover:text-gray-900 transition-colors"></i>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Performance You Can Rely On</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">Your hosting infrastructure matters. cloudcarehost
+                    <p class="text-gray-600 text-sm leading-relaxed">Your hosting infrastructure matters. CloudCareHost
                         uses NVMe SSD storage and LiteSpeed Web Server technology to provide a responsive environment
                         for websites where speed and smooth performance matter.</p>
                 </div>
@@ -741,7 +741,7 @@
                         class="fas fa-shield-alt text-4xl text-primary mb-6 group-hover:text-gray-900 transition-colors"></i>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Security Built Into the Hosting</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Security should not be something you think about
-                        only after a problem occurs. cloudcarehost combines SSL, backups, and security-focused hosting
+                        only after a problem occurs. CloudCareHost combines SSL, backups, and security-focused hosting
                         practices to help keep WordPress websites protected.</p>
                 </div>
                 <div
@@ -750,7 +750,7 @@
                         class="fas fa-headset text-4xl text-primary mb-6 group-hover:text-gray-900 transition-colors"></i>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Support From Real People</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">When you need help, you should not have to search
-                        through endless documentation before getting an answer. cloudcarehost provides 24/7 support to
+                        through endless documentation before getting an answer. CloudCareHost provides 24/7 support to
                         help customers deal with hosting and website-related issues.</p>
                 </div>
                 <div
@@ -759,7 +759,7 @@
                         class="fas fa-chart-line text-4xl text-primary mb-6 group-hover:text-gray-900 transition-colors"></i>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Reliable Hosting for Growing Websites</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">A website can start small and become an important
-                        part of a business. cloudcarehost provides the infrastructure and hosting resources needed to
+                        part of a business. CloudCareHost provides the infrastructure and hosting resources needed to
                         support that growth without making the setup unnecessarily complicated.</p>
                 </div>
                 <div
@@ -767,7 +767,7 @@
                     <i
                         class="fas fa-handshake text-4xl text-primary mb-6 group-hover:text-gray-900 transition-colors"></i>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">A Hosting Partner, Not Just a Server</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">cloudcarehost aims to make hosting easier to manage
+                    <p class="text-gray-600 text-sm leading-relaxed">CloudCareHost aims to make hosting easier to manage
                         from day one. From free website migration to managed WordPress services and ongoing support, the
                         focus is on giving website owners a dependable place to host, manage, and grow their WordPress
                         websites.</p>
@@ -946,7 +946,7 @@
                 <h2 class="text-4xl md:text-5xl font-bold font-poppins text-gray-900 mb-6 leading-tight">Fast. Secure.
                     Uncompromised.</h2>
                 <p class="text-gray-600 text-lg leading-relaxed">Your WordPress website is part of your business.
-                    cloudcarehost combines several layers of protection, recovery features, and advanced caching
+                    CloudCareHost combines several layers of protection, recovery features, and advanced caching
                     protocols to keep your website completely dependable and lightning-fast.</p>
             </div>
 
@@ -1171,7 +1171,7 @@
                             Managed <span class="text-blue-600">WordPress Experience</span></h2>
                         <p class="text-gray-600 mb-8 leading-relaxed text-lg">WordPress gives you plenty of control, but
                             you should not have to spend every week maintaining the technical side of your website.
-                            cloudcarehost takes care of routine hosting responsibilities so you can get back to
+                            CloudCareHost takes care of routine hosting responsibilities so you can get back to
                             business.</p>
                     </div>
                     <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -1332,7 +1332,7 @@
                         <h2 class="text-4xl font-bold font-poppins text-gray-900 mb-6 leading-tight">Managed WordPress
                             Hosting <span class="text-blue-600 block mt-2 text-3xl">for Every Website Type</span></h2>
                         <p class="text-gray-600 text-lg leading-relaxed">Different websites precisely have utterly
-                            different priorities. cloudcarehost inherently provides a managed WordPress ecosystem
+                            different priorities. CloudCareHost inherently provides a managed WordPress ecosystem
                             customized to heavily absolutely support diverse, massively high-performance rigid
                             requirements.</p>
                     </div>
@@ -1607,7 +1607,7 @@
                         Can I Move My Existing WordPress Website to Managed Hosting? <i
                             class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button>
                     <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">Yes, you can migrate an existing
-                        WordPress website to managed hosting without rebuilding it. cloudcarehost also provides free
+                        WordPress website to managed hosting without rebuilding it. CloudCareHost also provides free
                         migration assistance to make the transfer easier.</div>
                 </div>
             </div>
@@ -1655,7 +1655,7 @@
               "name": "Can I Move My Existing WordPress Website to Managed Hosting?",
               "acceptedAnswer": {
                 "@@type": "Answer",
-                "text": "Yes, you can migrate an existing WordPress website to managed hosting without rebuilding it. cloudcarehost also provides free migration assistance to make the transfer easier."
+                "text": "Yes, you can migrate an existing WordPress website to managed hosting without rebuilding it. CloudCareHost also provides free migration assistance to make the transfer easier."
               }
             }
           ]

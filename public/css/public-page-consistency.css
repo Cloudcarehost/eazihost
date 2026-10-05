@@ -79,3 +79,48 @@ body:has(.cch-public-content:not(.cch-domain-page)) footer { background-color:#f
     color:#166534 !important;
 }
 .cch-public-content .hero-discount-badge :is(span,strong,em) { color:#166534 !important; }
+
+/* Hosting hero copy stays left-aligned at every breakpoint; only actions center. */
+.cch-public-content .hosting-hero-copy,
+.cch-public-content .hosting-hero-copy :is(h1,h2,p,ul) { text-align:left !important; }
+.cch-public-content .hosting-hero-copy > :is(h1,h2,p,ul) { margin-inline:0 !important; }
+.cch-public-content .hosting-hero-price { display:flex; justify-content:flex-start !important; flex-wrap:wrap; }
+.cch-public-content .hosting-hero-actions { display:flex; width:100%; align-items:center; justify-content:center !important; }
+.cch-public-content .hosting-hero-actions > a { width:auto !important; max-width:100%; text-align:center !important; }
+
+/* One top inset on phones: do not stack section and inner-wrapper spacing. */
+@media (max-width: 767px) {
+    .cch-public-content .cch-page-hero {
+        padding-top: 24px !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+    .cch-public-content .cch-page-hero > :is(.container,.nj-wrap,.wcm-wrap,[class*="max-w-"]) {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+    .cch-public-content .cch-page-hero :is(.hosting-hero-copy,h1,.cch-hero-title) {
+        margin-top: 0 !important;
+    }
+}
+
+/* VPS benefits cards fit narrow phones without squeezing the terminal artwork. */
+@media (max-width: 767px) {
+    .cch-public-content .vps-benefits-grid { grid-template-columns:minmax(0,1fr); gap:20px; }
+    .cch-public-content .vps-benefits-grid > div { min-width:0; padding:20px; border-radius:20px; gap:20px; }
+    .cch-public-content .vps-benefits-grid > div > div { min-width:0; max-width:100%; }
+    .cch-public-content .vps-benefits-grid img { width:180px; max-width:80%; margin-inline:auto; }
+    .cch-public-content .vps-benefits-grid .h-48 { height:auto; min-height:0; flex-grow:0; margin-bottom:0; }
+    .cch-public-content .vps-benefits-terminal { width:100%; max-width:280px; }
+    .cch-public-content .vps-benefits-terminal .flex { flex-wrap:wrap; }
+    .cch-public-content .vps-benefits-terminal :is(div,span) { font-size:12px !important; overflow-wrap:anywhere; }
+    .cch-public-content .vps-benefits-terminal .font-mono { padding:12px; }
+    .cch-public-content .vps-benefits-grid .mt-auto { margin-top:0; }
+    .cch-public-content .vps-benefits > .container > h2 { margin-bottom:24px; }
+}
+
+/* Domain search keeps the field left-aligned and centers its action below it. */
+.cch-public-content .domain-hero .search-wrap { margin-inline:0; }
+.cch-public-content .domain-hero #domainSearchForm { display:flex; flex-direction:column; gap:16px; align-items:center; }
+.cch-public-content .domain-hero .search-input { padding-inline:24px; text-align:left; }
+.cch-public-content .domain-hero .search-btn { position:static; width:auto; max-width:100%; padding:16px 24px; text-align:center; }

@@ -17,11 +17,11 @@
     @endphp
     <link rel="canonical" href="{{ $pageCanonical }}">
 
-    <title>@yield('title', 'cloudcarehost')</title>
+    <title>@yield('title', 'CloudCareHost')</title>
     <meta name="description"
-        content="@yield('meta_description', 'cloudcarehost provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with cloudcarehost.')">
-    <meta name="author" content="@yield('meta_author', 'cloudcarehost')">
-    <meta name="title" content="@yield('meta_title', 'cloudcarehost')">
+        content="@yield('meta_description', 'CloudCareHost provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with CloudCareHost.')">
+    <meta name="author" content="@yield('meta_author', 'CloudCareHost')">
+    <meta name="title" content="@yield('meta_title', 'CloudCareHost')">
 
     <link rel="icon" href="{{ asset('images/fevicon new 1.png') }}?v={{ time() }}" type="image/png">
 
@@ -42,7 +42,7 @@
     @include('user.partials.navigation')
 
     <main class="cch-public-content {{ request()->routeIs('domain-name') ? 'cch-domain-page' : '' }}">{!! app(\App\Services\PublicPagePresentationService::class)->prepare((string) $slot) !!}</main>
-    <link rel="stylesheet" href="{{ asset('css/public-page-consistency.css') }}?v=20261004">
+    <link rel="stylesheet" href="{{ asset('css/public-page-consistency.css') }}?v=20261005-all-heroes">
     <script src="{{ asset('js/public-page-contrast.js') }}?v=20261004" defer></script>
 
     @include('user.partials.footer')
@@ -125,10 +125,10 @@
         {
           "@@context": "https://schema.org",
           "@@type": "Organization",
-          "name": "cloudcarehost",
+          "name": "CloudCareHost",
           "url": "{{ url('/') }}",
           "logo": "{{ asset('images/cloudcarehost-logo.jpeg') }}",
-          "description": "cloudcarehost is a next-generation hosting provider delivering fast, secure and affordable hosting solutions worldwide.",
+          "description": "CloudCareHost is a next-generation hosting provider delivering fast, secure and affordable hosting solutions worldwide.",
           "address": {
             "@@type": "PostalAddress",
             "streetAddress": "Plot No H 16, MIDC Rd, Near Ambad Gaon",

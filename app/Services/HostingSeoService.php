@@ -112,7 +112,7 @@ final class HostingSeoService
         $origin = $this->origin($url);
         $image = $this->absoluteUrl($xpath->evaluate('string(//img[@id="hero"]/@src)'), $origin)
             ?? $origin.'/images/cloudcarehost-logo.jpeg';
-        $organization = ['@type' => 'Organization', 'name' => 'cloudcarehost'];
+        $organization = ['@type' => 'Organization', 'name' => 'CloudCareHost'];
 
         // Replace old page scripts with one graph, preserving company details.
         foreach ($xpath->query('//script[@type="application/ld+json"]') as $script) {
@@ -129,7 +129,7 @@ final class HostingSeoService
             $organization,
             [
                 '@type' => 'WebSite', '@id' => $origin.'/#website',
-                'url' => $origin.'/', 'name' => 'cloudcarehost',
+                'url' => $origin.'/', 'name' => 'CloudCareHost',
                 'publisher' => ['@id' => $organization['@id']],
             ],
             [
@@ -194,7 +194,7 @@ final class HostingSeoService
         $head = '<link rel="canonical" href="'.e($url).'">'."\n";
         $head .= '<meta name="title" content="'.e($title).'">'."\n";
         foreach ([
-            'og:type' => 'website', 'og:site_name' => 'cloudcarehost',
+            'og:type' => 'website', 'og:site_name' => 'CloudCareHost',
             'og:title' => $title, 'og:description' => $description, 'og:url' => $url, 'og:image' => $image,
             'twitter:card' => 'summary_large_image', 'twitter:title' => $title,
             'twitter:description' => $description, 'twitter:image' => $image,

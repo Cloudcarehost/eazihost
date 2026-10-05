@@ -7,7 +7,7 @@
         
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="max-w-4xl mx-auto text-center">
-                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>Latest from cloudcarehost</h1>
+                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>Latest from CloudCareHost</h1>
                 <h2 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight leading-tight">
                     Insights for the <br>
                     Modern Web

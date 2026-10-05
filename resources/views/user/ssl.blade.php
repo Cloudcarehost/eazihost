@@ -1,6 +1,6 @@
 <x-user-layout>
-    @section('title', 'Buy SSL Certificate | Secure Your Website with HTTPS - cloudcarehost')
-    @section('meta_description', 'Protect your website data, enable HTTPS, and give visitors confidence with SSL certificates from cloudcarehost.')
+    @section('title', 'Buy SSL Certificate | Secure Your Website with HTTPS - CloudCareHost')
+    @section('meta_description', 'Protect your website data, enable HTTPS, and give visitors confidence with SSL certificates from CloudCareHost.')
     @section('meta_keywords', 'buy ssl certificate, website ssl security, ssl for website, https ssl certificate, affordable ssl certificates, wildcard ssl, trusted ssl provider')
 
     <link rel="stylesheet" href="{{ asset('css/service-page-spacing.css') }}?v=20261004">
@@ -9,15 +9,15 @@
     <section class="relative bg-white text-gray-900 overflow-hidden pt-4 pb-16 lg:pt-8 lg:pb-24">
         <div class="container mx-auto px-6 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                <div class="max-w-2xl">
+                <div class="hosting-hero-copy max-w-2xl text-left">
                     <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>Secure Your Website</h1>
                     <h2 class="text-4xl md:text-6xl font-bold font-poppins mb-6 leading-tight text-gray-900">
                         SSL Certificates for Secure Websites
                     </h2>
                     <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                        Protect website data, enable HTTPS, and give visitors confidence with SSL certificates from cloudcarehost. Secure connections help keep sensitive information encrypted while displaying the HTTPS padlock that visitors expect from a trustworthy website.
+                        Protect website data, enable HTTPS, and give visitors confidence with SSL certificates from CloudCareHost. Secure connections help keep sensitive information encrypted while displaying the HTTPS padlock that visitors expect from a trustworthy website.
                     </p>
-                    <div class="flex flex-wrap gap-4">
+                    <div class="hosting-hero-actions flex flex-wrap justify-center gap-4">
                         <a href="#plans-section" class="bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-lg font-bold transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-primary/30 flex items-center">
                             Get SSL Certificate <i class="fas fa-arrow-right ml-2"></i>
                         </a>
@@ -583,7 +583,7 @@
                         
                         <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200">
                             <h4 class="text-xl font-bold mb-4 flex items-center text-gray-900"><i class="fas fa-headset text-primary mr-3"></i> Need Help Installing Your SSL?</h4>
-                            <p class="text-gray-600 mb-6">Get help with SSL validation, installation, HTTPS configuration, and certificate-related issues from the cloudcarehost support team.</p>
+                            <p class="text-gray-600 mb-6">Get help with SSL validation, installation, HTTPS configuration, and certificate-related issues from the CloudCareHost support team.</p>
                             <a href="{{ route('contact') }}" class="btn-accent bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-xl font-bold transition-all shadow-md inline-flex items-center">
                                 Get SSL Support <i class="fas fa-arrow-right ml-2"></i>
                             </a>
@@ -632,13 +632,13 @@
         </div>
     </section>
 
-    <!-- Why Choose cloudcarehost & Who Needs SSL -->
+    <!-- Why Choose CloudCareHost & Who Needs SSL -->
     <section class="py-24 bg-white">
         <div class="container mx-auto px-6 max-w-screen-xl">
             <!-- Why Choose -->
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6 font-poppins">Why Choose cloudcarehost for SSL Certificates?</h2>
-                <p class="text-lg text-gray-600">cloudcarehost provides SSL solutions designed to make website security easier to manage, whether the certificate is being installed on a straightforward website or a more complex hosting environment.</p>
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6 font-poppins">Why Choose CloudCareHost for SSL Certificates?</h2>
+                <p class="text-lg text-gray-600">CloudCareHost provides SSL solutions designed to make website security easier to manage, whether the certificate is being installed on a straightforward website or a more complex hosting environment.</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-24">
