@@ -9,7 +9,7 @@
     @php
         $pageTitle = $meta['title'] ?? 'Cloud Care Host';
         $pageDescription = $meta['description'] ?? 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.';
-        $pageCanonical = $meta['canonical'] ?? url()->current();
+        $pageCanonical = request()->url();
         $pageImage = $meta['image'] ?? asset('images/cloudcarehost-logo.jpeg');
         $pageType = $meta['type'] ?? 'website';
         $socialTitle = ($meta['og_title'] ?? null) ?: $pageTitle;

@@ -21,9 +21,7 @@ final class HostingSeoService
 
     public function pageUrl(Request $request, string $slug): string
     {
-        $origin = in_array(strtolower($request->getHost()), ['cloudcarehost.com', 'www.cloudcarehost.com'], true)
-            ? 'https://cloudcarehost.com'
-            : $request->getSchemeAndHttpHost();
+        $origin = $request->getSchemeAndHttpHost();
 
         return $origin.'/'.rawurlencode($slug);
     }
