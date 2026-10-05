@@ -80,7 +80,7 @@ body:has(.cch-public-content:not(.cch-domain-page)) footer { background-color:#f
 }
 .cch-public-content .hero-discount-badge :is(span,strong,em) { color:#166534 !important; }
 
-/* Hosting hero copy stays left-aligned at every breakpoint; only actions center. */
+/* Hero copy stays left-aligned; actions center only on phones. */
 .cch-public-content .hosting-hero-copy,
 .cch-public-content .hosting-hero-copy :is(h1,h2,p,ul) { text-align:left !important; }
 .cch-public-content .hosting-hero-copy > :is(h1,h2,p,ul) { margin-inline:0 !important; }
@@ -124,3 +124,14 @@ body:has(.cch-public-content:not(.cch-domain-page)) footer { background-color:#f
 .cch-public-content .domain-hero #domainSearchForm { display:flex; flex-direction:column; gap:16px; align-items:center; }
 .cch-public-content .domain-hero .search-input { padding-inline:24px; text-align:left; }
 .cch-public-content .domain-hero .search-btn { position:static; width:auto; max-width:100%; padding:16px 24px; text-align:center; }
+
+@media (min-width: 768px) {
+    .cch-public-content .hosting-hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start !important;
+        align-items: center;
+    }
+    .cch-public-content .hosting-hero-actions > .self-start { align-self: center; }
+    .cch-public-content .domain-hero #domainSearchForm { align-items: flex-start; }
+}
