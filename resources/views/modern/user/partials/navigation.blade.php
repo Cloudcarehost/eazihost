@@ -66,7 +66,7 @@
                 </li>
 
                 <li class="relative nav-item flex items-center">
-                    <a href="{{ route('ai-builder') }}"
+                    <a href="{{ url('/ai-website-builder') }}"
                         class="nav-link font-bold text-gray-900 group-hover:text-primary transition-all flex items-center gap-1.5">
                         <i class="fas fa-magic text-[#0EA5E9]"></i>
                         AI Builder
@@ -93,7 +93,7 @@
                             <i class="fas fa-headset text-primary"></i>
                             <span><strong>Contact Us</strong><small>24/7 expert support</small></span>
                         </a>
-                        <a href="{{ route('blog') }}" class="nav-dropdown-item">
+                        <a href="{{ url('/blog') }}" class="nav-dropdown-item">
                             <i class="fas fa-newspaper text-primary"></i>
                             <span><strong>Blog</strong><small>Latest news and tips</small></span>
                         </a>
@@ -171,7 +171,7 @@
                     </ul>
                 </li>
                 <li class="border-b border-gray-100">
-                    <a href="{{ route('ai-builder') }}"
+                    <a href="{{ url('/ai-website-builder') }}"
                         class="flex items-center gap-2 py-3 text-gray-900 font-bold hover:text-[#0EA5E9]">
                         <i class="fas fa-magic text-[#0EA5E9]"></i>
                         <span>AI Builder</span>
@@ -195,7 +195,7 @@
                                 class="block py-2 text-gray-600 hover:text-primary">Knowledgebase</a></li>
                         <li><a href="{{ route('contact') }}"
                                 class="block py-2 text-gray-600 hover:text-primary">Contact Us</a></li>
-                        <li><a href="{{ route('blog') }}"
+                        <li><a href="{{ url('/blog') }}"
                                 class="block py-2 text-gray-600 hover:text-primary">Blog</a></li>
                     </ul>
                 </li>
