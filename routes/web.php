@@ -14,7 +14,7 @@ use App\Http\Controllers\CategoryController;
 // Route::get('/', function () {
 //     return view('welcome');
 // });
-Route::get('/', [HostingController::class, 'userHome'])->name('user.home');
+Route::get('/', [\App\Http\Controllers\PublishedHostingController::class, 'home'])->name('user.home');
 
 Route::get('/terms-of-service', function () {
     return view('user.terms');
@@ -73,7 +73,7 @@ Route::post('/api/currency/set', function (Illuminate\Http\Request $request) {
 })->name('api.currency.set');
 
 // Hosting Routes
-Route::get('/shared-hosting', [HostingController::class, 'shared'])->name('hosting.shared');
+Route::get('/shared-hosting', [\App\Http\Controllers\PublishedHostingController::class, 'shared'])->name('hosting.shared');
 Route::get('/wordpress-hosting', [HostingController::class, 'wordpress'])->name('hosting.wordpress');
 Route::get('/woocommerce-hosting', [HostingController::class, 'woocommerce'])->name('hosting.woocommerce');
 Route::get('/vps-hosting', [HostingController::class, 'vps'])->name('hosting.vps');
@@ -172,3 +172,6 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact');
 Route::resource('categories', CategoryController::class)->except(['show']);
 
 require __DIR__ . '/auth.php';
+
+Route::get('/api/plans', [\App\Http\Controllers\PublishedHostingController::class, 'plansData']);
+Route::get('/cloud-hosting', [HostingController::class, 'cloud'])->name('hosting.cloud');

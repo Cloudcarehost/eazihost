@@ -1,668 +1,2183 @@
+@php
+  $startingPrice = null;
+  $maxDiscount = 0;
+  $currencyPrefix = '$';
+  foreach ($data as $plan) {
+    $price = null;
+    $discount = 0;
+    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
+      $price = $plan->usd_triennially / 36;
+      $discount = $plan->usd_discounted_triennially ?? 0;
+    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
+      $price = $plan->usd_biennially / 24;
+      $discount = $plan->usd_discounted_biennially ?? 0;
+    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
+      $price = $plan->usd_annually / 12;
+      $discount = $plan->usd_discounted_annually ?? 0;
+    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) {
+      $price = $plan->usd_semiannually / 6;
+      $discount = $plan->usd_discounted_semiannually ?? 0;
+    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) {
+      $price = $plan->usd_quarterly / 3;
+      $discount = $plan->usd_discounted_quaterly ?? 0;
+    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
+      $price = $plan->usd_monthly;
+      $discount = 0;
+    }
+    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
+      $startingPrice = $price;
+      $maxDiscount = $discount;
+      $currencyPrefix = $plan->usd_prefix;
+    }
+  }
+@endphp
+
 <x-user-layout>
-    @section('title', 'Web Hosting & Domain Services | Fast, Secure & Reliable - CloudCareHost')
-    @section('meta_description', 'Fast and secure hosting from CloudCareHost. Get shared, VPS, and dedicated servers, domain registration, SSL certificates, and 24/7 support.')
-    @section('meta_keywords', 'web hosting, cloud hosting, vps hosting, high availability vps, dedicated server hosting, reseller hosting, wordpress hosting, buy domain name, secure ssl certificates, best hosting provider')
-    @section('meta_author', 'Cloud Care Host')
+<!-- cch-page-presentation:v2 -->
+  @section('title', 'CloudCareHost | Reliable Hosting Built for Growth')
+  @section('meta_description', 'Power your website with reliable, high-performance hosting built for speed, security & growth. Get dependable infrastructure and expert support.')
 
-    <!-- Hero Section (UltaHost-Inspired Main Banner Card) -->
-    <section class="relative overflow-hidden py-12 md:py-16 bg-black">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="relative bg-[#0d0d0d] border border-white/5 rounded-[2.5rem] p-8 md:p-16 overflow-hidden">
-                <!-- Background subtle glow -->
-                <div class="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <style>
+    /* Advanced Premium UI Styles */
+    .aurora-bg {
+      background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+      position: relative;
+      overflow: hidden;
+    }
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-                    <!-- Left Column: Content -->
-                    <div class="lg:col-span-7 space-y-6 text-left">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                            <span class="w-1.5 h-1.5 bg-blue-400 rounded-full animate-ping"></span>
-                            Next-Generation NVMe SSD Hosting
-                        </div>
-                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight font-montserrat">
-                            Reliable hosting <br>
-                            built for your <br>
-                            <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
-                                success
-                            </span>
-                        </h1>
-                        <p class="text-lg text-neutral-400 max-w-xl leading-relaxed">
-                            CloudCareHost delivers web hosting, cloud infrastructure, and development services from Nashik, India. We keep your sites fast and your data secure.
-                        </p>
+    .aurora-bg::before,
+    .aurora-bg::after {
+      content: '';
+      position: absolute;
+      filter: blur(100px);
+      opacity: 0.5;
+      z-index: 0;
+      border-radius: 50%;
+      animation: float-aurora 25s infinite ease-in-out alternate;
+    }
 
-                        <div class="flex flex-wrap gap-4 pt-4">
-                            <a href="#plansData" class="btn-accent px-8 py-4 rounded-xl font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:shadow-blue-500/30">
-                                Get started
-                            </a>
-                            <a href="#what-we-offer" class="px-8 py-4 rounded-xl font-bold text-gray-300 hover:text-white transition-all border border-neutral-800 hover:bg-neutral-900 bg-black/40">
-                                Learn more
-                            </a>
-                        </div>
-                    </div>
+    .aurora-bg::before {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+      top: -100px;
+      left: -100px;
+    }
 
-                    <!-- Right Column: Video/Image Graphic -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative rounded-2xl overflow-hidden border border-white/5 w-full aspect-[4/3] bg-neutral-900 flex items-center justify-center group">
-                            <img src="{{ asset('images/shared_hero.png') }}" alt="CloudCareHost Success illustration" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700">
-                            <!-- Play button overlay -->
-                            <div class="relative z-10 w-16 h-16 bg-white text-black rounded-full flex items-center justify-center shadow-2xl cursor-pointer transform group-hover:scale-110 transition-transform">
-                                <i class="fas fa-play text-lg ml-1"></i>
-                            </div>
-                        </div>
-                    </div>
+    .aurora-bg::after {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+      bottom: -100px;
+      right: -50px;
+      animation-delay: -10s;
+    }
+
+    @keyframes float-aurora {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(100px, 150px) scale(1.1);
+      }
+
+      100% {
+        transform: translate(-50px, 80px) scale(0.9);
+      }
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    }
+
+    .clay-card {
+      background: #ffffff;
+      border-radius: 2.5rem;
+      box-shadow:
+        inset 6px 6px 12px rgba(255, 255, 255, 1),
+        inset -6px -6px 12px rgba(0, 0, 0, 0.03),
+        10px 10px 20px rgba(0, 0, 0, 0.04),
+        -10px -10px 20px rgba(255, 255, 255, 1);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .home-hero-media {
+      width: 100%;
+      max-width: 22rem;
+      margin-inline: auto;
+    }
+
+    .home-hero-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .home-hero-media {
+        max-width: 32rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .home-hero-media {
+        max-width: 38rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .home-hero-media {
+        max-width: 100%;
+        margin-inline: 0 0;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .home-hero-media {
+        max-width: 42rem;
+        margin-left: auto;
+      }
+    }
+
+    .clay-card:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        inset 6px 6px 12px rgba(255, 255, 255, 1),
+        inset -6px -6px 12px rgba(0, 0, 0, 0.02),
+        15px 15px 30px rgba(0, 0, 0, 0.06),
+        -10px -10px 20px rgba(255, 255, 255, 1);
+    }
+
+    .neumorphic {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      box-shadow:
+        8px 8px 16px #e2e8f0,
+        -8px -8px 16px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .neumorphic-inset {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      box-shadow:
+        inset 5px 5px 10px #e2e8f0,
+        inset -5px -5px 10px #ffffff;
+    }
+
+    .bento-card {
+      border-radius: 2rem;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 0;
+    }
+
+    .bento-card:hover {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .bento-card-art {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      width: 5.5rem;
+      max-height: 5.5rem;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .bento-card-art {
+        width: 6.5rem;
+        max-height: 6.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .bento-card-art {
+        width: 7.5rem;
+        max-height: 7.5rem;
+      }
+    }
+
+    .bento-card-art--lg {
+      width: 8rem;
+      max-height: 8rem;
+    }
+
+    @media (min-width: 768px) {
+      .bento-card-art--lg {
+        width: 10rem;
+        max-height: 10rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .bento-card-art--lg {
+        width: 11rem;
+        max-height: 11rem;
+      }
+    }
+
+    .text-gradient {
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+
+  <!-- 1. HERO SECTION & 2. TRUST SECTION -->
+  <section class="bg-hero-gradient section-hero relative">
+    <div class="container max-w-screen-xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
+        <div class="hosting-hero-copy text-left">
+          <h1
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
+            <span class="w-2 h-2 bg-primary rounded-full"></span>
+            Fast, Secure &amp; Reliable Web Hosting
+          </h1>
+
+          <h2
+            class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight font-poppins leading-tight mb-6">
+            Reliable Hosting for Every Website
+          </h2>
+
+          <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-0 mb-8">
+            Build and grow online with fast, secure hosting, flexible resources, and dependable support
+            designed to keep websites performing smoothly from day one.
+          </p>
+
+          @if($startingPrice !== null)
+            <div class="mb-8">
+              <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
+              <div class="text-4xl font-extrabold text-gray-900 font-poppins">
+                <div class="hosting-hero-price flex items-center justify-start flex-wrap gap-3">
+                  <div class="hero-price-container">
+                    <span class="hero-currency">{!! $currencyPrefix !!}</span><span
+                      class="hero-price">{{ number_format($startingPrice, 2) }}</span><span
+                      class="text-lg text-gray-500 font-normal">/mo</span>
+                  </div>
+                  <div
+                    class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
+                    Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
+                  </div>
                 </div>
+              </div>
             </div>
+          @endif
+
+          <div class="hosting-hero-actions flex justify-center">
+            <a href="#plans" class="cch-btn cch-btn-lg">Get Started</a>
+          </div>
         </div>
-    </section>
 
-    <!-- Domain Registration TLD Section -->
-    <section class="py-12 bg-black border-t border-white/5">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="bg-[#0d0d0d] border border-white/5 rounded-3xl p-8 max-w-4xl mx-auto">
-                <h3 class="text-xl font-extrabold text-white text-center mb-6 font-montserrat">Find Your Perfect Domain Name</h3>
-                <form action="{{ route('domain-name') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
-                    <input type="text" name="domain" required class="flex-grow bg-black border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-blue-500/80 text-sm" placeholder="Enter your ideal domain name (e.g. mybrand.com)...">
-                    <button type="submit" class="btn-accent px-8 py-4 rounded-xl font-bold text-sm">Search Domain</button>
-                </form>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 text-center">
-                    <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
-                        <div class="text-sm font-bold text-white">.com</div>
-                        <div class="text-xs text-blue-400 mt-0.5">$9.50/yr</div>
-                    </div>
-                    <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
-                        <div class="text-sm font-bold text-white">.net</div>
-                        <div class="text-xs text-blue-400 mt-0.5">$11.00/yr</div>
-                    </div>
-                    <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
-                        <div class="text-sm font-bold text-white">.org</div>
-                        <div class="text-xs text-blue-400 mt-0.5">$12.00/yr</div>
-                    </div>
-                    <div class="p-3 bg-black/40 border border-white/5 rounded-xl">
-                        <div class="text-sm font-bold text-white">.in</div>
-                        <div class="text-xs text-blue-400 mt-0.5">$6.99/yr</div>
-                    </div>
-                </div>
-            </div>
+        <div class="flex justify-center lg:justify-end w-full min-w-0">
+          <div class="home-hero-media relative">
+            <div
+              class="absolute -top-10 right-[8%] w-36 h-36 sm:w-44 sm:h-44 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"
+              aria-hidden="true"></div>
+            <div
+              class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
+              aria-hidden="true"></div>
+            <img src="{{ asset('images/cloudcarehost-homepage-hero.webp') }}"
+              alt="CloudCareHost hosting — grow without limits with fast, secure, and reliable infrastructure"
+              width="1672" height="941" class="home-hero-img relative z-10 animate-float" loading="eager"
+              decoding="async" fetchpriority="high">
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- Core: What We Offer Section (4 styled columns with images at bottom) -->
-    <section id="what-we-offer" class="py-20 bg-black">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Core</span>
-                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat">What we offer</h2>
-                <p class="text-neutral-400 text-lg">Everything you need to build and run your online presence.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Card 1: Hosting -->
-                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
-                    <div class="p-6 flex-grow space-y-4">
-                        <span class="text-xs font-semibold text-neutral-500">Hosting</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Web hosting that stays online</h3>
-                        <p class="text-neutral-400 text-sm">Shared, WordPress, and WooCommerce hosting with daily backups.</p>
-                        <a href="{{ route('hosting.shared') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
-                            Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
-                        </a>
-                    </div>
-                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
-                        <img src="{{ asset('images/shared_hero.png') }}" alt="Shared Hosting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-
-                <!-- Card 2: Cloud -->
-                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
-                    <div class="p-6 flex-grow space-y-4">
-                        <span class="text-xs font-semibold text-neutral-500">Cloud</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">VPS and cloud infrastructure</h3>
-                        <p class="text-neutral-400 text-sm">Full root access, SSD storage, and DDoS protection included.</p>
-                        <a href="{{ route('hosting.vps') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
-                            Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
-                        </a>
-                    </div>
-                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
-                        <img src="{{ asset('images/vps_hero.png') }}" alt="VPS Hosting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-
-                <!-- Card 3: Development (Highlighted with purple border and dots) -->
-                <div class="flex flex-col bg-[#0d0d0d] border border-blue-600/50 rounded-2xl overflow-hidden hover:border-blue-500 transition-all relative group duration-300 shadow-[0_0_30px_rgba(37,99,235,0.15)]">
-                    <!-- Left and Right border center dots -->
-                    <div class="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-500"></div>
-                    <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-500"></div>
-
-                    <div class="p-6 flex-grow space-y-4">
-                        <span class="text-xs font-semibold text-blue-400">Development</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Custom web and mobile apps</h3>
-                        <p class="text-neutral-400 text-sm">WordPress, Laravel, React, and more built to your specifications.</p>
-                        <a href="{{ route('development') }}" class="inline-flex items-center text-xs font-bold text-blue-400 pt-2 hover:underline">
-                            Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
-                        </a>
-                    </div>
-                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
-                        <img src="{{ asset('images/home_hero.png') }}" alt="Custom Development" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-
-                <!-- Card 4: Support -->
-                <div class="flex flex-col bg-[#0d0d0d] border border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group duration-300">
-                    <div class="p-6 flex-grow space-y-4">
-                        <span class="text-xs font-semibold text-neutral-500">Support</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Help when you need it</h3>
-                        <p class="text-neutral-400 text-sm">24/7 support, free migrations, and security monitoring.</p>
-                        <a href="{{ route('contact') }}" class="inline-flex items-center text-xs font-bold text-white pt-2 hover:underline">
-                            Explore <i class="fas fa-chevron-right ml-1 text-[9px] transition-transform group-hover:translate-x-1"></i>
-                        </a>
-                    </div>
-                    <div class="h-44 w-full bg-neutral-900 overflow-hidden relative border-t border-white/5">
-                        <img src="{{ asset('images/shared_hero.png') }}" alt="Help Support" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-            </div>
+      <div class="text-center max-w-4xl mx-auto">
+        <!-- 2. TRUST SECTION -->
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 font-poppins mb-8">Hosting You Can
+            Count On</h2>
+          <div
+            class="flex flex-wrap justify-center items-center gap-8 md:gap-10 lg:gap-8 lg:gap-10 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+            <!-- Trust logos or text -->
+            <div class="flex items-center gap-2"><i class="fab fa-wordpress text-3xl"></i><span
+                class="font-bold text-xl">WordPress</span></div>
+            <div class="flex items-center gap-2"><i class="fab fa-laravel text-3xl"></i><span
+                class="font-bold text-xl">Laravel</span></div>
+            <div class="flex items-center gap-2"><i class="fab fa-react text-3xl"></i><span
+                class="font-bold text-xl">React</span></div>
+            <div class="flex items-center gap-2"><i class="fab fa-node-js text-3xl"></i><span
+                class="font-bold text-xl">Node.js</span></div>
+            <div class="flex items-center gap-2"><i class="fab fa-php text-3xl"></i><span class="font-bold text-xl">PHP
+                8</span></div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Pricing Plans Section -->
-    <section id="plansData" class="py-20 bg-black border-t border-white/5">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">The Right Hosting for Every Stage of Your Journey</h2>
-            <p class="text-neutral-400 text-lg text-center max-w-2xl mx-auto mb-10">
-                Choose a plan that fits your budget. Our hosting is built to expand with you, every step of the way.
+  <!-- 3. PLANS SECTION -->
+  <section id="plans" class="py-6 md:py-16 relative z-10 bg-white">
+    <div class="container max-w-screen-xl mx-auto px-4">
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-8 md:mb-10 space-y-4">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Hosting Plans for Every Need
+        </h2>
+        <p class="text-neutral-500 text-xl">Choose a plan that fits your website today and gives you room to
+          grow tomorrow. Compare flexible hosting options and find the right balance of resources,
+          performance, and value.</p>
+
+        <div class="flex justify-center pt-6">
+          <!-- Neumorphic Billing Toggle -->
+          <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
+            @include('modern.components.billing-cycle-buttons')
+          </div>
+        </div>
+      </div>
+
+      <!--
+          FRONTEND CHANGE:
+          The existing visual card design is preserved.
+          The plan data can now be replaced by /api/plans?currency=...
+          without changing the surrounding UI.
+        -->
+      <div id="homepage-plan-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        @foreach ($data as $plan)
+          <div
+            class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100"
+            data-plan="{{ $plan->slug2 ?? ($plan->slug ?? '') }}" style="background-color: #ffffff !important;">
+            @if (!empty($plan->is_featured) && !empty($plan->badge_text))
+              <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
+                <span
+                  class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
+              </div>
+            @endif
+
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
+
+            <div class="plan-price-row">
+              <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}"
+                data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}"
+                data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}"
+                data-triennially="{{ $plan->usd_triennially ?? 0 }}"
+                data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ number_format((float) ($plan->usd_monthly ?? 0), 2) }}</span><span
+                class="plan-price-suffix">/mo</span>
+            </div>
+
+            <div class="discount-badge hidden">
+              <span class="save-prefix">Save </span><span
+                class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%
+            </div>
+
+            <p class="plan-total" data-monthly="Billed monthly"
+              data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ number_format((float) ($plan->usd_annually ?? 0), 2) }} billed yearly"
+              data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ number_format((float) ($plan->usd_biennially ?? 0), 2) }} billed every 2 years"
+              data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ number_format((float) ($plan->usd_triennially ?? 0), 2) }} billed every 3 years">
+              Billed monthly
             </p>
 
-            <div id="plansData1" class="flex justify-center mb-12">
-                <div class="billing-toggle-dark flex flex-wrap justify-center gap-2 p-1.5 bg-[#0d0d0d] border border-white/5 rounded-full max-w-3xl mx-auto">
-                    <button data-period="monthly" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-white bg-blue-600 border border-blue-500/30">Monthly</button>
-                    <button data-period="annually" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Annually -{{ $data[0]->usd_discounted_annually }}%</button>
-                    <button data-period="biennially" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Biennially -{{ $data[0]->usd_discounted_biennially }}%</button>
-                    <button data-period="triennially" class="billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5">Triennial -{{ $data[0]->usd_discounted_triennially }}%</button>
-                </div>
+            <div class="original-price" data-monthly=""
+              data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}{{ number_format((float) ($plan->usd_monthly ?? 0) * 12, 2) }}"
+              data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}{{ number_format((float) ($plan->usd_monthly ?? 0) * 24, 2) }}"
+              data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}{{ number_format((float) ($plan->usd_monthly ?? 0) * 36, 2) }}">
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach($data as $plan)
-                    <div class="plan-card" data-plan="{{ $plan->slug2 }}">
-                        <div class="plan-card-dark bg-[#0d0d0d] border border-white/5">
-                            <div class="p-6">
-                                <div class="flex justify-between items-start mb-4">
-                                    <h3 class="text-xl font-bold text-white font-montserrat">{{ $plan->name }}</h3>
-                                    @if($loop->first)
-                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Popular</span>
-                                    @elseif($loop->index == 1)
-                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">BEST VALUE</span>
-                                    @endif
-                                </div>
+            <ul class="text-left space-y-4 mb-8 flex-1">
+              @php
+                $features =
+                  isset($plan->features_json) && !empty($plan->features_json)
+                  ? json_decode($plan->features_json, true)
+                  : [];
+              @endphp
 
-                                <!-- Discount Badge -->
-                                <div class="text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-3 discount-badge hidden" style="background: linear-gradient(135deg, #1d4ed8, #2563eb);">
-                                    Save <span class="discount-percent">{{ $plan->usd_discounted_annually }}</span>%
-                                </div>
-
-                                <div class="mb-6">
-                                    <div class="text-3xl font-bold text-white mb-1">
-                                        <span class="plan-price font-montserrat" data-monthly="{{ $plan->usd_monthly }}"
-                                            data-annually="{{ $plan->usd_annually }}"
-                                            data-biennially="{{ $plan->usd_biennially }}"
-                                            data-triennially="{{ $plan->usd_triennially }}"
-                                            data-curr="{{ $plan->usd_prefix }}">{{ $plan->usd_prefix }}{{ $plan->usd_monthly }}</span>
-                                        <span class="text-sm font-normal text-neutral-500">/mo</span>
-                                    </div>
-                                    <p class="text-sm text-neutral-400 plan-total" data-monthly="Billed monthly"
-                                        data-annually="{{ $plan->usd_prefix }}{{ $plan->usd_annually }} billed yearly"
-                                        data-biennially="{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} billed every 2 years"
-                                        data-triennially="{{ $plan->usd_prefix }}{{ $plan->usd_triennially }} billed every 3 years">
-                                        Billed monthly
-                                    </p>
-                                    <div class="text-xs text-neutral-500 line-through mt-1 original-price" data-monthly=""
-                                        data-annually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 12, 2) }}"
-                                        data-biennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 24, 2) }}"
-                                        data-triennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 36, 2) }}">
-                                    </div>
-                                </div>
-
-                                <ul class="space-y-2.5 mb-6 border-t border-white/5 pt-4">
-                                    @php
-                                        $features = json_decode($plan->features_json);
-                                    @endphp
-                                    @foreach(array_slice($features, 0, 9) as $feature)
-                                        <li class="flex items-start text-neutral-400 text-sm">
-                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2 text-sm"></i>
-                                            <span>{{ $feature }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-
-                                <a href="{{ $plan->product_url }}{{ $plan->url_curr_id }}"
-                                    class="btn-accent block w-full py-3 rounded-xl font-bold text-center">
-                                    Get Started
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+              @if (is_array($features))
+                @foreach ($features as $feature)
+                  <li>
+                    <i class="fas fa-check text-green-500 mr-2"></i>
+                    {{ $feature }}
+                  </li>
                 @endforeach
-            </div>
+              @endif
+            </ul>
+
+            <a href="{{ $plan->product_url ?? '#' }}" class="plan-select-link w-full clay-btn py-4 text-white">
+              Select Plan
+            </a>
+          </div>
+        @endforeach
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY CHOOSE (Claymorphism Benefit Blocks) -->
+  <section class="py-6 md:py-16 relative overflow-hidden bg-white ">
+    <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-8 md:mb-10 space-y-4">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins">Why Choose CloudCareHost?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mt-12">
+        <div class="clay-card p-8 flex flex-col items-center text-center">
+          <div class="w-20 h-20 rounded-full neumorphic mb-6 flex items-center justify-center">
+            <i class="fas fa-rocket text-3xl text-sky-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-4 font-poppins">Built for Better Website Performance
+          </h3>
+          <p class="text-neutral-500 leading-relaxed font-medium text-sm">SSD-powered servers and
+            performance-focused infrastructure help websites load quickly and handle everyday traffic with
+            confidence.</p>
         </div>
-    </section>
-
-    <!-- Why Choose CloudCareHost (Core technological advantages) -->
-    <section class="py-20 bg-black border-t border-white/5">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Speed & Power</span>
-                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat">Why Choose Us?</h2>
-                <p class="text-neutral-400 text-lg">We deliver performance, security, and scalability with zero compromises.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
-                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
-                        <i class="fas fa-bolt text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">20x Faster NVMe Storage</h3>
-                    <p class="text-neutral-400 text-sm leading-relaxed">Your databases and page assets load instantly with cutting-edge NVMe SSD storage arrays configured for extreme speed.</p>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
-                        <i class="fas fa-shipping-fast text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Free Website Migrations</h3>
-                    <p class="text-neutral-400 text-sm leading-relaxed">No complex configurations needed. Our experts move your databases, files, and emails securely with zero downtime.</p>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
-                        <i class="fas fa-shield-virus text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Advanced WAF & Malware Scanner</h3>
-                    <p class="text-neutral-400 text-sm leading-relaxed">Keep threats away. We scan your account files 24/7/365 to block code injections and trojans immediately.</p>
-                </div>
-
-                <!-- Feature 4 -->
-                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
-                        <i class="fas fa-globe-americas text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">12+ Global Server Locations</h3>
-                    <p class="text-neutral-400 text-sm leading-relaxed">Choose server zones close to your visitors for lightning-fast network pathways and decreased load latency.</p>
-                </div>
-
-                <!-- Feature 5 -->
-                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
-                        <i class="fas fa-server text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">99.99% Uptime Guarantee</h3>
-                    <p class="text-neutral-400 text-sm leading-relaxed">Sleep soundly knowing our clustered physical architectures are monitored around the clock to avoid hardware failures.</p>
-                </div>
-
-                <!-- Feature 6 -->
-                <div class="bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6">
-                        <i class="fas fa-headset text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">24/7/365 Expert Support</h3>
-                    <p class="text-neutral-400 text-sm leading-relaxed">Get friendly, direct assistance from certified sysadmins via live chat and support tickets in under 2 minutes.</p>
-                </div>
-            </div>
+        <div class="clay-card p-8 flex flex-col items-center text-center">
+          <div class="w-20 h-20 rounded-full neumorphic mb-6 flex items-center justify-center">
+            <i class="fas fa-shield-alt text-3xl text-emerald-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-4 font-poppins">Protection That Works Behind the
+            Scenes</h3>
+          <p class="text-neutral-500 leading-relaxed font-medium text-sm">Free SSL, DDoS protection,
+            firewalls, and regular monitoring add multiple layers of protection without making website
+            management complicated.</p>
         </div>
-    </section>
-
-    <!-- Services Section (Everything a Business Needs Online) -->
-    <section class="py-20 bg-black border-t border-white/5">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left text content -->
-                <div class="lg:col-span-7 space-y-8 text-left">
-                    <div class="space-y-3">
-                        <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Services</span>
-                        <h2 class="text-4xl md:text-5xl font-extrabold text-white font-montserrat leading-tight">Everything a business <br>needs online</h2>
-                        <div class="p-4 border border-blue-600/30 bg-[#0d0d0d] rounded-xl max-w-xl">
-                            <p class="text-neutral-300 text-sm">
-                                From domain registration to enterprise software, CloudCareHost handles the technical side so you can focus on growing.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4">
-                        <a href="{{ route('development') }}" class="px-5 py-2.5 rounded-lg text-sm font-bold bg-[#1a1a1a] text-white hover:bg-neutral-800 transition-colors border border-white/5">
-                            View all
-                        </a>
-                        <a href="{{ route('contact') }}" class="inline-flex items-center text-sm font-bold text-neutral-400 hover:text-white transition-colors">
-                            Contact us <i class="fas fa-chevron-right ml-1.5 text-xs"></i>
-                        </a>
-                    </div>
-
-                    <div class="pt-6 border-t border-white/5 max-w-xl">
-                        <h3 class="text-lg font-bold text-white mb-2">04 Enterprise software</h3>
-                        <p class="text-neutral-400 text-sm">ERP and CRM systems, mobile apps, and backend development for complex business needs.</p>
-                    </div>
-                </div>
-
-                <!-- Right Side: Collaboration image -->
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/5 bg-neutral-900">
-                        <img src="{{ asset('images/vps_hero.png') }}" alt="Everything a business needs online" class="w-full h-full object-cover">
-                    </div>
-                </div>
-            </div>
+        <div class="clay-card p-8 flex flex-col items-center text-center">
+          <div class="w-20 h-20 rounded-full neumorphic mb-6 flex items-center justify-center">
+            <i class="fas fa-headset text-3xl text-blue-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-4 font-poppins">Real Help, Whenever It Matters</h3>
+          <p class="text-neutral-500 leading-relaxed font-medium text-sm">Get access to 24/7 technical
+            support when you need help with hosting, migration, setup, or unexpected issues.</p>
         </div>
-    </section>
-
-    <!-- High-Performance Technology Stack Carousel -->
-    <section class="py-16 bg-black border-t border-white/5 overflow-hidden">
-        <div class="container max-w-screen-xl mx-auto px-4 text-center mb-8">
-            <h3 class="text-xl font-extrabold text-white font-montserrat">Optimized for Your Favorite Frameworks</h3>
+        <div class="clay-card p-8 flex flex-col items-center text-center">
+          <div class="w-20 h-20 rounded-full neumorphic mb-6 flex items-center justify-center">
+            <i class="fas fa-chart-line text-3xl text-orange-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-4 font-poppins">Hosting That Grows With You</h3>
+          <p class="text-neutral-500 leading-relaxed font-medium text-sm">Start with the resources your
+            website needs today and move to more powerful hosting as traffic, applications, and business
+            demands increase.</p>
         </div>
-        <div class="tech-scroll-container">
-            <div class="tech-scroll flex gap-8">
-                @foreach(['Laravel' => 'fab fa-laravel text-red-500', 'React' => 'fab fa-react text-blue-400', 'Vue.js' => 'fab fa-vuejs text-green-400', 'Node.js' => 'fab fa-node-js text-green-500', 'Python' => 'fab fa-python text-yellow-400', 'WordPress' => 'fab fa-wordpress text-blue-400', 'Angular' => 'fab fa-angular text-red-500', 'Docker' => 'fab fa-docker text-blue-400', 'AWS' => 'fab fa-aws text-orange-400', 'PHP' => 'fab fa-php text-purple-400', 'JavaScript' => 'fab fa-js-square text-yellow-400'] as $name => $icon)
-                <div class="tech-item flex flex-col items-center">
-                    <div class="tech-icon w-14 h-14 bg-[#0d0d0d] border border-white/5 rounded-xl flex items-center justify-center mb-2">
-                        <i class="{{ $icon }} text-2xl"></i>
-                    </div>
-                    <span class="text-xs text-neutral-400">{{ $name }}</span>
-                </div>
-                @endforeach
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOSTING SOLUTIONS GRID (Bento Box) -->
+  <section id="solutions" class="py-6 md:py-16 bg-white relative ">
+    <div class="container max-w-screen-xl mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-4 text-center">Hosting
+        Solutions for Every Website</h2>
+      <p class="text-neutral-500 text-lg text-center max-w-3xl mx-auto mb-8 md:mb-10 font-medium">Whether it is a
+        new website, growing business, online store, or resource-heavy application, CloudCareHost offers hosting
+        solutions suited to different website requirements.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Shared Hosting (Large) -->
+        <a href="{{ route('hosting.shared') }}"
+          class="bento-card col-span-1 md:col-span-2 lg:col-span-1 group relative bg-gradient-to-br from-blue-50 to-white">
+
+          <div class="p-6 md:p-8 flex flex-col gap-6 relative z-10 min-h-[280px]">
+            <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center shadow-sm shrink-0">
+              <i class="fas fa-server text-blue-600 text-xl"></i>
             </div>
+            <div class="flex-1 ">
+              <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3 font-poppins">Shared
+                Hosting</h3>
+              <p class="text-neutral-500 font-medium text-base md:text-lg leading-relaxed">An affordable
+                starting point for personal websites, blogs, portfolios, and small business websites
+                that need reliable everyday hosting.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- WordPress Hosting -->
+        <a href="{{ route('hosting.wordpress') }}"
+          class="bento-card group relative bg-gradient-to-br from-[#0073AA]/10 to-white">
+
+          <div class="p-6 flex flex-col gap-4 relative z-10">
+            <i class="fab fa-wordpress text-3xl text-[#0073AA] shrink-0"></i>
+            <div class="">
+              <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">WordPress Hosting</h3>
+              <p class="text-neutral-500 text-sm font-medium leading-relaxed">Optimized hosting for
+                WordPress websites, offering a convenient environment for creating, managing, and
+                growing content-driven websites.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Cloud Hosting -->
+        <a href="{{ route('hosting.cloud') }}"
+          class="bento-card group relative bg-gradient-to-br from-sky-100/80 to-white">
+
+          <div class="p-6 flex flex-col gap-4 relative z-10">
+            <div class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center shrink-0">
+              <i class="fas fa-cloud text-sky-600 text-xl"></i>
+            </div>
+            <div class="">
+              <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">Cloud Hosting</h3>
+              <p class="text-neutral-500 text-sm font-medium leading-relaxed">Flexible cloud
+                infrastructure for websites that need scalable resources, dependable performance, and
+                room to handle changing demands.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- VPS Hosting -->
+        <a href="{{ route('hosting.vps') }}"
+          class="bento-card col-span-1 group relative bg-gray-900 text-white border-gray-800">
+          <div class="absolute inset-0 opacity-20 rounded-[2rem]"
+            style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.35' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E&quot;);">
+          </div>
+
+          <div class="p-6 flex flex-col gap-5 relative z-10 min-h-[260px]">
+            <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center shrink-0">
+              <i class="fas fa-hdd text-white text-xl"></i>
+            </div>
+            <div class="flex-1 ">
+              <h3 class="text-2xl font-bold text-white font-poppins mb-2">VPS Hosting</h3>
+              <p class="text-neutral-300 font-medium text-sm leading-relaxed">Get dedicated resources and
+                greater control with VPS hosting designed for websites, applications, and projects that
+                need more power.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Reseller Hosting -->
+        <a href="{{ route('hosting.reseller') }}" class="bento-card group relative bg-purple-50/50">
+
+          <div class="p-6 flex flex-col gap-4 relative z-10">
+            <i class="fas fa-users-cog text-3xl text-purple-600 shrink-0"></i>
+            <div class="">
+              <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">Reseller Hosting</h3>
+              <p class="text-neutral-500 text-sm font-medium leading-relaxed">Launch your own hosting
+                business with reseller plans that let agencies, developers, and entrepreneurs manage
+                hosting for multiple clients.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Dedicated Servers (Wide) -->
+        <a href="{{ route('hosting.dedicated') }}"
+          class="bento-card col-span-1 md:col-span-2 lg:col-span-1 group relative bg-gradient-to-r from-orange-50 to-white">
+
+          <div class="p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 relative z-10">
+            <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center shrink-0">
+              <i class="fas fa-microchip text-orange-600 text-2xl"></i>
+            </div>
+            <div class="flex-1 ">
+              <h3 class="text-2xl font-bold text-gray-900 font-poppins mb-2">Dedicated Servers</h3>
+              <p class="text-neutral-500 font-medium leading-relaxed">Get an entire physical server for
+                demanding workloads, high-traffic websites, and applications that require dedicated
+                computing resources.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Domain Registration -->
+        <a href="{{ route('domain-name') }}"
+          class="bento-card col-span-1 md:col-span-2 lg:col-span-3 group relative bg-teal-50/30">
+
+          <div class="p-6 relative z-10">
+            <div class="">
+              <h3 class="text-2xl font-bold text-gray-900 font-poppins mb-2">Domain Registration</h3>
+              <p class="text-neutral-500 font-medium leading-relaxed">Find and register the right domain
+                name for your brand, website, or project and establish a memorable identity online.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PERFORMANCE & SPEED -->
+  <section class="py-6 md:py-16 bg-white relative overflow-clip text-gray-900">
+    <!-- Abstract dark background elements -->
+    <div class="absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
+      <svg class="absolute right-[-10%] top-[-10%] w-[50%] h-[120%]" viewBox="0 0 200 200"
+        xmlns="http://www.w3.org/2000/svg">
+        <path fill="#2563EB"
+          d="M42.7,-74.6C56.6,-68.8,69.9,-60.1,77.5,-48.1C85.1,-36.1,87,-20.8,84.4,-6.2C81.8,8.4,74.7,22.2,66.6,34.2C58.5,46.2,49.4,56.4,38.1,64.2C26.8,72,13.4,77.4,-0.6,78.5C-14.6,79.5,-29.2,76.2,-41.6,69C-54,61.8,-64.1,50.7,-71.4,38.1C-78.7,25.5,-83.1,11.5,-82.1,-2C-81.1,-15.5,-74.7,-28.4,-66.1,-39C-57.5,-49.6,-46.6,-57.9,-34.5,-64.7C-22.4,-71.5,-11.2,-76.8,1.4,-79.2C13.9,-81.6,28.8,-80.4,42.7,-74.6Z"
+          transform="translate(100 100)" />
+      </svg>
+    </div>
+
+    <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 lg:gap-10 items-start">
+        <div class="space-y-8">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm">
+            <i class="fas fa-tachometer-alt"></i> Performance
+          </div>
+          <h2 class="text-4xl md:text-5xl font-extrabold font-poppins leading-[1.2]">Built for Speed <br>from
+            the <span class="text-blue-500">Ground Up</span></h2>
+          <p class="text-neutral-400 text-xl font-medium leading-relaxed">
+            A fast website starts with the infrastructure behind it. CloudCareHost combines modern server
+            technology, efficient caching, and optimized delivery to help websites load smoothly and respond
+            quickly.
+          </p>
+
+          <div class="space-y-3 pt-6" aria-label="CloudCareHost performance features"
+            data-performance-accordion>
+            <details class="group rounded-2xl border border-blue-100 bg-white shadow-sm" open>
+              <summary
+                class="flex cursor-pointer list-none items-center gap-4 p-4 font-bold text-lg text-gray-900 [&::-webkit-details-marker]:hidden">
+                <i class="fas fa-microchip w-7 text-center text-xl text-blue-500" aria-hidden="true"></i>
+                <span class="flex-1">NVMe SSD Storage</span>
+                <i class="fas fa-chevron-down text-sm text-blue-500 transition-transform group-open:rotate-180"
+                  aria-hidden="true"></i>
+              </summary>
+              <p class="px-4 pb-5 pl-16 text-neutral-600 leading-relaxed">High-speed NVMe storage helps
+                websites access files, databases, and application data quickly for responsive day-to-day
+                performance.</p>
+            </details>
+
+            <details class="group rounded-2xl border border-blue-100 bg-white shadow-sm">
+              <summary
+                class="flex cursor-pointer list-none items-center gap-4 p-4 font-bold text-lg text-gray-900 [&::-webkit-details-marker]:hidden">
+                <i class="fas fa-bolt w-7 text-center text-xl text-blue-500" aria-hidden="true"></i>
+                <span class="flex-1">LiteSpeed Enterprise</span>
+                <i class="fas fa-chevron-down text-sm text-blue-500 transition-transform group-open:rotate-180"
+                  aria-hidden="true"></i>
+              </summary>
+              <p class="px-4 pb-5 pl-16 text-neutral-600 leading-relaxed">LiteSpeed Enterprise is built to
+                handle web requests efficiently, helping websites deliver pages faster while managing heavy
+                traffic more effectively.</p>
+            </details>
+
+            <details class="group rounded-2xl border border-blue-100 bg-white shadow-sm">
+              <summary
+                class="flex cursor-pointer list-none items-center gap-4 p-4 font-bold text-lg text-gray-900 [&::-webkit-details-marker]:hidden">
+                <i class="fas fa-wifi w-7 text-center text-xl text-blue-500" aria-hidden="true"></i>
+                <span class="flex-1">HTTP/3</span>
+                <i class="fas fa-chevron-down text-sm text-blue-500 transition-transform group-open:rotate-180"
+                  aria-hidden="true"></i>
+              </summary>
+              <p class="px-4 pb-5 pl-16 text-neutral-600 leading-relaxed">HTTP/3 uses a modern network
+                protocol designed for faster and more reliable communication between browsers and web servers,
+                particularly on variable connections.</p>
+            </details>
+
+            <details class="group rounded-2xl border border-blue-100 bg-white shadow-sm">
+              <summary
+                class="flex cursor-pointer list-none items-center gap-4 p-4 font-bold text-lg text-gray-900 [&::-webkit-details-marker]:hidden">
+                <i class="fab fa-php w-7 text-center text-xl text-blue-500" aria-hidden="true"></i>
+                <span class="flex-1">PHP 8.x</span>
+                <i class="fas fa-chevron-down text-sm text-blue-500 transition-transform group-open:rotate-180"
+                  aria-hidden="true"></i>
+              </summary>
+              <p class="px-4 pb-5 pl-16 text-neutral-600 leading-relaxed">Support for modern PHP versions
+                gives compatible websites access to improved processing efficiency, security updates, and the
+                latest PHP capabilities.</p>
+            </details>
+
+            <details class="group rounded-2xl border border-blue-100 bg-white shadow-sm">
+              <summary
+                class="flex cursor-pointer list-none items-center gap-4 p-4 font-bold text-lg text-gray-900 [&::-webkit-details-marker]:hidden">
+                <i class="fas fa-database w-7 text-center text-xl text-blue-500" aria-hidden="true"></i>
+                <span class="flex-1">Redis Cache</span>
+                <i class="fas fa-chevron-down text-sm text-blue-500 transition-transform group-open:rotate-180"
+                  aria-hidden="true"></i>
+              </summary>
+              <p class="px-4 pb-5 pl-16 text-neutral-600 leading-relaxed">Redis caching keeps frequently
+                requested data readily available, reducing repeated processing and helping dynamic websites
+                respond more efficiently.</p>
+            </details>
+
+            <details class="group rounded-2xl border border-blue-100 bg-white shadow-sm">
+              <summary
+                class="flex cursor-pointer list-none items-center gap-4 p-4 font-bold text-lg text-gray-900 [&::-webkit-details-marker]:hidden">
+                <i class="fas fa-globe w-7 text-center text-xl text-blue-500" aria-hidden="true"></i>
+                <span class="flex-1">CDN Integration</span>
+                <i class="fas fa-chevron-down text-sm text-blue-500 transition-transform group-open:rotate-180"
+                  aria-hidden="true"></i>
+              </summary>
+              <p class="px-4 pb-5 pl-16 text-neutral-600 leading-relaxed">CDN compatibility helps deliver
+                website content from locations closer to visitors, reducing the distance data needs to travel
+                and improving content delivery.</p>
+            </details>
+
+            <details class="group rounded-2xl border border-blue-100 bg-white shadow-sm">
+              <summary
+                class="flex cursor-pointer list-none items-center gap-4 p-4 font-bold text-lg text-gray-900 [&::-webkit-details-marker]:hidden">
+                <i class="fas fa-network-wired w-7 text-center text-xl text-blue-500" aria-hidden="true"></i>
+                <span class="flex-1">Optimized Network</span>
+                <i class="fas fa-chevron-down text-sm text-blue-500 transition-transform group-open:rotate-180"
+                  aria-hidden="true"></i>
+              </summary>
+              <p class="px-4 pb-5 pl-16 text-neutral-600 leading-relaxed">A performance-focused network helps
+                move website data efficiently between visitors and hosting infrastructure, supporting
+                consistent access across different locations.</p>
+            </details>
+          </div>
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              const accordion = document.querySelector('[data-performance-accordion]');
+
+              if (!accordion) return;
+
+              const items = [...accordion.querySelectorAll('details')];
+              const openItem = (selectedItem) => {
+                items.forEach((item) => {
+                  item.open = item === selectedItem;
+                });
+              };
+
+              // Desktop and other hover-capable pointers open an item on hover.
+              if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                items.forEach((item) => {
+                  item.addEventListener('mouseenter', () => openItem(item));
+                });
+              }
+
+              // Touch devices retain the native summary tap interaction.
+              items.forEach((item) => {
+                item.querySelector('summary')?.addEventListener('click', () => {
+                  if (!item.open) {
+                    items.filter((otherItem) => otherItem !== item)
+                      .forEach((otherItem) => {
+                        otherItem.open = false;
+                      });
+                  }
+                });
+              });
+            });
+          </script>
         </div>
-    </section>
 
-    <!-- Support Section -->
-    <section class="py-20 bg-black border-t border-white/5">
-        <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6 text-left">
-                <span class="text-sm font-bold uppercase tracking-widest text-neutral-500">Support</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold font-montserrat text-white">Here to help 24/7</h2>
-                <ul class="space-y-4 text-neutral-400 text-lg">
-                    <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
-                        Access expert support whenever you need it via live chat and email
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
-                        Our specialists are fluent in 8+ languages so you can be sure communication will be smooth
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-blue-500 mr-3 mt-1"><i class="fas fa-check"></i></span>
-                        Spend less time waiting, our speedy support team typically responds in under 2 minutes
-                    </li>
-                </ul>
+        <div class="flex justify-center relative lg:sticky lg:top-24 lg:self-start">
+          <div class="clay-card p-3 w-full max-w-lg">
+            <img src="{{ asset('images/cloudcarehost-speed.jpg') }}"
+              alt="CloudCareHost speed and performance technologies"
+              class="w-full h-auto rounded-[1.75rem]" loading="lazy" width="1024" height="682">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 7. SECURITY (Glassmorphism Layout) -->
+  <section class="pt-4 pb-8 md:pt-8 md:pb-24 relative overflow-hidden bg-white">
+
+    <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+      <style>
+        .home-security-intro { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 2rem; padding: 2rem 2.5rem; margin-bottom: 2rem; border: 1px solid #edf2f7; border-radius: 28px; background: #fff; box-shadow: 0 8px 32px rgba(31,38,135,.06); }
+        .home-security-art { position: relative; width: 100%; max-width: 400px; justify-self: center; }
+        .home-security-art img { display: block; width: 100%; height: 270px; object-fit: contain; }
+        .home-security-badge { position: absolute; display: inline-flex; align-items: center; gap: .5rem; padding: .625rem .875rem; border: 1px solid #fff; border-radius: 14px; background: #f5f8ff; color: #334155; font-size: .75rem; font-weight: 600; box-shadow: 5px 5px 12px rgba(148,163,184,.2), -4px -4px 10px #fff, inset 1px 1px 2px #fff; animation: home-security-float 6s ease-in-out infinite; }
+        .home-security-badge svg { color: var(--color-primary); flex-shrink: 0; }
+        .home-security-badge--ssl { top: 1rem; left: 0; }
+        .home-security-badge--threats { top: 6rem; right: 0; animation-delay: -2s; }
+        .home-security-badge--backups { bottom: .25rem; left: 1.5rem; animation-delay: -4s; }
+        @keyframes home-security-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @media (max-width: 1023px) { .home-security-intro { padding: 1.75rem; gap: 1rem; } .home-security-art img { height: 240px; } }
+        @media (max-width: 767px) { .home-security-intro { grid-template-columns: 1fr; padding: 1.5rem; } .home-security-art { max-width: 340px; } }
+        @media (prefers-reduced-motion: reduce) { .home-security-badge { animation: none; } }
+      </style>
+      <div class="home-security-intro">
+        <div>
+          <h2 class="text-3xl md:text-5xl font-extrabold font-poppins tracking-tight text-gray-900">Security That Protects Your Business</h2>
+          <p class="text-lg text-gray-700 mt-4 leading-relaxed">Your website holds more than pages and files. It can carry customer information, business data, emails, and important account details. CloudCareHost brings multiple layers of protection together to help keep your website and hosting environment safer.</p>
+        </div>
+        <div class="home-security-art">
+          <img src="{{ asset('images/cloudcarehost-security-clay.webp') }}" alt="Blue security shield protecting a website and hosting servers" width="800" height="600" loading="lazy" decoding="async">
+          <span class="home-security-badge home-security-badge--ssl"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>SSL Encryption</span>
+          <span class="home-security-badge home-security-badge--threats"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg>Threat Filtering</span>
+          <span class="home-security-badge home-security-badge--backups"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2"/></svg>Daily Backups</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
+        <div class="bg-white/50 backdrop-blur-lg border border-white/50 p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 shadow-sm border border-blue-100 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-lock text-xl text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Free SSL</h3>
+          <p class="text-sm font-medium text-gray-600 leading-relaxed">Secure data exchanged between your website and visitors
+            with SSL encryption, while giving visitors the familiar HTTPS connection they expect.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-lg border border-white/50 p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-red-50 to-red-100 shadow-sm border border-red-100 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-spider text-xl text-red-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Malware Scanner</h3>
+          <p class="text-sm font-medium text-gray-600 leading-relaxed">Regularly scan your hosting environment for suspicious
+            files and potential malware, helping identify security concerns before they become bigger
+            problems.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-lg border border-white/50 p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100 shadow-sm border border-emerald-100 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-filter text-xl text-emerald-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Web App Firewall</h3>
+          <p class="text-sm font-medium text-gray-600 leading-relaxed">A Web Application Firewall helps inspect incoming web
+            traffic and filter suspicious requests before they reach your website or application.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-lg border border-white/50 p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-purple-50 to-purple-100 shadow-sm border border-purple-100 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-shield-virus text-xl text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">DDoS Protection</h3>
+          <p class="text-sm font-medium text-gray-600 leading-relaxed">Help keep your website accessible during unwanted
+            traffic surges with protection designed to reduce the impact of distributed denial-of-service
+            attacks.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-lg border border-white/50 p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100 shadow-sm border border-indigo-100 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-history text-xl text-indigo-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Daily Backups</h3>
+          <p class="text-sm font-medium text-gray-600 leading-relaxed">Keep recent copies of important website data available
+            for recovery, giving you an additional safety net when something goes wrong.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-lg border border-white/50 p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-teal-50 to-teal-100 shadow-sm border border-teal-100 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-user-shield text-xl text-teal-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Account Isolation</h3>
+          <p class="text-sm font-medium text-gray-600 leading-relaxed">Separate hosting accounts help limit the impact of
+            problems within one account, adding another layer of protection to the hosting environment.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-lg border border-white/50 p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-orange-50 to-orange-100 shadow-sm border border-orange-100 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-envelope-open-text text-xl text-orange-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Secure Email</h3>
+          <p class="text-sm font-medium text-gray-600 leading-relaxed">Protect business communication with secure email hosting
+            designed to keep messages, accounts, and sensitive correspondence better protected during
+            everyday use.</p>
+        </div>
+
+        <div class="bg-white/50 backdrop-blur-lg border border-white/50 p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-pink-50 to-pink-100 shadow-sm border border-pink-100 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-key text-xl text-pink-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">2FA</h3>
+          <p class="text-sm font-medium text-gray-600 leading-relaxed">Add an extra verification step to your account login,
+            making it harder for unauthorized users to access your hosting account even if a password is
+            exposed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. INFRASTRUCTURE (Tech-focused Glassmorphic) -->
+  <section class="pt-0 pb-10 md:pt-4 md:pb-20 bg-white relative overflow-hidden text-gray-700">
+    <div class="absolute inset-0 opacity-20 pointer-events-none"
+      style="background-image: linear-gradient(rgba(37,99,235,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.08) 1px, transparent 1px); background-size: 50px 50px;">
+    </div>
+
+    <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+      <!-- Section Header & Data Center Map -->
+      <div class="relative w-full rounded-3xl border border-slate-200/80 bg-white p-6 md:p-10 lg:p-12 shadow-[0_10px_30px_rgba(0,0,0,0.04)] mb-8 md:mb-10 overflow-hidden flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+        <div class="w-full lg:w-1/2 text-center lg:text-left">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm mb-4">
+            <i class="fas fa-server"></i> Infrastructure
+          </div>
+          <h2 class="text-3xl md:text-4xl xl:text-5xl font-extrabold text-gray-900 font-poppins leading-[1.2]">Enterprise
+            Infrastructure <br class="hidden sm:inline">You Can Trust</h2>
+          <p class="text-base md:text-lg font-medium text-neutral-600 mt-4 leading-relaxed">Behind every website is an infrastructure that matters.
+            CloudCareHost uses performance-focused hosting infrastructure designed to provide dependable
+            resources, stable connectivity, and the foundation websites need to stay available.</p>
+
+          <div class="inline-flex items-center gap-2.5 mt-6 mb-3">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Global Server Network</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-semibold text-slate-600">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>New York</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>London</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Mumbai</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Singapore</span>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 flex justify-center">
+          <img src="{{ asset('images/cloudcarehost-global-data-centers-map.svg') }}" alt="CloudCareHost data centers in New York, London, Mumbai, and Singapore" title="CloudCareHost Global Data Centers" loading="lazy" decoding="async" class="w-full max-w-[640px] h-auto" width="1000" height="600">
+        </div>
+      </div>
+
+      <!-- 7 Infrastructure Pillars (Glassmorphic Bento) -->
+      <div class="relative">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div class="absolute -top-12 left-[12%] w-72 h-72 rounded-full bg-blue-400/25 blur-3xl"></div>
+          <div class="absolute top-1/3 right-[8%] w-80 h-80 rounded-full bg-sky-300/30 blur-3xl"></div>
+          <div class="absolute -bottom-16 left-[40%] w-72 h-72 rounded-full bg-violet-300/20 blur-3xl"></div>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-blue-500/15 via-white/60 to-white/40 backdrop-blur-xl p-7 md:p-8 shadow-[0_8px_32px_rgba(15,23,42,0.07)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(37,99,235,0.16)] sm:col-span-2">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <i aria-hidden="true" class="fas fa-server pointer-events-none absolute -right-6 -top-6 text-[11rem] text-blue-500/10 transition-transform duration-500 group-hover:scale-105"></i>
+            <div class="relative w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl mb-5 shadow-lg shadow-blue-600/30">
+              <i class="fas fa-server"></i>
             </div>
+            <div class="relative">
+              <strong class="text-gray-900 block font-extrabold font-poppins text-2xl md:text-3xl leading-tight">Premium Data Centers</strong>
+              <span class="text-base text-neutral-600 leading-relaxed block mt-3 max-w-md">Host websites on professionally managed data center
+                infrastructure built to provide dependable server performance and reliable access to
+                hosted services.</span>
+            </div>
+          </li>
 
-            <div class="bg-[#0d0d0d] border border-white/5 p-6 rounded-2xl relative shadow-2xl">
-                <div class="text-white text-sm px-4 py-2.5 rounded-xl flex justify-between items-center bg-blue-600 font-bold">
-                    <span class="flex items-center">
-                        <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full mr-2 animate-pulse"></span> Active
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 backdrop-blur-xl p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 hover:shadow-[0_16px_40px_rgba(16,185,129,0.14)]">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <div class="relative">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-building"></i>
+              </div>
+              <strong class="text-gray-900 block font-bold text-base">Tier III Infrastructure</strong>
+              <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Tier III data center infrastructure is designed with redundancy
+                and maintainability in mind, helping keep critical systems available during
+                maintenance and infrastructure changes.</span>
+            </div>
+          </li>
+
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 backdrop-blur-xl p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 hover:shadow-[0_16px_40px_rgba(139,92,246,0.14)]">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <div class="relative">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 ring-1 ring-purple-500/20 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-network-wired"></i>
+              </div>
+              <strong class="text-gray-900 block font-bold text-base">Redundant Network</strong>
+              <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Network redundancy provides alternative paths for data traffic,
+                helping maintain connectivity and reduce the impact of individual network component
+                failures.</span>
+            </div>
+          </li>
+
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 backdrop-blur-xl p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 hover:shadow-[0_16px_40px_rgba(245,158,11,0.14)]">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <div class="relative">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-microchip"></i>
+              </div>
+              <strong class="text-gray-900 block font-bold text-base">Enterprise Hardware</strong>
+              <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Reliable server hardware provides the processing power, memory,
+                and storage performance needed to support websites, applications, databases, and
+                business workloads.</span>
+            </div>
+          </li>
+
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 backdrop-blur-xl p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 hover:shadow-[0_16px_40px_rgba(16,185,129,0.14)]">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <div class="relative">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-plug"></i>
+              </div>
+              <strong class="text-gray-900 block font-bold text-base">Multiple Power Sources</strong>
+              <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5">Redundant power arrangements help protect critical hosting
+                equipment against individual power-related disruptions and support continued
+                operation of the infrastructure.</span>
+            </div>
+          </li>
+
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-emerald-400/15 via-white/60 to-white/40 backdrop-blur-xl p-6 md:p-7 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(16,185,129,0.16)] lg:col-span-2 flex flex-col justify-center">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <i aria-hidden="true" class="fas fa-check-circle pointer-events-none absolute -right-4 -bottom-6 text-[8rem] text-emerald-500/10 transition-transform duration-500 group-hover:scale-105"></i>
+            <div class="relative flex flex-col sm:flex-row sm:items-start gap-4">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 flex items-center justify-center text-lg">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div>
+                <strong class="text-gray-900 block font-extrabold font-poppins text-xl">99.9% Uptime</strong>
+                <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5 max-w-lg">A 99.9% uptime commitment gives businesses a clear availability
+                  benchmark and reflects the importance of keeping websites accessible to their
+                  visitors.</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="group relative overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-sky-400/15 via-white/60 to-white/40 backdrop-blur-xl p-6 md:p-7 shadow-[0_8px_32px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(14,165,233,0.16)] lg:col-span-4">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-transparent"></span>
+            <i aria-hidden="true" class="fas fa-globe-americas pointer-events-none absolute -right-4 -bottom-6 text-[8rem] text-sky-500/10 transition-transform duration-500 group-hover:scale-105"></i>
+            <div class="relative flex flex-col sm:flex-row sm:items-start gap-4">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-sky-500/10 text-sky-600 ring-1 ring-sky-500/20 flex items-center justify-center text-lg">
+                <i class="fas fa-globe-americas"></i>
+              </div>
+              <div>
+                <strong class="text-gray-900 block font-extrabold font-poppins text-xl">Global Connectivity</strong>
+                <span class="text-sm text-neutral-600 leading-relaxed block mt-1.5 max-w-3xl">Well-connected hosting infrastructure helps websites serve
+                  visitors across different locations while providing dependable network access for
+                  everyday browsing and online services.</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. INDUSTRIES / USE CASES (Soft Neumorphic Masonry) -->
+  <section class="pt-2 pb-6 md:pt-4 md:pb-16 bg-white ">
+    <div class="container max-w-screen-xl mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-4 text-center">Hosting
+        Solutions for Every Industry</h2>
+      <p class="text-neutral-500 text-lg text-center max-w-3xl mx-auto mb-8 md:mb-10 font-medium">Different
+        websites come with different demands. CloudCareHost provides hosting options that can support everything
+        from simple business websites to growing online stores, professional projects, and resource-intensive
+        applications.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="neumorphic p-8 flex flex-col items-start gap-4">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+            <i class="fas fa-store text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold font-poppins text-gray-900">Small Businesses</h3>
+          <p class="text-neutral-500 font-medium">Give your business a dependable online presence with
+            hosting suited to company websites, service pages, contact forms, and everyday business needs.
+          </p>
+        </div>
+
+        <div class="neumorphic p-8 flex flex-col items-start gap-4">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+            <i class="fas fa-shopping-cart text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold font-poppins text-gray-900">Online Stores</h3>
+          <p class="text-neutral-500 font-medium">Support ecommerce websites with hosting resources designed
+            to handle product pages, customer visits, transactions, and the activity that comes with an
+            online store.</p>
+        </div>
+
+        <div class="neumorphic p-8 flex flex-col items-start gap-4">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl flex items-center justify-center text-white shadow-lg">
+            <i class="fas fa-pen-nib text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold font-poppins text-gray-900">Bloggers &amp; Creators</h3>
+          <p class="text-neutral-500 font-medium">Create a reliable home for blogs, portfolios, publications,
+            and personal projects with hosting that gives content creators room to build their audience.</p>
+        </div>
+
+        <div class="neumorphic p-8 flex flex-col items-start gap-4">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-white shadow-lg">
+            <i class="fas fa-code text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold font-poppins text-gray-900">Agencies &amp; Developers</h3>
+          <p class="text-neutral-500 font-medium">Manage websites and client projects with flexible hosting
+            options that provide the resources and control needed for development and ongoing maintenance.
+          </p>
+        </div>
+
+        <div class="neumorphic p-8 flex flex-col items-start gap-4">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-white shadow-lg">
+            <i class="fas fa-lightbulb text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold font-poppins text-gray-900">Startups</h3>
+          <p class="text-neutral-500 font-medium">Build your digital presence on hosting that can adapt as
+            your website, applications, traffic, and business requirements begin to expand.</p>
+        </div>
+
+        <div class="neumorphic p-8 flex flex-col items-start gap-4">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-sky-500 to-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+            <i class="fas fa-chart-line text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold font-poppins text-gray-900">Growing Websites</h3>
+          <p class="text-neutral-500 font-medium">Move beyond basic hosting when your website needs
+            additional resources, stronger performance, or greater control to support its next stage of
+            growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+@include('modern.partials.free-website-migration')
+
+  <!-- 11. HOSTING FEATURE COMPARISON -->
+  <style>
+    .home-features { padding: 2rem 0 3rem; background: #fff; }
+    .home-features-heading { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .home-features-eyebrow { display: block; color: var(--color-primary); font-size: .6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: .75rem; }
+    .home-features-heading h2 { margin: 0; color: #0f172a; font-size: clamp(1.875rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
+    .home-features-heading p { margin: 0; max-width: 600px; color: #64748b; font-size: .9375rem; line-height: 1.7; }
+    .home-features-panel { border: 1px solid #e2e8f0; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 36px rgba(15,23,42,.05); }
+    .home-features-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .home-features-table thead th { padding: 1.25rem 1.5rem; font-size: .8125rem; font-weight: 600; color: #64748b; background: #f8fafc; }
+    .home-features-table thead th:first-child { width: 30%; }
+    .home-features-table thead th:nth-child(2) { width: 25%; }
+    .home-features-table thead th:last-child { width: 45%; color: #fff; background: var(--color-primary); }
+    .home-features-brand { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: #fff; font-size: 1.125rem; font-weight: 700; }
+    .home-features-brand span { font-size: .625rem; font-weight: 600; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: .25rem .5rem; }
+    .home-features-table tbody th, .home-features-table tbody td { padding: 1rem 1.5rem; border-top: 1px solid #edf2f7; font-size: .875rem; line-height: 1.5; vertical-align: middle; }
+    .home-features-table tbody th { font-weight: 600; color: #1e293b; }
+    .home-features-table tbody td { color: #64748b; }
+    .home-features-table tbody td:last-child { color: #334155; background: #f5f9ff; }
+    .home-feature-name { display: flex; align-items: center; gap: .75rem; }
+    .home-feature-icon { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; color: var(--color-primary); background: #f1f5fc; }
+    .home-feature-benefit { display: flex; align-items: center; gap: .625rem; }
+    .home-feature-benefit > svg { color: var(--color-primary); flex-shrink: 0; }
+    .home-features-table tbody tr:hover th, .home-features-table tbody tr:hover td:not(:last-child) { background: #fafcff; }
+    @media (max-width: 767px) {
+      .home-features-heading { display: block; } .home-features-heading p { max-width: none; margin-top: 1rem; }
+      .home-features-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+      .home-features-table, .home-features-table tbody { display: block; }
+      .home-features-table tr { display: grid; grid-template-columns: 1fr; border-top: 1px solid #e2e8f0; padding: 1rem 1.25rem; }
+      .home-features-table tr:first-child { border-top: 0; }
+      .home-features-table tbody th, .home-features-table tbody td { display: block; padding: .375rem 0; border: 0; }
+      .home-features-table tbody td:last-child { background: transparent; }
+      .home-features-table tbody td::before { content: attr(data-label); display: block; color: #64748b; font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .25rem; }
+      .home-features-table tbody td:last-child::before { color: var(--color-primary); font-weight: 700; }
+    }
+  </style>
+  <section class="home-features" aria-labelledby="home-features-title">
+    <div class="container max-w-screen-xl mx-auto px-4">
+      <div class="home-features-heading">
+        <div><span class="home-features-eyebrow">The details that make a difference</span><h2 id="home-features-title" class="font-poppins">Hosting Features at a Glance</h2></div>
+        <p>Compare the essentials for a faster, safer, and simpler hosting experience.</p>
+      </div>
+      <div class="home-features-panel">
+        <table class="home-features-table">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Traditional Hosts</th><th scope="col"><div class="home-features-brand">CloudCareHost <span>Our advantage</span></div></th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h.01M11 15h6"/></svg></span>NVMe SSD Storage</span></th>
+              <td data-label="Traditional Hosts">Standard SATA / SSD</td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Fast NVMe storage for quicker data access.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span>LiteSpeed</span></th>
+              <td data-label="Traditional Hosts">Apache / Nginx</td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Efficient requests. Faster content delivery.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Free SSL</span></th>
+              <td data-label="Traditional Hosts">Paid add-ons</td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Encrypted connections with free SSL.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2"/></svg></span>Daily Backup</span></th>
+              <td data-label="Traditional Hosts">Weekly / manual</td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Recent website copies, ready for recovery.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span>Malware Protection</span></th>
+              <td data-label="Traditional Hosts">Limited / optional</td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Protection to detect and reduce common threats.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg></span>Free Migration</span></th>
+              <td data-label="Traditional Hosts">Time-consuming DIY</td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Expert help to move your existing website.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M20 17v1a3 3 0 0 1-3 3h-3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg></span>24/7 Support</span></th>
+              <td data-label="Traditional Hosts">Limited hours</td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Technical help, whenever you need it.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="home-feature-name"><span class="home-feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17 14v7m-3-3h7"/></svg></span>One-Click Apps</span></th>
+              <td data-label="Traditional Hosts">Manual setup</td>
+              <td data-label="CloudCareHost"><span class="home-feature-benefit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Deploy popular apps with a simpler setup.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. TESTIMONIALS (Glassmorphic Marquee) -->
+  @include('modern.partials.customer-testimonials')
+
+@include('modern.partials.global-datacenters-contact', ['showDatacenters' => false])
+
+  <!-- 15. NUMBERS THAT BUILD TRUST (Oversized typography) -->
+  <section class="pt-2 pb-5 md:pt-4 md:pb-14 bg-white relative z-20">
+    <div class="container max-w-screen-xl mx-auto px-4">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 font-poppins mb-4">Growing With Websites
+          Around the World</h2>
+        <p class="text-neutral-500 font-medium">Good hosting is measured by more than server specifications. It
+          is about the websites hosted, customers supported, and trust built over time. Here are a few numbers
+          that show the reach of CloudCareHost.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 divide-x divide-gray-200">
+        <div class="text-center px-4">
+          <div
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
+            5,000+</div>
+          <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Websites
+            Hosted</div>
+          <p class="text-xs text-neutral-400 mt-2 hidden md:block">Thousands of websites rely on
+            CloudCareHost to keep their online presence up and running.</p>
+        </div>
+        <div class="text-center px-4">
+          <div
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
+            99.9%</div>
+          <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Uptime</div>
+          <p class="text-xs text-neutral-400 mt-2 hidden md:block">A strong uptime record helps businesses
+            keep their websites available when customers come looking for them.</p>
+        </div>
+        <div class="text-center px-4">
+          <div
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
+            24/7</div>
+          <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Support</div>
+          <p class="text-xs text-neutral-400 mt-2 hidden md:block">Hosting does not follow a 9-to-5 schedule,
+            which is why technical assistance is available around the clock.</p>
+        </div>
+        <div class="text-center px-4">
+          <div
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
+            15+</div>
+          <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Hosting
+            Solutions</div>
+          <p class="text-xs text-neutral-400 mt-2 hidden md:block">From shared hosting to VPS, cloud,
+            dedicated, and reseller solutions, customers have options for different website needs.</p>
+        </div>
+        <div class="text-center px-4 col-span-2 md:col-span-1">
+          <div
+            class="text-3xl md:text-5xl font-black text-black mb-2 font-poppins">
+            10+</div>
+          <div class="text-xs md:text-sm font-bold text-neutral-500 uppercase tracking-widest">Countries
+            Served</div>
+          <p class="text-xs text-neutral-400 mt-2 hidden md:block">CloudCareHost supports website owners and
+            businesses across multiple countries, bringing its hosting services to a growing global
+            audience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. FAQ SECTION (Clean Minimalist Accordion) -->
+  <section class="pt-4 pb-10 md:pt-6 md:pb-16 bg-white ">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="text-center mb-6 space-y-3">
+        <h2 class="text-4xl font-extrabold text-gray-900 font-poppins">Frequently Asked Questions About
+          CloudCareHost Hosting</h2>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
+            <span class="font-bold text-gray-900 text-lg">Which hosting should I choose for my
+              website?</span>
+            <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
+            The right hosting depends on your website's size, traffic, technical requirements, and expected
+            growth. Shared hosting suits smaller websites, while WordPress, VPS, cloud, and dedicated
+            hosting provide different levels of performance, resources, and control.
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
+            <span class="font-bold text-gray-900 text-lg">Does CloudCareHost provide free website
+              migration?</span>
+            <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
+            Yes, CloudCareHost offers free migration assistance for eligible websites. The migration team
+            can help transfer your website and hosting data to CloudCareHost and check the setup before the
+            final switch.
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
+            <span class="font-bold text-gray-900 text-lg">Is SSL included with CloudCareHost
+              hosting?</span>
+            <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
+            Yes, SSL is included with eligible CloudCareHost hosting plans. An SSL certificate encrypts the
+            connection between your website and visitors and enables HTTPS, helping protect information
+            exchanged through your website.
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
+            <span class="font-bold text-gray-900 text-lg">Can I upgrade my hosting plan later?</span>
+            <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
+            Yes, you can upgrade your hosting as your website grows. Moving to a plan with more resources
+            can provide additional capacity when your traffic, applications, storage requirements, or
+            overall hosting needs increase.
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
+            <span class="font-bold text-gray-900 text-lg">Do you support WordPress websites?</span>
+            <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
+            Yes, CloudCareHost supports WordPress websites and offers WordPress hosting designed for users
+            who want a hosting environment suited to running and managing WordPress.
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300">
+          <button class="faq-toggle w-full px-5 py-4 flex justify-between items-center text-left focus:outline-none">
+            <span class="font-bold text-gray-900 text-lg">What is the difference between VPS and shared
+              hosting?</span>
+            <i class="fas fa-plus text-blue-600 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-neutral-500 leading-relaxed font-medium">
+            Shared hosting places multiple websites on the same server environment, making it suitable for
+            many smaller websites. VPS hosting provides dedicated portions of server resources and greater
+            control, making it a better fit for websites with higher resource requirements or specific
+            technical needs.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /*
+       * ============================================================
+       * HOMEPAGE PLAN RENDERING
+       * ============================================================
+       *
+       * FRONTEND CHANGE:
+       * The homepage keeps its existing visual design, but pricing
+       * now comes from the normalized DB through:
+       *
+       * GET /api/plans?currency=INR
+       *
+       * No WHMCS request is made from the homepage.
+       */
+
+      const billingButtons =
+        document.querySelectorAll('.billing-btn');
+
+      const planGrid =
+        document.getElementById('homepage-plan-grid');
+
+      const apiUrl =
+        '{{ url('/api/plans') }}';
+
+      let currentPlans = @json($data ?? []);
+      let currentBillingCycles = @json($billingCycles);
+
+      let currentCurrency = @json(data_get($data->first(), 'currency') ?? ['code' => 'USD', 'symbol' => '$']);
+
+      const longestAvailableCycle = cycles => cycles.reduce((longest, cycle) =>
+        !longest || Number(cycle.months) > Number(longest.months) ? cycle : longest, null);
+      let currentPeriod = longestAvailableCycle(currentBillingCycles)?.code || '';
+      let customerSelectedPeriod = false;
+
+
+      /*
+       * ============================================================
+       * BILLING TOGGLE
+       * ============================================================
+       */
+      function setActiveBillingButton(period) {
+
+        billingButtons.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.period === period));
+
+          if (btn.dataset.period === period) {
+
+            btn.classList.add(
+              'bg-primary-hover',
+              'text-white'
+            );
+
+            btn.classList.remove(
+              'bg-transparent',
+              'text-gray-600',
+              'text-neutral-500',
+              'hover:text-gray-800',
+              'bg-white',
+              'text-gray-900',
+              'shadow-sm'
+            );
+
+          } else {
+
+            btn.classList.remove(
+              'bg-primary-hover',
+              'text-white',
+              'bg-white',
+              'text-gray-900',
+              'shadow-sm'
+            );
+
+            btn.classList.add(
+              'bg-transparent',
+              'text-gray-600'
+            );
+          }
+        });
+      }
+
+
+      function formatMoney(value) {
+
+        if (
+          value === null ||
+          value === undefined ||
+          value === '' ||
+          Number.isNaN(Number(value))
+        ) {
+          return null;
+        }
+
+        return Number(value).toFixed(2);
+      }
+
+
+      function periodMonths(period) {
+        const cycle = currentBillingCycles.find(
+          item => item.code === period
+        );
+
+        return Number(cycle?.months) || 1;
+      }
+
+
+      function isAvailable(value) {
+
+        return (
+          value !== null &&
+          value !== undefined &&
+          value !== '' &&
+          Number(value) >= 0
+        );
+      }
+
+
+      /*
+       * ============================================================
+       * CREATE PLAN CARD HTML
+       * ============================================================
+       *
+       * FRONTEND CHANGE:
+       * This reproduces the existing card structure only from API data.
+       * Existing classes/styles are intentionally retained.
+       */
+      function renderPlanCard(plan, index) {
+
+        const prices =
+          plan.prices || {};
+
+        const discounts =
+          plan.discounts || {};
+
+        const saveLabels =
+          plan.save_labels || {};
+
+        const monthlyEquivalents =
+          plan.monthly_equivalents || {};
+
+        const standardPeriodPrices =
+          plan.standard_period_prices || {};
+
+        const features =
+          Array.isArray(plan.features) ?
+            plan.features : [];
+
+        const monthly =
+          isAvailable(prices.monthly) ?
+            Number(prices.monthly) :
+            null;
+
+        const slug =
+          plan.slug || '';
+
+        // FRONTEND CHANGE: featured/badge state comes from the database/API, not card position.
+        const mostPopular =
+          Boolean(plan.is_featured);
+
+        const badgeText =
+          String(plan.badge_text || '');
+
+        const scaleClass =
+          mostPopular ?
+            'mt-3 lg:mt-0' :
+            '';
+
+        const monthlyDisplay =
+          monthly !== null ?
+            formatMoney(monthly) :
+            'N/A';
+
+        const annualDiscount =
+          Math.round(
+            Number(
+              discounts.annually || 0
+            )
+          );
+
+        const productUrl =
+          plan.product_url || '#';
+
+        let featureHtml = '';
+
+        features.forEach(feature => {
+
+          const text =
+            typeof feature === 'string' ?
+              feature :
+              feature.text;
+
+          if (!text) {
+            return;
+          }
+
+          featureHtml += `
+        <li>
+          <i class="fas fa-check text-green-500 mr-2"></i>
+          ${escapeHtml(text)}
+        </li>
+      `;
+        });
+
+
+        /*
+         * Pricing data is stored on the element so the existing
+         * billing toggle can update the card without another API call.
+         */
+        return `
+      <div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100"
+         data-plan="${escapeHtml(slug)}" style="background-color: #ffffff !important;">
+
+        ${mostPopular && badgeText ? `
+                  <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
+                    <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">
+                      ${escapeHtml(badgeText)}
                     </span>
-                    <button><i class="fas fa-times"></i></button>
-                </div>
-                <div class="p-4 space-y-4">
-                    <div class="flex items-start space-x-3">
-                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="user" class="w-10 h-10 rounded-full border border-white/10">
-                        <div class="p-3 rounded-xl max-w-xs text-white bg-blue-600/30 text-sm">
-                            Hello, I would like to migrate my website to CloudCareHost.
-                        </div>
-                    </div>
-                    <div class="flex items-start space-x-3 justify-end">
-                        <div class="p-3 rounded-xl max-w-xs text-sm text-neutral-300 bg-neutral-900 border border-white/5">
-                            Hi, I'll be glad to help you out. It's just three simple steps. Let me show you how.
-                        </div>
-                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="support" class="w-10 h-10 rounded-full border border-white/10">
-                    </div>
-                </div>
-            </div>
+                  </div>
+                ` : ''}
+
+        <h3 class="text-2xl font-bold text-gray-900 mb-2">
+          ${escapeHtml(plan.name || '')}
+        </h3>
+
+        <div class="plan-price-row">
+            <span class="plan-price"
+               data-monthly="${prices.monthly ?? ''}"
+               data-quarterly="${prices.quarterly ?? ''}"
+               data-semiannually="${prices.semiannually ?? ''}"
+               data-annually="${prices.annually ?? ''}"
+               data-biennially="${prices.biennially ?? ''}"
+               data-triennially="${prices.triennially ?? ''}"
+               data-equivalent-monthly="${monthlyEquivalents.monthly ?? ''}"
+               data-equivalent-quarterly="${monthlyEquivalents.quarterly ?? ''}"
+               data-equivalent-semiannually="${monthlyEquivalents.semiannually ?? ''}"
+               data-equivalent-annually="${monthlyEquivalents.annually ?? ''}"
+               data-equivalent-biennially="${monthlyEquivalents.biennially ?? ''}"
+               data-equivalent-triennially="${monthlyEquivalents.triennially ?? ''}"
+               data-standard-monthly="${standardPeriodPrices.monthly ?? ''}"
+               data-standard-quarterly="${standardPeriodPrices.quarterly ?? ''}"
+               data-standard-semiannually="${standardPeriodPrices.semiannually ?? ''}"
+               data-standard-annually="${standardPeriodPrices.annually ?? ''}"
+               data-standard-biennially="${standardPeriodPrices.biennially ?? ''}"
+               data-standard-triennially="${standardPeriodPrices.triennially ?? ''}"
+               data-discount-monthly="${discounts.monthly ?? ''}"
+               data-discount-quarterly="${discounts.quarterly ?? ''}"
+               data-discount-semiannually="${discounts.semiannually ?? ''}"
+               data-discount-annually="${discounts.annually ?? ''}"
+               data-discount-biennially="${discounts.biennially ?? ''}"
+               data-discount-triennially="${discounts.triennially ?? ''}"
+               data-save-label-monthly="${escapeHtml(saveLabels.monthly || '')}"
+               data-save-label-quarterly="${escapeHtml(saveLabels.quarterly || '')}"
+               data-save-label-semiannually="${escapeHtml(saveLabels.semiannually || '')}"
+               data-save-label-annually="${escapeHtml(saveLabels.annually || '')}"
+               data-save-label-biennially="${escapeHtml(saveLabels.biennially || '')}"
+               data-save-label-triennially="${escapeHtml(saveLabels.triennially || '')}"
+               data-curr="${escapeHtml(currentCurrency.symbol || '')}">
+              ${escapeHtml(currentCurrency.symbol || '')}${monthlyDisplay}
+            </span><span class="plan-price-suffix">/mo</span>
         </div>
-    </section>
 
-    <!-- Testimonials Section -->
-    <section class="py-20 bg-black border-t border-white/5">
-        <div class="container max-w-screen-xl mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">What Our Customers Say</h2>
-            <p class="text-neutral-400 text-lg text-center max-w-2xl mx-auto mb-16">Join 50,000+ happy customers worldwide</p>
-
-            <div class="flex overflow-x-auto gap-8 py-4 px-2 -mx-2" id="testimonialSlider">
-                <div class="flex-shrink-0 w-full sm:w-96 bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="mb-6">
-                        <div class="text-yellow-400 mb-4">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                        </div>
-                        <p class="text-neutral-300 italic text-sm">"Cloud Care Host made migrating my website effortless. Their support team was incredibly helpful and the performance is outstanding."</p>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white">Sarah J.</h4>
-                        <p class="text-neutral-500 text-xs mt-1">Small Business Owner</p>
-                    </div>
-                </div>
-
-                <div class="flex-shrink-0 w-full sm:w-96 bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="mb-6">
-                        <div class="text-yellow-400 mb-4">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                        </div>
-                        <p class="text-neutral-300 italic text-sm">"I've been using Cloud Care Host for all my client projects. The uptime is reliable and the pricing is very competitive."</p>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white">Michael T.</h4>
-                        <p class="text-neutral-500 text-xs mt-1">Web Developer</p>
-                    </div>
-                </div>
-
-                <div class="flex-shrink-0 w-full sm:w-96 bg-[#0d0d0d] border border-white/5 p-8 rounded-2xl">
-                    <div class="mb-6">
-                        <div class="text-yellow-400 mb-4">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                        </div>
-                        <p class="text-neutral-300 italic text-sm">"The one-click WordPress installation saved me so much time. My blog has never loaded faster!"</p>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white">Emily R.</h4>
-                        <p class="text-neutral-500 text-xs mt-1">Blogger</p>
-                    </div>
-                </div>
-            </div>
+        <div class="discount-badge hidden">
+          <span class="save-prefix">Save </span>
+          <span class="discount-percent">${annualDiscount}</span>%
         </div>
-    </section>
 
-    <!-- FAQ Section -->
-    <section class="py-20 bg-black border-t border-white/5">
-        <div class="bg-[#0d0d0d] border border-white/5 p-8 py-12 max-w-4xl mx-auto rounded-3xl">
-            <h2 class="text-3xl font-bold font-montserrat text-white mb-8 text-center">Frequently Asked Questions</h2>
+        <p class="plan-total"
+          data-monthly="Billed monthly"
+          data-annually="${makeBilledText(prices.annually, 'billed yearly')}"
+          data-biennially="${makeBilledText(prices.biennially, 'billed every 2 years')}"
+          data-triennially="${makeBilledText(prices.triennially, 'billed every 3 years')}">
+          Billed monthly
+        </p>
 
-            <div class="space-y-4">
-                <div class="pb-4 border-b border-white/5">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
-                        <span>What is shared hosting?</span>
-                        <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
-                    </button>
-                    <div class="mt-2 text-neutral-400 text-sm hidden faq-content">
-                        <p>Shared hosting is a type of web hosting where multiple websites share the same server resources. It's the most affordable hosting option and is perfect for small websites, blogs, and personal projects.</p>
-                    </div>
-                </div>
-
-                <div class="pb-4 border-b border-white/5">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
-                        <span>Can I upgrade my plan later?</span>
-                        <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
-                    </button>
-                    <div class="mt-2 text-neutral-400 text-sm hidden faq-content">
-                        <p>Yes, you can upgrade your shared hosting plan at any time without any downtime. Our support team can help you migrate to a higher plan when your website grows.</p>
-                    </div>
-                </div>
-
-                <div class="pb-4 border-b border-white/5">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
-                        <span>Do you offer a money-back guarantee?</span>
-                        <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
-                    </button>
-                    <div class="mt-2 text-neutral-400 text-sm hidden faq-content">
-                        <p>Yes, we offer a 30-day money-back guarantee on all our shared hosting plans. If you're not satisfied with our service, you can cancel within the first 30 days for a full refund.</p>
-                    </div>
-                </div>
-
-                <div>
-                    <button class="flex justify-between items-center w-full text-left font-medium text-white faq-toggle">
-                        <span>What control panel do you use?</span>
-                        <i class="fas fa-chevron-down transition-transform text-neutral-500"></i>
-                    </button>
-                    <div class="mt-2 text-neutral-400 text-sm hidden faq-content">
-                        <p>We use cPanel, the industry-standard hosting control panel that makes managing your website, emails, databases, and files simple and intuitive.</p>
-                    </div>
-                </div>
-            </div>
+        <div class="original-price"
+           data-monthly=""
+           data-annually="${makeOriginalText(standardPeriodPrices.annually)}"
+           data-biennially="${makeOriginalText(standardPeriodPrices.biennially)}"
+           data-triennially="${makeOriginalText(standardPeriodPrices.triennially)}">
         </div>
-    </section>
 
-    <!-- Original JavaScript Toggle Logic -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const billingButtons = document.querySelectorAll('.billing-btn');
-            const defaultPeriod = 'monthly';
+        <ul class="text-left space-y-4 mb-8 flex-1">
+          ${featureHtml}
+        </ul>
 
-            function safeQuerySelector(selector, parent = document) {
-                try { return parent.querySelector(selector); }
-                catch (e) { return null; }
+        <a href="${escapeAttribute(productUrl)}"
+          class="plan-select-link w-full clay-btn py-4 text-white">
+          Select Plan
+        </a>
+
+      </div>
+    `;
+      }
+
+
+      function makeBilledText(
+        total,
+        suffix
+      ) {
+
+        if (!isAvailable(total)) {
+          return 'Not available';
+        }
+
+        return `${escapeHtml(currentCurrency.symbol || '')}${formatMoney(total)} ${suffix}`;
+      }
+
+
+      function makeOriginalText(standardPeriodPrice) {
+
+        if (!isAvailable(standardPeriodPrice)) {
+          return '';
+        }
+
+        return `Originally ${escapeHtml(currentCurrency.symbol || '')}${formatMoney(standardPeriodPrice)}`;
+      }
+
+
+      /*
+       * Simple HTML escaping for data received from our API.
+       */
+      function escapeHtml(value) {
+
+        return String(value ?? '')
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#039;');
+      }
+
+
+      function escapeAttribute(value) {
+        return escapeHtml(value);
+      }
+
+
+      /*
+       * ============================================================
+       * UPDATE CURRENT BILLING PERIOD
+       * ============================================================
+       */
+      function updatePrices(period) {
+
+        // Initial normalized data is server-rendered; API responses refresh it.
+        if (currentPlans.length === 0) {
+          return;
+        }
+
+        currentPeriod = period;
+
+        setActiveBillingButton(period);
+
+        document.querySelectorAll('.plan-card')
+          .forEach(card => {
+
+            const priceElement =
+              card.querySelector('.plan-price');
+
+            const totalElement =
+              card.querySelector('.plan-total');
+
+            const originalPriceElement =
+              card.querySelector('.original-price');
+
+            const discountBadge =
+              card.querySelector('.discount-badge');
+
+            if (
+              !priceElement ||
+              !totalElement ||
+              !originalPriceElement
+            ) {
+              return;
             }
 
-            function updatePrices(period) {
-                billingButtons.forEach(btn => {
-                    if (btn && btn.dataset.period === period) {
-                        btn.className = 'billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-white bg-blue-600 border border-blue-500/30';
-                        btn.style.boxShadow = '0 0 15px rgba(59, 130, 246, 0.3)';
-                    } else if (btn) {
-                        btn.className = 'billing-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-neutral-400 hover:text-white bg-[#141414] border border-white/5';
-                        btn.style.boxShadow = 'none';
-                    }
-                });
+            const plan = currentPlans.find(item => String(item.slug) === String(card.dataset.plan));
+            const periodPrice = parseFloat(plan?.prices?.[period]);
+            const effectiveMonthly = parseFloat(plan?.monthly_equivalents?.[period]
+              ?? (periodPrice / periodMonths(period)));
+            const standardPeriodPrice = parseFloat(plan?.standard_period_prices?.[period]);
+            const discountValue = parseFloat(plan?.discounts?.[period]);
+            const saveLabel = plan?.save_labels?.[period] || '';
 
-                const planCards = document.querySelectorAll('.plan-card');
-                planCards.forEach(card => {
-                    if (!card) return;
-                    const priceElement = safeQuerySelector('.plan-price', card);
-                    const totalElement = safeQuerySelector('.plan-total', card);
-                    const originalPriceElement = safeQuerySelector('.original-price', card);
-                    const discountBadge = safeQuerySelector('.discount-badge', card);
+            /*
+             * FRONTEND CHANGE:
+             * Billing-cycle savings and equivalent prices are already
+             * calculated in the backend sync. The browser only formats
+             * and displays those stored values.
+             */
+            if (
+              Number.isNaN(periodPrice) ||
+              periodPrice < 0 ||
+              Number.isNaN(effectiveMonthly)
+            ) {
 
-                    if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) return;
+              priceElement.textContent =
+                `${currentCurrency.symbol || ''}N/A`;
 
-                    const curr = priceElement.dataset.curr;
-                    const monthlyPrice = parseFloat(priceElement.dataset.monthly);
-                    const periodPrice = parseFloat(priceElement.dataset[period]);
+              totalElement.textContent =
+                'Not available';
 
-                    if (isNaN(monthlyPrice) || isNaN(periodPrice)) return;
+              originalPriceElement.textContent =
+                '';
 
-                    let months = 1;
-                    if (period === 'annually') months = 12;
-                    if (period === 'biennially') months = 24;
-                    if (period === 'triennially') months = 36;
+              if (discountBadge) {
+                discountBadge.classList.add('hidden');
+              }
 
-                    const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
-                    priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
-
-                    if (totalElement.dataset[period]) totalElement.textContent = totalElement.dataset[period];
-                    
-                    if (period === 'monthly') {
-                        discountBadge.classList.add('hidden');
-                        originalPriceElement.textContent = '';
-                    } else {
-                        const originalFullPrice = (monthlyPrice * months).toFixed(2);
-                        originalPriceElement.textContent = `Originally ${curr}${originalFullPrice}`;
-                        
-                        const discountPercent = Math.round((1 - (periodPrice / (monthlyPrice * months))) * 100);
-                        const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge);
-                        if (discountPercentElement) discountPercentElement.textContent = discountPercent;
-                        discountBadge.classList.remove('hidden');
-                    }
-                });
+              return;
             }
 
-            billingButtons.forEach(button => {
-                if (button) button.addEventListener('click', function () { updatePrices(this.dataset.period); });
-            });
+            priceElement.textContent =
+              `${currentCurrency.symbol || ''}${effectiveMonthly.toFixed(2)}`;
 
-            if (billingButtons.length > 0) updatePrices(defaultPeriod);
+            totalElement.textContent = period === 'monthly'
+              ? 'Billed monthly'
+              : `${currentCurrency.symbol || ''}${periodPrice.toFixed(2)} billed every ${periodMonths(period)} months`;
+
+            originalPriceElement.textContent =
+              period === 'monthly' || Number.isNaN(standardPeriodPrice) ?
+                '' :
+                `Originally ${currentCurrency.symbol || ''}${standardPeriodPrice.toFixed(2)}`;
+
+            if (discountBadge) {
+              if (
+                period !== 'monthly' &&
+                !Number.isNaN(discountValue) &&
+                discountValue > 0
+              ) {
+                const discountPercentElement =
+                  discountBadge.querySelector('.discount-percent');
+
+                if (discountPercentElement) {
+                  const raw = String(saveLabel || discountValue)
+                    .replace(/^Save\s+/i, '')
+                    .replace(/%$/, '')
+                    .trim();
+                  const n = Number(raw);
+                  discountPercentElement.textContent =
+                    Number.isFinite(n) && n > 0
+                      ? String(Math.round(n))
+                      : String(Math.round(discountValue));
+                }
+
+                const savePrefixElement =
+                  discountBadge.querySelector('.save-prefix');
+
+                if (savePrefixElement) {
+                  savePrefixElement.textContent = 'Save ';
+                }
+
+                discountBadge.classList.remove('hidden');
+              } else {
+                discountBadge.classList.add('hidden');
+              }
+            }
+          });
+      }
+
+
+      /*
+       * ============================================================
+       * RENDER PLANS FROM API
+       * ============================================================
+       */
+      function renderPlans(response) {
+
+        if (
+          !response ||
+          !Array.isArray(response.plans)
+        ) {
+          throw new Error(
+            'Invalid plan API response'
+          );
+        }
+
+        currentPlans =
+          response.plans;
+
+        currentBillingCycles = Array.isArray(response.billing_cycles)
+          ? response.billing_cycles
+          : currentBillingCycles;
+
+        if (!customerSelectedPeriod || !currentBillingCycles.some(cycle => cycle.code === currentPeriod)) {
+          currentPeriod = longestAvailableCycle(currentBillingCycles)?.code || '';
+        }
+
+        billingButtons.forEach(button => {
+          const available = currentBillingCycles.find(cycle => cycle.code === button.dataset.period);
+          button.classList.toggle('hidden', !available);
+          if (available) button.dataset.months = available.months;
         });
 
-        // FAQ Toggle script
-        document.querySelectorAll('.faq-toggle').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const content = btn.nextElementSibling;
-                const icon = btn.querySelector('i');
-                content.classList.toggle('hidden');
-                icon.classList.toggle('rotate-180');
-            });
-        });
-    </script>
+        currentCurrency = {
+          code: response.currency?.code ||
+            'USD',
 
-    @push('schema')
-    <script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-      "@@type": "WebSite",
-      "url": "{{ url('/') }}",
-      "name": "CloudCareHost",
-      "potentialAction": {
-        "@@type": "SearchAction",
-        "target": "{{ url('/') }}/search?q={search_term_string}",
-        "query-input": "required name=search_term_string"
+          symbol: response.currency?.symbol ||
+            '$'
+        };
+
+
+        /*
+         * FRONTEND CHANGE:
+         * Update billing save labels for the selected currency,
+         * always as whole-number percentages.
+         */
+        const roundSave = (value) => {
+          const n = Number(
+            String(value ?? '')
+              .replace(/^Save\s+/i, '')
+              .replace(/%$/, '')
+              .trim()
+          );
+          return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+        };
+
+        const updateSaveLabel = (period, value) => {
+          const wrap = document.querySelector(
+            `.billing-save-label[data-save-period="${period}"]`
+          );
+          if (!wrap) return;
+          const rounded = roundSave(value);
+          wrap.innerHTML = rounded > 0
+            ? `(Save ${rounded}%)`
+            : '';
+        };
+
+        if (currentPlans.length > 0) {
+          currentBillingCycles.forEach(cycle => {
+            const applicablePlan = currentPlans.find(plan =>
+              isAvailable(plan?.prices?.[cycle.code])
+            );
+
+            updateSaveLabel(
+              cycle.code,
+              applicablePlan?.save_labels?.[cycle.code]
+              || applicablePlan?.discounts?.[cycle.code]
+            );
+          });
+        }
+
+
+        if (!planGrid) {
+          return;
+        }
+
+
+        planGrid.innerHTML =
+          currentPlans
+            .map(
+              (plan, index) =>
+                renderPlanCard(
+                  plan,
+                  index
+                )
+            )
+            .join('');
+
+
+        /*
+         * Default to the longest available billing cycle.
+         */
+        if (currentPeriod) updatePrices(currentPeriod);
       }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-      "@@type": "Organization",
-      "name": "CloudCareHost",
-      "url": "{{ url('/') }}",
-      "logo": "{{ asset('images/logo.png') }}",
-      "description": "CloudCareHost is a next-generation hosting provider delivering fast, secure and affordable hosting solutions worldwide.",
-      "address": {
-        "@@type": "PostalAddress",
-        "streetAddress": "Plot No H 16, MIDC Rd, Near Ambad Gaon",
-        "addressLocality": "Nashik",
-        "addressRegion": "Maharashtra",
-        "postalCode": "422010",
-        "addressCountry": "IN"
-      },
-      "contactPoint": {
-        "@@type": "ContactPoint",
-        "telephone": "+91 8788217891",
-        "contactType": "customer support",
-        "availableLanguage": ["English", "Hindi"]
-      },
-      "sameAs": [
-        "https://www.facebook.com/people/Cloudcarehost/61582345975481/?rdid=fdB1s43WYREAAgv2&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BYMmk2GUJ%2F",
-        "https://www.instagram.com/cloudcarehost/",
-        "https://www.linkedin.com/company/cloud-care-host/"
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-      "@@type": "Product",
-      "name": "Shared Web Hosting",
-      "image": "{{ asset('images/shared_hero.png') }}",
-      "description": "Fast and secure shared hosting with SSD storage, free SSL, cPanel, daily backups, and 24/7 expert support.",
-      "brand": {
-        "@@type": "Brand",
-        "name": "CloudCareHost"
-      },
-      "sku": "CCH-SHARED",
-      "category": "Web Hosting",
-      "offers": {
-        "@@type": "AggregateOffer",
-        "offerCount": "{{ count($data) }}",
-        "priceCurrency": "USD",
-        "lowPrice": "{{ $data->min('usd_monthly') }}",
-        "highPrice": "{{ $data->max('usd_monthly') }}",
-        "availability": "https://schema.org/InStock",
-        "url": "{{ url()->current() }}"
+
+
+      /*
+       * ============================================================
+       * FETCH PLANS
+       * ============================================================
+       */
+      async function loadPlans(currencyCode) {
+
+        const code =
+          String(
+            currencyCode || 'USD'
+          ).toUpperCase();
+
+        try {
+
+          /*
+           * FRONTEND CHANGE:
+           * Currency is supplied by localStorage.
+           * PlanController reads the local DB only.
+           */
+          const response =
+            await fetch(
+              `${apiUrl}?currency=${encodeURIComponent(code)}`, {
+              headers: {
+                'Accept': 'application/json'
+              }
+            }
+            );
+
+          if (!response.ok) {
+            throw new Error(
+              `Plan API returned ${response.status}`
+            );
+          }
+
+          const data =
+            await response.json();
+
+          renderPlans(data);
+
+        } catch (error) {
+
+          console.error(
+            'Unable to load plans for currency:',
+            code,
+            error
+          );
+
+          /*
+           * Keep the existing server-rendered cards visible
+           * instead of replacing them with broken/empty markup.
+           *
+           * We only reset the local billing interaction.
+           */
+          if (currentPeriod) updatePrices(currentPeriod);
+        }
       }
-    }
-    </script>
-    @endpush
+
+
+      /*
+       * ============================================================
+       * CURRENCY READY
+       * ============================================================
+       *
+       * FRONTEND CHANGE:
+       * navigation.blade.php exposes cchCurrencyReady.
+       *
+       * It resolves to:
+       *   saved localStorage currency
+       * OR
+       *   countries.dev detected currency
+       * OR
+       *   USD fallback
+       *
+       * Therefore homepage and navigation use the same currency
+       * decision and countries.dev is not called twice.
+       */
+      function initializeHomepageCurrency() {
+
+        if (
+          window.cchCurrencyReady &&
+          typeof window.cchCurrencyReady.then ===
+          'function'
+        ) {
+
+          window.cchCurrencyReady
+            .then(code => {
+
+              loadPlans(
+                code ||
+                localStorage.getItem(
+                  'cch_currency'
+                ) ||
+                'USD'
+              );
+            })
+            .catch(() => {
+
+              loadPlans(
+                localStorage.getItem(
+                  'cch_currency'
+                ) ||
+                'USD'
+              );
+            });
+
+          return;
+        }
+
+
+        /*
+         * Safe fallback if the navigation script has not exposed
+         * the promise for some reason.
+         */
+        const storedCurrency =
+          localStorage.getItem(
+            'cch_currency'
+          );
+
+        if (storedCurrency) {
+
+          loadPlans(storedCurrency);
+
+        } else {
+
+          /*
+           * Wait briefly for the navigation's currency detection.
+           */
+          setTimeout(() => {
+
+            loadPlans(
+              localStorage.getItem(
+                'cch_currency'
+              ) ||
+              'USD'
+            );
+
+          }, 250);
+        }
+      }
+
+
+      /*
+       * Billing buttons stay exactly where they were visually.
+       */
+      billingButtons.forEach(button => {
+
+        button.addEventListener(
+          'click',
+          function () {
+            if (!currentBillingCycles.some(cycle => cycle.code === this.dataset.period)) return;
+            customerSelectedPeriod = true;
+            updatePrices(
+              this.dataset.period
+            );
+          }
+        );
+      });
+
+
+      if (currentPeriod) updatePrices(currentPeriod);
+
+
+      /*
+       * Start currency-aware homepage rendering.
+       */
+      initializeHomepageCurrency();
+
+
+      /*
+       * ============================================================
+       * FAQ TOGGLE LOGIC
+       * ============================================================
+       */
+      document.querySelectorAll('.faq-toggle')
+        .forEach(btn => {
+
+          btn.addEventListener(
+            'click',
+            () => {
+
+              const content =
+                btn.nextElementSibling;
+
+              const icon =
+                btn.querySelector('i');
+
+
+              /*
+               * Close all other FAQs.
+               */
+              document
+                .querySelectorAll(
+                  '.faq-content'
+                )
+                .forEach(c => {
+
+                  if (c !== content) {
+                    c.classList.add(
+                      'hidden'
+                    );
+                  }
+                });
+
+
+              document
+                .querySelectorAll(
+                  '.faq-toggle i'
+                )
+                .forEach(i => {
+
+                  if (i !== icon) {
+
+                    i.classList.add(
+                      'fa-plus'
+                    );
+
+                    i.classList.remove(
+                      'fa-minus',
+                      'rotate-180'
+                    );
+                  }
+                });
+
+
+              /*
+               * Toggle current FAQ.
+               */
+              content.classList.toggle(
+                'hidden'
+              );
+
+
+              if (
+                content.classList.contains(
+                  'hidden'
+                )
+              ) {
+
+                icon.classList.add(
+                  'fa-plus'
+                );
+
+                icon.classList.remove(
+                  'fa-minus',
+                  'rotate-180'
+                );
+
+              } else {
+
+                icon.classList.remove(
+                  'fa-plus'
+                );
+
+                icon.classList.add(
+                  'fa-minus',
+                  'rotate-180'
+                );
+              }
+            }
+          );
+        });
+
+    });
+  </script>
+
 </x-user-layout>
