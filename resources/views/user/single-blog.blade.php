@@ -1,4 +1,5 @@
 <x-user-layout>
+    @include('partials.article-schema', ['article' => $blog, 'articleType' => 'BlogPosting'])
     <!-- Hero -->
     <section class="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-16 md:py-24 overflow-hidden">
         <div class="absolute inset-0 opacity-10 max-w-screen-xl mx-auto">
