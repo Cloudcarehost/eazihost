@@ -20,6 +20,11 @@
         "vite": "^6.2.4"
     },
     "dependencies": {
-        "@ckeditor/ckeditor5-build-classic": "^44.3.0"
+        "@tiptap/core": "^3.31.0",
+        "@tiptap/extension-image": "^3.31.0",
+        "@tiptap/extension-table": "^3.31.0",
+        "@tiptap/extension-text-align": "^3.31.0",
+        "@tiptap/starter-kit": "^3.31.0",
+        "mammoth": "^1.12.2"
     }
 }

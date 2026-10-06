@@ -1,0 +1,1 @@
+<x-admin-layout><x-slot name="header">Edit Category</x-slot><div class="mx-auto max-w-3xl rounded-2xl bg-white p-6 shadow-sm"><h1 class="text-2xl font-bold">Edit {{ $category->name }}</h1><div class="mt-6">@include('categories.partials.form')</div></div></x-admin-layout>

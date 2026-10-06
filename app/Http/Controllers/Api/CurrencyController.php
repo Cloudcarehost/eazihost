@@ -10,27 +10,47 @@ class CurrencyController extends Controller
 {
     public function index()
     {
-        dd("Okay");
-        // $currencies = Currency::active()->get();
-        return response()->json("Okjay data");
+        $currencies = Currency::active();
+
+        return response()->json($currencies);
     }
 
     public function setCurrency(Request $request)
     {
-        $currency = Currency::getByCode($request->code);
+        $currency = Currency::getByCode(
+            $request->code
+        );
 
         if ($currency) {
-            session(['currency' => $currency->code]);
-            return response()->json(['success' => true]);
+
+            session([
+                'currency' => $currency->code
+            ]);
+
+            return response()->json([
+                'success' => true
+            ]);
         }
 
-        return response()->json(['success' => false], 400);
+        return response()->json([
+            'success' => false
+        ], 400);
     }
 
     public function getCurrent()
     {
-        $currencyCode = session('currency', 'USD');
-        $currency = Currency::getByCode($currencyCode) ?? Currency::getByCode('USD');
+        $currencyCode =
+            session(
+                'currency',
+                'USD'
+            );
+
+        $currency =
+            Currency::getByCode(
+                $currencyCode
+            )
+            ??
+            Currency::getByCode('USD');
 
         return response()->json([
             'code' => $currency->code,

@@ -370,7 +370,7 @@ class SiteMediaService
         $normalized = ltrim(str_replace('\\', '/', $path), '/');
         $encoded = implode('/', array_map('rawurlencode', explode('/', $normalized)));
 
-        return '/storage/'.$encoded;
+        return '/site-media/'.$encoded;
     }
 
     /** @return array<string, mixed>|null */

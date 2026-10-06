@@ -17,8 +17,16 @@ class Category extends Model
      */
     protected $fillable = [
         'name',
+        'description',
+        'icon',
+        'sort_order',
+        'is_featured',
         'slug',
+        'parent_id',
+        'type',
     ];
+
+    protected $casts = ['is_featured' => 'boolean'];
 
     /**
      * Boot the model.
@@ -52,5 +60,25 @@ class Category extends Model
     public function blogs()
     {
         return $this->hasMany(Blog::class);
+    }
+
+    public function parent()
+    {
+        return $this->belongsTo(Category::class, 'parent_id');
+    }
+
+    public function subcategories()
+    {
+        return $this->hasMany(Category::class, 'parent_id');
+    }
+
+    public function scopeBlog($query)
+    {
+        return $query->where('type', 'blog');
+    }
+
+    public function scopeKb($query)
+    {
+        return $query->where('type', 'kb');
     }
 }

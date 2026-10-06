@@ -1,1320 +1,304 @@
-<x-hosting-layout title="High Availability Cloud Provider"
-    description="Step into the online world with hosting optimized for performance and user-friendliness.">
-        @section('title', 'High Availability VPS Hosting | Fast & Secure - CloudCareHost')
-    @section('meta_description', 'Boost performance with High Availability VPS hosting. SSDs, root access, DDoS protection, backups, and 24/7 expert support included.')
-    @section('meta_keywords', 'vps hosting, high availability vps, best vps hosting, affordable vps server, managed vps hosting, vps with root access, vps hosting for developers, secure vps hosting, scalable vps hosting, web hosting company, hosting services, secure hosting, hosting in India')
-    @section('meta_author', 'Cloud Care Host')
-    
-    <div class="mb-12">
-
-        <!-- Hero Section -->
-        <section class="relative overflow-hidden py-18" style="background: #0b0f19;">
-            <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div>
-            <div
-                class="container max-w-screen-xl mx-auto mx-auto mx-auto px-4 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10">
-                <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown">
-                    <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-white mb-6 leading-tight">
-                        High Availability Cloud Provider</h1>
-                    <p class="text-lg text-gray-400 mb-8 animate__animated animate__fadeInDown animate__delay-1s">
-                        Secure & Scalable HA Cloud VPS Hosting Solutions
-                        Run your projects on lightning-fast VPS powered by SSD storage and High Availability
-                        architecture. Enjoy unlimited bandwidth, dedicated resources, and full root access, ideal for
-                        developers, startups, and high-traffic websites.
-                        Guaranteed CPU, Memory & SSD storage for rock-solid performance
-                    </p>
-
-                    <!-- <div class="max-w-lg mx-auto lg:mx-0 mb-6 animate__animated animate__fadeInUp animate__delay-1s">
-                    <form class="flex flex-col sm:flex-row gap-0 sm:gap-0 shadow-xl rounded-lg overflow-hidden">
-                        <input type="text" placeholder="Find your perfect domain name..."
-                            class="flex-grow px-5 py-4 focus:outline-none text-gray-700">
-                        <button type="submit"
-                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-4 font-medium transition-colors">Search</button>
-                    </form>
-                </div> -->
-
-                    <div
-                        class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s">
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">
-                            HA infrastructure keeps your services online even if hardware fails</span>
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">
-                            Instant provisioning with flexible scaling as your needs grow</span>
-                        <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">24/7 Support</span> -->
-
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">Round-the-clock
-                            monitoring and help, anytime</span>
-                        <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> -->
-                        <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">cPanel + WHM</span> -->
-
-                    </div>
-
-                    @php
-                        $startingPrice = null;
-                        $maxDiscount = 0;
-                        $currencyPrefix = '$';
-                        
-                        foreach($data as $plan) {
-                            $price = null;
-                            $discount = 0;
-                            
-                            if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
-                                $price = $plan->usd_triennially / 36;
-                                $discount = $plan->usd_discounted_triennially ?? 0;
-                            } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
-                                $price = $plan->usd_biennially / 24;
-                                $discount = $plan->usd_discounted_biennially ?? 0;
-                            } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
-                                $price = $plan->usd_annually / 12;
-                                $discount = $plan->usd_discounted_annually ?? 0;
-                            } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) {
-                                $price = $plan->usd_semiannually / 6;
-                                $discount = $plan->usd_discounted_semiannually ?? 0;
-                            } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) {
-                                $price = $plan->usd_quarterly / 3;
-                                $discount = $plan->usd_discounted_quaterly ?? 0;
-                            } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
-                                $price = $plan->usd_monthly;
-                                $discount = 0;
-                            }
-                            
-                            if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
-                                $startingPrice = $price;
-                                $maxDiscount = $discount;
-                                $currencyPrefix = $plan->usd_prefix;
-                            }
-                        }
-                    @endphp
-
-                    @if($startingPrice !== null)
-                        <div class="mb-6 text-left">
-                            <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span>
-                            <div class="flex items-baseline gap-2 flex-wrap">
-                                <span class="text-3xl font-extrabold text-white font-montserrat">
-                                    {{ $currencyPrefix }}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span>
-                                </span>
-                                @if($maxDiscount > 0)
-                                    <span class="bg-green-500/10 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full border border-green-500/20">
-                                        Save {{ $maxDiscount }}%
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-                    @endif
-
-                    <a href="#plansData"
-                        class="block w-47 btn-accent text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
-                        View Hosting Plans
-                    </a>
-                </div>
-
-                <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s">
-                    <img src="{{ asset('images/vps_hero.png') }}" alt="Cloud Hosting Illustration"
-                        class="max-w-full animate-float">
-                </div>
+<x-hosting-layout title="VPS Hosting - High Performance Virtual Private Servers" description="Boost performance with our High Availability VPS hosting. NVMe SSDs, root access, DDoS protection, and 24/7 expert support.">
+<!-- cch-page-presentation:v2 --> @section('title', 'Managed VPS Hosting | Cheap, Reliable & Fast') @section('meta_description', 'Upgrade to cheap, reliable managed VPS hosting with dedicated resources, NVMe storage, strong security & expert support for growing websites.') @section('meta_keywords', 'vps hosting, managed vps, linux vps, windows vps, nvme vps, scalable vps, CloudCareHost vps') <style> html { scroll-behavior: smooth; } body { color: #111827; } .gradient-text { background: linear-gradient(135deg, var(--color-primary), var(--color-primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; } /* Unique Section Styles */ .section-accent { background: linear-gradient(to right, rgba(14, 165, 233, 0.05), transparent); border-left: 4px solid var(--color-primary); } .timeline-step { position: relative; padding-left: 2rem; border-left: 2px dashed rgba(14, 165, 233, 0.3); } .timeline-step::before { content: ''; position: absolute; left: -0.4rem; top: 0; width: 0.8rem; height: 0.8rem; background: var(--color-primary); border-radius: 50%; box-shadow: 0 0 10px var(--color-primary); } .hover-lift { transition: transform 0.3s ease; } .hover-lift:hover { transform: translateY(-5px); } .pricing-card { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(14, 165, 233, 0.15); transition: all 0.3s ease; } .pricing-card:hover { border-color: rgba(14, 165, 233, 0.4); box-shadow: 0 10px 30px rgba(14, 165, 233, 0.15); transform: translateY(-5px); } .icon-box-minimal { border-top: 2px solid rgba(14, 165, 233, 0.5); background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, transparent 100%); padding: 1.5rem; border-radius: 0 0 0.5rem 0.5rem; transition: border-color 0.3s ease; } .icon-box-minimal:hover { border-color: var(--color-primary); } .feature-list li { position: relative; padding-left: 1.5rem; margin-bottom: 0.75rem; } .feature-list li::before { content: '✓'; position: absolute; left: 0; color: var(--color-primary); font-weight: bold; } /* Abstract blobs */ .blob-1 { position: absolute; top: 10%; right: 5%; width: 300px; height: 300px; background: rgba(14, 165, 233,0.1); filter: blur(80px); border-radius: 50%; z-index: -1; } .blob-2 { position: absolute; bottom: 10%; left: -5%; width: 400px; height: 400px; background: rgba(14, 165, 233,0.05); filter: blur(100px); border-radius: 50%; z-index: -1; } .faded-img { mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%); }
+.vps-hero-media {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+    position: relative;
+}
+.vps-hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+@media (min-width: 640px) {
+    .vps-hero-media { max-width: 32rem; }
+}
+@media (min-width: 768px) {
+    .vps-hero-media { max-width: 38rem; }
+}
+@media (min-width: 1024px) {
+    .vps-hero-media { max-width: 100%; margin-inline: 0; }
+}
+@media (min-width: 1280px) {
+    .vps-hero-media { max-width: 42rem; margin-left: auto; }
+}</style> @php $startingPrice = null; $maxDiscount = 0; $currencyPrefix = '$'; foreach($data as $plan) { $price = null; $discount = 0; if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { $price = $plan->usd_triennially / 36; $discount = $plan->usd_discounted_triennially ?? 0; } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { $price = $plan->usd_biennially / 24; $discount = $plan->usd_discounted_biennially ?? 0; } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { $price = $plan->usd_annually / 12; $discount = $plan->usd_discounted_annually ?? 0; } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) { $price = $plan->usd_semiannually / 6; $discount = $plan->usd_discounted_semiannually ?? 0; } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) { $price = $plan->usd_quarterly / 3; $discount = $plan->usd_discounted_quaterly ?? 0; } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { $price = $plan->usd_monthly; $discount = 0; } if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { $startingPrice = $price; $maxDiscount = $discount; $currencyPrefix = $plan->usd_prefix; } } @endphp <div class="blob-1"></div> <div class="blob-2"></div> <!-- 1. Hero Section (2-Column) --> <section class="bg-hero-gradient section-hero pt-6 lg:pt-16 pb-10 lg:pb-16 relative overflow-hidden"> <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-12 lg:mt-0"> <div class="hosting-hero-copy text-left"> <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> High-Performance Managed VPS</h1> <h2 class="text-4xl lg:text-5xl font-bold font-poppins mb-6 text-gray-900 leading-tight"> Managed VPS Hosting for High Performance </h2> <p class="text-xl text-gray-600 mb-8 leading-relaxed"> Launch secure, scalable VPS servers with dedicated resources, complete control, and reliability. </p> <ul class="feature-list text-gray-700 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2"> <li>99.9% Guaranteed Uptime</li> <li>High-Speed NVMe Storage</li> <li>Full Root Server Access</li> <li>24/7 Expert Technical Support</li> </ul> @if($startingPrice !== null) <div class="mb-8"> <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span> <div class="text-4xl font-extrabold text-gray-900 font-poppins"> <div class="hosting-hero-price flex items-center justify-start flex-wrap gap-3">
+            <div class="hero-price-container">
+                <span class="hero-currency">{!! $currencyPrefix !!}</span><span class="hero-price">{{ number_format($startingPrice, 2) }}</span><span class="text-lg text-gray-500 font-normal">/mo</span>
             </div>
-        </section>
-
-        <!-- Billing Toggle -->
-        <section class="section-darker py-20">
-            <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Buy VPS Hosting for
-                    Flexibility & Performance</h2>
-                <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-6">
-                    Choose from multiple global server locations and take advantage of High Availability Cloud VPS for
-                    unbeatable uptime and
-                    enterprise-grade speed. Scale resources on demand, all backed by our 24/7 support team.
-                </p>
-
-                <div class="flex justify-center mb-8">
-                    <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                        <button data-period="monthly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
-                        <button data-period="quarterly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            Quarterly @if(($data[0]->usd_discounted_quaterly ?? 0) > 0) (Save {{ $data[0]->usd_discounted_quaterly }}%) @endif
-                        </button>
-                        <button data-period="semiannually"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            Semi-Annually @if(($data[0]->usd_discounted_semiannually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_semiannually }}%) @endif
-                        </button>
-                        <button data-period="annually"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
-                        </button>
-                        <button data-period="biennially"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ $data[0]->usd_discounted_biennially }}%) @endif
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    @foreach($data as $plan)
-                        <div class="plan-card" data-plan="{{ $plan->slug2 }}">
-                            <div
-                                class="plan-card-dark rounded-3xl overflow-hidden transition-all duration-300" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
-                                <div class="p-6">
-                                    <div class="flex justify-between items-start mb-4">
-                                        <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
-                                        @if($loop->first)
-                                            <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
-                                        @elseif($loop->index == 1)
-                                            <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
-                                                VALUE</span>
-                                        @endif
-                                    </div>
-
-                                    <!-- Discount Badge - Only show for non-monthly periods -->
-                                    <div
-                                        class="bg-red-500 text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-3 discount-badge hidden">
-                                        Save <span class="discount-percent">{{ max(0, $data[0]->usd_discounted_annually) }}</span>%
-                                    </div>
-
-                                    <div class="mb-6">
-                                        <div class="text-3xl font-bold mb-1 text-white">
-                                            <span class="plan-price" data-monthly="{{ $plan->usd_monthly }}"
-                                                data-quarterly="{{ $plan->usd_quarterly }}"
-                                                data-semiannually="{{ $plan->usd_semiannually }}"
-                                                data-annually="{{ $plan->usd_annually }}"
-                                                data-biennially="{{ $plan->usd_biennially }}"
-                                                data-curr="{{ $plan->usd_prefix }}">{{ $plan->usd_prefix }}{{ $plan->usd_monthly }}</span>
-                                            <span class="text-sm font-normal text-gray-500">/mo</span>
-                                        </div>
-                                        <p class="text-sm text-gray-500 plan-total" data-monthly="Billed monthly"
-                                            data-quarterly="{{ $plan->usd_prefix }}{{ $plan->usd_quarterly }} billed quarterly"
-                                            data-semiannually="{{ $plan->usd_prefix }}{{ $plan->usd_semiannually }} billed semi-annually"
-                                            data-annually="{{ $plan->usd_prefix }}{{ $plan->usd_annually }} billed yearly"
-                                            data-biennially="{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} billed every 2 years">
-                                            Billed monthly
-                                        </p>
-                                        <div class="text-xs text-gray-500 line-through mt-1 original-price" data-monthly=""
-                                            data-quarterly="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 3, 2) }}"
-                                            data-semiannually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 6, 2) }}"
-                                            data-annually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 12, 2) }}"
-                                            data-biennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 24, 2) }}">
-                                        </div>
-                                    </div>
-
-                                    <ul class="space-y-2 mb-6">
-                                        @php
-    $features = json_decode($plan->features_json);
-                                        @endphp
-                                        @foreach($features as $feature)
-                                            <li class="flex items-start">
-                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                                <span class="text-gray-400">{{ $feature }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-
-                                    <a href="{{ $plan->product_url }}"
-                                        class="block w-full btn-accent text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
-                                        Get Started
-                                    </a>
-
-                                    <!-- Other Billing Options -->
-                                    <div class="mt-4 text-xs text-gray-500">
-                                        @if(($plan->usd_discounted_quaterly ?? 0) > 0)
-                                        <div class="flex justify-between py-1 border-b border-gray-700/50">
-                                            <span>Quarterly</span>
-                                            <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_quarterly }} <span
-                                                    class="text-red-400">({{ $plan->usd_discounted_quaterly }}%
-                                                    OFF)</span></span>
-                                        </div>
-                                        @endif
-                                        @if(($plan->usd_discounted_semiannually ?? 0) > 0)
-                                        <div class="flex justify-between py-1 border-b border-gray-700/50">
-                                            <span>Semi-Annually</span>
-                                            <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_semiannually }} <span
-                                                    class="text-red-400">({{ $plan->usd_discounted_semiannually }}%
-                                                    OFF)</span></span>
-                                        </div>
-                                        @endif
-                                        @if(($plan->usd_discounted_biennially ?? 0) > 0)
-                                        <div class="flex justify-between py-1">
-                                            <span>2 Years</span>
-                                            <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} <span
-                                                    class="text-red-400">({{ $plan->usd_discounted_biennially }}%
-                                                    OFF)</span></span>
-                                        </div>
-                                        @endif
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+            <div class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
+                Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
             </div>
-        </section>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const billingButtons = document.querySelectorAll('.billing-btn');
-                const defaultPeriod = 'monthly';
-
-                // Function to safely get element or return null
-                function safeQuerySelector(selector, parent = document) {
-                    try {
-                        return parent.querySelector(selector);
-                    } catch (e) {
-                        console.error('Error selecting element:', e);
-                        return null;
-                    }
-                }
-
-                // Function to update all plan prices
-                function updatePrices(period) {
-                    // Update button styles
-                    billingButtons.forEach(btn => {
-                        if (btn && btn.dataset.period === period) {
-                            btn.classList.remove('bg-transparent', 'text-gray-400');
-                            btn.classList.add('bg-indigo-600', 'text-white');
-                        } else if (btn) {
-                            btn.classList.remove('bg-indigo-600', 'text-white');
-                            btn.classList.add('bg-transparent', 'text-gray-400');
-                        }
-                    });
-
-                    // Update plan prices - safely handle cases where elements might not exist
-                    const planCards = document.querySelectorAll('.plan-card');
-
-                    planCards.forEach(card => {
-                        if (!card) return;
-
-                        const priceElement = safeQuerySelector('.plan-price', card);
-                        const totalElement = safeQuerySelector('.plan-total', card);
-                        const originalPriceElement = safeQuerySelector('.original-price', card);
-                        const discountBadge = safeQuerySelector('.discount-badge', card);
-
-                        // Check if all required elements exist
-                        if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) {
-                            console.warn('Missing pricing elements in plan card');
-                            return;
-                        }
-
-                        // Get the price data from data attributes
-
-                        const curr = priceElement.dataset.curr;
-                        const monthlyPrice = parseFloat(priceElement.dataset.monthly);
-                        const periodPrice = parseFloat(priceElement.dataset[period]);
-                        console.log("Hitesh", curr);
-                        // Validate prices
-                        if (isNaN(monthlyPrice) || isNaN(periodPrice)) {
-                            console.error('Invalid price data for period:', period);
-                            return;
-                        }
-
-                        // Calculate the equivalent monthly price for display
-                        let months = 1;
-                        if (period === 'quarterly') months = 3;
-                        if (period === 'semiannually') months = 6;
-                        if (period === 'annually') months = 12;
-                        if (period === 'biennially') months = 24;
-                        if (period === 'triennially') months = 36;
-
-                        const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
-
-                        // Update the displayed price
-                        priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
-
-                        // Update the billing description
-                        if (totalElement.dataset[period]) {
-                            totalElement.textContent = totalElement.dataset[period];
-                        }
-
-                        // Update the original price if applicable
-                        if (originalPriceElement.dataset[period]) {
-                            originalPriceElement.textContent = originalPriceElement.dataset[period];
-                        } else {
-                            originalPriceElement.textContent = '';
-                        }
-
-                        // Show/hide discount badge for non-monthly periods
-                        if (period === 'monthly') {
-                            discountBadge.classList.add('hidden');
-                        } else {
-                            // Calculate the actual discount percentage
-                            const fullPrice = monthlyPrice * months;
-                            const discountPercent = Math.round(Math.max(0, (1 - (periodPrice / fullPrice)) * 100));
-
-                            const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge);
-                            if (discountPercentElement) {
-                                discountPercentElement.textContent = discountPercent;
-                            }
-
-                            if (discountPercent > 0) {
-                                discountBadge.classList.remove('hidden');
-                            } else {
-                                discountBadge.classList.add('hidden');
-                            }
-                        }
-                    });
-                }
-
-                // Set up click events for billing period buttons
-                billingButtons.forEach(button => {
-                    if (button) {
-                        button.addEventListener('click', function () {
-                            const period = this.dataset.period;
-                            updatePrices(period);
-                        });
-                    }
-                });
-
-                // Initialize with default period only if we have billing buttons
-                if (billingButtons.length > 0) {
-                    updatePrices(defaultPeriod);
-                }
-            });
-
-            // Handle currency API errors gracefully
-            if (typeof loadCurrencies === 'function') {
-                // Wrap the currency loading in a try-catch
-                try {
-                    loadCurrencies();
-                } catch (e) {
-                    console.error('Error loading currencies:', e);
-                    // You might want to hide currency switcher or show a message
-                    const currencySwitcher = document.querySelector('.currency-switcher');
-                    if (currencySwitcher) {
-                        currencySwitcher.style.display = 'none';
-                    }
-                }
-            }
-        </script>
-        <style>
-            .discount-badge.hidden {
-                display: none !important;
-            }
-        </style>
-
-        <!-- Section -->
-        <section class="section-dark py-4">
-            <div style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(59, 130, 246, 0.1) 100%); border-top: 1px solid rgba(99, 102, 241, 0.2); border-bottom: 1px solid rgba(99, 102, 241, 0.2);" class="text-white py-6">
-                <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-server text-2xl text-indigo-400"></i>
-                        <span class="font-semibold">99.99% UPTIME</span>
-                    </div>
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-undo text-2xl text-indigo-400"></i>
-                        <span class="font-semibold">MONEY-BACK GUARANTEE</span>
-                    </div>
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-bolt text-2xl text-indigo-400"></i>
-                        <span class="font-semibold">ULTRA-FAST PLATFORM</span>
-                    </div>
-                </div>
-            </div>
-            <div
-                class="container max-w-screen-xl mx-auto px-6 mb-8 mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-
-                <!-- Left Content -->
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
-                        Fully Managed VPS Hosting
-                    </h2>
-
-                    <!-- Lead paragraph (similar style to your original) -->
-                    <p class="text-gray-400 text-lg mb-6">
-                        Built on the latest tech, our VPS plans deliver the power and stability you need for demanding
-                        workloads.
-                    </p>
-
-                    <!-- Feature list with check icons -->
-                    <ul class="space-y-4 mb-6">
-                        <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <!-- green check icon -->
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-400">
-                                <strong class="text-gray-100">OS Installation Options</strong> — Pick your favorite
-                                Linux
-                                distribution — CentOS, Ubuntu, AlmaLinux, or Debian.
-                            </p>
-                        </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-400">
-                                <strong class="text-gray-100">Your Choice of Control Panel</strong> — Manage your VPS
-                                with cPanel, CyberPanel, Plesk, or DirectAdmin — whatever works best for your workflow.
-                            </p>
-                        </li>
-
-                        <!-- <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-green-500" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-500">
-                                <strong class="text-gray-900">Free SSL, daily backups, and advanced security</strong> to
-                                protect your site and data.
-                            </p>
-                        </li> -->
-
-                        <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-400">
-                                <strong class="text-gray-100">KVM Virtualization Technology</strong>
-                                — Get dedicated, isolated resources with KVM. No noisy neighbors, no slowdowns — just
-                                consistent, secure performance for
-                                mission-critical applications.
-                            </p>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Right Image -->
-                <div class="flex justify-center">
-                    <img src="{{ asset('images/vps1.webp') }}"" alt="Web Hosting Illustration"
-                        class="max-w-md w-full">
-                </div>
-            </div>
-            <div class="section-darker py-16">
-                <div class="container max-w-screen-xl mx-auto px-4">
-                    <!-- Heading -->
-                    <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">
-                        Instant OS Setup for Your VPS Hosting
-                    </h2>
-                    <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-16">
-                        Looking for a specific OS? Our managed VPS server allows you to install any .iso file via the
-                        dedicated
-                        ILO/KVM interface.
-                    </p>
-
-                    <!-- OS Grid -->
-                    <div
-                        class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-8 items-center justify-center text-center">
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/debian/debian-original.svg"
-                                alt="Debian" class="w-12 h-12">
-                            <span class="text-gray-300 font-medium">Debian</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg"
-                                alt="Ubuntu" class="w-12 h-12">
-                            <span class="text-gray-300 font-medium">Ubuntu</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/centos/centos-original.svg"
-                                alt="CentOS" class="w-12 h-12">
-                            <span class="text-gray-300 font-medium">CentOS</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redhat/redhat-original.svg"
-                                alt="Red Hat" class="w-12 h-12">
-                            <span class="text-gray-300 font-medium">Red Hat</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://img.icons8.com/color/48/000000/linux.png" alt="AlmaLinux"
-                                class="w-12 h-12">
-                            <span class="text-gray-300 font-medium">AlmaLinux</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fedora/fedora-original.svg"
-                                alt="Fedora" class="w-12 h-12">
-                            <span class="text-gray-300 font-medium">Fedora</span>
-                        </div>
-                        <!-- <div class="flex flex-col items-center space-y-2">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg"
-                            alt="Windows Server" class="w-12 h-12">
-                        <span class="text-gray-700 font-medium">Windows Server</span>
-                    </div> -->
-                    </div>
-                </div>
-            </div>
-            <div
-                class="container max-w-screen-xl mx-auto px-6 mb-16 mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <!-- Left Content -->
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
-                        What Makes <span class="text-indigo-400">CloudCareHost</span> Different
-                    </h2>
-
-                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
-                        Our fully managed VPS hosting delivers enterprise-grade performance with simplicity. Built on
-                        cutting-edge technology, we provide the stability and power your demanding workloads require.
-                    </p>
-
-                    <img src="{{ asset('images/vps2.webp') }}"
-                        alt="Cloud Server Management Illustration" class="max-w-md w-full mx-auto">
-
-                    <div class="space-y-6">
-                        <!-- Feature 6 -->
-                        <div
-                            class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4">
-                                    </path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-white mb-1">High Availability Cloud Servers
-                                </h3>
-                                <p class="text-gray-400">No extra hardware, no extra work — your VPS comes with built-in
-                                    high availability.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Content -->
-                <div class="space-y-6">
-                    <!-- Feature 1 -->
-                    <div
-                        class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
-                        <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-1">VPS Management Panel</h3>
-                            <p class="text-gray-400">Start, stop, reboot, or use VNC in just a few clicks with our
-                                intuitive control panel.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 2 -->
-                    <div
-                        class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
-                        <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
-                                </path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-1">Real-Time Performance Monitoring</h3>
-                            <p class="text-gray-400">Keep an eye on CPU, memory, and disk usage instantly with detailed
-                                analytics.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 3 -->
-                    <div
-                        class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
-                        <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-1">Instant VPS Provisioning</h3>
-                            <p class="text-gray-400">Get your server online in minutes, not hours or days.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 4 -->
-                    <div
-                        class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
-                        <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-1">Dedicated IP Addresses</h3>
-                            <p class="text-gray-400">IPv4 included at no extra cost for better security and SEO
-                                performance.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 5 -->
-                    <div
-                        class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
-                        <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-1">Performance-Driven Hosting</h3>
-                            <p class="text-gray-400">Powered by Intel Xeon Gold and AMD EPYC CPUs & ECC RAM for maximum
-                                reliability.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 7 -->
-                    <div
-                        class="flex items-start gap-4 p-5 rounded-lg transition-all" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;">
-                        <div
-                            class="flex-shrink-0 w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center mt-1">
-                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-white mb-1">Unlimited Bandwidth</h3>
-                            <p class="text-gray-400">No caps, no throttling, just pure speed for your applications.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section -->
-        <section class="section-darker py-4">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <!-- Heading -->
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">
-                    Instant OS Setup for Your VPS Hosting
-                </h2>
-                <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-16">
-                    Looking for a specific OS? Our managed VPS server allows you to install any .iso file via the
-                    dedicated
-                    ILO/KVM interface.
-                </p>
-
-                <!-- OS Grid -->
-                <div
-                    class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-8 items-center justify-center text-center">
-                    <div class="flex flex-col items-center space-y-2">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/debian/debian-original.svg"
-                            alt="Debian" class="w-12 h-12">
-                        <span class="text-gray-300 font-medium">Debian</span>
-                    </div>
-                    <div class="flex flex-col items-center space-y-2">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg"
-                            alt="Ubuntu" class="w-12 h-12">
-                        <span class="text-gray-300 font-medium">Ubuntu</span>
-                    </div>
-                    <div class="flex flex-col items-center space-y-2">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/centos/centos-original.svg"
-                            alt="CentOS" class="w-12 h-12">
-                        <span class="text-gray-300 font-medium">CentOS</span>
-                    </div>
-                    <div class="flex flex-col items-center space-y-2">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redhat/redhat-original.svg"
-                            alt="Red Hat" class="w-12 h-12">
-                        <span class="text-gray-300 font-medium">Red Hat</span>
-                    </div>
-                    <div class="flex flex-col items-center space-y-2">
-                        <img src="https://img.icons8.com/color/48/000000/linux.png" alt="AlmaLinux" class="w-12 h-12">
-                        <span class="text-gray-300 font-medium">AlmaLinux</span>
-                    </div>
-                    <div class="flex flex-col items-center space-y-2">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fedora/fedora-original.svg"
-                            alt="Fedora" class="w-12 h-12">
-                        <span class="text-gray-300 font-medium">Fedora</span>
-                    </div>
-                    <!-- <div class="flex flex-col items-center space-y-2">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg"
-                            alt="Windows Server" class="w-12 h-12">
-                        <span class="text-gray-700 font-medium">Windows Server</span>
-                    </div> -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Why Choose CloudCareHost VPS Hosting Section -->
-        <section class="section-dark py-16">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <!-- Heading + Decorative elements -->
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why Choose CloudCareHost VPS Hosting?
-                    </h2>
-                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">Experience enterprise-grade performance with our
-                        fully managed Virtual Private Server solutions</p>
-                    <div class="w-20 h-1 bg-indigo-500 mx-auto mt-6 rounded-full"></div>
-                </div>
-
-                <!-- Features Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                    <!-- Feature 1 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">High Availability SSD Storage</h3>
-                        <p class="text-gray-400">Blazing-fast, reliable storage for smooth performance with
-                            enterprise-grade SSDs.</p>
-                    </div>
-
-                    <!-- Feature 2 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Easy Scaling</h3>
-                        <p class="text-gray-400">Add CPU, RAM, or storage anytime without downtime as your needs grow.
-                        </p>
-                    </div>
-
-                    <!-- Feature 3 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Automated Snapshots</h3>
-                        <p class="text-gray-400">Restore your server in minutes if something goes wrong with regular
-                            backups.</p>
-                    </div>
-
-                    <!-- Feature 4 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Advanced Security</h3>
-                        <p class="text-gray-400">DDoS protection, firewalls, SSL, and constant monitoring to keep your
-                            data safe.</p>
-                    </div>
-
-                    <!-- Feature 5 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">99.9% Uptime</h3>
-                        <p class="text-gray-400">Keep your projects online around the clock with our High Availability
-                            guarantee.</p>
-                    </div>
-
-                    <!-- Feature 6 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Expert Support</h3>
-                        <p class="text-gray-400">Real people, ready to help whenever you need them with 24/7 technical
-                            support.</p>
-                    </div>
-
-                </div>
-
-                <!-- CTA Button -->
-                <!-- <div class="text-center mt-12">
-                    <a href="#"
-                        class="inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-medium py-3 px-8 rounded-lg transition duration-300 transform hover:-translate-y-1">
-                        Explore VPS Hosting Plans
-                    </a>
-                </div> -->
-            </div>
-        </section>
-
-        <!-- Custom VPS Plan Section -->
-        <section class="section-darker py-16">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-10">
-                    <!-- Content -->
-                    <div class="md:w-1/2">
-                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Need a Custom VPS Plan?</h2>
-                        <p class="text-lg text-gray-400 mb-4">
-                            Every project is different — and sometimes standard plans aren't enough. If you need more
-                            CPU, extra
-                            storage, or a fully tailored solution, we can build a custom VPS hosting plan just for you.
-                        </p>
-                        <p class="text-lg text-gray-400 mb-6">
-                            Our experts are available 24/7 to answer your questions, guide you through setup, and make
-                            sure your
-                            server runs smoothly from day one.
-                        </p>
-                        <a href="#"
-                            class="inline-flex items-center btn-accent text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300">
-                            <span class="mr-2">🚀</span>
-                            Ready to Power Your Project
-                        </a>
-                    </div>
-
-                    <!-- Illustration/Image -->
-                    <div class="md:w-1/2 flex justify-center">
-                        <div class="relative w-full max-w-md">
-                            <div
-                                class="absolute -top-6 -left-6 w-24 h-24 bg-indigo-500/20 rounded-lg opacity-50 animate-pulse">
-                            </div>
-                            <div
-                                class="absolute -bottom-6 -right-6 w-24 h-24 bg-indigo-500/15 rounded-lg opacity-50 animate-pulse delay-500">
-                            </div>
-                            <div class="relative p-6 rounded-xl" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
-                                <div class="flex items-center mb-4">
-                                    <div class="w-3 h-3 bg-red-400 rounded-full mr-2"></div>
-                                    <div class="w-3 h-3 bg-yellow-400 rounded-full mr-2"></div>
-                                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
-                                </div>
-                                <div class="p-4 rounded-lg mb-4" style="background: rgba(17, 24, 39, 0.6);">
-                                    <div class="h-4 bg-gray-700 rounded w-3/4 mb-2"></div>
-                                    <div class="h-4 bg-gray-700 rounded w-1/2"></div>
-                                </div>
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div class="bg-indigo-500/15 p-3 rounded-lg">
-                                        <div class="text-sm text-indigo-300 font-medium">CPU</div>
-                                        <div class="text-lg font-bold text-indigo-200">Custom</div>
-                                    </div>
-                                    <div class="bg-green-500/15 p-3 rounded-lg">
-                                        <div class="text-sm text-green-300 font-medium">RAM</div>
-                                        <div class="text-lg font-bold text-green-200">Custom</div>
-                                    </div>
-                                    <div class="bg-purple-500/15 p-3 rounded-lg">
-                                        <div class="text-sm text-purple-300 font-medium">Storage</div>
-                                        <div class="text-lg font-bold text-purple-200">Custom</div>
-                                    </div>
-                                    <div class="bg-indigo-500/15 p-3 rounded-lg">
-                                        <div class="text-sm text-indigo-300 font-medium">Bandwidth</div>
-                                        <div class="text-lg font-bold text-indigo-200">Custom</div>
-                                    </div>
-                                </div>
-                                <div class="mt-4 text-center text-xs text-gray-500">
-                                    Fully customizable to your needs
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- VPS Hosting Features Section -->
-        <section class="py-16 section-dark">
-            <div class="container max-w-7xl mx-auto px-4">
-                <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">VPS Hosting Built for Speed,
-                        Flexibility &
-                        Reliability</h2>
-                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">Experience high-availability VPS hosting designed
-                        for
-                        developers, businesses, and power users.</p>
-                </div>
-
-                <!-- Features Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                    <!-- Feature 1 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="flex justify-center mb-5">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 88 88"
-                                fill="none">
-                                <path opacity="0.4"
-                                    d="M77.0042 22V48.5834C77.0042 50.6084 75.3626 52.25 73.3376 52.25H18.3376C16.3125 52.25 14.6709 50.6084 14.6709 48.5834V22C14.6709 13.8967 21.2342 7.33337 29.3376 7.33337H62.3376C70.4409 7.33337 77.0042 13.8967 77.0042 22Z"
-                                    fill="#6366f1"></path>
-                                <path
-                                    d="M29.3376 46.75H25.6709C24.1676 46.75 22.9209 45.5033 22.9209 44C22.9209 42.4967 24.1676 41.25 25.6709 41.25H29.3376C30.8409 41.25 32.0876 42.4967 32.0876 44C32.0876 45.5033 30.8409 46.75 29.3376 46.75Z"
-                                    fill="#6366f1"></path>
-                                <path
-                                    d="M29.3376 37.5834H25.6709C24.1676 37.5834 22.9209 36.3367 22.9209 34.8334C22.9209 33.33 24.1676 32.0834 25.6709 32.0834H29.3376C30.8409 32.0834 32.0876 33.33 32.0876 34.8334C32.0876 36.3367 30.8409 37.5834 29.3376 37.5834Z"
-                                    fill="#6366f1"></path>
-                                <path
-                                    d="M29.3376 28.4166H25.6709C24.1676 28.4166 22.9209 27.17 22.9209 25.6666C22.9209 24.1633 24.1676 22.9166 25.6709 22.9166H29.3376C30.8409 22.9166 32.0876 24.1633 32.0876 25.6666C32.0876 27.17 30.8409 28.4166 29.3376 28.4166Z"
-                                    fill="#6366f1"></path>
-                                <path
-                                    d="M18.3376 57.75C16.3125 57.75 14.6709 59.3916 14.6709 61.4167V66C14.6709 74.1033 21.2342 80.6667 29.3376 80.6667H62.3376C70.4409 80.6667 77.0042 74.1033 77.0042 66V61.4167C77.0042 59.3916 75.3626 57.75 73.3376 57.75H18.3376ZM64.9409 71.3534C64.2442 72.0134 63.2909 72.4167 62.3376 72.4167C61.3842 72.4167 60.4309 72.0134 59.7342 71.3534C59.0742 70.6567 58.6709 69.7033 58.6709 68.75C58.6709 67.7967 59.0742 66.8433 59.7342 66.1466C61.0909 64.79 63.5476 64.79 64.9409 66.1466C65.6009 66.8433 66.0042 67.7967 66.0042 68.75C66.0042 69.7033 65.6009 70.6567 64.9409 71.3534Z"
-                                    fill="#6366f1"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3 text-center">Instant VPS Deployment</h3>
-                        <p class="text-gray-400 text-center">Get your VPS up and running in under a minute with
-                            SSD-powered
-                            storage for lightning-fast performance.</p>
-                    </div>
-
-                    <!-- Feature 2 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="flex justify-center mb-5">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"
-                                fill="#6366f1">
-                                <path
-                                    d="M21 7h-2v2h2V7zm0 4h-2v2h2v-2zm0 4h-2v2h2v-2zM5 7H3v2h2V7zm0 4H3v2h2v-2zm0 4H3v2h2v-2zm4-8H7v2h2V7zm0 4H7v2h2v-2zm0 4H7v2h2v-2zm4-8h-2v2h2V7zm0 4h-2v2h2v-2zm0 4h-2v2h2v-2z" />
-                                <path
-                                    d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3 text-center">Built for All Applications</h3>
-                        <p class="text-gray-400 text-center">Our VPS solutions support WordPress, Laravel, Python,
-                            Node.js, and
-                            containerized applications with Docker.</p>
-                    </div>
-
-                    <!-- Feature 3 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="flex justify-center mb-5">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"
-                                fill="#6366f1">
-                                <path
-                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
-                                <path d="M12.5 7H11v6l5.2 3.2.8-1.3-4.5-2.7z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3 text-center">Choice of Control Panels</h3>
-                        <p class="text-gray-400 text-center">Manage your server easily with Hestia, CyberPanel, cPanel,
-                            Plesk,
-                            ISPmanager, or CloudPanel.</p>
-                    </div>
-
-                    <!-- Feature 4 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="flex justify-center mb-5">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"
-                                fill="#6366f1">
-                                <path
-                                    d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" />
-                                <path
-                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3 text-center">High Availability Cloud VPS
-                        </h3>
-                        <p class="text-gray-400 text-center">Built on resilient infrastructure, our high-availability
-                            VPS
-                            ensures minimal downtime and maximum flexibility.</p>
-                    </div>
-
-                    <!-- Feature 5 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="flex justify-center mb-5">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"
-                                fill="#6366f1">
-                                <path
-                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3 text-center">Global Data Centers</h3>
-                        <p class="text-gray-400 text-center">Host your VPS closer to your customers with our
-                            coast-to-coast and
-                            international data centers.</p>
-                    </div>
-
-                    <!-- Feature 6 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="flex justify-center mb-5">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"
-                                fill="#6366f1">
-                                <path
-                                    d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm-1 15.5h-2v-2h2v2zm0-3.5h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3 text-center">Pre-Installed Tools</h3>
-                        <p class="text-gray-400 text-center">Deploy popular applications like WordPress, WooCommerce, or
-                            custom
-                            apps in a single click.</p>
-                    </div>
-
-                </div>
-
-                <!-- CTA Button -->
-                <div class="text-center mt-12">
-                    <a href="#"
-                        class="inline-block btn-accent text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-300">
-                        Explore All VPS Features
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
-        <div class="section-darker rounded-xl p-8 px-18" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
-
-            <div class="space-y-4">
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>What is VPS Hosting?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>A VPS (Virtual Private Server) gives you dedicated CPU, RAM, and storage on a shared physical
-                            server. It's faster, more stable, and more customizable than shared hosting — without the
-                            high cost of a dedicated server.</p>
-                    </div>
-                </div>
-
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Why choose VPS Hosting?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>You get consistent speed, full root access, stronger security, easy scalability, and
-                            SSD-powered performance — perfect
-                            for websites, applications, and mission-critical projects.</p>
-                    </div>
-                </div>
-
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Can I install a control panel?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>We support cPanel, CyberPanel, Hestia, CloudPanel, ISPmanager, Plesk, and DirectAdmin, and we
-                            can install them for you if you purchase a license from us.</p>
-                    </div>
-                </div>
-
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Do I get root access?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Yes, every VPS plan comes with full root access.</p>
-                    </div>
-                </div>
-
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>How secure is VPS Hosting?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Your VPS is isolated from others and protected with firewalls, DDoS prevention, malware
-                            scanning, and 24/7 monitoring.</p>
-                    </div>
-                </div>
-
-                <div class="pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Can I host multiple websites?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Yes, you can manage multiple domains, databases, and email accounts from your control panel.
-                        </p>
-                    </div>
-                </div>
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Which OS options are available?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>We offer Ubuntu, CentOS, AlmaLinux, Rocky Linux, and more.</p>
-                    </div>
-                </div>
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Can I upgrade my VPS later?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Yes, scale CPU, RAM, or storage at any time, without downtime.</p>
-                    </div>
+        </div> </div> </div> @endif <div class="hosting-hero-actions flex justify-center"><a href="#plansData" class="inline-block bg-primary-hover hover:bg-primary text-white font-semibold py-4 px-10 rounded-xl transition-all shadow-[0_0_20px_rgba(14, 165, 233,0.3)] hover:shadow-[0_0_30px_rgba(14, 165, 233,0.6)]"> View VPS Plans </a></div> </div> <!-- Hero Image --> <div class="relative flex w-full justify-center lg:justify-end items-center mt-8 lg:mt-0 min-w-0"> <div class="absolute inset-0 bg-primary/10 blur-[80px] rounded-full pointer-events-none"></div> <div class="vps-hero-media relative z-10"> <img src="{{ asset('images/cloudcarehost-vps-hero.webp') }}" alt="CloudCareHost managed VPS hosting - high performance virtual private servers" width="4800" height="3200" class="vps-hero-img drop-shadow-[0_0_30px_rgba(14,165,233,0.15)] hover-lift" loading="eager" decoding="async" fetchpriority="high"> </div> </div> </div> </section> <!-- 2. Trust Section -->
+    <section class="hosting-trust-strip relative z-10">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="hosting-trust-box">
+                <div class="hosting-trust-grid">
+                    <div class="hosting-trust-item"><i class="fas fa-shield-alt"></i><span>99.9% Uptime Guarantee</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-undo"></i><span>7-Day Money-Back Guarantee</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-bolt"></i><span>Instant VPS Deployment</span></div>
                 </div>
             </div>
         </div>
+    </section>
+    <!-- 3. Plans Section --> <section id="plansData" class="py-4 relative z-10 bg-white"> <div class="container max-w-screen-xl mx-auto px-4"> <div class="text-center mb-12"> <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-gray-900">Choose the Right VPS Plan for Your Workload</h2> <p class="text-gray-600 max-w-3xl mx-auto text-lg">Choose a VPS plan that matches your workload today and scales effortlessly as your business grows. Every plan delivers dedicated resources, complete server control, and reliable performance.</p> </div> <div class="flex justify-center mb-12"> <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full"> @include('modern.components.billing-cycle-buttons') </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"> @foreach($data as $plan)
+<div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
+    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span></div>
+    @endif
+    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
+    <div class="plan-price-row">
+        <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
+    </div>
+    <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
+    <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+    <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
+    <ul class="text-left space-y-4 mb-8 flex-1">
+        @php
+            $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
+        @endphp
+        @if(is_array($features))
+            @foreach($features as $feature)
+            <li><i class="fas fa-check text-green-500 mr-2"></i> {{ $feature }}</li>
+            @endforeach
+        @endif
+    </ul>
 
-        <!-- Blog Section -->
-        <section class="section-darker py-20">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <!-- Heading + Button -->
-                <div class="flex justify-between items-center mb-10">
-                    <h2 class="text-2xl md:text-3xl font-bold text-white">Find out About VPS Web Hosting Tips</h2>
-                    <a href="{{ url('/articles') }}"
-                        class="btn-accent text-white px-6 py-2 rounded-lg transition">
-                        View all posts
-                    </a>
-                </div>
-        
-                <!-- Cards Grid -->
-                @if($blogs->isNotEmpty())
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">
+        Select Plan
+    </a>
+</div>
+@endforeach </div> </div> </section> <!-- 4. What is VPS (Side-by-Side) --> <section class="bg-white py-8 lg:py-12 relative z-10 overflow-hidden"> <!-- Background Ambient Glow --> <div class="absolute top-1/2 left-1/4 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary-hover/10 rounded-full blur-[120px] pointer-events-none"></div> <div class="container max-w-screen-xl mx-auto px-4 relative z-10"> <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mt-12 lg:mt-0"> <!-- Left Image/Visual --> <div class="order-2 lg:order-1 relative"> <img src="{{ asset('images/what-is-vps-enhanced-v2.webp') }}" srcset="{{ asset('images/what-is-vps-enhanced-v2.webp') }} 768w, {{ asset('images/what-is-vps-enhanced-v2@2x.webp') }} 1536w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 92vw" alt="What is VPS hosting: one server split into virtual servers for a website, app, and project" width="1536" height="819" class="w-full h-auto drop-shadow-[0_18px_40px_rgba(15,23,42,0.12)]" loading="lazy" decoding="async"> </div> <!-- Right Text --> <div class="order-1 lg:order-2"> <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"> <i class="fas fa-bolt"></i> The VPS Advantage </div> <h2 class="text-3xl md:text-4xl font-bold mb-6 font-poppins text-gray-900 leading-tight">What Is VPS Hosting?</h2> <p class="text-gray-600 text-lg mb-6 leading-relaxed"> VPS (Virtual Private Server) hosting uses KVM virtualization to divide a physical server into multiple completely independent virtual servers. </p> <p class="text-gray-600 text-lg leading-relaxed mb-8"> Unlike shared hosting, each VPS has its own <strong class="text-gray-900">dedicated CPU, RAM, and NVMe storage</strong>, plus full root access. Your server operates in a secure, isolated environment, ensuring that other users on the same physical hardware never impact your performance. </p> <ul class="space-y-4"> <li class="flex items-start gap-3"> <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5 text-primary"><i class="fas fa-check text-xs"></i></div> <span class="text-gray-700">100% Dedicated Resources</span> </li> <li class="flex items-start gap-3"> <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5 text-primary"><i class="fas fa-check text-xs"></i></div> <span class="text-gray-700">Complete Root/Administrator Access</span> </li> <li class="flex items-start gap-3"> <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5 text-primary"><i class="fas fa-check text-xs"></i></div> <span class="text-gray-700">Strict Security & Environment Isolation</span> </li> </ul> </div> </div> </div> </section> <!-- 5. Why Businesses Choose (Bento Box Layout) --> <section class="vps-benefits bg-white py-8 lg:py-12 relative z-10"> <div class="container max-w-screen-xl mx-auto px-4"> <h2 class="text-3xl font-bold mb-12 text-center font-poppins text-gray-900">Why Businesses Choose VPS Hosting</h2> <div class="vps-benefits-grid grid grid-cols-1 md:grid-cols-2 gap-8"> <!-- Card 1: Dedicated Resources (Top, Full Width) --> <div class="md:col-span-2 border border-gray-200 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 hover:border-primary/30 transition-colors group"> <div class="w-full md:w-1/2 flex items-center justify-center"> <img src="{{ asset('images/Dedicated Resources.webp') }}" alt="Dedicated Resources" class="w-64 md:w-80 max-w-full h-auto rounded-xl drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-500"> </div> <div class="w-full md:w-1/2 text-center md:text-left"> <h3 class="text-2xl font-bold mb-3 text-gray-900">Dedicated Resources</h3> <p class="text-gray-600 text-base leading-relaxed">Receive guaranteed CPU, RAM, and storage for reliable performance, even during periods of high traffic.</p> </div> </div> <!-- Card 2: Full Root Access (Middle Left) --> <div class="border border-gray-200 rounded-3xl p-8 flex flex-col hover:border-primary/30 transition-colors group overflow-hidden"> <div class="flex-grow flex justify-center items-center w-full mb-6 relative h-48"> <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] to-transparent"></div> <div class="vps-benefits-terminal bg-white border border-gray-200 w-full max-w-[280px] rounded-xl shadow-2xl overflow-hidden text-left relative z-10 group-hover:scale-105 transition-transform duration-500"> <div class="/80 px-4 py-2.5 flex items-center gap-2 /50"> <i class="fas fa-terminal text-gray-600 text-xs"></i> <span class="text-[10px] text-gray-600 font-medium">root@server:~</span> </div> <div class="p-4 text-xs font-mono text-primary leading-relaxed"> <div class="text-gray-500 mb-2">Login successful.</div> <div class="flex gap-2"><span class="text-primary">root@server:~#</span> <span class="text-gray-900">sudo apt update</span></div> <div class="text-gray-600 mt-1"><i class="fas fa-check text-primary mr-1"></i> Packages updated</div> <div class="flex gap-2 mt-2"><span class="text-primary">root@server:~#</span> <span class="text-gray-900">systemctl restart</span></div> <div class="flex items-center gap-1 mt-1"><div class="w-2 h-4 bg-primary animate-pulse"></div></div> </div> </div> </div> <div class="text-center mt-auto"> <h3 class="text-xl font-bold mb-3 text-gray-900">Full Root Access</h3> <p class="text-gray-600 text-sm leading-relaxed">Install custom software, configure server settings, and manage your VPS with complete administrative control.</p> </div> </div> <!-- Card 3: Secure Server Isolation (Middle Right) --> <div class="border border-gray-200 rounded-3xl p-8 flex flex-col hover:border-primary/30 transition-colors group"> <div class="flex-grow flex items-center justify-center w-full mb-6"> <img src="{{ asset('images/Secure Server Isolation.webp') }}" alt="Secure Server Isolation" class="w-40 md:w-56 h-auto rounded-xl drop-shadow-lg group-hover:scale-105 transition-transform duration-500"> </div> <div class="text-center mt-auto"> <h3 class="text-xl font-bold mb-3 text-gray-900">Secure Server Isolation</h3> <p class="text-gray-600 text-sm leading-relaxed">Every virtual machine runs independently through a hypervisor, helping improve security and workload isolation.</p> </div> </div> <!-- Card 4: Flexible OS (Bottom, Full Width) --> <div class="md:col-span-2 border border-gray-200 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 hover:border-primary/30 transition-colors group"> <div class="w-full md:w-1/2 text-center md:text-left order-2 md:order-1"> <h3 class="text-2xl font-bold mb-3 text-gray-900">Flexible OS</h3> <p class="text-gray-600 text-base leading-relaxed">Choose from popular Linux VPS distributions or Windows VPS to match your application requirements.</p> </div> <div class="w-full md:w-1/2 flex items-center justify-center order-1 md:order-2"> <img src="{{ asset('images/flexible OS.webp') }}" alt="Flexible OS" class="w-40 md:w-56 h-auto rounded-xl drop-shadow-lg group-hover:scale-105 transition-transform duration-500"> </div> </div> </div> </div> </section> <!-- 6. Why Choose CloudCareHost (Accordion & Image layout) --> <section class="bg-white py-8 lg:py-12 !pt-8 relative z-10"> <div class="container max-w-screen-xl mx-auto px-4"> <div class="text-center mb-16"> <h2 class="text-3xl md:text-4xl font-bold mb-4 font-poppins text-gray-900">Why Choose CloudCareHost VPS?</h2> <p class="text-gray-600 text-lg max-w-2xl mx-auto">CloudCareHost VPS combines dedicated resources, modern hardware, and expert support to deliver a hosting environment built for ultimate performance and reliability.</p> </div> <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-12 lg:mt-0"> <!-- Accordion Left --> <div class="space-y-4 pr-0 lg:pr-8"> <!-- Item 1 --> <div class="border border-gray-200 border-gray-300 rounded-xl overflow-hidden feat-accordion bg-white transition-all duration-300 hover:border-gray-200"> <button class="feat-toggle w-full px-6 py-5 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none transition-colors border-l-4 border-primary bg-white"> <span class="flex items-center gap-3"><svg class="feat-icon w-6 h-6 shrink-0 text-primary" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg> Dedicated CPU & RAM</span> <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center"><svg class="feat-chevron w-4 h-4 shrink-0 transition-transform duration-300 text-primary rotate-180" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div> </button> <div class="feat-content px-6 pb-5 pt-3 text-gray-600 text-sm leading-relaxed border-l-4 border-primary">Your VPS is allocated dedicated processing power and memory, ensuring consistent performance without competing for resources with other users.</div> </div> <!-- Item 2 --> <div class="border border-gray-200 border-gray-300 rounded-xl overflow-hidden feat-accordion bg-white transition-all duration-300 hover:border-gray-200"> <button class="feat-toggle w-full px-6 py-5 text-left font-bold text-gray-700 flex justify-between items-center focus:outline-none transition-colors hover:text-gray-900 border-l-4 border-transparent"> <span class="flex items-center gap-3"><svg class="feat-icon w-6 h-6 shrink-0 text-gray-500" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg> High-Speed NVMe SSD</span> <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center"><svg class="feat-chevron w-4 h-4 shrink-0 transition-transform duration-300 text-gray-600" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div> </button> <div class="feat-content hidden px-6 pb-5 pt-3 text-gray-600 text-sm leading-relaxed border-l-4 border-transparent">Enterprise NVMe storage reduces data access times significantly, helping your websites, applications, and databases respond much faster.</div> </div> <!-- Item 3 --> <div class="border border-gray-200 border-gray-300 rounded-xl overflow-hidden feat-accordion bg-white transition-all duration-300 hover:border-gray-200"> <button class="feat-toggle w-full px-6 py-5 text-left font-bold text-gray-700 flex justify-between items-center focus:outline-none transition-colors hover:text-gray-900 border-l-4 border-transparent"> <span class="flex items-center gap-3"><svg class="feat-icon w-6 h-6 shrink-0 text-gray-500" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg> Enterprise Security & DDoS</span> <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center"><svg class="feat-chevron w-4 h-4 shrink-0 transition-transform duration-300 text-gray-600" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div> </button> <div class="feat-content hidden px-6 pb-5 pt-3 text-gray-600 text-sm leading-relaxed border-l-4 border-transparent">Built-in security measures and network-level DDoS mitigation protect your server from common online threats automatically.</div> </div> <!-- Item 4 --> <div class="border border-gray-200 border-gray-300 rounded-xl overflow-hidden feat-accordion bg-white transition-all duration-300 hover:border-gray-200"> <button class="feat-toggle w-full px-6 py-5 text-left font-bold text-gray-700 flex justify-between items-center focus:outline-none transition-colors hover:text-gray-900 border-l-4 border-transparent"> <span class="flex items-center gap-3"><svg class="feat-icon w-6 h-6 shrink-0 text-gray-500" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5c3-3 7-3 7-3s0 4-3 7l-6 6-5-5 7-5Z"/><path d="m7 10-4 1-1 5 6-2m4 1-2 6 5-1 1-4M5 17l-3 5 5-3"/><circle cx="16" cy="7" r="1"/></svg> Instant Deployment</span> <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center"><svg class="feat-chevron w-4 h-4 shrink-0 transition-transform duration-300 text-gray-600" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div> </button> <div class="feat-content hidden px-6 pb-5 pt-3 text-gray-600 text-sm leading-relaxed border-l-4 border-transparent">Launch your server in minutes and easily scale up your computing resources whenever your business requirements grow.</div> </div> <!-- Item 5 --> <div class="border border-gray-200 border-gray-300 rounded-xl overflow-hidden feat-accordion bg-white transition-all duration-300 hover:border-gray-200"> <button class="feat-toggle w-full px-6 py-5 text-left font-bold text-gray-700 flex justify-between items-center focus:outline-none transition-colors hover:text-gray-900 border-l-4 border-transparent"> <span class="flex items-center gap-3"><svg class="feat-icon w-6 h-6 shrink-0 text-gray-500" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg> Full Root Access</span> <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center"><svg class="feat-chevron w-4 h-4 shrink-0 transition-transform duration-300 text-gray-600" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div> </button> <div class="feat-content hidden px-6 pb-5 pt-3 text-gray-600 text-sm leading-relaxed border-l-4 border-transparent">Manage your VPS on your terms. Install preferred software, configure services, and completely customize the server environment.</div> </div> </div> <!-- Right UI Mockup -->
+    <div class="relative w-full flex items-center justify-center py-8">
+        <div class="absolute inset-0 bg-primary/10 blur-[100px] rounded-full pointer-events-none"></div>
+        <img src="{{ asset('images/why-choose-cloudcarehost-vps.webp') }}" alt="Why Choose CloudCareHost VPS: High Performance, Reliability and Enterprise Hardware" width="800" height="600" class="relative z-10 w-full h-auto max-w-lg drop-shadow-[0_18px_40px_rgba(15,23,42,0.12)] hover:-translate-y-2 transition-transform duration-500" loading="lazy" decoding="async">
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggles = Array.from(document.querySelectorAll('.feat-toggle'));
 
-                        @foreach($blogs as $blog)
-                            <div class="dark-card rounded-xl overflow-hidden transition">
-                                <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}" class="w-full h-40 object-cover">
-                                <div class="p-5">
-                                    <p class="text-sm text-gray-500 font-semibold">CloudCareHost</p>
+        function setExpanded(button, expanded) {
+            const content = button.nextElementSibling;
+            const chevron = button.querySelector('.feat-chevron');
+            const featureIcon = button.querySelector('.feat-icon');
 
-                                    <h3 class="text-lg font-semibold mb-2 text-gray-100">
-                                        @php
-        $path = $blog->type === 'blog'
-            ? 'single-articles/' . $blog->slug
-            : ($blog->type === 'kb'
-                ? 'knowledge-base/' . $blog->slug
-                : '#');
-                                        @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400">
-                                            {{ Str::limit($blog->title, 70) }}
-                                        </a>
-                                    </h3>
+            button.setAttribute('aria-expanded', String(expanded));
+            button.classList.toggle('border-primary', expanded);
+            button.classList.toggle('border-transparent', !expanded);
+            button.classList.toggle('text-gray-900', expanded);
+            button.classList.toggle('text-gray-700', !expanded);
+            button.classList.toggle('hover:text-gray-900', !expanded);
+            chevron.classList.toggle('rotate-180', expanded);
+            chevron.classList.toggle('text-primary', expanded);
+            chevron.classList.toggle('text-gray-600', !expanded);
+            featureIcon.classList.toggle('text-primary', expanded);
+            featureIcon.classList.toggle('text-gray-500', !expanded);
+            content.classList.toggle('hidden', !expanded);
+            content.classList.toggle('border-primary', expanded);
+            content.classList.toggle('border-transparent', !expanded);
+        }
 
-                                    <span class="text-gray-500 text-sm">
-                                        {{-- Example: You can fetch category name if you join categories --}}
-                                        {{ $blog->type ?? 'General' }}
-                                    </span>
-                                </div>
-                            </div>
-                        @endforeach
+        toggles.forEach((button, index) => {
+            const content = button.nextElementSibling;
+            button.type = 'button';
+            button.id = `vps-feature-toggle-${index + 1}`;
+            content.id = `vps-feature-content-${index + 1}`;
+            button.setAttribute('aria-controls', content.id);
+            content.setAttribute('aria-labelledby', button.id);
+            setExpanded(button, !content.classList.contains('hidden'));
 
-                    </div>
-                @endif
-            </div>
-        </section>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                // FAQ toggle functionality
-                const faqToggles = document.querySelectorAll('.faq-toggle');
-
-                faqToggles.forEach(toggle => {
-                    toggle.addEventListener('click', function () {
-                        const content = this.parentElement.querySelector('.faq-content');
-                        const icon = this.querySelector('i');
-                        content.classList.toggle('hidden');
-                        icon.classList.toggle('rotate-180');
-                    });
-                });
+            button.closest('.feat-accordion').addEventListener('mouseenter', () => {
+                toggles.forEach(toggle => setExpanded(toggle, toggle === button));
             });
-        </script>
-        @push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "ItemList",
-  "name": "High Availability VPS Hosting Plans",
-  "itemListElement": [
-@foreach($data as $index => $plan)
-{
-  "@@type": "Product",
-  "position": {{ $index + 1 }},
-  "name": "{{ $plan->name }}",
-  "description": "High availability VPS hosting with SSD storage and guaranteed resources.",
-  "url": "{{ $plan->product_url }}",
-  "image": "{{ asset('images/vps_hero.png') }}",
-  "sku": "{{ $plan->slug2 }}",
-  "brand": { "@@type": "Brand", "name": "CloudCareHost" },
-  "offers": {
-    "@@type": "Offer",
-    "priceCurrency": "USD",
-    "price": "{{ $plan->usd_monthly }}",
-    "availability": "https://schema.org/InStock",
-    "url": "{{ $plan->product_url }}"
-  }
-}{{ !$loop->last ? ',' : '' }}
-@endforeach
-  ]
-}
-</script>
-@endpush
-@push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@@type": "Question",
-      "name": "What is High Availability VPS hosting?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "High Availability VPS hosting ensures that your virtual server remains online even if the underlying hardware fails by automatically switching to another healthy node."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Do I get full root access with VPS hosting?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. All VPS hosting plans include full root access so you can completely control your server configuration."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Can I upgrade my VPS resources later?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. You can upgrade CPU, RAM and storage instantly without downtime through our control panel."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Is DDoS protection included?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. All High Availability VPS plans include enterprise-grade DDoS protection to keep your applications online."
-      }
+
+            button.addEventListener('click', () => {
+                const expanded = button.getAttribute('aria-expanded') === 'true';
+                toggles.forEach(toggle => setExpanded(toggle, toggle === button && !expanded));
+            });
+        });
+    });
+</script> </div> </div> </section> <!-- 7. How Does VPS Work (Compact Connected Flow) -->
+<style>
+    .vps-flow { padding: 2.5rem 0; background: #fff; }
+    .vps-flow-heading { max-width: 680px; margin: 0 auto 2rem; text-align: center; }
+    .vps-flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+    .vps-flow-step { position: relative; padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 1.25rem; background: #fff; transition: border-color .2s, box-shadow .2s; }
+    .vps-flow-step:hover { border-color: var(--color-primary); box-shadow: 0 8px 24px rgba(15, 23, 42, .06); }
+    .vps-flow-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .vps-flow-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; border: 1px solid #e2e8f0; color: var(--color-primary); }
+    .vps-flow-number { font-size: 1.75rem; font-weight: 800; line-height: 1; color: #cbd5e1; letter-spacing: -.06em; }
+    .vps-flow-step:not(:last-child)::after { content: '→'; position: absolute; top: 2.25rem; right: -1.125rem; width: 1.25rem; z-index: 1; color: var(--color-primary); background: #fff; text-align: center; font-size: 1.125rem; }
+    .vps-flow-step h3 { font-size: 1.125rem; font-weight: 700; color: #111827; margin: 0 0 .5rem; }
+    .vps-flow-step p { font-size: .875rem; line-height: 1.65; color: #64748b; margin: 0; }
+    .vps-flow-summary { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem 1.5rem; padding-top: 1.25rem; color: #64748b; font-size: .8125rem; }
+    .vps-flow-summary span { display: inline-flex; align-items: center; gap: .5rem; }
+    .vps-flow-summary span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--color-primary); }
+    @media (min-width: 1024px) { .vps-flow { padding: 3rem 0; } }
+    @media (max-width: 1023px) { .vps-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vps-flow-step:nth-child(2)::after { display: none; } }
+    @media (max-width: 639px) {
+        .vps-flow-grid { grid-template-columns: 1fr; gap: .75rem; }
+        .vps-flow-step { padding: 1rem 1rem 1rem 4.75rem; min-height: 100px; }
+        .vps-flow-top { position: absolute; top: 1rem; left: 1rem; margin: 0; }
+        .vps-flow-icon { width: 42px; height: 42px; border-radius: 12px; }
+        .vps-flow-number { position: absolute; top: 46px; left: 0; width: 42px; text-align: center; font-size: .75rem; letter-spacing: .05em; }
+        .vps-flow-step:not(:last-child)::after { display: none; }
+        .vps-flow-step h3 { font-size: 1rem; }
     }
-  ]
-}
+</style>
+<section class="vps-flow relative z-10" aria-labelledby="vps-flow-title">
+    <div class="container max-w-screen-xl mx-auto px-4">
+        <div class="vps-flow-heading">
+            <h2 id="vps-flow-title" class="text-3xl md:text-4xl font-bold mb-3 font-poppins text-gray-900">How Does VPS Hosting Work?</h2>
+            <p class="text-gray-600">One powerful server. Your own independent environment. Here’s how it comes together.</p>
+        </div>
+        <ol class="vps-flow-grid">
+            <li class="vps-flow-step">
+                <div class="vps-flow-top">
+                    <span class="vps-flow-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01M12 6.5h4m-4 11h4"/></svg></span>
+                    <span class="vps-flow-number" aria-hidden="true">01</span>
+                </div>
+                <h3>Physical hardware</h3>
+                <p>Enterprise hardware supplies the CPU, memory, and fast NVMe storage that power your VPS.</p>
+            </li>
+            <li class="vps-flow-step">
+                <div class="vps-flow-top">
+                    <span class="vps-flow-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+                    <span class="vps-flow-number" aria-hidden="true">02</span>
+                </div>
+                <h3>KVM virtualization</h3>
+                <p>A hypervisor divides the physical server into separate, securely isolated virtual machines.</p>
+            </li>
+            <li class="vps-flow-step">
+                <div class="vps-flow-top">
+                    <span class="vps-flow-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 8h4m-4 4h8"/></svg></span>
+                    <span class="vps-flow-number" aria-hidden="true">03</span>
+                </div>
+                <h3>Your own VPS</h3>
+                <p>Your virtual server receives dedicated resources and runs its own operating system.</p>
+            </li>
+            <li class="vps-flow-step">
+                <div class="vps-flow-top">
+                    <span class="vps-flow-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span>
+                    <span class="vps-flow-number" aria-hidden="true">04</span>
+                </div>
+                <h3>Complete control</h3>
+                <p>Use root access to install apps, configure services, and scale resources as your needs grow.</p>
+            </li>
+        </ol>
+        <div class="vps-flow-summary" aria-label="VPS benefits">
+            <span>Isolated environment</span><span>Dedicated CPU & RAM</span><span>Full root access</span>
+        </div>
+    </div>
+</section>
+<!-- 8. Signs It's Time to Upgrade (Grid with distinct borders) --> <section class="bg-white py-8 lg:py-12 !pt-8 relative z-10"> <div class="container max-w-screen-xl mx-auto px-4"> <h2 class="text-3xl font-bold mb-4 text-center font-poppins text-gray-900">Signs It's Time to Upgrade to VPS Hosting</h2> <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">As your website or application grows, shared hosting may no longer provide the performance, flexibility, or control you need. Upgrading to a VPS gives you dedicated resources and greater stability.</p> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> <div class="border border-gray-200 p-6 rounded-xl hover:border-primary/50 transition-colors hover-lift"> <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4 text-primary"><i class="fas fa-tachometer-alt"></i></div> <h4 class="font-bold text-gray-900 mb-2">Your Website Loads Slowly</h4> <p class="text-gray-500 text-sm">Growing traffic or resource-intensive applications can affect performance on shared hosting.</p> </div> <div class="border border-gray-200 p-6 rounded-xl hover:border-primary/50 transition-colors hover-lift"> <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4 text-primary"><i class="fas fa-chart-line"></i></div> <h4 class="font-bold text-gray-900 mb-2">Your Traffic Is Increasing</h4> <p class="text-gray-500 text-sm">A VPS provides dedicated CPU and RAM to handle more visitors without compromising speed.</p> </div> <div class="border border-gray-200 p-6 rounded-xl hover:border-primary/50 transition-colors hover-lift"> <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4 text-primary"><i class="fas fa-key"></i></div> <h4 class="font-bold text-gray-900 mb-2">You Need Full Root Access</h4> <p class="text-gray-500 text-sm">Install custom software, configure server settings, and manage your environment with complete administrative control.</p> </div> <div class="border border-gray-200 p-6 rounded-xl hover:border-primary/50 transition-colors hover-lift"> <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4 text-primary"><i class="fas fa-cogs"></i></div> <h4 class="font-bold text-gray-900 mb-2">Special Requirements</h4> <p class="text-gray-500 text-sm">Run custom frameworks, development tools, or software that shared hosting doesn't support.</p> </div> <div class="border border-gray-200 p-6 rounded-xl hover:border-primary/50 transition-colors hover-lift"> <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4 text-primary"><i class="fas fa-shopping-cart"></i></div> <h4 class="font-bold text-gray-900 mb-2">You Manage an Online Store</h4> <p class="text-gray-500 text-sm">eCommerce websites require reliable performance, security, and consistent uptime to deliver a smooth shopping experience.</p> </div> <div class="border border-gray-200 p-6 rounded-xl hover:border-primary/50 transition-colors hover-lift"> <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4 text-primary"><i class="fas fa-shield-alt"></i></div> <h4 class="font-bold text-gray-900 mb-2">Security Is a Higher Priority</h4> <p class="text-gray-500 text-sm">An isolated VPS environment helps reduce risks while giving you greater control over security configurations.</p> </div> </div> </div> </section> <!-- 9. Who Should Use VPS (Marquee / Pill Tags layout) --> <section class="bg-white py-12 relative z-10"> <div class="container max-w-screen-xl mx-auto px-4"> <div class="flex flex-col md:flex-row items-center gap-8"> <div class="md:w-1/3"> <h2 class="text-2xl font-bold font-poppins text-gray-900">Who Should Use VPS Hosting?</h2> <p class="text-gray-500 text-sm mt-2">A practical choice for individuals and businesses that need greater flexibility, stronger performance, and more control.</p> </div> <div class="w-full md:w-2/3 grid grid-cols-2 md:flex md:flex-wrap gap-3"> <div class="min-w-0 bg-white px-3 md:px-4 py-3 md:py-2 rounded-lg border border-gray-200"><span class="font-bold text-primary text-sm block">Business Websites</span><span class="text-xs text-gray-600">Consistent performance</span></div> <div class="min-w-0 bg-white px-3 md:px-4 py-3 md:py-2 rounded-lg border border-gray-200"><span class="font-bold text-primary text-sm block">Agencies & Developers</span><span class="text-xs text-gray-600">Custom environments</span></div> <div class="min-w-0 bg-white px-3 md:px-4 py-3 md:py-2 rounded-lg border border-gray-200"><span class="font-bold text-primary text-sm block">High-Traffic Websites</span><span class="text-xs text-gray-600">Handle more visitors</span></div> <div class="min-w-0 bg-white px-3 md:px-4 py-3 md:py-2 rounded-lg border border-gray-200"><span class="font-bold text-primary text-sm block">eCommerce Stores</span><span class="text-xs text-gray-600">Speed and stability</span></div> <div class="min-w-0 bg-white px-3 md:px-4 py-3 md:py-2 rounded-lg border border-gray-200"><span class="font-bold text-primary text-sm block">SaaS Applications</span><span class="text-xs text-gray-600">Scale on demand</span></div> <div class="min-w-0 bg-white px-3 md:px-4 py-3 md:py-2 rounded-lg border border-gray-200"><span class="font-bold text-primary text-sm block">Game Servers</span><span class="text-xs text-gray-600">Low latency uptime</span></div> <div class="min-w-0 bg-white px-3 md:px-4 py-3 md:py-2 rounded-lg border border-gray-200"><span class="font-bold text-primary text-sm block">Enterprise Apps</span><span class="text-xs text-gray-600">Strong isolation</span></div> <div class="min-w-0 bg-white px-3 md:px-4 py-3 md:py-2 rounded-lg border border-gray-200"><span class="font-bold text-primary text-sm block">AI & LLM Workloads</span><span class="text-xs text-gray-600">Flexible resources</span></div> </div> </div> </div> </section> <!-- 10. Benefits of VPS Hosting (Image + List) --> <section class="bg-white py-10 lg:py-20 relative z-10"> <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-12 lg:mt-0"> <div> <h2 class="text-3xl font-bold mb-4 font-poppins text-gray-900">Benefits of VPS Hosting</h2> <p class="text-gray-600 mb-8">A VPS gives you more than additional server resources. It gives you the freedom to run your workloads in an environment built around performance, flexibility, and control.</p> <ul class="feature-list text-gray-700 space-y-4"> <li><strong class="text-gray-900">Better Performance:</strong> Operate more smoothly without competing with other users.</li> <li><strong class="text-gray-900">Dedicated Resources:</strong> Allocated CPU, memory, and storage remain reserved for you.</li> <li><strong class="text-gray-900">Improved Security:</strong> Isolated environment reduces the risk from neighbouring servers.</li> <li><strong class="text-gray-900">Easy Scalability:</strong> Increase resources whenever your requirements change seamlessly.</li> <li><strong class="text-gray-900">Full Root Access:</strong> Install applications and customize settings as needed.</li> <li><strong class="text-gray-900">Custom Configurations:</strong> Create an environment that suits your specific applications.</li> <li><strong class="text-gray-900">High Availability:</strong> Reliable infrastructure keeps your websites accessible.</li> <li><strong class="text-gray-900">Faster Loading:</strong> NVMe storage contributes to quicker response times.</li> </ul> </div> <!-- Image 2 needed per instructions --> <div class="relative flex justify-center"> <div class="absolute inset-0 bg-primary-hover/10 blur-[100px] rounded-full"></div> <img src="{{ asset('images/benefits-of-vps.webp') }}" alt="Benefits of VPS Hosting: Better Performance, Dedicated Resources, Scalability, and Root Access" width="800" height="600" class="relative z-10 w-full h-auto max-w-md drop-shadow-[0_18px_40px_rgba(15,23,42,0.12)] hover:-translate-y-2 transition-transform duration-500" loading="lazy" decoding="async"> </div> </div> </section> <!-- 11. How to Choose & VPS vs Shared (Card blocks & Table) --> <section class="bg-white py-8 lg:py-12 !pt-8 relative z-10"> <div class="container max-w-screen-xl mx-auto px-4"> <div class="mb-20"> <h2 class="text-3xl font-bold mb-4 text-center font-poppins text-gray-900">How to Choose the Right VPS Plan</h2> <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">The best option depends on the applications you run, the amount of traffic you receive, and how much flexibility you expect to need in the future.</p> <div class="grid grid-cols-1 md:grid-cols-3 gap-6"> <div class="/50 p-6 border-l-2 border-primary rounded-r-lg"> <h4 class="font-bold text-gray-900 mb-1">CPU Requirements</h4> <p class="text-gray-500 text-sm">High traffic volumes and resource-intensive applications require additional CPU cores.</p> </div> <div class="/50 p-6 border-l-2 border-primary rounded-r-lg"> <h4 class="font-bold text-gray-900 mb-1">RAM Allocation</h4> <p class="text-gray-500 text-sm">Larger applications, multiple websites, and database-driven platforms benefit from additional RAM.</p> </div> <div class="/50 p-6 border-l-2 border-primary rounded-r-lg"> <h4 class="font-bold text-gray-900 mb-1">Storage Capacity</h4> <p class="text-gray-500 text-sm">Consider website size and databases. NVMe storage is preferred for faster read/write speeds.</p> </div> <div class="/50 p-6 border-l-2 border-primary rounded-r-lg"> <h4 class="font-bold text-gray-900 mb-1">Bandwidth</h4> <p class="text-gray-500 text-sm">Select a plan that aligns with expected traffic levels to maintain a smooth user experience.</p> </div> <div class="/50 p-6 border-l-2 border-primary rounded-r-lg"> <h4 class="font-bold text-gray-900 mb-1">Managed or Unmanaged</h4> <p class="text-gray-500 text-sm">Managed for maintenance help; Unmanaged for full control and experienced admins.</p> </div> <div class="/50 p-6 border-l-2 border-primary rounded-r-lg"> <h4 class="font-bold text-gray-900 mb-1">Linux or Windows</h4> <p class="text-gray-500 text-sm">Linux for web servers and open-source; Windows for Microsoft technology stacks.</p> </div> </div> </div> <!-- VS Table --> <div class="/30 border border-gray-200 rounded-2xl overflow-hidden p-1"> <div class="bg-white p-8 md:p-10 rounded-xl"> <h2 class="text-2xl font-bold mb-4 font-poppins text-center text-gray-900">VPS Hosting vs Shared Hosting</h2> <p class="text-center text-gray-500 max-w-2xl mx-auto mb-10 text-sm">Shared hosting works well for smaller websites, while VPS hosting is better suited for growing businesses.</p> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse min-w-[600px]"> <thead> <tr> <th class="py-3 px-4 font-bold text-sm text-gray-600 w-1/4 border-b border-gray-300">Feature</th> <th class="py-3 px-4 font-bold text-sm text-gray-600 w-3/8 border-b border-gray-300">Shared Hosting</th> <th class="py-3 px-4 font-bold text-sm text-primary w-3/8 border-b border-primary/30 bg-white">VPS Hosting</th> </tr> </thead> <tbody class="divide-y divide-gray-200"> <tr> <td class="py-4 px-4 font-medium text-gray-900 text-sm">Resource Allocation</td> <td class="py-4 px-4 text-gray-500 text-sm">Shared among multiple users on the same server.</td> <td class="py-4 px-4 text-gray-700 text-sm bg-white">Allocated specifically to your VPS.</td> </tr> <tr> <td class="py-4 px-4 font-medium text-gray-900 text-sm">Performance</td> <td class="py-4 px-4 text-gray-500 text-sm">Can vary depending on activity of neighbouring accounts.</td> <td class="py-4 px-4 text-gray-700 text-sm bg-white">Consistent performance, reserved workloads.</td> </tr> <tr> <td class="py-4 px-4 font-medium text-gray-900 text-sm">Root Access</td> <td class="py-4 px-4 text-gray-500 text-sm">Administrative access is not available.</td> <td class="py-4 px-4 text-gray-700 text-sm bg-white">Full root access for complete control.</td> </tr> <tr> <td class="py-4 px-4 font-medium text-gray-900 text-sm">Security</td> <td class="py-4 px-4 text-gray-500 text-sm">Multiple websites share the same environment.</td> <td class="py-4 px-4 text-gray-700 text-sm bg-white">Isolated virtual environment.</td> </tr> <tr> <td class="py-4 px-4 font-medium text-gray-900 text-sm">Customization</td> <td class="py-4 px-4 text-gray-500 text-sm">Server settings and software installations are limited.</td> <td class="py-4 px-4 text-gray-700 text-sm bg-white">Install applications and modify configurations freely.</td> </tr> </tbody> </table> </div> </div> </div> </div> </section> <!-- 12. Infrastructure & Security (Block colors) --> <section class="bg-white py-8 lg:py-12 !pt-8 relative z-10 overflow-hidden"> <div aria-hidden="true" class="pointer-events-none absolute inset-0"><div class="absolute top-10 left-[15%] w-80 h-80 rounded-full bg-sky-200/40 blur-3xl"></div><div class="absolute bottom-0 right-[12%] w-80 h-80 rounded-full bg-blue-200/30 blur-3xl"></div></div> <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-8 relative"> <div class="bg-white/70 backdrop-blur-xl border border-white/80 ring-1 ring-slate-900/5 shadow-[0_8px_32px_rgba(15,23,42,0.07)] p-8 md:p-12 rounded-3xl hover:shadow-[0_16px_40px_rgba(14,165,233,0.12)] transition-shadow"> <h2 class="text-2xl font-bold mb-4 font-poppins text-gray-900">High-Performance Infrastructure</h2> <p class="text-gray-500 mb-8 text-sm leading-relaxed">Modern hardware, dependable networking, and enterprise-grade technologies designed for stability, speed, and long-term growth.</p> <div class="space-y-5"> <div class="flex gap-4"><div class="text-primary"><i class="fas fa-server"></i></div><div><h4 class="text-gray-900 text-sm font-bold">NVMe SSD Storage</h4><p class="text-gray-500 text-xs">Improves data access speeds and reduces latency.</p></div></div> <div class="flex gap-4"><div class="text-primary"><i class="fas fa-microchip"></i></div><div><h4 class="text-gray-900 text-sm font-bold">AMD EPYC & Intel Xeon</h4><p class="text-gray-500 text-xs">Computing power for complex applications and traffic.</p></div></div> <div class="flex gap-4"><div class="text-primary"><i class="fas fa-layer-group"></i></div><div><h4 class="text-gray-900 text-sm font-bold">KVM Virtualization</h4><p class="text-gray-500 text-xs">Fully isolated virtual environments for independent VPS functions.</p></div></div> <div class="flex gap-4"><div class="text-primary"><i class="fas fa-network-wired"></i></div><div><h4 class="text-gray-900 text-sm font-bold">Redundant Network & RAID</h4><p class="text-gray-500 text-xs">Multiple connections and RAID protect data redundancy.</p></div></div> </div> </div> <div class="bg-white/70 backdrop-blur-xl border border-white/80 ring-1 ring-slate-900/5 shadow-[0_8px_32px_rgba(15,23,42,0.07)] p-8 md:p-12 rounded-3xl hover:shadow-[0_16px_40px_rgba(14,165,233,0.12)] transition-shadow relative overflow-hidden"> <div class="absolute -right-10 -bottom-10 opacity-10 text-[15rem] text-primary pointer-events-none"><i class="fas fa-shield-alt"></i></div> <h2 class="text-2xl font-bold mb-4 font-poppins text-gray-900 relative z-10">Advanced Security Features</h2> <p class="text-gray-600 mb-8 text-sm leading-relaxed relative z-10">Every layer works together to protect your applications and data from potential threats while maintaining reliable performance.</p> <div class="space-y-5 relative z-10"> <div class="flex gap-4"><div class="text-primary"><i class="fas fa-shield-virus"></i></div><div><h4 class="text-gray-900 text-sm font-bold">DDoS & Firewall Protection</h4><p class="text-gray-600 text-xs">Filters suspicious activity and controls incoming/outgoing traffic.</p></div></div> <div class="flex gap-4"><div class="text-primary"><i class="fas fa-bug"></i></div><div><h4 class="text-gray-900 text-sm font-bold">Malware Protection</h4><p class="text-gray-600 text-xs">Regular security scans help detect harmful files and vulnerabilities.</p></div></div> <div class="flex gap-4"><div class="text-primary"><i class="fas fa-history"></i></div><div><h4 class="text-gray-900 text-sm font-bold">Automated Backups</h4><p class="text-gray-600 text-xs">Ensure files can be restored and create quick rollback points.</p></div></div> <div class="flex gap-4"><div class="text-primary"><i class="fas fa-lock"></i></div><div><h4 class="text-gray-900 text-sm font-bold">SSL & Access Management</h4><p class="text-gray-600 text-xs">Encrypt connections and utilize granular controls and monitoring.</p></div></div> </div> </div> </div> </section> @include('modern.partials.os-control-panels') @include('modern.partials.free-website-migration', ['showCustomConfig' => true])
+
+@include('modern.partials.global-datacenters-contact')
+
+<!-- 16. Testimonials (Row of cards) --> @include('modern.partials.customer-testimonials')
+ <!-- 17. FAQ Section (Minimal Accordion) --> <section class="bg-white py-10 lg:py-20 relative z-10"> <div class="max-w-3xl mx-auto px-4"> <h2 class="text-3xl font-bold mb-10 text-center font-poppins text-gray-900">Frequently Asked Questions</h2> <div class="space-y-3"> <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"> <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none hover:bg-white transition-colors"> What is VPS hosting? <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button> <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">VPS hosting is a hosting environment that uses virtualization technology to create multiple independent servers on a single physical machine. Each VPS receives dedicated resources and operates separately from other users.</div> </div> <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"> <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none hover:bg-white transition-colors"> Is VPS hosting better than shared hosting? <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button> <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">VPS hosting generally provides greater flexibility, stronger security, dedicated resources, and more consistent performance than shared hosting.</div> </div> <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"> <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none hover:bg-white transition-colors"> What can I host on a VPS? <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button> <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">A VPS can be used to host websites, databases, business applications, online stores, game servers, development environments, and AI-based workloads.</div> </div> <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"> <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none hover:bg-white transition-colors"> What is the difference between Linux VPS and Windows VPS? <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button> <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">A Linux VPS uses a Linux-based operating system, while a Windows VPS uses Microsoft's Windows Server operating system. The right option depends on the software and applications you plan to run.</div> </div> <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"> <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none hover:bg-white transition-colors"> Does VPS hosting include root access? <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button> <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">Yes. Root access allows administrators to install software, modify configurations, and manage the server environment without restrictions.</div> </div> <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"> <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none hover:bg-white transition-colors"> Can I upgrade my VPS resources later? <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button> <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">Yes. Most VPS environments allow resources such as CPU, RAM, and storage to be increased as your requirements change.</div> </div> <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"> <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none hover:bg-white transition-colors"> Is VPS hosting secure? <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button> <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">A VPS provides an isolated environment, which generally offers stronger security and greater control compared with traditional shared hosting.</div> </div> <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"> <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none hover:bg-white transition-colors"> Does CloudCareHost provide migration assistance? <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i> </button> <div class="faq-content hidden px-6 pb-4 text-gray-600 text-sm">Yes. Our team assists with website, database, and server migrations to help simplify the transition process.</div> </div> </div> <div class="text-center mt-12"> <p class="text-gray-500 text-sm italic">No matter the size of your project, VPS hosting gives you the space, flexibility, and control to grow without the limitations of traditional shared hosting.</p> </div> </div> </section> <!-- Schema Markup --> @push('schema') <script type="application/ld+json"> { "@@context": "https://schema.org", "@@type": "FAQPage", "mainEntity": [ { "@@type": "Question", "name": "What is VPS hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "VPS hosting is a hosting environment that uses virtualization technology to create multiple independent servers on a single physical machine. Each VPS receives dedicated resources and operates separately from other users." } }, { "@@type": "Question", "name": "Is VPS hosting better than shared hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "VPS hosting generally provides greater flexibility, stronger security, dedicated resources, and more consistent performance than shared hosting." } }, { "@@type": "Question", "name": "What can I host on a VPS?", "acceptedAnswer": { "@@type": "Answer", "text": "A VPS can be used to host websites, databases, business applications, online stores, game servers, development environments, and AI-based workloads." } }, { "@@type": "Question", "name": "What is the difference between Linux VPS and Windows VPS?", "acceptedAnswer": { "@@type": "Answer", "text": "A Linux VPS uses a Linux-based operating system, while a Windows VPS uses Microsoft's Windows Server operating system. The right option depends on the software and applications you plan to run." } }, { "@@type": "Question", "name": "Does VPS hosting include root access?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. Root access allows administrators to install software, modify configurations, and manage the server environment without restrictions." } }, { "@@type": "Question", "name": "Can I upgrade my VPS resources later?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. Most VPS environments allow resources such as CPU, RAM, and storage to be increased as your requirements change." } }, { "@@type": "Question", "name": "Is VPS hosting secure?", "acceptedAnswer": { "@@type": "Answer", "text": "A VPS provides an isolated environment, which generally offers stronger security and greater control compared with traditional shared hosting." } }, { "@@type": "Question", "name": "Does CloudCareHost provide migration assistance?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. Our team assists with website, database, and server migrations to help simplify the transition process." } } ] } </script> @endpush <!-- Script for Dynamic Pricing & FAQs --> <script>
+    // FAQ Accordion
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            const content = toggle.nextElementSibling;
+            const icon = toggle.querySelector('i');
+            document.querySelectorAll('.faq-content').forEach(c => {
+                if (c !== content) c.classList.add('hidden');
+            });
+            document.querySelectorAll('.faq-toggle i').forEach(i => {
+                if (i !== icon) i.style.transform = 'rotate(0deg)';
+            });
+            content.classList.toggle('hidden');
+            icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+    });
+
+    // Dynamic Pricing
+    const billingBtns = document.querySelectorAll('.billing-btn');
+    const planCards = document.querySelectorAll('.plan-card');
+
+    function updatePrices(period) {
+        billingBtns.forEach(btn => {
+            if(btn.dataset.period === period) {
+                btn.classList.remove('text-gray-600', 'hover:text-gray-900', 'bg-primary-hover', 'bg-primary', 'text-white');
+                btn.classList.add('bg-primary-hover', 'text-white');
+            } else {
+                btn.classList.remove('bg-primary', 'bg-primary-hover', 'text-white');
+                btn.classList.add('text-gray-600', 'hover:text-gray-900');
+            }
+        });
+
+        planCards.forEach(card => {
+            const priceEl = card.querySelector('.plan-price');
+            if (!priceEl) return;
+            const monthlyPrice = parseFloat(priceEl.dataset.monthly);
+            const periodPriceStr = priceEl.dataset[period];
+            const descEl = card.querySelector('.plan-total');
+            const origEl = card.querySelector('.original-price');
+            const discountBadge = card.querySelector('.discount-badge');
+            const discountVal = card.querySelector('.discount-percent');
+
+            if (!periodPriceStr || periodPriceStr === "" || periodPriceStr === "0") {
+                priceEl.textContent = 'N/A';
+                if(descEl) descEl.textContent = 'Not offered';
+                if(origEl) origEl.classList.add('hidden');
+                if(discountBadge) discountBadge.classList.add('hidden');
+                return;
+            }
+
+            const periodPrice = parseFloat(periodPriceStr);
+            const curr = priceEl.dataset.curr;
+
+            let displayPrice = 0;
+            let savings = 0;
+
+            if(period === 'monthly') {
+                displayPrice = monthlyPrice;
+                if(descEl) descEl.textContent = 'Billed monthly';
+                if(origEl) origEl.classList.add('hidden');
+                if(discountBadge) discountBadge.classList.add('hidden');
+            } else {
+                const activeButton = Array.from(billingBtns)
+                    .find(button => button.dataset.period === period);
+                const months = Number(activeButton?.dataset.months) || 1;
+
+                displayPrice = periodPrice / months;
+                const normalTotal = monthlyPrice * months;
+
+                savings = normalTotal > 0 ? ((normalTotal - periodPrice) / normalTotal) * 100 : 0;
+
+                if(descEl) descEl.textContent = `Billed ${curr}${periodPrice.toFixed(2)} every ${months} months`;
+
+                if (savings > 0.01) {
+                    if(origEl) {
+                        origEl.textContent = `${curr}${normalTotal.toFixed(2)}`;
+                        origEl.classList.remove('hidden');
+                    }
+                    if(discountVal) discountVal.textContent = Math.round(savings);
+                    if(discountBadge) discountBadge.classList.remove('hidden');
+                } else {
+                    if(origEl) origEl.classList.add('hidden');
+                    if(discountBadge) discountBadge.classList.add('hidden');
+                }
+            }
+            priceEl.textContent = curr + displayPrice.toFixed(2);
+        });
+    }
+
+    billingBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            updatePrices(btn.dataset.period);
+        });
+    });
+
+    const defaultBillingButton = Array.from(billingBtns)
+        .find(button => button.dataset.defaultBillingCycle === 'true') || billingBtns[0];
+    if (defaultBillingButton) updatePrices(defaultBillingButton.dataset.period);
 </script>
-@endpush
+@include('modern.hosting.partials.collection-plans')
 </x-hosting-layout>

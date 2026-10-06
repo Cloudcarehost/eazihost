@@ -38,4 +38,23 @@ return [
         'site_key' => env('RECAPTCHA_SITE_KEY'),
         'secret' => env('RECAPTCHA_SECRET_KEY'),
     ],
+    'product_api' => [
+        'url' => env(
+            'PRODUCT_API_URL',
+            'https://clients.cloudcarehost.com/includes/api.php'
+        ),
+
+        'id' => env('PRODUCT_API_ID'),
+        'secret' => env('PRODUCT_API_SECRET'),
+    ],
+    'system_api' => [
+        'url' => env(
+            'SYSTEM_API_URL',
+            'https://clients.cloudcarehost.com/includes/api.php'
+        ),
+
+        'id' => env('SYSTEM_API_ID'),
+
+        'secret' => env('SYSTEM_API_SECRET'),
+    ],
 ];

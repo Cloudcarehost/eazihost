@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
     @include('modern.partials.design-system-head')
+    <link rel="stylesheet" href="{{ asset('css/article-layout.css') }}?v=20261006">
 
     <!-- Tailwind v4 via CDN (after tokens & @theme) -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>

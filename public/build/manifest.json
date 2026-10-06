@@ -1,0 +1,21 @@
+{
+  "_index-CEfMV0oX.js": {
+    "file": "assets/index-CEfMV0oX.js",
+    "name": "index",
+    "isDynamicEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-CBabHHA6.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DviUcSu5.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "_index-CEfMV0oX.js"
+    ]
+  }
+}
