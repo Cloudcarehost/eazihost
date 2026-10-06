@@ -7,6 +7,18 @@ use Symfony\Component\HttpFoundation\Response;
 
 uses(Tests\TestCase::class);
 
+it('renders an explicit robots meta tag for the request host', function (string $host, string $directives) {
+    $this->app->instance('request', Request::create('https://'.$host.'/shared-hosting'));
+
+    expect(view('partials.search-indexing')->render())
+        ->toContain('<meta name="robots" content="'.$directives.'">');
+})->with([
+    ['cloudcarehost.com', 'index, follow'],
+    ['www.cloudcarehost.com', 'index, follow'],
+    ['staging.cloudcarehost.com', 'noindex, nofollow, noarchive'],
+    ['preview.cloudcarehost.com', 'noindex, nofollow, noarchive'],
+]);
+
 it('decides indexing from the exact request host', function (string $host, bool $allowed) {
     config(['app.env' => 'production', 'app.url' => 'https://cloudcarehost.com']);
     expect(SearchIndexing::allowed(Request::create('https://'.$host.'/shared-hosting')))
@@ -57,7 +69,7 @@ it('serves domain-specific robots without advertising staging sitemaps', functio
 
     expect($staging->getContent())->toBe("User-agent: *\nAllow: /\n")
         ->and($staging->headers->get('X-Robots-Tag'))->toContain('noindex')
-        ->and($live->getContent())->toContain('Sitemap: https://cloudcarehost.com/sitemap.xml')
+        ->and($live->getContent())->toContain('Sitemap: https://www.cloudcarehost.com/sitemap.xml')
         ->and($live->headers->has('X-Robots-Tag'))->toBeFalse();
 });
 

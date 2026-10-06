@@ -1,5 +1,6 @@
 <x-hosting-layout title="Managed WordPress Hosting That Just Works"
     description="Fast, secure WordPress hosting with the technical work handled for you. CloudCareHost keeps your website optimized, protected, updated, and ready for your visitors.">
+<!-- cch-page-presentation:v2 -->
     @section('title', 'Cheap Managed WordPress Hosting | Fast & Secure')
     @section('meta_description', 'Looking for cheap managed WordPress hosting? Get hassle-free management, fast speeds, free SSL & reliable support to keep your site running smoothly.')
     @section('meta_keywords', 'managed wordpress hosting, fast wordpress hosting, secure wordpress, woocommerce hosting, CloudCareHost')

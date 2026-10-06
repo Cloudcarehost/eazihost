@@ -1,4 +1,5 @@
 <x-hosting-layout title="Dedicated Server Hosting" description="Run demanding websites and applications on fully dedicated hardware with root access, enterprise infrastructure, and 24/7 support.">
+<!-- cch-page-presentation:v2 -->
 @section('title', 'Dedicated Server Hosting | Maximum Power & Control')
 @section('meta_description', 'Take full control with dedicated server hosting built for demanding workloads. Get powerful resources, enterprise-grade security & reliable performance.')
 @section('meta_keywords', 'dedicated server hosting, bare metal server, dedicated servers for business, managed dedicated hosting, enterprise dedicated server, custom dedicated server')
@@ -148,6 +149,11 @@
     .c-table tr:hover { transform: translateY(-3px); background: #ffffff; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
     .c-table tr td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
     .c-table tr td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+    .c-table .c-btn {
+        white-space: nowrap;
+        width: max-content;
+        flex-shrink: 0;
+    }
     
     /* Removed plan price overrides to allow default text colors */
     
@@ -323,15 +329,6 @@
                 </table>
             </div>
 
-            <!-- Custom Config CTA -->
-            <div class="mt-12 relative overflow-hidden rounded-3xl p-8 lg:p-12 border border-purple-500/30 flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_0_30px_rgba(176,38,255,0.15)] bg-white">
-
-                <div class="relative z-10 text-center md:text-left">
-                    <h3 class="text-2xl font-extrabold mb-3 text-gray-900">Need a Custom Configuration?</h3>
-                    <p class="text-slate-600 text-lg font-medium max-w-2xl">Tell us your requirements and get a dedicated server built for your workload.</p>
-                </div>
-                <a href="{{ route('contact') }}" class="d-neon-btn shrink-0 text-lg relative z-10">Configure a Custom Server</a>
-            </div>
         </div>
     </section>
 

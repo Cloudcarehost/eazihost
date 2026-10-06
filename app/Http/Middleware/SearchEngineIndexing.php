@@ -18,7 +18,7 @@ class SearchEngineIndexing
             // Disallow alone can leave a staging URL indexed without content.
             $body = "User-agent: *\nAllow: /\n";
             if ($indexable) {
-                $body .= "Sitemap: https://cloudcarehost.com/sitemap.xml\n";
+                $body .= "Sitemap: https://www.cloudcarehost.com/sitemap.xml\n";
             }
             $response = response($body, 200, [
                 'Content-Type' => 'text/plain; charset=UTF-8',

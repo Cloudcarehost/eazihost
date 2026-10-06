@@ -106,7 +106,7 @@ class KbController extends Controller
         $seo = [
             'title' => $kb->meta_title ?: $kb->title.' | CloudCareHost Knowledge Base',
             'description' => $kb->meta_description ?: ($kb->excerpt ?: Str::limit(strip_tags($kb->content), 155)),
-            'canonical' => $kb->canonical_url ?: route('single-kb', $kb->slug),
+            'canonical' => \App\Support\CanonicalUrl::forRequest(request(), $kb->canonical_url),
             'image' => $kb->og_image ?: ($kb->thumbnail ? asset($kb->thumbnail) : asset('images/cloudcarehost-logo.jpeg')),
             'type' => 'article', 'author' => optional($kb->user)->name ?: 'CloudCareHost',
             'og_title' => $kb->og_title,

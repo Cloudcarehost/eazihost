@@ -53,7 +53,7 @@ it('generates one connected schema graph for every hosting page', function (stri
 
     expect(substr_count($html, 'type="application/ld+json"'))->toBe(1)
         ->and($types)->toBe(['Organization', 'WebSite', 'CollectionPage', 'BreadcrumbList', 'Service', 'FAQPage'])
-        ->and($graph[2]['url'])->toBe('https://cloudcarehost.com/'.$slug)
+        ->and($graph[2]['url'])->toBe('https://www.cloudcarehost.com/'.$slug)
         ->and($graph[2]['name'])->toBe('Hosting & Servers')
         ->and($graph[2]['description'])->toBe('Fast & secure hosting')
         ->and($graph[0]['contactPoint']['telephone'])->toBe('+91 8788217891')
@@ -93,7 +93,7 @@ it('keeps staging URLs isolated and normalizes live www canonicals', function ()
     expect($service->pageUrl(Request::create('https://staging.cloudcarehost.com/vps-hosting'), 'vps-hosting'))
         ->toBe('https://staging.cloudcarehost.com/vps-hosting')
         ->and($service->pageUrl(Request::create('http://www.cloudcarehost.com/vps-hosting?x=1'), 'vps-hosting'))
-        ->toBe('https://cloudcarehost.com/vps-hosting');
+        ->toBe('https://www.cloudcarehost.com/vps-hosting');
 });
 
 it('encodes unsafe text safely and omits FAQ and offers when content is absent', function () {

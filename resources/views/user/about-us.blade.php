@@ -1,4 +1,5 @@
 <x-user-layout>
+<!-- cch-page-presentation:v2 -->
     @section('title', 'About Us - CloudCareHost')
     @section('meta_description', 'Learn more about CloudCareHost – our mission, vision, and how we deliver secure, affordable, and reliable hosting solutions.')
     @section('meta_keywords', 'about CloudCareHost, web hosting company, hosting services, secure hosting')

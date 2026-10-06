@@ -1,4 +1,5 @@
 <x-hosting-layout title="Fast & Reliable WooCommerce Hosting" description="Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance.">
+<!-- cch-page-presentation:v2 -->
 @section('title', 'WooCommerce Hosting | Make Your Store Sell Faster')
 @section('meta_description', 'Keep your WooCommerce store fast, secure & ready for customers. Get optimized hosting with reliable performance, SSL, backups & easy management.')
 @section('meta_keywords', 'woocommerce hosting, managed woocommerce hosting, best hosting for woocommerce, affordable woocommerce hosting, secure woocommerce hosting, woocommerce optimized hosting')
