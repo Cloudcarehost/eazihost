@@ -21,9 +21,7 @@ final class HostingSeoService
 
     public function pageUrl(Request $request, string $slug): string
     {
-        $origin = $request->getSchemeAndHttpHost();
-
-        return $origin.'/'.rawurlencode($slug);
+        return \App\Support\CanonicalUrl::forRequest($request, '/'.rawurlencode($slug));
     }
 
     /** Prices are actual billing-period totals, not advertised monthly equivalents. */
@@ -193,7 +191,7 @@ final class HostingSeoService
         $head .= '<meta name="title" content="'.e($title).'">'."\n";
         foreach ([
             'og:type' => 'website', 'og:site_name' => 'CloudCareHost',
-            'og:title' => $title, 'og:description' => $description, 'og:url' => $url, 'og:image' => $image,
+            'og:title' => $slug === 'shared-hosting' ? 'Shared hosting for growing sites | Cloudcarehost' : $title, 'og:description' => $description, 'og:url' => $url, 'og:image' => $image,
             'twitter:card' => 'summary_large_image', 'twitter:title' => $title,
             'twitter:description' => $description, 'twitter:image' => $image,
         ] as $name => $value) {

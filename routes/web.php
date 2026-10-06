@@ -74,7 +74,7 @@ Route::post('/api/currency/set', function (Illuminate\Http\Request $request) {
 
 // Hosting Routes
 Route::get('/shared-hosting', [\App\Http\Controllers\PublishedHostingController::class, 'shared'])->name('hosting.shared');
-Route::get('/wordpress-hosting', [HostingController::class, 'wordpress'])->name('hosting.wordpress');
+Route::get('/wordpress-hosting', [\App\Http\Controllers\PublishedHostingController::class, 'wordpress'])->name('hosting.wordpress');
 Route::get('/woocommerce-hosting', [HostingController::class, 'woocommerce'])->name('hosting.woocommerce');
 Route::get('/vps-hosting', [HostingController::class, 'vps'])->name('hosting.vps');
 Route::get('/dedicated-server', [HostingController::class, 'dedicated'])->name('hosting.dedicated');

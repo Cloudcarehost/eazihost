@@ -20,6 +20,18 @@ class PublishedHostingController extends Controller
         $html = view('hosting.shared', compact('data','billingCycles','defaultBillingCycle','heroImage','blogs','collectionSlug'))->render();
         return response($this->seo->render($html, $collectionSlug, $pageData['seo_plan_data'], request()));
     }
+    public function wordpress()
+    {
+        $collectionSlug = 'wordpress-hosting';
+        $pageData = $this->plans->legacyPage($collectionSlug, session('currency'));
+        $data = $pageData['plans'];
+        $billingCycles = $pageData['billing_cycles'];
+        $defaultBillingCycle = $pageData['default_billing_cycle'];
+        $heroImage = $this->siteMedia->resolve('wordpress-hosting.hero.primary', 'images/vectors/wordpress-hosting.svg', 'WordPress hosting');
+        $blogs = DB::table('blogs')->orderByDesc('id')->limit(4)->get();
+        $html = view('hosting.wordpress', compact('data','billingCycles','defaultBillingCycle','heroImage','blogs','collectionSlug'))->render();
+        return response($this->seo->render($html, $collectionSlug, $pageData['seo_plan_data'], request()));
+    }
     public function home(Request $request)
     {
         /*

@@ -3,11 +3,12 @@
 
 <head>
     <meta charset="utf-8">
+    @include('modern.partials.search-indexing')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
-    <link rel="canonical" href="{{ request()->url() }}" />
+    <link rel="canonical" href="{{ \App\Support\CanonicalUrl::forRequest(request()) }}" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
