@@ -32,6 +32,7 @@ foreach($data as $plan) {
 } 
 @endphp
 <x-hosting-layout title="Node.js Hosting | Build, Deploy & Grow" description="Developer-friendly Node.js hosting with NVMe storage, npm support, SSL, flexible resources, and 24/7 technical assistance.">
+<!-- cch-page-presentation:v2 -->
 @section('title', 'Node.js Hosting | Deploy Faster, Build Without Limits')
 @section('meta_description', 'Launch Node.js apps with optimized hosting, npm support, flexible resources, free SSL and 24/7 support from CloudCareHost.')
 @section('meta_keywords', 'node.js hosting, node.js server hosting, scalable node hosting, deploy node apps')

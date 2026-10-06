@@ -33,6 +33,7 @@ foreach($data as $plan) {
 @endphp
 
 <x-hosting-layout title="Start Your Own Web Hosting Business with Reseller Hosting" description="Launch a white-label hosting business with WHM, cPanel, scalable resources, and CloudCareHost infrastructure behind your brand.">
+<!-- cch-page-presentation:v2 -->
 @section('title', 'Reseller Hosting | Launch Your Own Hosting Business')
 @section('meta_description', 'Start your own hosting business with powerful reseller hosting. Sell hosting under your brand, manage clients with ease & grow recurring revenue.')
 @section('meta_keywords', 'reseller hosting, white label reseller hosting, start hosting business, WHM cPanel reseller, sell web hosting, CloudCareHost reseller')

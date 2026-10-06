@@ -1,4 +1,5 @@
 <x-hosting-layout title="Find, Register & Manage Your Perfect Domain Name" description="Search and secure your ideal domain name today with CloudCareHost. Simple domain management, transparent pricing, and 24/7 support.">
+<!-- cch-page-presentation:v2 -->
     @section('title', 'Domain Names | Register & Manage Domains - CloudCareHost')
     @section('meta_description', 'Search and register your perfect domain name. See our transparent domain pricing, easy management tools, and free 24/7 expert support.')
 

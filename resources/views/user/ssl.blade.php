@@ -1,4 +1,5 @@
 <x-user-layout>
+<!-- cch-page-presentation:v2 -->
     @section('title', 'Buy SSL Certificate | Secure Your Website with HTTPS - CloudCareHost')
     @section('meta_description', 'Protect your website data, enable HTTPS, and give visitors confidence with SSL certificates from CloudCareHost.')
     @section('meta_keywords', 'buy ssl certificate, website ssl security, ssl for website, https ssl certificate, affordable ssl certificates, wildcard ssl, trusted ssl provider')

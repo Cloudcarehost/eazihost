@@ -8,7 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('images/fevicon new 1.png') }}?v={{ time() }}" type="image/png">
     <title>{{ config('app.name', 'Laravel') }}</title>
-    <link rel="canonical" href="@yield('canonical', url()->current())" />
+    <link rel="canonical" href="{{ \App\Support\CanonicalUrl::forRequest(request(), trim($__env->yieldContent('canonical')) ?: null) }}" />
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700" rel="stylesheet" />

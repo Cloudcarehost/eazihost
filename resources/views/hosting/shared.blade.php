@@ -33,6 +33,7 @@ foreach($data as $plan) {
 @endphp
 
 <x-hosting-layout title="Fast, Secure & Affordable Shared Hosting" description="Step into the online world with hosting optimized for performance and user-friendliness.">
+<!-- cch-page-presentation:v2 -->
 @section('title', 'Shared Hosting from $1.13/mo | No Hidden Costs')
 @section('meta_description', 'Cheap shared hosting without the surprises. Start at $1.13/mo with free SSL, daily backups, fast performance & reliable support for your website.')
 @section('meta_keywords', 'shared hosting, cpanel hosting, best shared hosting, affordable shared hosting, fast shared hosting')

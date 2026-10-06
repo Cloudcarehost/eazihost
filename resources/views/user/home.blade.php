@@ -33,6 +33,7 @@
 @endphp
 
 <x-user-layout>
+<!-- cch-page-presentation:v2 -->
   @section('title', 'CloudCareHost | Reliable Hosting Built for Growth')
   @section('meta_description', 'Power your website with reliable, high-performance hosting built for speed, security & growth. Get dependable infrastructure and expert support.')
 

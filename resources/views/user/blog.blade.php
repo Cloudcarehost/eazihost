@@ -1,4 +1,5 @@
 <x-user-layout>
+<!-- cch-page-presentation:v2 -->
     <!-- Hero Section -->
     <section class="bg-white relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-gray-200">
         <!-- Abstract gradient blobs -->

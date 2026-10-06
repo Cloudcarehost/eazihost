@@ -467,7 +467,7 @@ class BlogController extends Controller
         $seo = [
             'title' => $blog->meta_title ?: $blog->title.' | CloudCareHost Blog',
             'description' => $blog->meta_description ?: ($blog->excerpt ?: Str::limit(strip_tags($blog->content), 155)),
-            'canonical' => $blog->canonical_url ?: route('single-blog', $blog->slug),
+            'canonical' => \App\Support\CanonicalUrl::forRequest(request(), $blog->canonical_url),
             'image' => $blog->og_image ?: ($blog->thumbnail ? asset($blog->thumbnail) : asset('images/cloudcarehost-logo.jpeg')),
             'type' => 'article', 'author' => optional($blog->user)->name ?: 'CloudCareHost',
             'og_title' => $blog->og_title,
