@@ -1325,28 +1325,25 @@
 
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
 
-                <!-- Left Sticky Sidebar (Image & Info) -->
-                <div class="lg:col-span-5 lg:sticky top-28 space-y-8">
+                <!-- Left column matches the card stack height -->
+                <div class="lg:col-span-5 flex flex-col gap-8 lg:h-full">
                     <div>
                         <h2 class="text-4xl font-bold font-poppins text-gray-900 mb-6 leading-tight">Managed WordPress
                             Hosting <span class="text-blue-600 block mt-2 text-3xl">for Every Website Type</span></h2>
-                        <p class="text-gray-600 text-lg leading-relaxed">Different websites precisely have utterly
-                            different priorities. CloudCareHost inherently provides a managed WordPress ecosystem
-                            customized to heavily absolutely support diverse, massively high-performance rigid
-                            requirements.</p>
+                        <p class="text-gray-600 text-lg leading-relaxed">Different websites have different priorities. A store needs dependable checkout performance. A business website needs to turn visitors into enquiries. An agency may need to manage several client projects at once. CloudCareHost provides a managed WordPress environment that can support a wide range of website requirements.</p>
                     </div>
 
                     <!-- Premium Image Container -->
                     <div
-                        class="relative w-full h-[400px] lg:h-[500px] rounded-[2.5rem] p-3 bg-white shadow-xl shadow-blue-900/5 border border-gray-200 border-gray-100 z-10 transform hover:scale-[1.02] transition-transform duration-700">
+                        class="relative w-full h-[400px] lg:h-auto lg:min-h-[500px] lg:flex-1 rounded-[2.5rem] p-3 bg-white shadow-xl shadow-blue-900/5 border border-gray-200 border-gray-100 z-10">
                         <div
                             class="absolute inset-0 bg-blue-600 rounded-[2.5rem] transform -rotate-3 scale-[0.98] -z-10 opacity-10">
                         </div>
                         <img src="{{ asset('images/managed-wordpress-hosting.webp') }}"
                             alt="Managed WordPress Hosting for Every Website Type"
-                            class="w-full h-full object-cover rounded-[2.2rem]"
+                            class="w-full h-full object-contain rounded-[2.2rem]"
                             loading="lazy" decoding="async">
 
                         <div
@@ -1378,10 +1375,17 @@
                                 class="grid grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-[.is-active]:grid-rows-[1fr] transition-[grid-template-rows] duration-500 opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100">
                                 <div class="overflow-hidden">
                                     <div class="pt-4 pb-2">
-                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">WooCommerce
-                                            websites immensely need a highly resilient hosting environment that can
-                                            reliably elegantly handle dynamic shopping carts, aggressive checkout
-                                            processes, and consistently intense database activity.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">WooCommerce websites need a hosting environment that can handle more than static pages. Product catalogues, customer accounts, carts, checkout processes, and database activity all place demands on the server.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Managed WordPress hosting gives store owners a stronger foundation for running their online business while reducing the amount of technical maintenance they have to handle themselves.</p>
+                                        <p class="text-gray-900 font-semibold mb-2 text-sm">Ideal for:</p>
+                                        <ul class="text-gray-600 text-sm md:text-base leading-relaxed mb-4 list-disc pl-5 space-y-1">
+                                            <li>Faster product and checkout experiences</li>
+                                            <li>Better website responsiveness</li>
+                                            <li>Secure customer transactions</li>
+                                            <li>Growing product catalogues and traffic</li>
+                                            <li>Ongoing WordPress management</li>
+                                        </ul>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base"><span class="font-semibold text-gray-900">Best suited for:</span> Online stores, retailers, subscription businesses, and growing eCommerce brands.</p>
                                         <span
                                             class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">Built
                                             for Online Stores</span>
@@ -1410,13 +1414,20 @@
                                 class="grid grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-[.is-active]:grid-rows-[1fr] transition-[grid-template-rows] duration-500 opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100">
                                 <div class="overflow-hidden">
                                     <div class="pt-4 pb-2">
-                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">A business
-                                            website is frequently exclusively the first vital contact point. It reliably
-                                            comprehensively needs to intelligently load properly and unquestionably
-                                            reliably remain entirely rapidly fully constantly available instantly.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">A business website is often the first place a potential customer encounters your company. It needs to load properly, look professional, and remain available when people are ready to contact you.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Managed WordPress hosting helps businesses maintain a dependable online presence without adding server administration to the daily workload.</p>
+                                        <p class="text-gray-900 font-semibold mb-2 text-sm">Ideal for:</p>
+                                        <ul class="text-gray-600 text-sm md:text-base leading-relaxed mb-4 list-disc pl-5 space-y-1">
+                                            <li>Fast-loading business pages</li>
+                                            <li>Professional website performance</li>
+                                            <li>Lead generation and enquiry forms</li>
+                                            <li>Reliable website availability</li>
+                                            <li>Strong security and backup protection</li>
+                                        </ul>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base"><span class="font-semibold text-gray-900">Best suited for:</span> Local businesses, service companies, consultants, professional firms, and growing brands.</p>
                                         <span
                                             class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">A
-                                            Reliable Home for Business</span>
+                                            Reliable Home for Your Business Online</span>
                                     </div>
                                 </div>
                             </div>
@@ -1433,8 +1444,7 @@
                             <i class="fas fa-pen-nib"></i></div>
                         <div class="w-full pt-2">
                             <div class="flex items-center justify-between w-full">
-                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">Hosting for Blogs &
-                                    Agencies</h3>
+                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">WordPress Hosting for Blogs</h3>
                                 <i
                                     class="fas fa-chevron-down text-gray-300 lg:group-hover:text-blue-500 group-[.is-active]:text-blue-500 transform rotate-0 lg:group-hover:rotate-180 group-[.is-active]:rotate-180 transition-transform duration-500"></i>
                             </div>
@@ -1442,11 +1452,17 @@
                                 class="grid grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-[.is-active]:grid-rows-[1fr] transition-[grid-template-rows] duration-500 opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100">
                                 <div class="overflow-hidden">
                                     <div class="pt-4 pb-2">
-                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">For highly
-                                            impactful bloggers and deeply intricate agencies, a masterfully actively
-                                            rigorously efficiently completely managed complex environment completely
-                                            vastly comprehensively expertly significantly inherently reliably handles
-                                            routine background maintenance.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">For bloggers and publishers, the website should support the content rather than become another project to maintain.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">A managed WordPress environment handles much of the routine hosting work, leaving publishers more time to write, edit, publish, and grow their audience.</p>
+                                        <p class="text-gray-900 font-semibold mb-2 text-sm">Ideal for:</p>
+                                        <ul class="text-gray-600 text-sm md:text-base leading-relaxed mb-4 list-disc pl-5 space-y-1">
+                                            <li>Content publishing</li>
+                                            <li>SEO-focused websites</li>
+                                            <li>Faster article delivery</li>
+                                            <li>Easier WordPress management</li>
+                                            <li>Regular website updates</li>
+                                        </ul>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base"><span class="font-semibold text-gray-900">Best suited for:</span> Personal blogs, professional writers, publishers, magazines, and content websites.</p>
                                         <span
                                             class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">Write
                                             More. Manage Less.</span>
@@ -1463,11 +1479,10 @@
                         </div>
                         <div
                             class="w-14 h-14 md:w-16 md:h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl md:text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-gray-200 border-blue-100 group-hover:bg-blue-600 group-hover:text-white">
-                            <i class="fas fa-project-diagram"></i></div>
+                            <i class="fas fa-users"></i></div>
                         <div class="w-full pt-2">
                             <div class="flex items-center justify-between w-full">
-                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">High-Traffic &
-                                    Enterprise</h3>
+                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">WordPress Hosting for Agencies</h3>
                                 <i
                                     class="fas fa-chevron-down text-gray-300 lg:group-hover:text-blue-500 group-[.is-active]:text-blue-500 transform rotate-0 lg:group-hover:rotate-180 group-[.is-active]:rotate-180 transition-transform duration-500"></i>
                             </div>
@@ -1475,12 +1490,93 @@
                                 class="grid grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-[.is-active]:grid-rows-[1fr] transition-[grid-template-rows] duration-500 opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100">
                                 <div class="overflow-hidden">
                                     <div class="pt-4 pb-2">
-                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Extremely
-                                            intensely absolutely exceptionally heavily immense vastly fiercely radically
-                                            fundamentally completely fiercely comprehensively large sharply immensely
-                                            incredibly remarkably uniquely deeply visitor spikes incredibly thoroughly
-                                            completely hugely fully extensively vastly rigorously effectively profoundly
-                                            put immense pressure on websites.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Agencies often manage several WordPress websites at once. Keeping every site updated, backed up, secure, and performing properly can eat into valuable project time.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Managed hosting can take some of that repetitive maintenance off the agency's workload while providing a dependable environment for client websites.</p>
+                                        <p class="text-gray-900 font-semibold mb-2 text-sm">Ideal for:</p>
+                                        <ul class="text-gray-600 text-sm md:text-base leading-relaxed mb-4 list-disc pl-5 space-y-1">
+                                            <li>Multiple WordPress projects</li>
+                                            <li>Easier routine maintenance</li>
+                                            <li>Consistent hosting management</li>
+                                            <li>Client website support</li>
+                                            <li>Scalable agency operations</li>
+                                        </ul>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base"><span class="font-semibold text-gray-900">Best suited for:</span> Web design agencies, marketing agencies, freelancers, and development teams.</p>
+                                        <span
+                                            class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">One
+                                            Hosting Environment for Multiple Client Projects</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group bg-white p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-gray-200 border-gray-100 shadow-[0_4px_15px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all flex gap-6 items-start hover:-translate-y-1 relative overflow-hidden cursor-default">
+                        <div
+                            class="absolute left-0 top-0 bottom-0 w-2 md:w-3 bg-gradient-to-b from-blue-400 to-blue-600 transform scale-y-0 origin-top group-hover:scale-y-100 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="w-14 h-14 md:w-16 md:h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl md:text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-gray-200 border-blue-100 group-hover:bg-blue-600 group-hover:text-white">
+                            <i class="fas fa-images"></i></div>
+                        <div class="w-full pt-2">
+                            <div class="flex items-center justify-between w-full">
+                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">Portfolio Website Hosting</h3>
+                                <i
+                                    class="fas fa-chevron-down text-gray-300 lg:group-hover:text-blue-500 group-[.is-active]:text-blue-500 transform rotate-0 lg:group-hover:rotate-180 group-[.is-active]:rotate-180 transition-transform duration-500"></i>
+                            </div>
+                            <div
+                                class="grid grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-[.is-active]:grid-rows-[1fr] transition-[grid-template-rows] duration-500 opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100">
+                                <div class="overflow-hidden">
+                                    <div class="pt-4 pb-2">
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">A portfolio website is all about presentation. Large images, project galleries, videos, and visual assets can make performance particularly important.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">A performance-focused WordPress hosting environment helps creative professionals present their work without making visitors wait unnecessarily for pages and images to appear.</p>
+                                        <p class="text-gray-900 font-semibold mb-2 text-sm">Ideal for:</p>
+                                        <ul class="text-gray-600 text-sm md:text-base leading-relaxed mb-4 list-disc pl-5 space-y-1">
+                                            <li>Faster image delivery</li>
+                                            <li>Responsive portfolio pages</li>
+                                            <li>Reliable website availability</li>
+                                            <li>Professional online presentation</li>
+                                            <li>Media-rich WordPress websites</li>
+                                        </ul>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base"><span class="font-semibold text-gray-900">Best suited for:</span> Designers, photographers, architects, artists, developers, and creative professionals.</p>
+                                        <span
+                                            class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">Showcase
+                                            Your Work Without the Wait</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group bg-white p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-gray-200 border-gray-100 shadow-[0_4px_15px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all flex gap-6 items-start hover:-translate-y-1 relative overflow-hidden cursor-default">
+                        <div
+                            class="absolute left-0 top-0 bottom-0 w-2 md:w-3 bg-gradient-to-b from-blue-400 to-blue-600 transform scale-y-0 origin-top group-hover:scale-y-100 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="w-14 h-14 md:w-16 md:h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl md:text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-gray-200 border-blue-100 group-hover:bg-blue-600 group-hover:text-white">
+                            <i class="fas fa-project-diagram"></i></div>
+                        <div class="w-full pt-2">
+                            <div class="flex items-center justify-between w-full">
+                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">High-Traffic WordPress Hosting</h3>
+                                <i
+                                    class="fas fa-chevron-down text-gray-300 lg:group-hover:text-blue-500 group-[.is-active]:text-blue-500 transform rotate-0 lg:group-hover:rotate-180 group-[.is-active]:rotate-180 transition-transform duration-500"></i>
+                            </div>
+                            <div
+                                class="grid grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-[.is-active]:grid-rows-[1fr] transition-[grid-template-rows] duration-500 opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100">
+                                <div class="overflow-hidden">
+                                    <div class="pt-4 pb-2">
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">When traffic increases, the hosting environment has to keep up. Large visitor spikes, database requests, dynamic pages, and media-heavy content can put pressure on a WordPress website.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Managed hosting helps businesses stay focused on their audience while the hosting environment is maintained with performance and resource usage in mind.</p>
+                                        <p class="text-gray-900 font-semibold mb-2 text-sm">Ideal for:</p>
+                                        <ul class="text-gray-600 text-sm md:text-base leading-relaxed mb-4 list-disc pl-5 space-y-1">
+                                            <li>Resource optimisation</li>
+                                            <li>Advanced caching</li>
+                                            <li>High visitor volumes</li>
+                                            <li>Traffic spikes</li>
+                                            <li>Reliable website delivery</li>
+                                        </ul>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base"><span class="font-semibold text-gray-900">Best suited for:</span> Publishers, established businesses, media websites, popular blogs, and high-traffic WordPress platforms.</p>
                                         <span
                                             class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">Ready
                                             for Busy Websites</span>
@@ -1500,8 +1596,7 @@
                             <i class="fas fa-graduation-cap"></i></div>
                         <div class="w-full pt-2">
                             <div class="flex items-center justify-between w-full">
-                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">LMS & Portfolio
-                                    Hosting</h3>
+                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">Membership &amp; LMS Hosting</h3>
                                 <i
                                     class="fas fa-chevron-down text-gray-300 lg:group-hover:text-blue-500 group-[.is-active]:text-blue-500 transform rotate-0 lg:group-hover:rotate-180 group-[.is-active]:rotate-180 transition-transform duration-500"></i>
                             </div>
@@ -1509,17 +1604,58 @@
                                 class="grid grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-[.is-active]:grid-rows-[1fr] transition-[grid-template-rows] duration-500 opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100">
                                 <div class="overflow-hidden">
                                     <div class="pt-4 pb-2">
-                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Logged-in
-                                            significantly highly profoundly deeply massively specifically explicitly
-                                            reliably accurately effectively exclusively perfectly rapidly specifically
-                                            securely correctly strongly exactly effectively intensely greatly distinctly
-                                            users deeply uniquely precisely thoroughly incredibly reliably accurately
-                                            absolutely explicitly thoroughly intensely inherently vastly extensively
-                                            uniquely accessing intensely profoundly exactly precisely flawlessly heavily
-                                            correctly rapidly perfectly carefully entirely perfectly absolutely.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Membership websites and learning platforms have a different workload from ordinary business sites. Logged-in users may access dashboards, lessons, profiles, quizzes, downloads, and other dynamic content at the same time.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">A properly managed WordPress hosting environment can provide the resources and performance foundation these websites need as their user base grows.</p>
+                                        <p class="text-gray-900 font-semibold mb-2 text-sm">Ideal for:</p>
+                                        <ul class="text-gray-600 text-sm md:text-base leading-relaxed mb-4 list-disc pl-5 space-y-1">
+                                            <li>Student portals</li>
+                                            <li>Online courses</li>
+                                            <li>Member dashboards</li>
+                                            <li>Logged-in user activity</li>
+                                            <li>Growing learning communities</li>
+                                        </ul>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base"><span class="font-semibold text-gray-900">Best suited for:</span> Course creators, training companies, schools, coaches, membership communities, and educational businesses.</p>
                                         <span
-                                            class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">Learning
-                                            Platforms & Media</span>
+                                            class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">Keep
+                                            Learning Platforms Running Smoothly</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group bg-white p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-gray-200 border-gray-100 shadow-[0_4px_15px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all flex gap-6 items-start hover:-translate-y-1 relative overflow-hidden cursor-default">
+                        <div
+                            class="absolute left-0 top-0 bottom-0 w-2 md:w-3 bg-gradient-to-b from-blue-400 to-blue-600 transform scale-y-0 origin-top group-hover:scale-y-100 transition-transform duration-500">
+                        </div>
+                        <div
+                            class="w-14 h-14 md:w-16 md:h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl md:text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-gray-200 border-blue-100 group-hover:bg-blue-600 group-hover:text-white">
+                            <i class="fas fa-rocket"></i></div>
+                        <div class="w-full pt-2">
+                            <div class="flex items-center justify-between w-full">
+                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 font-poppins">WordPress Hosting for Startups</h3>
+                                <i
+                                    class="fas fa-chevron-down text-gray-300 lg:group-hover:text-blue-500 group-[.is-active]:text-blue-500 transform rotate-0 lg:group-hover:rotate-180 group-[.is-active]:rotate-180 transition-transform duration-500"></i>
+                            </div>
+                            <div
+                                class="grid grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] group-[.is-active]:grid-rows-[1fr] transition-[grid-template-rows] duration-500 opacity-0 lg:group-hover:opacity-100 group-[.is-active]:opacity-100">
+                                <div class="overflow-hidden">
+                                    <div class="pt-4 pb-2">
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Startups need to watch their budgets, but cutting corners on the website can create problems later. A reliable hosting foundation gives a new business room to build its online presence without taking on unnecessary technical work.</p>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">Managed WordPress hosting lets a startup concentrate on launching, testing, marketing, and finding customers while the hosting environment takes care of the routine work.</p>
+                                        <p class="text-gray-900 font-semibold mb-2 text-sm">Ideal for:</p>
+                                        <ul class="text-gray-600 text-sm md:text-base leading-relaxed mb-4 list-disc pl-5 space-y-1">
+                                            <li>Simple website launches</li>
+                                            <li>Easy resource upgrades</li>
+                                            <li>Cost-conscious growth</li>
+                                            <li>Performance-focused infrastructure</li>
+                                            <li>A foundation built for future expansion</li>
+                                        </ul>
+                                        <p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base"><span class="font-semibold text-gray-900">Best suited for:</span> New businesses, SaaS companies, founders, early-stage brands, and growing online ventures.</p>
+                                        <span
+                                            class="inline-block text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-gray-200 border-blue-100">Start
+                                            Small. Build Without Outgrowing Your Hosting Too Soon.</span>
                                     </div>
                                 </div>
                             </div>
