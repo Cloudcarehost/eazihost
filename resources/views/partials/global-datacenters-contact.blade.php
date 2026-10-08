@@ -4,8 +4,8 @@
 @if ($showDatacenters ?? true)
 <div class="/40 border border-gray-200 border-primary/20 rounded-3xl p-8 md:p-12 mb-20 flex flex-col md:flex-row items-center gap-8 shadow-2xl">
 <div class="md:w-1/2 lg:w-3/5">
-<h2 class="text-3xl font-bold mb-4 font-poppins text-gray-900">Global Data Centers for Better Performance</h2>
-<p class="text-gray-600 text-sm mb-6 leading-relaxed max-w-2xl">Deploy your websites and applications closer to your audience with strategically located data centers in <span class="text-primary font-bold">New York (USA)</span>, <span class="text-primary font-bold">London (UK)</span>, <span class="text-primary font-bold">Singapore</span>, and <span class="text-primary font-bold">Mumbai (India)</span>. Built to deliver reliable connectivity and low latency.</p>
+<h2 class="text-3xl font-bold mb-4 font-poppins text-gray-900">{{ $dataCenterTitle ?? 'Global Data Centers for Better Performance' }}</h2>
+<p class="text-gray-600 text-sm mb-6 leading-relaxed max-w-2xl">@if(isset($dataCenterDescription)){{ $dataCenterDescription }}@else Deploy your websites and applications closer to your audience with strategically located data centers in <span class="text-primary font-bold">New York (USA)</span>, <span class="text-primary font-bold">London (UK)</span>, <span class="text-primary font-bold">Singapore</span>, and <span class="text-primary font-bold">Mumbai (India)</span>. Built to deliver reliable connectivity and low latency.@endif</p>
 <div class="flex flex-wrap gap-4">
 <span class="bg-blue-50 text-primary px-3 py-1 rounded text-xs font-bold border border-gray-200 border-primary/30">Built-In DDoS Protection</span>
 <span class="bg-blue-50 text-primary px-3 py-1 rounded text-xs font-bold border border-gray-200 border-primary/30">Low-Latency Network</span>

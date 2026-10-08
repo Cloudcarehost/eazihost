@@ -96,6 +96,25 @@ foreach($data as $plan) {
         }
     }
     .discount-badge.hidden { display: none !important; }
+.reseller-brand-preview { display:flex; flex-direction:column; min-width:0; background:#062b50 !important; }
+.reseller-brand-art { flex:1; display:flex; align-items:center; justify-content:center; padding:12px 0 28px; }
+.reseller-brand-art img { display:block; width:100%; height:auto; max-height:380px; object-fit:contain; }
+.reseller-brand-preview .space-y-3 > div { gap:16px; }
+.reseller-brand-preview .space-y-3 > div > span:last-child { text-align:right; }
+@media(max-width:639px) { .reseller-brand-preview { padding:24px; } .reseller-brand-art img { max-height:280px; } .reseller-brand-preview .space-y-3 > div { flex-wrap:wrap; gap:4px 12px; } }
+.reseller-definition-intro { max-width:860px; margin:0 auto 44px; text-align:center; }
+.reseller-definition-eyebrow { display:none; }
+.reseller-definition-heading h2 { max-width:760px; margin:0 auto 22px; text-wrap:balance; }
+.reseller-definition-copy { max-width:760px; margin-inline:auto; }
+.reseller-definition-copy p { font-size:16px; line-height:1.8; margin:0; }
+.reseller-definition-copy p + p { margin-top:14px; }
+@media(max-width:767px) { .reseller-definition-intro { margin-bottom:32px; } .reseller-definition-copy p { font-size:15px; } }
+.reseller-whm-card { position:relative; }
+.reseller-whm-art { position:absolute; left:28px; right:28px; bottom:20px; }
+.reseller-whm-art[hidden] { display:none; }
+.reseller-whm-art img { display:block; width:100%; height:100%; object-fit:contain; }
+.reseller-server-heading { max-width:820px; margin-inline:auto; text-wrap:balance; }
+.reseller-server-description { max-width:960px; line-height:1.8; }
 </style>
 
 @php
@@ -154,7 +173,7 @@ foreach($data as $plan) {
                 </div>
                 @endif
                 <div class="hosting-hero-actions flex justify-center mb-8">
-                    <a href="#plansData" class="cch-btn cch-btn-lg">Start Reselling Hosting</a>
+                    <a href="#plansData" class="cch-btn">Start Reselling</a>
                 </div>
             </div>
 
@@ -229,14 +248,15 @@ foreach($data as $plan) {
 {{-- 4. WHAT IS RESELLER HOSTING — vertical process spine --}}
 <section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center mb-14">
-            <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-5">What Is Reseller Hosting, and How Does It Work?</h2>
-            <p class="text-lg text-gray-600 leading-relaxed">
-                Reseller hosting lets you buy hosting resources from a hosting provider and offer them to your own customers under your brand. You can create hosting packages, manage separate customer accounts, set your own pricing, and build hosting services around your business.
-            </p>
-            <p class="text-lg text-gray-600 leading-relaxed mt-4">
-                CloudCareHost provides the underlying hosting infrastructure, while you manage the customer-facing side of your hosting business. This makes reseller hosting a practical choice for web designers, developers, digital agencies, entrepreneurs, and businesses looking to add hosting to their existing services.
-            </p>
+        <div class="reseller-definition-intro">
+            <div class="reseller-definition-heading">
+                <span class="reseller-definition-eyebrow">Your hosting business, explained</span>
+                <h2>What Is Reseller Hosting, and How Does It Work?</h2>
+            </div>
+            <div class="reseller-definition-copy">
+                <p>Reseller hosting lets you buy hosting resources from a provider and sell them to your own customers under your brand. Create your hosting packages, manage separate customer accounts, and set pricing that fits your business.</p>
+                <p>CloudCareHost manages the hosting infrastructure while you handle your brand and customer relationships. It’s a practical way for web designers, developers, agencies, and entrepreneurs to add hosting to their services.</p>
+            </div>
         </div>
         @php
             $flow = [
@@ -313,10 +333,17 @@ foreach($data as $plan) {
                     @endforeach
                 </ul>
             </div>
-            <div class="rounded-3xl bg-slate-900 text-white p-8">
+            <div class="reseller-brand-preview rounded-3xl bg-slate-900 text-white p-8">
                 <p class="text-[11px] uppercase tracking-[0.2em] text-sky-300 mb-3">Brand preview</p>
                 <p class="text-2xl font-extrabold mb-2">Northline Hosting</p>
                 <p class="text-slate-400 text-sm mb-6">ns1.northlinehosting.com · ns2.northlinehosting.com</p>
+                <div class="reseller-brand-art">
+                    <img src="{{ asset('images/reseller-brand-preview.webp') }}"
+                         srcset="{{ asset('images/reseller-brand-preview.webp') }} 720w, {{ asset('images/reseller-brand-preview@2x.webp') }} 1440w"
+                         sizes="(min-width: 1024px) 520px, (min-width: 640px) 680px, 90vw"
+                         width="1440" height="1079" loading="lazy" decoding="async"
+                         alt="Illustration of a branded hosting dashboard, mobile client portal, invoice, and cloud servers">
+                </div>
                 <div class="space-y-3 text-sm">
                     <div class="flex justify-between border-b border-white/10 pb-2"><span>Invoice from</span><span class="font-semibold">Northline, not CloudCareHost</span></div>
                     <div class="flex justify-between border-b border-white/10 pb-2"><span>Support channel</span><span class="font-semibold">Your team first</span></div>
@@ -360,7 +387,7 @@ foreach($data as $plan) {
     <div class="container max-w-screen-xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-12 text-center">Manage Your Reseller Hosting Business with cPanel &amp; WHM</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
+            <div class="reseller-whm-card bg-white rounded-3xl border border-slate-200 overflow-hidden">
                 <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
                     <span class="font-mono text-sm">WHM · Reseller</span>
                     <span class="text-[10px] uppercase tracking-widest text-sky-300">Admin</span>
@@ -386,6 +413,10 @@ foreach($data as $plan) {
                         </li>
                         @endforeach
                     </ul>
+                    <div class="reseller-whm-art" hidden>
+                        <img src="{{ asset('images/reseller-whm-management.webp') }}" alt="Illustrated reseller dashboard with customer accounts and resource usage" loading="lazy" decoding="async">
+                    </div>
+
                 </div>
             </div>
             <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
@@ -559,8 +590,8 @@ foreach($data as $plan) {
 {{-- 13. RESELLER VS OWN SERVER — two ledgers --}}
 <section class="bg-white py-16 lg:py-20">
     <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 text-center">Why Use Reseller Hosting Instead of Managing Your Own Servers?</h2>
-        <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto text-lg">Launching a hosting business is easier when the infrastructure is already in place. With CloudCareHost Reseller Hosting, you can build your hosting brand, create your own plans, and manage customer accounts without taking on the full responsibility of running a server environment.<br><br>Instead of investing your time and budget into server infrastructure, you can put your attention where it matters most: attracting customers, delivering great service, and growing your business.</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 text-center reseller-server-heading">Why Use Reseller Hosting Instead of Managing Your Own Servers?</h2>
+        <p class="text-center text-gray-600 mb-10 mx-auto text-lg reseller-server-description">Launching a hosting business is easier when the infrastructure is already in place. With CloudCareHost Reseller Hosting, you can build your hosting brand, create your own plans, and manage customer accounts without taking on the full responsibility of running a server environment.<br><br>Instead of investing your time and budget into server infrastructure, you can put your attention where it matters most: attracting customers, delivering great service, and growing your business.</p>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-slate-200">
             <div class="bg-white p-8 md:p-10">
                 <p class="text-[11px] font-bold uppercase tracking-widest text-sky-600 mb-5">Reseller Hosting Gives You</p>
@@ -801,3 +832,21 @@ foreach($data as $plan) {
 @include('hosting.partials.collection-plans')
 </div>
 </x-hosting-layout>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const card = document.querySelector('.reseller-whm-card');
+    if (!card) return;
+    const art = card.querySelector('.reseller-whm-art');
+    const list = card.querySelector('ul');
+    const fit = () => {
+        const room = card.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom - 44;
+        art.hidden = room < 70;
+        art.style.height = Math.max(0, Math.min(room, 200)) + 'px';
+    };
+    new ResizeObserver(fit).observe(card);
+    window.addEventListener('resize', fit, {passive:true});
+    document.fonts.ready.then(fit);
+    fit();
+});
+</script>

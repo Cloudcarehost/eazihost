@@ -281,7 +281,7 @@
     {{-- WHAT IS WOOCOMMERCE HOSTING — BENTO --}}
     <section class="wcm-s-what pt-10 pb-16 lg:pt-14 lg:pb-24">
         <div class="wcm-wrap">
-            <div class="max-w-3xl mb-12">
+            <div class="w-full mb-12">
                 <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-indigo-600 mb-3">The foundation</p>
                 <h2 class="text-3xl md:text-4xl font-black mb-5 leading-tight text-slate-900">What Is WooCommerce Hosting?</h2>
                 <p class="text-lg text-slate-600 leading-relaxed mb-4">WooCommerce hosting is web hosting optimized to run WooCommerce stores with the performance, security, resources, and scalability needed for online shopping. Unlike basic hosting, it is designed to support the dynamic workloads created by products, carts, customer accounts, orders, payments, and checkout processes.</p>
@@ -353,7 +353,7 @@
     {{-- WHY SPECIALIZED --}}
     <section class="wcm-s-special pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div class="wcm-wrap">
-            <div class="max-w-3xl mb-12">
+            <div class="max-w-3xl mx-auto text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-black mb-5">Why Does Your WooCommerce Store Need Specialized Hosting?</h2>
                 <p class="text-lg text-violet-100 leading-relaxed">WooCommerce stores handle more than regular websites. They process products, customer accounts, orders, inventory, carts, payments, and plugins, making reliable hosting essential for smooth store operations.</p>
             </div>
@@ -447,7 +447,7 @@
     {{-- EVERYTHING YOU NEED --}}
     <section class="wcm-s-manage pt-4 pb-16 lg:pt-6 lg:pb-24">
         <div class="wcm-wrap">
-            <div class="max-w-3xl mb-12">
+            <div class="max-w-3xl mx-auto text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-black mb-4">Everything You Need to Manage Your WooCommerce Store</h2>
                 <p class="text-lg text-slate-600 leading-relaxed">CloudCareHost gives you the hosting foundation to run your WooCommerce store while WooCommerce provides the tools to manage your day-to-day ecommerce operations.</p>
             </div>
@@ -498,9 +498,9 @@
                 <p class="text-lg text-slate-200 leading-relaxed">Whether you're launching your first product or managing an established ecommerce business, CloudCareHost provides WooCommerce hosting designed to support different store sizes and business models.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-4 md:gap-5 auto-rows-fr">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-4 md:gap-5">
                 {{-- Large feature tile --}}
-                <div class="md:col-span-2 xl:col-span-4 xl:row-span-2 bg-white rounded-[1.75rem] p-7 md:p-9 shadow-xl shadow-black/20 flex flex-col justify-between min-h-[280px]">
+                <div class="xl:col-span-4 bg-white rounded-[1.75rem] p-7 md:p-9 shadow-xl shadow-black/20 flex flex-col">
                     <div>
                         <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
                             <i class="fas fa-store text-2xl"></i>
@@ -513,7 +513,7 @@
                             @endforeach
                         </div>
                     </div>
-                    <a href="#plansData" class="mt-8 inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-[#0EA5E9] text-[#0EA5E9] font-bold hover:bg-sky-50 transition-colors w-fit">Get Started</a>
+                    <a href="#plansData" class="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-[#0EA5E9] text-[#0EA5E9] font-bold hover:bg-sky-50 transition-colors w-fit">Get Started</a>
                 </div>
 
                 <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 text-slate-900 shadow-xl shadow-black/20 min-h-[200px] flex flex-col">
@@ -546,16 +546,11 @@
                     <p class="text-slate-500 text-sm leading-relaxed">Support recurring products and subscription services with a reliable hosting foundation.</p>
                 </div>
 
-                {{-- Wide bottom tile --}}
-                <div class="md:col-span-2 xl:col-span-6 bg-white rounded-[1.75rem] p-7 md:p-9 shadow-xl shadow-black/20">
-                    <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0"><i class="fas fa-handshake text-2xl"></i></div>
-                        <div class="flex-1">
-                            <h3 class="text-2xl font-black text-slate-900 mb-2">B2B WooCommerce Stores</h3>
-                            <p class="text-slate-500 leading-relaxed max-w-3xl">Build online ordering experiences for business customers, wholesale buyers, and trade-focused ecommerce operations.</p>
-                        </div>
-                        <a href="#plansData" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#0EA5E9] text-white font-bold hover:bg-[#0284c7] border border-[#0EA5E9] transition-colors shrink-0">Get Started</a>
-                    </div>
+                {{-- B2B tile shares the subscription card's vertical layout and row height. --}}
+                <div class="md:col-span-2 xl:col-span-4 bg-white rounded-[1.75rem] p-7 shadow-xl shadow-black/20 min-h-[210px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4"><i class="fas fa-handshake text-xl"></i></div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">B2B WooCommerce Stores</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Build online ordering experiences for business customers, wholesale buyers, and trade-focused ecommerce operations.</p>
                 </div>
             </div>
         </div>

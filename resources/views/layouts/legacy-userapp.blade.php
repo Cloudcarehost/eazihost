@@ -277,9 +277,10 @@
     @include('legacy.user.navigation')
 
     <!-- Page Content -->
-    <main>
+    <main class="cch-public-content">
         {{ $slot }}
     </main>
+    <script src="{{ asset('js/public-page-contrast.js') }}?v=20261008-palette" defer></script>
 
     <!-- Footer -->
     @include('legacy.user.footer')
