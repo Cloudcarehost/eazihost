@@ -1,4 +1,4 @@
-@php
+@php 
   $startingPrice = null;
   $maxDiscount = 0;
   $currencyPrefix = '$';
@@ -29,7 +29,7 @@
       $maxDiscount = $discount;
       $currencyPrefix = $plan->usd_prefix;
     }
-  }
+  } 
 @endphp
 
 <x-user-layout>
@@ -242,7 +242,7 @@
   </style>
 
   <!-- 1. HERO SECTION & 2. TRUST SECTION -->
-  <section class="bg-hero-gradient section-hero relative">
+  <section class="home-brand-hero bg-hero-gradient section-hero relative">
     <div class="container max-w-screen-xl mx-auto px-4">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
         <div class="hosting-hero-copy text-left">
@@ -302,10 +302,15 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- 2. TRUST SECTION -->
+  <section class="home-trust-section bg-white py-8 md:py-12 relative" aria-labelledby="home-trust-title">
+    <div class="container max-w-screen-xl mx-auto px-4">
       <div class="text-center max-w-4xl mx-auto">
-        <!-- 2. TRUST SECTION -->
         <div class="max-w-5xl mx-auto">
-          <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 font-poppins mb-8">Hosting You Can
+          <h2 id="home-trust-title" class="text-2xl md:text-3xl font-extrabold text-gray-900 font-poppins mb-8">Hosting You Can
             Count On</h2>
           <div
             class="flex flex-wrap justify-center items-center gap-8 md:gap-10 lg:gap-8 lg:gap-10 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
@@ -339,7 +344,7 @@
         <div class="flex justify-center pt-6">
           <!-- Neumorphic Billing Toggle -->
           <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-            @include('modern.components.billing-cycle-buttons')
+            @include('components.billing-cycle-buttons')
           </div>
         </div>
       </div>
@@ -1099,7 +1104,7 @@
       </div>
     </div>
   </section>
-@include('modern.partials.free-website-migration')
+@include('partials.free-website-migration')
 
   <!-- 11. HOSTING FEATURE COMPARISON -->
   <style>
@@ -1194,9 +1199,9 @@
   </section>
 
   <!-- 12. TESTIMONIALS (Glassmorphic Marquee) -->
-  @include('modern.partials.customer-testimonials')
+  @include('partials.customer-testimonials')
 
-@include('modern.partials.global-datacenters-contact', ['showDatacenters' => false])
+@include('partials.global-datacenters-contact', ['showDatacenters' => false])
 
   <!-- 15. NUMBERS THAT BUILD TRUST (Oversized typography) -->
   <section class="pt-2 pb-5 md:pt-4 md:pb-14 bg-white relative z-20">

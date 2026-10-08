@@ -5,7 +5,7 @@
         <!-- Abstract gradient blobs -->
         <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
-
+        
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
             <div class="max-w-4xl mx-auto text-center">
                 <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>Latest from CloudCareHost</h1>
@@ -16,7 +16,7 @@
                 <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
                     Expert tutorials, tech insights, and product updates to help you build and scale faster.
                 </p>
-
+                
                 <!-- Search Form -->
                 <div class="max-w-xl mx-auto">
                     <form action="{{ route('blog') }}" method="GET" class="relative group">

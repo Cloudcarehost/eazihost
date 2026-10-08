@@ -14,20 +14,41 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Poppins', ...defaultTheme.fontFamily.sans],
+                poppins: ['Poppins', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 primary: {
-                    DEFAULT: '#4f46e5',
-                    hover: '#4338ca',
+                    DEFAULT: 'var(--color-primary)',
+                    hover: 'var(--color-primary-hover)',
+                    light: 'var(--color-primary-light)',
+                    dark: 'var(--color-primary-dark)',
                 },
-                dark: '#1e293b',
-                light: '#f8fafc',
+                sky: {
+                    50: 'var(--primitive-sky-50)',
+                    100: 'var(--primitive-sky-100)',
+                    200: 'var(--primitive-sky-200)',
+                    400: 'var(--primitive-sky-400)',
+                    500: 'var(--color-primary)',
+                    600: 'var(--color-primary-hover)',
+                    700: 'var(--color-primary-dark)',
+                },
+                dark: 'var(--primitive-gray-800)',
+                light: 'var(--color-bg-body)',
                 gray: {
-                    DEFAULT: '#94a3b8',
+                    DEFAULT: 'var(--primitive-gray-400)',
+                    50: 'var(--primitive-gray-50)',
+                    100: 'var(--primitive-gray-100)',
+                    200: 'var(--primitive-gray-200)',
+                    300: 'var(--primitive-gray-300)',
+                    500: 'var(--primitive-gray-500)',
+                    600: 'var(--primitive-gray-600)',
+                    700: 'var(--primitive-gray-700)',
+                    800: 'var(--primitive-gray-800)',
+                    900: 'var(--primitive-gray-900)',
                 },
-                danger: '#ef4444',
-                warning: '#f59e0b',
-                success: '#10b981',
+                danger: 'var(--color-danger)',
+                warning: 'var(--color-warning)',
+                success: 'var(--color-success)',
             },
             boxShadow: {
                 sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
@@ -45,6 +66,5 @@ export default {
 
     plugins: [
         require('@tailwindcss/forms'),
-        // require('@tailwindcss/typography'),
     ],
 };

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    @include('modern.partials.search-indexing')
+    @include('partials.search-indexing')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('images/fevicon new 1.png') }}?v={{ time() }}" type="image/png">
@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700" rel="stylesheet" />
 
-    @include('modern.partials.design-system-head')
+    @include('partials.design-system-head')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -44,17 +44,7 @@
             crossorigin="anonymous"></script>
     </div>
 
-    <script type="text/javascript">
-        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-        (function () {
-            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/68cb0cd406e4cd1923c0f573/1j5cik8do';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
-    </script>
+    @include('partials.tawk-to', ['tawkWidgetSrc' => '68cb0cd406e4cd1923c0f573/1j5cik8do'])
 </body>
 
 </html>

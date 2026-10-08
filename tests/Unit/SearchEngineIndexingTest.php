@@ -10,7 +10,7 @@ uses(Tests\TestCase::class);
 it('renders an explicit robots meta tag for the request host', function (string $host, string $directives) {
     $this->app->instance('request', Request::create('https://'.$host.'/shared-hosting'));
 
-    expect(view('modern.partials.search-indexing')->render())
+    expect(view('partials.search-indexing')->render())
         ->toContain('<meta name="robots" content="'.$directives.'">');
 })->with([
     ['cloudcarehost.com', 'index, follow'],

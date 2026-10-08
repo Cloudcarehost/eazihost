@@ -3,19 +3,20 @@
 
 <head>
     <meta charset="utf-8">
-    @include('modern.partials.search-indexing')
+    @include('partials.search-indexing')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
         $pageTitle = $meta['title'] ?? 'Cloud Care Host';
         $pageDescription = $meta['description'] ?? 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.';
-        $pageCanonical = \App\Support\CanonicalUrl::forRequest(request());
+        $pageCanonical = \App\Support\CanonicalUrl::forRequest(request(), $meta['canonical'] ?? null);
         $pageImage = $meta['image'] ?? asset('images/cloudcarehost-logo.jpeg');
         $pageType = $meta['type'] ?? 'website';
         $socialTitle = ($meta['og_title'] ?? null) ?: $pageTitle;
         $socialDescription = ($meta['og_description'] ?? null) ?: $pageDescription;
     @endphp
     <link rel="canonical" href="{{ $pageCanonical }}">
+    @include('partials.social-image')
 
     <title>@yield('title', 'CloudCareHost')</title>
     <meta name="description"
@@ -31,25 +32,27 @@
     <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700,800,900" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
-    @include('modern.partials.design-system-head')
-    <link rel="stylesheet" href="{{ asset('css/article-layout.css') }}?v=20261006">
+    @include('partials.design-system-head')
 
     <!-- Tailwind v4 via CDN (after tokens & @theme) -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
 <body class="font-sans antialiased bg-white text-gray-900">
-    @include('modern.user.partials.top-bar')
-    @include('modern.user.partials.navigation')
+    @include('user.partials.top-bar')
+    @include('user.partials.navigation')
 
     <main class="cch-public-content {{ request()->routeIs('domain-name') ? 'cch-domain-page' : '' }}">{!! app(\App\Services\PublicPagePresentationService::class)->prepare((string) $slot) !!}</main>
     <link rel="stylesheet" href="{{ asset('css/public-page-consistency.css') }}?v=20261005-mobile-cta">
-    <script src="{{ asset('js/public-page-contrast.js') }}?v=20261004" defer></script>
+    <script src="{{ asset('js/public-page-contrast.js') }}?v=20261008-palette" defer></script>
 
-    @include('modern.user.partials.footer')
+    <link rel="stylesheet" href="{{ asset('css/shared-faq.css') }}?v=1">
+    <script src="{{ asset('js/shared-faq.js') }}?v=1" defer></script>
+
+    @include('user.partials.footer')
 
     <div class="flex flex-col gap-2 justify-center items-center absolute bottom-20 right-8">
-        <x-modern.chatbot />
+        <x-chatbot />
     </div>
 
     @push('scripts')
@@ -102,17 +105,7 @@
         </script>
     @endpush
 
-    <script type="text/javascript">
-        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-        (function () {
-            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/68cae78c4318b419244f3468/1j5p8s04t';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
-    </script>
+    @include('partials.tawk-to')
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KNXQTHM01H"></script>
     <script>

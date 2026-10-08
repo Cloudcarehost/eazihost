@@ -36,13 +36,13 @@ class BlogController extends Controller
         $blogs = (clone $baseQuery)->where(function($q) {
             $q->where('type', 'blog')->orWhereNull('type');
         })->latest()->paginate(10, ['*'], 'blogs_page');
-
+        
         $kbs = (clone $baseQuery)->where('type', 'kb')->latest()->paginate(10, ['*'], 'kbs_page');
 
         if(request('type') == 'categories') {
             $blogCategories = Category::where('type', 'blog')->withCount('blogs')->latest()->paginate(10, ['*'], 'blog_cat_page');
             $kbCategories = Category::where('type', 'kb')->withCount('blogs')->latest()->paginate(10, ['*'], 'kb_cat_page');
-
+            
             $blogParents = Category::where('type', 'blog')->whereNull('parent_id')->get();
             $kbParents = Category::where('type', 'kb')->whereNull('parent_id')->get();
 
@@ -52,13 +52,13 @@ class BlogController extends Controller
         if(request('type') == 'tags') {
             $blogTags = \App\Models\Tag::where('type', 'blog')->withCount('blogs')->latest()->paginate(10, ['*'], 'blog_tag_page');
             $kbTags = \App\Models\Tag::where('type', 'kb')->withCount('blogs')->latest()->paginate(10, ['*'], 'kb_tag_page');
-
+            
             return view('dashboard', compact('blogs', 'kbs', 'blogTags', 'kbTags'));
         }
 
         $type = request('type', 'blog');
         $categories = Category::where('type', $type)->get();
-
+        
     return view('dashboard', compact('blogs', 'kbs', 'categories'));
     }
 
@@ -430,7 +430,7 @@ class BlogController extends Controller
     public function publicShow(Request $request, $slug, ContentEngagementService $engagement, ContentOutlineService $outline)
     {
         $query = Blog::where('type', 'blog')->where('slug', $slug);
-
+        
         if (!auth()->check()) {
             $query->whereNotNull('published_at')
                   ->where('published_at', '<=', now());
@@ -510,7 +510,7 @@ class BlogController extends Controller
         $categorySlug = 'development';
 
         $category = Category::where('slug', $categorySlug)->first();
-
+        
         if (! $category) {
             $blogs = collect();
             return view('user.development', compact('blogs'));

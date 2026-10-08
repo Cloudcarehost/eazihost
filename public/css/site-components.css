@@ -1336,3 +1336,35 @@ div:has(> .billing-toggle) {
         background: #f8fafc !important;
     }
 }
+
+/* --- Tawk.to live chat (bubble + attention grabber; uses site tokens) --- */
+#tawk-bubble-container .tawk-button-circle,
+#tawk-bubble-container .tawk-button,
+#tawk-bubble-container .tawk-custom-color {
+    background: var(--color-primary) !important;
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+#tawk-bubble-container .tawk-button-circle:hover,
+#tawk-bubble-container .tawk-button:hover {
+    background: var(--color-primary-hover) !important;
+    background-color: var(--color-primary-hover) !important;
+    border-color: var(--color-primary-hover) !important;
+}
+
+#tawk-bubble-container .tawk-icon-fill,
+#tawk-bubble-container .tawk-icon svg path {
+    fill: #ffffff !important;
+}
+
+#tawk-bubble-container .tawk-text-regular,
+#tawk-bubble-container .tawk-text-bold,
+#tawk-bubble-container .tawk-text-container {
+    color: var(--color-primary) !important;
+}
+
+#tawk-bubble-container .tawk-notification-bubble {
+    background: var(--color-danger) !important;
+    color: #ffffff !important;
+}

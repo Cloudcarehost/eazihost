@@ -1,0 +1,1017 @@
+<?php
+
+$content = <<< 'HTML'
+<x-hosting-layout title="Fast, Reliable Node.js Hosting" description="Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.">
+@section('title', 'Fast, Reliable Node.js Hosting | CloudCareHost')
+@section('meta_description', 'Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.')
+@section('meta_keywords', 'Node.js hosting, host nodejs app, nodejs server')
+@section('meta_author', 'Cloud Care Host')
+
+@php
+    $startingPrice = null;
+    $maxDiscount = 0;
+    $currencyPrefix = '$';
+    foreach($data as $plan) {
+        $price = null;
+        $discount = 0;
+        if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
+             $price = $plan->usd_triennially / 36;
+             $discount = $plan->usd_discounted_triennially ?? 0;
+        } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
+             $price = $plan->usd_biennially / 24;
+             $discount = $plan->usd_discounted_biennially ?? 0;
+        } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
+             $price = $plan->usd_annually / 12;
+             $discount = $plan->usd_discounted_annually ?? 0;
+        } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
+             $price = $plan->usd_monthly;
+             $discount = $plan->usd_discounted_monthly ?? 0;
+        }
+        if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
+             $startingPrice = $price;
+             $maxDiscount = $discount;
+             $currencyPrefix = $plan->usd_prefix;
+        }
+    }
+@endphp
+
+<style>
+/* ---------------------------------------------------------
+   Crisp Premium Neumorphic Light Theme 
+   --------------------------------------------------------- */
+.sh-page {
+    background-color: #ffffff;
+    color: #0f172a !important;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Crisp Ambient Background Details */
+.sh-page::before {
+    content: ''; position: absolute; top: -5%; left: 0%; width: 100%; height: 80vh;
+    background: linear-gradient(180deg, #f0f9ff 0%, rgba(255,255,255,0) 100%);
+    z-index: 0; pointer-events: none;
+}
+
+/* Ensure Text Stays Dark & Readable */
+.sh-page h1, .sh-page h2, .sh-page h3, .sh-page h4, .sh-page h5, .sh-page h6 { color: #0f172a !important; }
+.sh-page p, .sh-page span, .sh-page li, .sh-page td { color: #475569 !important; }
+.sh-page strong, .sh-page th { color: #1e293b !important; }
+.sh-page .text-white { color: #ffffff !important; } /* Except Buttons/Badges */
+
+/* Hero Section */
+.sh-hero-bg {
+    position: relative;
+    padding-bottom: 6rem;
+    z-index: 10;
+}
+
+/* Accent buttons — solid #0EA5E9 */
+.sh-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #0EA5E9 !important;
+    color: #ffffff !important; font-weight: 800; padding: 1.2rem 3rem; border-radius: 99px;
+    box-shadow: 0 8px 18px -4px rgba(14, 165, 233, 0.35) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #0EA5E9 !important;
+}
+.sh-btn:hover { 
+    transform: translateY(-3px) scale(1.02);
+    background: #0284c7 !important;
+    border-color: #0284c7 !important;
+    box-shadow: 0 12px 24px -4px rgba(14, 165, 233, 0.45) !important; 
+}
+
+/* Soft Neumorphic Panels */
+.organic-panel {
+    background: #ffffff !important;
+    border-radius: 24px !important;
+    border: 1px solid #0EA5E9 !important;
+    box-shadow: 0 15px 35px -5px rgba(226, 232, 240, 0.5), 0 5px 15px rgba(0,0,0,0.02) !important;
+    transition: all 0.4s ease;
+    position: relative; z-index: 10;
+}
+.organic-panel:hover {
+    border-color: #0EA5E9 !important;
+    transform: translateY(-5px);
+    box-shadow: 0 25px 45px -5px rgba(14,165,233,0.15) !important;
+}
+
+/* Wide Glass Bento Boxes */
+.glass-box {
+    background: rgba(248, 250, 252, 0.7) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid #0EA5E9 !important;
+    border-radius: 32px !important;
+    position: relative; z-index: 10;
+}
+
+/* Standardizing the Colors for Light Background */
+.bg-sky-100, .bg-sky-50, .bg-emerald-100, .bg-emerald-50, .bg-indigo-100, .bg-indigo-50, .bg-rose-100, .bg-rose-50, .bg-amber-100, .bg-amber-50 {
+    background: #f8fafc !important;
+    border: 1px solid #f1f5f9;
+}
+
+/* Bento Plan Cards / Pricing — styled globally via site-components (.plan-card = AI Builder clay) */
+.plan-card.scale-105 {
+    transform: scale(1.05);
+    z-index: 20;
+}
+
+/* Custom Table Adjustments */
+.table-custom th { background: #f8fafc !important; color: #0f172a !important; border-bottom: 2px solid #e2e8f0; }
+.table-custom td { background: #ffffff !important; border-bottom: 1px solid #f1f5f9 !important; }
+
+/* Global Section Spacing */
+.section-spacing { padding: 6rem 0; position: relative; z-index: 10; border: none !important; }
+
+</style>
+
+<div class="sh-page">
+    {{-- 1. HERO SECTION --}}
+    <section class="sh-hero-bg pt-32">
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="inline-block py-1.5 px-5 rounded-full bg-white text-sm font-bold text-sky-600 mb-6 shadow-sm border border-sky-100">Speed & Scalability</span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 leading-tight">Fast, Reliable <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-indigo-600">Node.js Hosting</span></h1>
+                    <p class="text-lg md:text-xl text-slate-700 mb-10 leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
+                        Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
+                        <a href="#plansData" class="sh-btn text-lg border-none hover:text-white visited:text-white text-white">Get Started</a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative">
+                    <img src="{{ asset('images/vectors/nodejs-hosting.svg') }}?v={{ time() }}" alt="Node.js Hosting" class="w-full drop-shadow-2xl animate-float">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 2. TRUST STRIP --}}
+    <section class="hosting-trust-strip">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="hosting-trust-box">
+                <div class="hosting-trust-grid">
+                    <div class="hosting-trust-item"><i class="fas fa-server"></i><span>99.9% Uptime</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-lock"></i><span>Secure Infrastructure</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-headset"></i><span>24/7 Support</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 3. PLANS & PRICING --}}
+    <section class="section-spacing" id="plansData" style="background-color:#f3f6fa;">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Right Node.js Hosting Plan</h2>
+                <p class="text-lg text-slate-600">Choose a Node.js hosting plan with the resources to power your application today and scale effortlessly tomorrow.</p>
+            </div>
+            
+            <div id="plans" class="flex justify-center mb-12">
+                <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
+                    <button data-period="monthly" class="px-4 py-2 rounded-md font-medium billing-btn bg-primary-hover text-white">Monthly</button>
+                    <button data-period="annually" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
+                        Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_annually) }}%) @endif
+                    </button>
+                    <button data-period="biennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
+                        2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_biennially) }}%) @endif
+                    </button>
+                    <button data-period="triennially" class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-600">
+                        3 Years @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ (int) round($data[0]->usd_discounted_triennially) }}%) @endif
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                @foreach($data as $plan)
+                <div class="plan-card flex flex-col transform transition-all duration-300 relative {{ !empty($plan->is_featured) ? 'scale-105' : '' }}" data-plan="{{ $plan->slug2 ?? '' }}">
+                    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+                    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
+                        <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
+                    </div>
+                    @endif
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
+                    <div class="plan-price-row">
+                        <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
+                    </div>
+                    <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
+                    <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+                    <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
+                    <ul class="text-left space-y-4 mb-8 flex-1">
+                        @php
+                             $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
+                        @endphp
+                        @if(is_array($features))
+                            @foreach($features as $feature)
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> {{ $feature }}</li>
+                            @endforeach
+                        @endif
+                    </ul>
+                    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">Select Plan</a>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 4. WHAT IS Node.js HOSTING --}}
+    <section class="section-spacing bg-white border-t border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">What Is Node.js Hosting?</h2>
+            <p class="text-center font-medium text-slate-600 max-w-3xl mx-auto">
+                Node.js hosting is a web hosting environment optimized for running Node.js applications, including websites, APIs, and real-time apps. Unlike traditional hosting, it supports Node.js runtime requirements and server-side JavaScript.
+            </p>
+        </div>
+    </section>
+
+    {{-- 5. WHY CHOOSE NODE.JS HOSTING --}}
+    <section class="section-spacing bg-slate-50 border-t border-slate-200">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Why Choose Node.js Hosting for Your Applications?</h2>
+                <p class="text-lg text-slate-600">
+                    Node.js gives developers the flexibility to build everything from lightweight APIs to data-driven platforms and real-time applications. The right hosting environment makes it easier to deploy those applications, manage their runtime, and keep them ready for users.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach([
+                    ['Run Node.js Applications in a Production Environment', 'fa-server', 'sky', 'Move Node.js projects beyond local development and run them in a hosting environment built for live applications. Get the server environment needed to keep websites, APIs, and backend services accessible to users.'],
+                    ['Choose the Node.js Version Your Application Needs', 'fa-code-branch', 'emerald', 'Different applications can depend on different Node.js releases. Version flexibility helps developers select the runtime their project requires and maintain compatibility with its frameworks, packages, and dependencies.'],
+                    ['Deploy npm-Based Applications Easily', 'fa-box-open', 'indigo', 'Node.js projects often rely on npm packages for essential functionality. A suitable hosting environment makes it easier to install dependencies, manage packages, and get npm-based applications ready for deployment.'],
+                    ['Host APIs and Backend Applications', 'fa-network-wired', 'rose', 'Node.js is well suited to backend development, from REST APIs and authentication services to application logic and database-driven systems. Host the backend services that power modern websites and applications from one environment.'],
+                    ['Support Real-Time Applications', 'fa-bolt', 'amber', 'Applications that depend on live communication need more than traditional request-and-response hosting. Node.js works well for real-time experiences such as chat platforms, notifications, collaboration tools, and live dashboards.'],
+                    ['Scale as Your Application Grows', 'fa-arrow-up', 'sky', 'As an application attracts more users and handles more requests, its hosting needs can change. Starting with a plan that matches current requirements and moving to additional resources when needed helps keep growth manageable.']
+                ] as $item)
+                <div class="organic-panel p-8 text-center group border border-sky-100">
+                    <div class="w-16 h-16 mx-auto bg-{{ $item[2] }}-50 rounded-2xl flex items-center justify-center text-{{ $item[2] }}-500 text-2xl mb-6 shadow-sm">
+                        <i class="fas {{ $item[1] }}"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">{{ $item[0] }}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">{{ $item[3] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 6. EVERYTHING YOU NEED --}}
+    <section class="section-spacing bg-white border-t border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-center text-slate-900 mb-6">Everything You Need for Node.js Hosting</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">
+                From choosing the right runtime to managing application dependencies, CloudCareHost provides the essentials needed to deploy and manage Node.js applications with less friction.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach([
+                    ['Multiple Node.js Versions', 'fa-code-branch', 'Choose the Node.js version your application requires for better compatibility with its frameworks, packages, and existing code.'],
+                    ['npm & Package Management', 'fa-box', 'Install and manage the npm packages your application depends on, making it easier to set up projects and keep their dependencies organized.'],
+                    ['High-Performance NVMe Storage', 'fa-hdd', 'NVMe storage helps applications access files and data quickly, creating a responsive foundation for Node.js projects and their supporting workloads.'],
+                    ['Powerful CPU & RAM Resources', 'fa-microchip', 'Get the processing power and memory your application needs to handle its workloads smoothly, whether it is serving web requests, running APIs, or processing application logic.'],
+                    ['SSL Certificate Included', 'fa-lock', 'Protect data exchanged between your application and its visitors with an included SSL certificate, while giving users a secure browsing experience.'],
+                    ['Application & Process Management', 'fa-tasks', 'Manage your Node.js applications and their running processes from a practical hosting environment, making everyday administration easier.'],
+                    ['Database Support', 'fa-database', 'Connect your Node.js applications with the databases they need to store, retrieve, and manage application data.'],
+                    ['Developer-Friendly Environment', 'fa-laptop-code', 'Work in an environment designed around the needs of modern developers, with the tools and flexibility required to deploy and manage Node.js projects.'],
+                    ['24/7 Expert Support', 'fa-headset', 'Get assistance whenever hosting-related questions or technical issues arise, so development does not have to stop when something needs attention.']
+                ] as $item)
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                    <h5 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2"><i class="fas {{ $item[1] }} text-sky-500"></i> {{ $item[0] }}</h5>
+                    <p class="text-sm text-slate-600">{{ $item[2] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 7. PERFORMANCE & RESOURCES --}}
+    <section class="section-spacing bg-sky-50 border-t border-sky-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 flex justify-center">
+                    <img src="{{ asset('images/vectors/cloud-hosting.svg') }}?v={{ time() }}" alt="Performance Infrastructure" class="w-full max-w-md animate-float drop-shadow-xl">
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Built for Fast Node.js Application Performance</h2>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        A Node.js application needs more than a compatible runtime. Its hosting infrastructure also plays a role in how quickly it can process requests, access data, and respond to users. CloudCareHost combines performance-focused resources to give applications a solid foundation for everyday workloads.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        @foreach([
+                            ['High-Speed NVMe Storage', 'Fast NVMe storage reduces the time applications spend accessing files and data, helping create a more responsive hosting environment.'],
+                            ['Optimized Server Infrastructure', 'Run applications on infrastructure configured to deliver consistent performance for modern Node.js workloads.'],
+                            ['Dedicated CPU & RAM Resources', 'More predictable access to CPU and memory gives applications the resources they need to handle processing demands without relying solely on shared capacity.'],
+                            ['Low-Latency Network Connectivity', 'Efficient network connectivity helps requests travel between applications and users with less delay, which matters for APIs, interactive applications, and real-time experiences.'],
+                            ['Reliable Server Uptime', 'Keep applications available for customers and users with infrastructure built around dependable server operation and consistent availability.']
+                        ] as $index => $item)
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-sky-500 text-white flex justify-center items-center font-bold shrink-0">{{ $index + 1 }}</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
+                                <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 8. DEVELOPER ENVIRONMENT --}}
+    <section class="section-spacing bg-white border-t border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">A Node.js Hosting Environment Built for Developers</h2>
+                <p class="text-lg text-slate-600">
+                    A good Node.js hosting environment should make deployment feel straightforward, not like a server administration project. CloudCareHost provides the core environment developers need to move Node.js applications from development to production and keep them manageable after launch.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach([
+                    ['Node.js Runtime', 'Run applications using the Node.js runtime version required by the project, helping maintain compatibility with the application\'s code and dependencies.'],
+                    ['npm Package Management', 'Use npm to install, update, and manage the packages your application relies on.'],
+                    ['Environment Variables', 'Configure application settings such as API keys, database credentials, and other environment-specific values without hard-coding them into the application.'],
+                    ['SSH Access', 'Access the hosting environment through SSH when available, giving developers a convenient way to perform command-line tasks and manage their applications.'],
+                    ['Git & Deployment', 'Connect a Git-based workflow when supported to make application updates and deployments more organized and developer-friendly.'],
+                    ['Application Startup', 'Define the command your Node.js application uses to start, making it easier to get the project running after deployment or a restart.'],
+                    ['Process Management', 'Manage running application processes so Node.js services can remain active and easier to maintain.'],
+                    ['Port Configuration', 'Configure the application environment around the port used by the Node.js application, helping requests reach the correct service.'],
+                    ['Database Connection', 'Connect applications to their required database and provide the backend data access needed for dynamic websites, APIs, and web applications.'],
+                    ['Logs & Troubleshooting', 'Review application and server logs to identify errors, investigate unexpected behavior, and troubleshoot issues more efficiently.']
+                ] as $item)
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-100">
+                    <h5 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h5>
+                    <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 9. HOW TO DEPLOY --}}
+    <section class="section-spacing bg-sky-50 border-t border-slate-200">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">How to Deploy a Node.js Application</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">
+                Deploying a Node.js application involves preparing the hosting environment, uploading the project, installing its dependencies, and configuring how the application should run. The exact steps can vary depending on the hosting setup, but the process generally follows these steps:
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                @foreach([
+                    ['1. Choose a Node.js Hosting Plan', 'Select a plan with enough CPU, RAM, storage, and other resources for the application\'s current workload.'],
+                    ['2. Upload or Connect Your Application', 'Upload the Node.js project to the hosting account or connect it through an available Git-based deployment method.'],
+                    ['3. Select the Required Node.js Version', 'Choose the Node.js runtime version that matches the application\'s requirements and dependencies.'],
+                    ['4. Install npm Dependencies', 'Install the packages listed in the project\'s package.json file so the application has everything it needs to run.'],
+                    ['5. Configure Environment Variables', 'Add required configuration values such as database credentials, API keys, application settings, and other environment-specific variables.'],
+                    ['6. Set the Application Startup Command', 'Specify the command used to start the application, such as the project\'s configured npm start script.'],
+                    ['7. Connect Your Domain', 'Point the desired domain or subdomain to the Node.js application so visitors can access it through a familiar web address.'],
+                    ['8. Test & Launch Your Application', 'Check the application, review the logs if needed, and verify that pages, APIs, database connections, and other essential functions work as expected before going live.']
+                ] as $item)
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-sky-100 relative">
+                    <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
+                    <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 10. WHAT CAN YOU HOST --}}
+    <section class="section-spacing bg-white border-t border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">What Can You Host With Node.js Hosting?</h2>
+                <p class="text-lg text-slate-600">
+                    Node.js is more than a runtime for building websites. Its event-driven architecture makes it a practical choice for applications that need responsive backends, API connectivity, live interactions, or frequent data exchange. With CloudCareHost, developers can host a wide range of Node.js-powered projects in one environment.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                @foreach([
+                    ['Node.js Web Applications', 'Build and host dynamic web applications that use JavaScript on both the frontend and backend. Node.js can handle application logic, user requests, database interactions, and other server-side tasks.'],
+                    ['REST APIs', 'Create and host REST APIs that connect websites, mobile apps, dashboards, and other services. Node.js provides a flexible backend for applications that need to exchange data through API endpoints.'],
+                    ['Express.js Applications', 'Run applications built with Express.js, one of the most widely used frameworks in the Node.js ecosystem. It provides a lightweight foundation for websites, APIs, and backend services.'],
+                    ['Real-Time Applications', 'Power applications where information needs to move between users and the server with minimal delay. Node.js is well suited to chat applications, live notifications, collaborative tools, and real-time dashboards.'],
+                    ['SaaS Applications', 'Host the backend infrastructure behind subscription-based software products. Node.js can handle APIs, authentication, business logic, database communication, and other services that SaaS platforms depend on.'],
+                    ['Backend Applications', 'Run server-side applications responsible for authentication, data processing, business logic, integrations, and communication with databases or third-party services.'],
+                    ['Business Dashboards', 'Build interactive dashboards that bring business data into one place. Node.js can power the backend services that collect, process, and deliver information to dashboard interfaces.'],
+                    ['E-Commerce Backends', 'Support the backend operations behind modern online stores, including APIs, product data, customer accounts, authentication, and connections between different services.'],
+                    ['Microservices', 'Deploy individual Node.js services that perform specific functions within a larger application architecture. This approach can make complex applications easier to develop, update, and maintain.']
+                ] as $item)
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:border-sky-300 transition-colors">
+                    <h5 class="text-lg font-bold text-slate-900 mb-2"><i class="fas fa-check-circle text-sky-500 mr-2"></i>{{ $item[0] }}</h5>
+                    <p class="text-sm text-slate-600 pl-6">{{ $item[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 11. WHO SHOULD USE NODE.JS HOSTING --}}
+    <section class="section-spacing bg-slate-900 text-white">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl lg:text-4xl font-extrabold mb-6">Who Should Use Node.js Hosting?</h2>
+                <p class="text-slate-400">
+                    Node.js hosting is a strong fit for anyone building applications that rely on server-side JavaScript, APIs, dynamic functionality, or real-time communication. It can support projects ranging from a developer's first application to production systems used by growing businesses.
+                </p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="border-b border-white/20">
+                            <th class="p-4 font-bold text-sky-400 text-lg !text-sky-400">User</th>
+                            <th class="p-4 font-bold text-sky-400 text-lg !text-sky-400">Why Node.js Hosting?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach([
+                            ['Developers', 'Deploy and manage JavaScript-based applications in a production environment.'],
+                            ['Startups', 'Launch new applications with an environment that can grow alongside the project.'],
+                            ['SaaS Businesses', 'Run APIs, backend services, and application logic behind software products.'],
+                            ['Agencies', 'Host and manage Node.js applications developed for multiple clients and projects.'],
+                            ['E-commerce Businesses', 'Support dynamic backend systems, APIs, integrations, and customer-facing functionality.'],
+                            ['Businesses', 'Run custom web applications built around specific operational or customer needs.']
+                        ] as $item)
+                        <tr class="border-b border-white/10 hover:bg-white/5 transition-colors">
+                            <td class="p-4 font-bold text-white">{{ $item[0] }}</td>
+                            <td class="p-4 text-slate-300">{{ $item[1] }}</td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    {{-- 12. NODE.JS HOSTING VS OTHERS --}}
+    <section class="section-spacing bg-white border-b border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Node.js Hosting vs Traditional Web Hosting</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-12">Node.js hosting provides an environment configured to run applications using the Node.js runtime, while traditional web hosting is often designed around common website technologies such as PHP. The right option depends on the technology behind the application and the level of control it requires.</p>
+            
+            <div class="overflow-x-auto mb-12 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm max-w-5xl mx-auto">
+                <table class="table-custom w-full min-w-[800px] text-left">
+                    <thead>
+                        <tr>
+                            <th class="p-4">Factor</th>
+                            <th class="p-4">Node.js Hosting</th>
+                            <th class="p-4">Traditional Web Hosting</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-800 border-b border-slate-100">Runtime</td>
+                            <td class="p-4 border-b border-slate-100">Built to support the Node.js runtime</td>
+                            <td class="p-4 border-b border-slate-100">Often configured primarily for technologies such as PHP</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-800 border-b border-slate-100">Best Suited For</td>
+                            <td class="p-4 border-b border-slate-100">Node.js websites, APIs, backend services, and real-time applications</td>
+                            <td class="p-4 border-b border-slate-100">Websites and applications supported by the hosting environment</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-800 border-b border-slate-100">Package Management</td>
+                            <td class="p-4 border-b border-slate-100">Supports npm and Node.js package dependencies</td>
+                            <td class="p-4 border-b border-slate-100">Package management depends on the supported technology stack</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-800 border-b border-slate-100">Application Management</td>
+                            <td class="p-4 border-b border-slate-100">Includes an environment for deploying and running Node.js applications</td>
+                            <td class="p-4 border-b border-slate-100">Usually focused on website, files, databases, and supported application management</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-800 border-b border-slate-100">Server-Side JavaScript</td>
+                            <td class="p-4 border-b border-slate-100">Supports JavaScript execution on the server through Node.js</td>
+                            <td class="p-4 border-b border-slate-100">Depends on whether the hosting environment supports Node.js</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-800 border-b border-slate-100">Ideal Choice</td>
+                            <td class="p-4 border-b border-slate-100 text-sky-600 font-bold">Projects built with Node.js</td>
+                            <td class="p-4 border-b border-slate-100">Projects built with the hosting provider's supported technologies</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-center font-medium text-slate-600 max-w-4xl mx-auto mb-20 bg-slate-50 p-6 rounded-xl">
+                The simple difference: if an application requires Node.js to run on the server, the hosting environment must support Node.js. A traditional hosting plan can also support Node.js if the provider specifically includes the required runtime and application management capabilities.
+            </p>
+
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-6 text-center">Node.js Hosting vs VPS Hosting: Which Should You Choose?</h2>
+            <p class="text-center text-slate-600 max-w-4xl mx-auto mb-12">
+                Node.js hosting and VPS hosting describe different aspects of hosting. Node.js hosting refers to an environment that supports Node.js applications, while VPS hosting provides a virtual server with greater control over the server environment. A VPS can be configured to run Node.js, so the two options are not mutually exclusive.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-sky-50 p-8 rounded-2xl border border-sky-100">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Choose Node.js Hosting If:</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><i class="fas fa-check text-sky-500 mt-1 mr-3"></i><span class="text-slate-700">You need an environment that supports Node.js applications.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-sky-500 mt-1 mr-3"></i><span class="text-slate-700">You prefer a simpler hosting setup with less server administration.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-sky-500 mt-1 mr-3"></i><span class="text-slate-700">You want to focus on deploying and managing the application rather than configuring the entire server.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-sky-500 mt-1 mr-3"></i><span class="text-slate-700">Your application's resource and configuration requirements fit the hosting plan.</span></li>
+                    </ul>
+                </div>
+                <div class="bg-indigo-50 p-8 rounded-2xl border border-indigo-100">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Choose VPS Hosting If:</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><i class="fas fa-check text-indigo-500 mt-1 mr-3"></i><span class="text-slate-700">You need root or administrator-level access to the server.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-indigo-500 mt-1 mr-3"></i><span class="text-slate-700">Your application requires custom server or operating system configurations.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-indigo-500 mt-1 mr-3"></i><span class="text-slate-700">You need control over installed software, services, networking, or security settings.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-indigo-500 mt-1 mr-3"></i><span class="text-slate-700">Your workload requires resources or configurations that standard hosting does not provide.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-indigo-500 mt-1 mr-3"></i><span class="text-slate-700">You have the technical knowledge or team required to manage a VPS.</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p class="text-center font-medium text-slate-800 max-w-4xl mx-auto p-4 bg-white border border-slate-200 shadow-sm rounded-xl">
+                <strong class="text-sky-600">In short:</strong> choose Node.js hosting when you want a Node.js-ready environment with simpler management. Choose a VPS when you need deeper server-level control and customization. A VPS running Node.js can be the better fit when an application requires both Node.js and extensive server control.
+            </p>
+        </div>
+    </section>
+
+    {{-- 13. SECURITY --}}
+    <section class="section-spacing bg-white border-b border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Secure Hosting for Node.js Applications</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Security should be part of the hosting environment from the moment a Node.js application goes live. CloudCareHost provides a secure foundation for hosting applications, helping protect websites, application data, and connections between users and the server.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        @foreach([
+                            ['Free SSL Protection', 'Secure data transmitted between visitors and your Node.js application with SSL protection. HTTPS also helps establish a safer and more trusted experience for users.'],
+                            ['Server-Level Security', 'Server infrastructure should be protected against common threats before they can affect hosted applications. Server-level security measures add an important layer of protection beyond application-level security.'],
+                            ['Malware & Threat Protection', 'Security measures designed to detect and help prevent malicious activity can reduce the risk of threats affecting hosted applications and server resources.'],
+                            ['Secure Application Environment', 'Keep Node.js applications running within a controlled hosting environment designed to separate application workloads and reduce unnecessary exposure to the underlying infrastructure.'],
+                            ['Regular Infrastructure Monitoring', 'Ongoing monitoring helps identify infrastructure issues and unusual activity, allowing potential problems to be addressed before they have a larger impact on application availability.']
+                        ] as $item)
+                        <div class="flex gap-4">
+                            <i class="fas fa-shield-alt text-sky-500 mt-1 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">{{ $item[0] }}</h4>
+                                <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="flex justify-center w-full">
+                    <img src="{{ asset('images/vectors/ssl-security.svg') }}?v={{ time() }}" alt="Secure Node.js Hosting" class="w-full max-w-md drop-shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 14. RELIABILITY --}}
+    <section class="section-spacing bg-slate-50 border-b border-slate-200">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">Reliable Node.js Hosting for Business-Critical Applications</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">
+                For applications that customers and teams depend on, consistent availability matters. CloudCareHost provides a hosting environment designed to support dependable Node.js application operation, backed by infrastructure monitoring and technical support.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach([
+                    ['99.9% Uptime Target', 'When backed by CloudCareHost\'s actual service commitment, a 99.9% uptime target provides a clear benchmark for expected service availability. Always refer to the applicable SLA or terms for the exact uptime commitment and exclusions.'],
+                    ['Infrastructure Monitoring', 'Continuous infrastructure monitoring helps identify server and network issues so potential problems can be investigated and addressed promptly.'],
+                    ['Server Reliability', 'Reliable server infrastructure provides a stable foundation for Node.js applications, helping them remain available during normal day-to-day workloads.'],
+                    ['Network Availability', 'A dependable network connection is essential for keeping applications accessible to users, APIs, and connected services.'],
+                    ['Technical Support', 'When hosting or application-related issues arise, technical support gives customers a place to turn for assistance with their hosting environment.'],
+                    ['Backup Options', 'Where backup services are included with the selected CloudCareHost plan, they can provide an additional recovery option for application files and data. Backup availability, frequency, retention, and restoration terms depend on the specific plan.']
+                ] as $item)
+                <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                    <h5 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h5>
+                    <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 15. SCALE AS IT GROWS --}}
+    <section class="section-spacing bg-white border-b border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 flex justify-center">
+                    <div class="w-full max-w-md p-8 bg-sky-50 rounded-full flex justify-center items-center shadow-inner">
+                        <i class="fas fa-chart-line text-9xl text-sky-400 opacity-80 animate-bounce"></i>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Scale Your Node.js Application as It Grows</h2>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        Your application's resource needs can change as traffic, users, and workloads increase. CloudCareHost lets you choose a plan that fits your current requirements and upgrade when your application needs more resources.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        @foreach([
+                            ['Start With the Resources You Need', 'Choose a plan that matches your application\'s CPU, RAM, storage, and expected traffic. This gives your project a suitable foundation without paying for resources it does not currently require.'],
+                            ['Upgrade as Traffic Increases', 'More visitors and application activity can increase CPU usage, memory consumption, database requests, and overall server load. Upgrade your hosting plan when your application needs additional capacity.'],
+                            ['Handle Growing Workloads', 'As your application develops, it may serve more users, process more API requests, run additional background tasks, or handle larger amounts of data. Having access to additional resources helps support these changing workloads.'],
+                            ['Prepare for Sudden Traffic', 'A successful campaign, product launch, seasonal demand, or unexpected attention can bring a sudden increase in visitors. The right hosting resources can help your Node.js application continue handling higher traffic without unnecessary disruption.']
+                        ] as $item)
+                        <li class="flex items-start gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <i class="fas fa-arrow-up text-sky-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm mb-1">{{ $item[0] }}</h4>
+                                <p class="text-sm text-slate-600">{{ $item[1] }}</p>
+                            </div>
+                        </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 16. MIGRATION --}}
+    <section class="section-spacing bg-sky-50 border-b border-sky-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Move Your Node.js Application to CloudCareHost</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    Already running a Node.js application elsewhere? Move it to CloudCareHost without starting over. The migration process covers the key steps involved in transferring your application, configuring its new environment, and getting it ready to serve traffic.
+                </p>
+                <div class="inline-flex items-center gap-3 bg-white px-5 py-3 rounded-full shadow-sm border border-slate-200">
+                    <i class="fas fa-gift text-sky-500 text-xl"></i>
+                    <span class="font-bold text-slate-800">Free Migration Assistance:</span>
+                    <span class="text-slate-600 text-sm">CloudCareHost can help eligible customers move their existing Node.js application to its hosting environment.</span>
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-center mb-10 text-slate-900">A Straightforward Migration Process</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach([
+                    ['1. Share Your Hosting Details', 'Provide the information needed to access and understand your existing Node.js hosting environment.'],
+                    ['2. Review Your Application', 'The migration team checks the application\'s files, database, dependencies, Node.js requirements, and relevant configuration.'],
+                    ['3. Transfer Your Application', 'Application files and supported database data are moved to the CloudCareHost server.'],
+                    ['4. Configure the Node.js Environment', 'We configure the required Node.js version, dependencies, environment variables, startup settings, and other application requirements.'],
+                    ['5. Test Before Going Live', 'Test the application to confirm its pages, APIs, database connections, and essential functionality work correctly in the new environment.'],
+                    ['6. Switch Your Domain', 'Once everything is ready, update the domain\'s DNS records to point to CloudCareHost and complete the migration.']
+                ] as $item)
+                <div class="bg-white p-6 rounded-xl border border-sky-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i class="fas fa-exchange-alt text-4xl text-sky-500"></i>
+                    </div>
+                    <h5 class="font-bold text-slate-900 mb-2 relative z-10">{{ $item[0] }}</h5>
+                    <p class="text-sm text-slate-600 relative z-10">{{ $item[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 17. WHY CHOOSE CLOUDCAREHOST --}}
+    <section class="section-spacing bg-white border-b border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Why Choose CloudCareHost for Node.js Hosting?</h2>
+            <p class="text-slate-600 max-w-3xl mx-auto mb-12">
+                CloudCareHost combines the resources, tools, and support needed to run Node.js applications without adding unnecessary hosting complexity.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach([
+                    ['Performance', 'fa-bolt', 'High-speed NVMe storage and capable CPU and RAM resources provide a strong foundation for responsive Node.js applications.'],
+                    ['Developer-Friendly Hosting', 'fa-laptop-code', 'Manage Node.js versions, npm packages, application settings, and deployment requirements from a practical hosting environment.'],
+                    ['Flexible Resources', 'fa-arrows-alt-v', 'Choose a plan that fits your current workload and upgrade when your application requires additional capacity.'],
+                    ['Security', 'fa-shield-alt', 'SSL protection and server-level security measures help create a safer environment for applications and user data.'],
+                    ['Expert Support', 'fa-headset', 'Get assistance with hosting-related questions and issues from a technical support team when help is needed.'],
+                    ['Reliable Infrastructure', 'fa-server', 'Dependable server and network infrastructure, combined with infrastructure monitoring, helps keep Node.js applications consistently accessible.']
+                ] as $item)
+                <div class="group text-left">
+                    <h5 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2"><i class="fas {{ $item[1] }} text-sky-500"></i> {{ $item[0] }}</h5>
+                    <p class="text-sm text-slate-600 pl-6 border-l-2 border-transparent group-hover:border-sky-500 transition-all">{{ $item[2] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 18. DATACENTER --}}
+    <section class="section-spacing bg-slate-900 text-white border-t border-slate-800">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl lg:text-4xl font-extrabold mb-8">Global Data Centers</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
+                    <i class="fas fa-globe-americas text-4xl text-sky-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-4">Secure & Fast Infrastructure</h3>
+                    <p class="text-slate-400 font-medium leading-relaxed mb-6">Our network of data centers ensures your Node.js hosting is delivered securely, with continuous performance monitoring and low latency connectivity to keep your applications fast for users around the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 19. WHICH PLAN --}}
+    <section class="section-spacing bg-sky-50 border-b border-sky-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">Which Node.js Hosting Plan Should You Choose?</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">
+                The right Node.js hosting plan depends on your application's traffic, resource usage, and technical requirements. Choose based on what the application needs today, with enough room to accommodate expected growth.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                @foreach([
+                    ['For Personal Projects', 'An entry-level Node.js hosting plan is usually sufficient for development projects, portfolios, testing environments, and applications with light traffic.'],
+                    ['For Business Applications', 'Choose a plan with more CPU, RAM, and storage when the application serves regular users, handles database activity, or supports important business operations.'],
+                    ['For Growing Applications', 'A higher-resource plan is a better fit when traffic, API requests, database activity, or application workloads are increasing, and the current plan is approaching its resource limits.'],
+                    ['For Resource-Intensive Applications', 'Consider VPS hosting when the application requires dedicated virtualized resources, root access, custom server configurations, or greater control over the underlying environment.']
+                ] as $choose)
+                <div class="glass-box bg-white p-6 md:p-8">
+                    <h4 class="font-bold text-slate-900 mb-3 text-lg"><i class="fas fa-check-circle text-sky-500 mr-2"></i>{{ $choose[0] }}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">{{ $choose[1] }}</p>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 20. TESTIMONIALS --}}
+    <section class="section-spacing bg-white border-y border-slate-200">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-12">What Customers Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                <div class="organic-panel p-6 border-t-4 border-sky-500">
+                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I moved a small Node.js application to CloudCareHost and the setup was fairly straightforward. I mainly appreciate that I can manage the application without having to spend time dealing with server configuration.&quot;</p>
+                    <div class="font-bold text-slate-900 text-sm">Daniel M.</div>
+                    <div class="text-xs text-sky-600 font-bold">United Kingdom</div>
+                </div>
+                
+                <div class="organic-panel p-6 border-t-4 border-indigo-500">
+                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;Our team needed a simple environment for a Node.js based internal application. The hosting has been stable so far, and support was helpful when we had a configuration question during setup.&quot;</p>
+                    <div class="font-bold text-slate-900 text-sm">Priya S.</div>
+                    <div class="text-xs text-indigo-600 font-bold">India</div>
+                </div>
+
+                <div class="organic-panel p-6 border-t-4 border-emerald-500">
+                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;I was looking for something between basic web hosting and managing a VPS myself. CloudCareHost gave us the Node.js environment we needed without adding a lot of server administration to our workload.&quot;</p>
+                    <div class="font-bold text-slate-900 text-sm">Michael R.</div>
+                    <div class="text-xs text-emerald-600 font-bold">United States</div>
+                </div>
+
+                <div class="organic-panel p-6 border-t-4 border-rose-500">
+                    <div class="flex text-amber-400 mb-3 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-600 italic font-medium mb-4 text-sm">&quot;We migrated an existing Node.js project and the process went smoothly. The application was tested before we switched the domain, which made the move much less stressful than I expected.&quot;</p>
+                    <div class="font-bold text-slate-900 text-sm">Lucas T.</div>
+                    <div class="text-xs text-rose-600 font-bold">Germany</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 21. SUPPORT --}}
+    <section class="section-spacing bg-white border-t border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                <div class="lg:col-span-1">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Hosting Support When You Need It</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Good web hosting is not only about the server. When you have a question, face a hosting issue, or need help with a website move, having access to useful support can save time and frustration.</p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">CloudCareHost provides support resources and technical assistance to help you manage your hosting account with greater confidence.</p>
+                </div>
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    @foreach([
+                        ['24/7 Support', 'fa-clock', 'Get help around the clock when you need assistance with your hosting account, application setup, configuration, or common hosting-related issues.'],
+                        ['Knowledge Base', 'fa-book', 'Find practical guides and answers for common hosting tasks, troubleshooting steps, app management, and other frequently asked questions.'],
+                        ['Technical Assistance', 'fa-tools', 'When a hosting issue requires more than a quick guide, our support team can help investigate the problem and guide you toward a solution.'],
+                        ['Migration Assistance', 'fa-exchange-alt', 'Moving from another hosting provider? Get assistance with the migration process, including application files, databases, and basic configuration.'],
+                        ['Hosting Account Support', 'fa-user', 'Need help managing your hosting account or understanding a hosting feature? Our team can assist with account-related questions and everyday tasks.']
+                    ] as $item)
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex gap-4">
+                        <i class="fas {{ $item[1] }} text-sky-500 text-xl mt-1 shrink-0"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-2">{{ $item[0] }}</h4>
+                            <p class="text-sm text-slate-600">{{ $item[2] }}</p>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 22. CONTACT US --}}
+    <section class="section-spacing bg-white border-t border-slate-100">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-8">Need Help Deciding?</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl max-w-md w-full">
+                    <i class="fas fa-headset text-3xl text-sky-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">24/7 Expert Support</h3>
+                    <p class="text-slate-600 text-sm mb-4">Our support team is available around the clock to help with any questions you have.</p>
+                    <a href="{{ route('contact') }}" class="sh-btn text-sm w-full font-bold justify-center border-transparent !py-2.5">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 23. FAQS --}}
+    <section class="section-spacing bg-white">
+        <div class="container max-w-screen-md mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="space-y-4">
+                @foreach([
+                    ['Why Do I Need Node.js Hosting?', 'You need Node.js hosting when your website or application requires the Node.js runtime to execute JavaScript on the server. It provides an environment for running Node.js websites, APIs, backend services, real-time applications, and other server-side JavaScript projects.'],
+                    ['Can I Host a Node.js Application on Shared Hosting?', 'Yes, a Node.js application can be hosted on shared hosting when the provider specifically supports Node.js and provides the required runtime and application management features. Not every shared hosting plan supports Node.js, so the hosting specifications should be checked before choosing a plan.'],
+                    ['Does Node.js Hosting Support npm?', 'Yes, Node.js hosting can support npm, the standard package manager used with Node.js. npm allows developers to install and manage the packages and dependencies required by their applications.'],
+                    ['Can I Host Multiple Node.js Applications?', 'Yes, multiple Node.js applications can be hosted on the same account when the hosting plan allows it and provides sufficient resources. The exact number depends on the provider\'s application limits, CPU, RAM, storage, and other account restrictions.'],
+                    ['Is Node.js Hosting Suitable for Production Applications?', 'Yes, Node.js hosting can be suitable for production applications when the hosting environment provides the resources, runtime support, security, reliability, and management features the application requires. The appropriate plan depends on the application\'s traffic and workload.'],
+                    ['Is Node.js Hosting Better Than VPS Hosting?', 'Neither is universally better. Node.js hosting is generally more convenient when you want a Node.js-ready environment with less server administration. A VPS is more suitable when you need root access, custom server configurations, or greater control over the underlying infrastructure.']
+                ] as $index => $faq)
+                <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+                    <button class="w-full text-left px-6 py-4 font-bold text-slate-900 focus:outline-none flex justify-between items-center bg-white hover:bg-slate-50" onclick="document.getElementById('faq-{{ $index }}').classList.toggle('hidden'); this.querySelector('i').classList.toggle('fa-chevron-down'); this.querySelector('i').classList.toggle('fa-chevron-up');">
+                        {{ $faq[0] }}
+                        <i class="fas fa-chevron-down text-sky-500"></i>
+                    </button>
+                    <div id="faq-{{ $index }}" class="hidden px-6 py-4 text-slate-600 text-sm border-t border-slate-100">
+                        {{ $faq[1] }}
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const billingButtons = document.querySelectorAll('.billing-btn');
+    const defaultPeriod = 'monthly';
+
+    function safeQuerySelector(selector, parent = document) {
+        try {
+            return parent.querySelector(selector);
+        } catch (e) {
+            console.error('Error selecting element:', e);
+            return null;
+        }
+    }
+
+    function updatePrices(period) {
+        billingButtons.forEach(btn => {
+            if (btn && btn.dataset.period === period) {
+                btn.classList.remove('bg-transparent', 'text-gray-600', 'bg-primary-hover', 'bg-primary', 'text-white');
+                btn.classList.add('bg-primary-hover', 'text-white');
+            } else if (btn) {
+                btn.classList.remove('bg-primary', 'bg-primary-hover', 'text-white');
+                btn.classList.add('bg-transparent', 'text-gray-600');
+            }
+        });
+
+        const planCards = document.querySelectorAll('.plan-card');
+        planCards.forEach(card => {
+            if (!card) return;
+            const priceElement = safeQuerySelector('.plan-price', card);
+            const totalElement = safeQuerySelector('.plan-total', card);
+            const originalPriceElement = safeQuerySelector('.original-price', card);
+            const discountBadge = safeQuerySelector('.discount-badge', card);
+
+            if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) {
+                return;
+            }
+
+            const curr = priceElement.dataset.curr;
+            const monthlyPrice = parseFloat(priceElement.dataset.monthly);
+            const periodPrice = parseFloat(priceElement.dataset[period]);
+
+            if (isNaN(monthlyPrice) || isNaN(periodPrice)) {
+                return;
+            }
+
+            let months = 1;
+            if (period === 'annually') months = 12;
+            if (period === 'biennially') months = 24;
+            if (period === 'triennially') months = 36;
+            
+            const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
+            priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
+            
+            if (totalElement.dataset[period]) {
+                totalElement.textContent = totalElement.dataset[period];
+            }
+            
+            if (originalPriceElement.dataset[period]) {
+                originalPriceElement.textContent = originalPriceElement.dataset[period];
+            } else {
+                originalPriceElement.textContent = '';
+            }
+
+            if (period === 'monthly') {
+                discountBadge.classList.add('hidden');
+            } else {
+                const fullPrice = monthlyPrice * months;
+                const discountPercent = Math.round((1 - (periodPrice / fullPrice)) * 100);
+                const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge);
+                if (discountPercentElement) {
+                    discountPercentElement.textContent = discountPercent;
+                }
+                if (discountPercent > 0) {
+                    discountBadge.classList.remove('hidden');
+                } else {
+                    discountBadge.classList.add('hidden');
+                }
+            }
+        });
+    }
+
+    billingButtons.forEach(button => {
+        if (button) {
+            button.addEventListener('click', function () {
+                const period = this.dataset.period;
+                updatePrices(period);
+            });
+        }
+    });
+
+    if (billingButtons.length > 0) {
+        updatePrices(defaultPeriod);
+    }
+});
+</script>
+
+<style>
+.discount-badge.hidden {
+    display: none !important;
+}
+</style>
+
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@@type": "Question",
+      "name": "Why Do I Need Node.js Hosting?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "You need Node.js hosting when your website or application requires the Node.js runtime to execute JavaScript on the server. It provides an environment for running Node.js websites, APIs, backend services, real-time applications, and other server-side JavaScript projects."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Can I Host a Node.js Application on Shared Hosting?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Yes, a Node.js application can be hosted on shared hosting when the provider specifically supports Node.js and provides the required runtime and application management features. Not every shared hosting plan supports Node.js, so the hosting specifications should be checked before choosing a plan."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Does Node.js Hosting Support npm?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Yes, Node.js hosting can support npm, the standard package manager used with Node.js. npm allows developers to install and manage the packages and dependencies required by their applications."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Can I Host Multiple Node.js Applications?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Yes, multiple Node.js applications can be hosted on the same account when the hosting plan allows it and provides sufficient resources. The exact number depends on the provider's application limits, CPU, RAM, storage, and other account restrictions."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Is Node.js Hosting Suitable for Production Applications?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Yes, Node.js hosting can be suitable for production applications when the hosting environment provides the resources, runtime support, security, reliability, and management features the application requires. The appropriate plan depends on the application's traffic and workload."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Is Node.js Hosting Better Than VPS Hosting?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Neither is universally better. Node.js hosting is generally more convenient when you want a Node.js-ready environment with less server administration. A VPS is more suitable when you need root access, custom server configurations, or greater control over the underlying infrastructure."
+      }
+    }
+  ]
+}
+</script>
+@endpush
+</x-hosting-layout>
+HTML;
+
+file_put_contents('resources/views/hosting/nodejs.blade.php', $content);
+
+echo "nodejs.blade.php updated successfully.\n";

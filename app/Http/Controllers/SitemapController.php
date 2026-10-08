@@ -19,7 +19,7 @@ class SitemapController extends Controller
             ->where('published_at', '<=', now())
             ->latest('published_at')
             ->cursor();
-
+            
         return response()->view('sitemap.dynamic', [
             'items' => $blogs,
             'routePrefix' => 'single-blog'
@@ -33,7 +33,7 @@ class SitemapController extends Controller
             ->where('published_at', '<=', now())
             ->latest('published_at')
             ->cursor();
-
+            
         return response()->view('sitemap.dynamic', [
             'items' => $kbs,
             'routePrefix' => 'single-kb'

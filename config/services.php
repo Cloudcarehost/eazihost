@@ -2,6 +2,11 @@
 
 return [
 
+    // Use the existing WordPress catalogue until the Site Builder group is ready.
+    'ai_builder' => [
+        'collection_slug' => env('AI_BUILDER_PLAN_COLLECTION', 'wordpress-hosting'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

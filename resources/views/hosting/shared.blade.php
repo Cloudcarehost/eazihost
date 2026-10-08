@@ -1,35 +1,35 @@
-@php
-$startingPrice = null;
-$maxDiscount = 0;
-$currencyPrefix = '$';
-foreach($data as $plan) {
-    $price = null;
-    $discount = 0;
-    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
-        $price = $plan->usd_triennially / 36;
-        $discount = $plan->usd_discounted_triennially ?? 0;
-    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
-        $price = $plan->usd_biennially / 24;
-        $discount = $plan->usd_discounted_biennially ?? 0;
-    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
-        $price = $plan->usd_annually / 12;
-        $discount = $plan->usd_discounted_annually ?? 0;
-    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) {
-        $price = $plan->usd_semiannually / 6;
-        $discount = $plan->usd_discounted_semiannually ?? 0;
-    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) {
-        $price = $plan->usd_quarterly / 3;
-        $discount = $plan->usd_discounted_quaterly ?? 0;
-    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
-        $price = $plan->usd_monthly;
-        $discount = 0;
-    }
-    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
-        $startingPrice = $price;
-        $maxDiscount = $discount;
-        $currencyPrefix = $plan->usd_prefix;
-    }
-}
+@php 
+$startingPrice = null; 
+$maxDiscount = 0; 
+$currencyPrefix = '$'; 
+foreach($data as $plan) { 
+    $price = null; 
+    $discount = 0; 
+    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { 
+        $price = $plan->usd_triennially / 36; 
+        $discount = $plan->usd_discounted_triennially ?? 0; 
+    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { 
+        $price = $plan->usd_biennially / 24; 
+        $discount = $plan->usd_discounted_biennially ?? 0; 
+    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { 
+        $price = $plan->usd_annually / 12; 
+        $discount = $plan->usd_discounted_annually ?? 0; 
+    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) { 
+        $price = $plan->usd_semiannually / 6; 
+        $discount = $plan->usd_discounted_semiannually ?? 0; 
+    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) { 
+        $price = $plan->usd_quarterly / 3; 
+        $discount = $plan->usd_discounted_quaterly ?? 0; 
+    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { 
+        $price = $plan->usd_monthly; 
+        $discount = 0; 
+    } 
+    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { 
+        $startingPrice = $price; 
+        $maxDiscount = $discount; 
+        $currencyPrefix = $plan->usd_prefix; 
+    } 
+} 
 @endphp
 
 <x-hosting-layout title="Fast, Secure & Affordable Shared Hosting" description="Step into the online world with hosting optimized for performance and user-friendliness.">
@@ -69,7 +69,7 @@ foreach($data as $plan) {
 
 <style>
 /* ---------------------------------------------------------
-   Crisp Premium Neumorphic Light Theme
+   Crisp Premium Neumorphic Light Theme 
    --------------------------------------------------------- */
 .sh-page {
     background-color: #ffffff;
@@ -104,7 +104,7 @@ foreach($data as $plan) {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid #0EA5E9 !important;
 }
-.sh-btn:hover {
+.sh-btn:hover { 
     transform: translateY(-3px) scale(1.02);
     background: #0284c7 !important;
     border-color: #0284c7 !important;
@@ -335,7 +335,7 @@ foreach($data as $plan) {
                 <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6">Everything You Need to Host Your Website</h2>
                 <p class="text-lg text-slate-600">From launching your first website to managing a growing business site, CloudCareHost gives you the essential tools and support you need in one shared hosting plan.</p>
             </div>
-
+            
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach([
                     ['Fast Website Performance', 'fa-bolt', 'sky', 'Keep your pages responsive with performance-focused hosting designed to handle everyday website traffic smoothly.'],
@@ -364,10 +364,10 @@ foreach($data as $plan) {
                 <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Choose the Shared Hosting Plan That Fits Your Website</h2>
                 <p class="text-lg text-slate-600">Pick a plan based on your website&apos;s traffic, storage needs, and expected growth.</p>
             </div>
-
+            
             <div id="plans" class="flex justify-center mb-12">
                 <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                    @include('modern.components.billing-cycle-buttons')
+                    @include('components.billing-cycle-buttons')
                 </div>
             </div>
 
@@ -418,12 +418,12 @@ foreach($data as $plan) {
                     </div>
                     <h2 class="text-4xl lg:text-5xl font-extrabold text-slate-900 leading-[1.15]">What Is<br class="hidden lg:block"/> Shared Hosting?</h2>
                 </div>
-
+                
                 <!-- Right: Text with styled elements -->
                 <div class="lg:w-7/12 relative">
                     <div class="absolute -left-8 top-2 bottom-2 w-1.5 bg-gradient-to-b from-sky-400 to-indigo-500 rounded-full hidden lg:block"></div>
                     <p class="text-lg text-slate-700 leading-relaxed mb-6 font-medium text-center lg:text-left">
-                        <strong class="text-slate-900 text-xl block mb-2">The concept is simple:</strong>
+                        <strong class="text-slate-900 text-xl block mb-2">The concept is simple:</strong> 
                         Shared hosting is a type of web hosting where multiple websites use the resources of the same physical server. Instead of paying for an entire server, you share the server infrastructure with other websites.
                     </p>
                     <div class="bg-white border-2 border-slate-100 p-6 rounded-2xl shadow-[0_8px_30px_rgba(15,23,42,0.04)] relative">
@@ -434,22 +434,22 @@ foreach($data as $plan) {
                     </div>
                 </div>
             </div>
-
+            
             <!-- How it works: Premium Step-by-Step Box -->
             <div class="bg-slate-900 rounded-[2rem] p-8 lg:p-12 mb-24 relative overflow-hidden shadow-2xl border border-slate-800">
                 <!-- Decorative Glows -->
                 <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-500/10 blur-[100px] rounded-full pointer-events-none"></div>
                 <div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-indigo-500/10 blur-[80px] rounded-full pointer-events-none"></div>
-
+                
                 <div class="relative z-10 text-center mb-12">
                     <h3 class="text-2xl lg:text-3xl font-bold text-white mb-4">How Does Shared Hosting Work?</h3>
                     <p class="text-white text-sm lg:text-base max-w-2xl mx-auto">Think of shared hosting like an apartment building. The building provides the main infrastructure, while each resident has their own private space and locked door.</p>
                 </div>
-
+                
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
                     <!-- Connecting Line for Desktop -->
                     <div class="hidden md:block absolute top-[40%] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-transparent via-slate-700 to-transparent z-0"></div>
-
+                    
                     @foreach([
                         ['fa-hdd', '1. The Server', 'A powerful physical server provides the computing power and network connection.'],
                         ['fa-cubes', '2. Shared Resources', 'Resources are distributed safely among multiple isolated hosting accounts.'],
@@ -524,7 +524,7 @@ foreach($data as $plan) {
     {{-- 7. POWERFUL FEATURES & PERFORMANCE & SECURITY & MANAGEMENT --}}
     <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white ">
         <div class="container max-w-screen-xl mx-auto px-4">
-
+            
             {{-- Powerful Features --}}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
                 <div class="order-2 lg:order-1 flex justify-center p-8 bg-white rounded-[3rem] border border-sky-100 shadow-sm relative overflow-hidden">
@@ -534,7 +534,7 @@ foreach($data as $plan) {
                 <div class="order-1 lg:order-2">
                     <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Powerful Features, Fast Resources</h2>
                     <p class="text-lg text-slate-600 mb-8 leading-relaxed">You shouldn't need to be a server expert to run a website. CloudCareHost shared hosting brings the essential hosting tools into one straightforward environment, giving you more control without the complexity.</p>
-
+                    
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                         @foreach([
                             'Fast SSD or NVMe Storage',
@@ -560,7 +560,7 @@ foreach($data as $plan) {
                 <div>
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Shared Hosting Built for Faster Websites</h2>
                     <p class="text-slate-600 mb-8 leading-relaxed">Website speed matters from the moment someone lands on your page. Slow loading can frustrate visitors, increase drop-offs, and make everyday website management feel harder than it should. CloudCareHost combines fast storage, server optimization, caching, and modern hosting technology to give your website a responsive environment.</p>
-
+                    
                     <div class="space-y-6">
                         @foreach([
                             ['Fast Server Infrastructure', 'Your website needs more than just storage space. It needs an infrastructure that can respond quickly when visitors request pages, images, files, or database content. CloudCareHost uses performance-focused server infrastructure to keep everyday website workloads running smoothly.'],
@@ -596,13 +596,13 @@ foreach($data as $plan) {
                     </ul>
                 </div>
             </div>
-
+            
             {{-- Security --}}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32 bg-white rounded-3xl p-8 lg:p-12 border border-slate-100 shadow-sm">
                 <div>
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Protect Your Website with Built-In Hosting Security</h2>
                     <p class="text-slate-600 mb-8 leading-relaxed">A website can face unwanted traffic, malware, automated attacks, and other online threats at any time. CloudCareHost includes essential security layers natively.</p>
-
+                    
                     <div class="space-y-4">
                         @foreach([
                             ['Free SSL Certificate', 'fa-lock', 'Secure connections between your website and its visitors.'],
@@ -652,7 +652,7 @@ foreach($data as $plan) {
                 <div class="glass-box bg-white border-sky-100 p-8 lg:p-12 rounded-[2rem]">
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Launch Your Website in 4 Simple Steps</h2>
                     <p class="text-slate-600 mb-8 text-sm">Getting a website online does not have to involve complicated server setup. With CloudCareHost shared hosting, you can go from choosing your plan to publishing your website in a few straightforward steps.</p>
-
+                    
                     <div class="space-y-6">
                         @foreach([
                             ['Step 1: Choose a Shared Hosting Plan', 'Start with a shared hosting plan that matches your website\'s needs. Consider your expected traffic, number of websites, storage requirements, email accounts, and the applications you plan to run.'],
@@ -669,13 +669,13 @@ foreach($data as $plan) {
                         </div>
                         @endforeach
                     </div>
-
+                    
                     <div class="mt-8 text-center">
                         <a href="#plansData" class="sh-btn text-sm w-full font-bold py-3 hover:text-white border-transparent">Start Your Website With CloudCareHost</a>
                     </div>
                 </div>
             </div>
-
+            
         </div>
     </section>
     {{-- 12. SHARED VS OTHER TYPES --}}
@@ -683,7 +683,7 @@ foreach($data as $plan) {
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-5 text-center leading-tight">Shared Hosting vs Other Types of Web Hosting</h2>
             <p class="text-center text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto mb-12 md:mb-14">Not every website needs the same level of hosting resources. Shared hosting, WordPress hosting, VPS hosting, and dedicated servers are designed for different workloads, budgets, and levels of technical control.</p>
-
+            
             <div class="overflow-x-auto mb-14 md:mb-20 bg-white rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgba(15,23,42,0.06)] max-w-5xl mx-auto">
                 <table class="table-custom min-w-[760px]">
                     <colgroup>
@@ -759,7 +759,7 @@ foreach($data as $plan) {
                 <div>
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-6">When Is It Time to Upgrade Your Shared Hosting?</h2>
                     <p class="text-slate-600 mb-8 leading-relaxed">Shared hosting is a practical choice for many websites, but your hosting needs can change as your website grows. More visitors, heavier applications, larger databases, and greater control can eventually make VPS or dedicated hosting a better fit.</p>
-
+                    
                     <ul class="space-y-4">
                         @foreach([
                             'Website Traffic Continues to Grow',
@@ -801,7 +801,7 @@ foreach($data as $plan) {
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-6">Why Choose CloudCareHost for Shared Hosting?</h2>
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">Finding the right shared hosting provider is about more than server space. You need an environment that is easy to use, performs well, provides essential security, and gives you access to help when something goes wrong. CloudCareHost brings these essentials together in one hosting platform.</p>
-
+            
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach([
                     ['Hosting Designed for Growing Websites', 'CloudCareHost gives you a practical starting point, with the option to move to a more powerful hosting solution as your resource needs increase.'],
@@ -819,7 +819,7 @@ foreach($data as $plan) {
             </div>
         </div>
     </section>
-@include('modern.partials.free-website-migration')
+@include('partials.free-website-migration')
 
     {{-- 16. HOSTING SUPPORT WHEN YOU NEED IT --}}
     <section class="pt-6 pb-10 md:pt-8 md:pb-16 bg-white ">
@@ -877,10 +877,10 @@ foreach($data as $plan) {
         </div>
     </section>
 
-@include('modern.partials.global-datacenters-contact')
+@include('partials.global-datacenters-contact')
 
     {{-- 18. TESTIMONIALS --}}
-    @include('modern.partials.customer-testimonials')
+    @include('partials.customer-testimonials')
 
 
     {{-- 19. HOW TO CHOOSE THE RIGHT PLAN --}}
@@ -888,7 +888,7 @@ foreach($data as $plan) {
         <div class="container max-w-screen-xl mx-auto px-4">
             <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6 text-center">How to Choose the Right Shared Hosting Plan</h2>
             <p class="text-center text-slate-600 max-w-3xl mx-auto mb-16">The cheapest shared hosting plan is not always the right one. Your choice should match the number of websites you want to run, the storage you need, your expected traffic, and the features you will actually use. A little planning now can save you from upgrading sooner than expected.</p>
-
+            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
                 @foreach([
                     ['How many websites do you need to host?', 'Start by counting the websites you plan to run under the same hosting account. If you are launching a single business website or blog, a basic single-website plan may be sufficient. If you manage multiple websites, look for a plan that allows the number of domains or websites you need.'],
@@ -918,7 +918,7 @@ foreach($data as $plan) {
             <div class="text-center mb-12">
                 <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">Frequently Asked Questions</h2>
             </div>
-
+            
             <div class="space-y-4">
                 @foreach([
                     ['Is shared hosting good for beginners?', 'Yes. Shared hosting is one of the easiest hosting options for beginners because the hosting provider manages the server infrastructure, while you manage your website through a hosting control panel.'],
@@ -969,7 +969,7 @@ foreach($data as $plan) {
             toggle.addEventListener('click', function () {
                 const content = this.nextElementSibling;
                 const icon = this.querySelector('i');
-
+                
                 document.querySelectorAll('.sh-faq-content').forEach(c => {
                     if(c !== content && !c.classList.contains('hidden')) {
                         c.classList.add('hidden');
@@ -1056,5 +1056,5 @@ foreach($data as $plan) {
         }
     });
 </script>
-@include('modern.hosting.partials.collection-plans')
+@include('hosting.partials.collection-plans')
 </x-hosting-layout>

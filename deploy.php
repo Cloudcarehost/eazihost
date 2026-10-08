@@ -1,26 +1,31 @@
 <?php
-// deploy.php - token-based simple webhook
+// deploy.php - GitHub webhook → server deploy.sh
+// Configure GitHub webhook: Payload URL = https://YOUR-DOMAIN/deploy.php?token=...
+// Content type: application/json
+// Events: Just the push event
 
-$token = 'cloudcare321'; // your secret token
-$deployScript = '/home/cloudcarehost/tmp/deploy.sh';
-$logFile = '/home/cloudcarehost/tmp/deploy.log';
+$token = 'cloudcare321'; // keep in sync with the webhook URL token
+$logFile = '/home/cloudcarehost/ci-cd/deploy.log';
+$scripts = [
+    'staging' => ['path' => '/home/cloudcarehost/ci-cd/deploy.sh', 'arg' => 'staging'],
+    'main' => ['path' => '/home/cloudcarehost/ci-cd/deploy.sh', 'arg' => 'production'],
+];
 
-// Verify token in URL
-if (!isset($_GET['token']) || $_GET['token'] !== $token) {
+header('Content-Type: application/json');
+
+if (!isset($_GET['token']) || !hash_equals($token, (string) $_GET['token'])) {
     http_response_code(403);
     echo json_encode(['error' => 'Invalid token']);
     exit;
 }
 
-// Read raw POST body
 $payload = file_get_contents('php://input');
-if (!$payload) {
+if ($payload === false || $payload === '') {
     http_response_code(400);
     echo json_encode(['error' => 'Empty payload']);
     exit;
 }
 
-// Decode JSON safely
 $data = json_decode($payload, true);
 if (json_last_error() !== JSON_ERROR_NONE) {
     http_response_code(400);
@@ -28,58 +33,62 @@ if (json_last_error() !== JSON_ERROR_NONE) {
     exit;
 }
 
-// Get branch info
-$branch = basename($data['ref'] ?? '');
+$branch = basename((string) ($data['ref'] ?? ''));
 $pusher = $data['pusher']['name'] ?? 'unknown';
 $commit = $data['head_commit']['id'] ?? '';
 $commitMessage = $data['head_commit']['message'] ?? '';
 
-// Log push details
+@mkdir(dirname($logFile), 0755, true);
 file_put_contents(
     $logFile,
-    "[" . date('Y-m-d H:i:s') . "] Push by: $pusher | Branch: $branch | Commit: $commit | Message: $commitMessage\n",
+    '[' . date('Y-m-d H:i:s') . "] Push by: $pusher | Branch: $branch | Commit: $commit | Message: $commitMessage\n",
     FILE_APPEND
 );
 
-// Only deploy for main branch
-if ($branch !== 'main') {
+if (!isset($scripts[$branch])) {
     file_put_contents(
         $logFile,
-        "[" . date('Y-m-d H:i:s') . "] Skipping deploy for branch $branch\n",
+        '[' . date('Y-m-d H:i:s') . "] Skipping deploy for branch $branch\n",
         FILE_APPEND
     );
     echo json_encode(['status' => 'skipped', 'branch' => $branch]);
     exit;
 }
 
-// Check deploy script exists
-if (!file_exists($deployScript)) {
+$deployScript = $scripts[$branch]['path'];
+$deployArg = $scripts[$branch]['arg'];
+
+if (!is_file($deployScript)) {
     file_put_contents(
         $logFile,
-        "[" . date('Y-m-d H:i:s') . "] Deploy script not found at $deployScript\n",
+        '[' . date('Y-m-d H:i:s') . "] Deploy script not found at $deployScript\n",
         FILE_APPEND
     );
     http_response_code(500);
-    echo json_encode(['error' => 'Deploy script not found']);
+    echo json_encode(['error' => 'Deploy script not found', 'path' => $deployScript]);
     exit;
 }
 
-// Run deploy script
 $output = [];
-$status = null;
-exec("/bin/bash $deployScript 2>&1", $output, $status);
+$status = 0;
+$cmd = '/bin/bash ' . escapeshellarg($deployScript) . ' ' . escapeshellarg($deployArg) . ' 2>&1';
+exec($cmd, $output, $status);
 
-// Log deployment output
 file_put_contents(
     $logFile,
-    "[" . date('Y-m-d H:i:s') . "] Deployment output:\n" . implode("\n", $output) . "\n",
+    '[' . date('Y-m-d H:i:s') . "] Ran: $cmd (exit $status)\n" . implode("\n", $output) . "\n",
     FILE_APPEND
 );
 
-// Return JSON response
+if ($status !== 0) {
+    http_response_code(500);
+}
+
 echo json_encode([
     'status' => $status === 0 ? 'success' : 'failed',
     'branch' => $branch,
-    'output' => $output
+    'script' => $deployScript,
+    'arg' => $deployArg,
+    'exit_code' => $status,
+    'output' => $output,
 ]);
-

@@ -42,11 +42,11 @@ class HostingPageController extends Controller
         abort_unless(isset(self::PAGES[$page]), 404);
 
         [$collectionSlug, $view] = self::PAGES[$page];
-
+        
         // Pass session currency to legacyPage so the backend renders the correct currency
         $currencyCode = session('currency');
         $pageData = $this->plans->legacyPage($collectionSlug, $currencyCode);
-
+        
         $data = $pageData['plans'];
         $billingCycles = $pageData['billing_cycles'];
         $defaultBillingCycle = $pageData['default_billing_cycle'];

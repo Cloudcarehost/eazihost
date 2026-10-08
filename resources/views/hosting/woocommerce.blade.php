@@ -1,1083 +1,840 @@
-<x-hosting-layout title="Sell More with Powerful WooCommerce Hosting"
-    description="Step into the online world with hosting optimized for performance and user-friendliness.">
-    @section('title', 'WooCommerce Hosting | Fast & Secure Store Hosting - CloudCareHost')
-    @section('meta_description', 'Power your WooCommerce store with hosting designed for speed and security. Includes pre-installed tools, free SSL, daily backups, and 24/7 support.')
-    @section('meta_keywords', ' woocommerce hosting, managed woocommerce hosting, best hosting for woocommerce, affordable woocommerce hosting, secure woocommerce hosting, woocommerce optimized hosting')
-    @section('meta_author', 'Cloud Care Host')
+<x-hosting-layout title="Fast & Reliable WooCommerce Hosting" description="Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance.">
+<!-- cch-page-presentation:v2 -->
+@section('title', 'WooCommerce Hosting | Make Your Store Sell Faster')
+@section('meta_description', 'Keep your WooCommerce store fast, secure & ready for customers. Get optimized hosting with reliable performance, SSL, backups & easy management.')
+@section('meta_keywords', 'woocommerce hosting, managed woocommerce hosting, best hosting for woocommerce, affordable woocommerce hosting, secure woocommerce hosting, woocommerce optimized hosting')
+@section('meta_author', 'CloudCareHost')
 
-    <div class="mb-12">
+<style>
+    .wcm-page { font-family: 'Poppins', sans-serif; color: #0f172a; background: #ffffff; overflow-x: hidden; }
+    .wcm-wrap { max-width: 1180px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+    .wcm-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        background: #0EA5E9; color: #fff !important; font-weight: 700;
+        padding: 14px 24px; border-radius: 999px; border: 1px solid #0EA5E9;
+        box-shadow: 0 8px 20px rgba(14,165,233,.22); transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .wcm-cta:hover { transform: translateY(-2px); background: #0284c7; border-color: #0284c7; box-shadow: 0 12px 28px rgba(14,165,233,.32); color: #fff !important; }
+    .wcm-ghost {
+        display: inline-flex; align-items: center; gap: 8px; font-weight: 700;
+        padding: 12px 20px; border-radius: 999px; border: 1px solid #0EA5E9; background: #fff; color: #0EA5E9 !important;
+    }
+    .wcm-ghost:hover { background: #0EA5E9; color: #fff !important; }
+    .wcm-stamp {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: #e0f2fe; color: #0369a1; border-radius: 999px;
+        font-weight: 700; font-size: 12px; letter-spacing: .04em;
+        padding: 6px 14px; border: 1px solid #0EA5E9;
+    }
 
-        <!-- Hero Section -->
-        <section class="relative overflow-hidden" style="background: #0b0f19;">
-            <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div>
-            <div
-                class="container max-w-screen-xl mx-auto px-4 py-18 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10">
-                <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown">
-                    <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-white mb-6 leading-tight">
-                        Sell More with Powerful WooCommerce Hosting</h1>
-                    <p class="text-lg text-gray-400 mb-8 animate__animated animate__fadeInDown animate__delay-1s">
-                        Say goodbye to slow load times and checkout issues. Our hosting is designed to keep your store
-                        fast, secure, and open for business 24/7.</p>
+    .wcm-usp {
+        background: #ffffff;
+        color: #0f172a;
+    }
+    .wcm-usp-item {
+        background: #f8fafc; border: 1px solid #0EA5E9;
+        border-radius: 0.75rem; padding: 0.8rem 1rem;
+        font-weight: 700; font-size: 0.875rem; letter-spacing: .01em;
+        display: flex; align-items: center; gap: 10px;
+        color: #0f172a;
+    }
+    .wcm-usp-item i { color: #0EA5E9; }
+    .wcm-card { background: #fff; border: 1px solid #0EA5E9; border-radius: 1.5rem; box-shadow: 0 10px 30px rgba(15,23,42,.04); }
+    .wcm-num {
+        width: 44px; height: 44px; border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        background: #0EA5E9; color: #fff; font-weight: 800; border: 1px solid #0EA5E9;
+    }
+    .wcm-offset { position: relative; }
+    .wcm-offset > * { position: relative; z-index: 1; }
 
-                    <div
-                        class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s">
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">
-                            Optimized for WooCommerce</span>
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">
-                            Secure Transactions</span>
-                        <!-- <span class="bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">24/7 Support</span> -->
+    /* Unique section skins */
+    .wcm-s-what { background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%); }
+    .wcm-s-special {
+        background:
+            radial-gradient(600px 280px at 20% 0%, rgba(99,102,241,.35), transparent 60%),
+            radial-gradient(500px 240px at 90% 80%, rgba(14,165,233,.28), transparent 55%),
+            #0b1220;
+        color: #fff;
+    }
+    .wcm-s-choose { background: #ffffff; }
+    .wcm-s-manage { background: linear-gradient(160deg, #ecfeff 0%, #ffffff 55%, #f0fdf4 100%); }
+    .wcm-s-types { background: #0f172a; color: #fff; }
+    .wcm-s-migrate { background: #ffffff; }
+    .wcm-s-compare { background: linear-gradient(180deg, #f1f5f9, #ffffff); }
+    .wcm-s-vps { background: #ffffff; }
+    .wcm-s-seo {
+        background:
+            radial-gradient(500px 240px at 80% 0%, rgba(16,185,129,.12), transparent 50%),
+            #f8fafc;
+    }
+    .wcm-s-checklist { background: #ffffff; }
+    .wcm-s-dc {
+        background:
+            radial-gradient(circle at 30% 50%, rgba(14,165,233,.22), transparent 45%),
+            linear-gradient(135deg, #0f172a, #312e81);
+        color: #fff;
+    }
+    .wcm-s-quotes { background: linear-gradient(180deg, #eef2ff, #ffffff); }
+    .wcm-s-more { background: #ffffff; }
+    .wcm-s-launch { background: linear-gradient(90deg, #eef2ff, #e0f2fe); }
+    .wcm-s-help { background: #0b1220; color: #fff; }
+    .wcm-s-faq { background: #ffffff; }
 
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="px-4 py-2 rounded-full text-sm font-medium text-gray-300">Friendly Human
-                            Support</span>
-                    </div>
+    /* Seamless white content sections below the existing hero. */
+    .wcm-page > section:not(.section-hero) {
+        background: #ffffff !important;
+        color: #0f172a;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    .wcm-page > section:not(.section-hero) h2,
+    .wcm-page > section:not(.section-hero) h3 {
+        color: #0f172a !important;
+    }
+    .wcm-page > section:not(.section-hero) .text-violet-100,
+    .wcm-page > section:not(.section-hero) .text-slate-200 {
+        color: #475569 !important;
+    }
 
+    .wcm-glass { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.5rem; }
+    .wcm-faq-item { border: 1px solid #0EA5E9; border-radius: 1rem; margin-bottom: 10px; background: #f8fafc; overflow: hidden; }
+    .wcm-faq-btn { width: 100%; text-align: left; padding: 16px 18px; display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
+    .wcm-faq-content { display: none; padding: 0 18px 18px; color: #475569; }
+    .wcm-faq-item.open { background: #fff; border-color: #0EA5E9; }
+    .wcm-faq-item.open .wcm-faq-content { display: block; }
+    .wcm-faq-item.open i { transform: rotate(180deg); }
+    .discount-badge.hidden { display: none !important; }
+    @media (max-width: 767px) {
+        .wcm-cta, .wcm-ghost { width: 100%; }
+    }
+</style>
+
+<div class="wcm-page">
+
+    {{-- HERO --}}
+    <section class="bg-hero-gradient section-hero">
+        <div class="wcm-wrap pt-4 pb-4 md:pt-6 md:pb-6 lg:pt-8 lg:pb-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="hosting-hero-copy lg:col-span-6 text-left">
+                    <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> WooCommerce Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-[56px] font-black leading-[1.08] tracking-tight mb-6 text-gray-900">Fast &amp; Reliable WooCommerce Hosting</h2>
+                    <p class="text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-xl">
+                        Build, manage, and grow your online store with WooCommerce hosting designed for speed, security, and dependable performance. CloudCareHost gives your store the reliable infrastructure and support it needs to deliver a smooth shopping experience.
+                    </p>
                     @php
-                        $startingPrice = null;
-                        $maxDiscount = 0;
-                        $currencyPrefix = '$';
-                        
+                        $startingPrice = null; $maxDiscount = 0; $currencyPrefix = '$';
                         foreach($data as $plan) {
-                            $price = null;
-                            $discount = 0;
-                            
-                            if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
-                                $price = $plan->usd_triennially / 36;
-                                $discount = $plan->usd_discounted_triennially ?? 0;
-                            } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
-                                $price = $plan->usd_biennially / 24;
-                                $discount = $plan->usd_discounted_biennially ?? 0;
-                            } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
-                                $price = $plan->usd_annually / 12;
-                                $discount = $plan->usd_discounted_annually ?? 0;
-                            } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
-                                $price = $plan->usd_monthly;
-                                $discount = 0;
-                            }
-                            
-                            if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
-                                $startingPrice = $price;
-                                $maxDiscount = $discount;
-                                $currencyPrefix = $plan->usd_prefix;
-                            }
+                            $price = null; $discount = 0;
+                            if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { $price = $plan->usd_triennially / 36; $discount = $plan->usd_discounted_triennially ?? 0; }
+                            elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { $price = $plan->usd_biennially / 24; $discount = $plan->usd_discounted_biennially ?? 0; }
+                            elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { $price = $plan->usd_annually / 12; $discount = $plan->usd_discounted_annually ?? 0; }
+                            elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { $price = $plan->usd_monthly; $discount = 0; }
+                            if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { $startingPrice = $price; $maxDiscount = $discount; $currencyPrefix = $plan->usd_prefix; }
                         }
                     @endphp
-
-                    @if($startingPrice !== null)
-                        <div class="mb-6 text-left">
-                            <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span>
-                            <div class="flex items-baseline gap-2 flex-wrap">
-                                <span class="text-3xl font-extrabold text-white font-montserrat">
-                                    {{ $currencyPrefix }}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span>
-                                </span>
-                                @if($maxDiscount > 0)
-                                    <span class="bg-green-500/10 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full border border-green-500/20">
-                                        Save {{ $maxDiscount }}%
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-                    @endif
-
-                    <a href="#plansData"
-                        class="block w-47 btn-accent text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
-                        View Hosting Plans
-                    </a>
-                </div>
-
-                <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s">
-                    <img src="{{ asset('images/woocommerce_hero.png') }}" alt="Cloud Hosting Illustration"
-                        class="max-w-full animate-float">
-                </div>
-            </div>
-        </section>
-
-        <!-- Billing Toggle -->
-        <section class="section-darker py-20">
-            <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">WooCommerce Hosting Made for
-                    Your Online Store</h2>
-                <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-6">
-                    Grow your WooCommerce store with ease. CloudCareHost offers fast, secure, and stress-free
-                    WooCommerce hosting designed
-                    for your e-commerce success.
-
-                </p>
-
-                <div id="plans" class="flex justify-center mb-8">
-                    <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                        <button data-period="monthly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
-                        <button data-period="annually"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
-                        </button>
-                        <button data-period="biennially"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            2 Years @if(($data[0]->usd_discounted_biennially ?? 0) > 0) (Save {{ $data[0]->usd_discounted_biennially }}%) @endif
-                        </button>
-                        <button data-period="triennially"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            3 Years @if(($data[0]->usd_discounted_triennially ?? 0) > 0) (Save {{ $data[0]->usd_discounted_triennially }}%) @endif
-                        </button>
+                      @if($startingPrice !== null)
+                      <div class="mb-8">
+                          <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
+                          <div class="text-4xl font-extrabold text-gray-900 font-poppins">
+                              <div class="hosting-hero-price flex items-center justify-start flex-wrap gap-3">
+                                  <div class="hero-price-container">
+                                      <span class="hero-currency">{!! $currencyPrefix !!}</span><span class="hero-price">{{ number_format($startingPrice, 2) }}</span><span class="text-lg text-gray-500 font-normal">/mo</span>
+                                  </div>
+                                  <div class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
+                                      Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      @endif
+                    <div class="hosting-hero-actions flex justify-center">
+                        <a href="#plansData" class="wcm-cta">Get WooCommerce Hosting <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($data as $plan)
-                                        <div class="plan-card" data-plan="{{ $plan->slug2 }}">
-                                            <div
-                                                class="plan-card-dark rounded-3xl overflow-hidden transition-all duration-300">
-                                                <div class="p-6">
-                                                    <div class="flex justify-between items-start mb-4">
-                                                        <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
-                                                        @if($loop->first)
-                                                            <span
-                                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
-                                                        @elseif($loop->index == 1)
-                                                            <span
-                                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
-                                                                VALUE</span>
-                                                        @endif
-                                                    </div>
-
-                                                    <!-- Discount Badge - Only show for non-monthly periods -->
-                                                    <div
-                                                        class="bg-red-500 text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-3 discount-badge hidden">
-                                                        Save <span class="discount-percent">{{ $plan->usd_discounted_annually }}</span>%
-                                                    </div>
-
-                                                    <div class="mb-6">
-                                                        <div class="text-3xl font-bold text-white mb-1">
-                                                            <span class="plan-price" data-monthly="{{ $plan->usd_monthly }}"
-                                                                data-annually="{{ $plan->usd_annually }}"
-                                                                data-biennially="{{ $plan->usd_biennially }}"
-                                                                data-triennially="{{ $plan->usd_triennially }}"
-                                                                data-curr="{{ $plan->usd_prefix }}">{{ $plan->usd_prefix }}{{ $plan->usd_monthly }}</span>
-                                                            <span class="text-sm font-normal text-gray-500">/mo</span>
-                                                        </div>
-                                                        <p class="text-sm text-gray-500 plan-total" data-monthly="Billed monthly"
-                                                            data-annually="{{ $plan->usd_prefix }}{{ $plan->usd_annually }} billed yearly"
-                                                            data-biennially="{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} billed every 2 years"
-                                                            data-triennially="{{ $plan->usd_prefix }}{{ $plan->usd_triennially }} billed every 3 years">
-                                                            Billed monthly
-                                                        </p>
-                                                        <div class="text-xs text-gray-500 line-through mt-1 original-price" data-monthly=""
-                                                            data-annually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 12, 2) }}"
-                                                            data-biennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 24, 2) }}"
-                                                            data-triennially="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 36, 2) }}">
-                                                        </div>
-                                                    </div>
-
-                                                    <ul class="space-y-2 mb-6">
-                                                        @php
-                                                            $features = json_decode($plan->features_json);
-                                                        @endphp
-                                                        @foreach($features as $feature)
-                                                            <li class="flex items-start">
-                                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                                                <span class="text-gray-400">{{ $feature }}</span>
-                                                            </li>
-                                                        @endforeach
-                                                    </ul>
-
-                                                    <a href="{{ $plan->product_url }}"
-                                                        class="block w-full btn-accent text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
-                                                        Get Started
-                                                    </a>
-
-                                                    <!-- Other Billing Options -->
-                                                    <div class="mt-4 text-xs text-gray-500">
-                                                        @if(($plan->usd_discounted_biennially ?? 0) > 0)
-                                    <div class="flex justify-between py-1 border-b border-gray-700/50">
-                                        <span class="text-gray-400">2 Years</span>
-                                        <span class="font-medium text-gray-300">{{ $plan->usd_prefix }}{{ $plan->usd_biennially }} <span
-                                                class="text-red-400">({{ $plan->usd_discounted_biennially }}%
-                                                OFF)</span></span>
-                                    </div>
-                                    @endif
-                                                        @if(($plan->usd_discounted_triennially ?? 0) > 0)
-                                    <div class="flex justify-between py-1">
-                                        <span class="text-gray-400">3 Years</span>
-                                        <span class="font-medium text-gray-300">{{ $plan->usd_prefix }}{{ $plan->usd_triennially }} <span
-                                                class="text-red-400">({{ $plan->usd_discounted_triennially }}%
-                                                OFF)</span></span>
-                                    </div>
-                                    @endif
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const billingButtons = document.querySelectorAll('.billing-btn');
-                const defaultPeriod = 'monthly';
-
-                // Function to safely get element or return null
-                function safeQuerySelector(selector, parent = document) {
-                    try {
-                        return parent.querySelector(selector);
-                    } catch (e) {
-                        console.error('Error selecting element:', e);
-                        return null;
-                    }
-                }
-
-                // Function to update all plan prices
-                function updatePrices(period) {
-                    // Update button styles
-                    billingButtons.forEach(btn => {
-                        if (btn && btn.dataset.period === period) {
-                            btn.classList.remove('bg-transparent', 'text-gray-400');
-                            btn.classList.add('bg-indigo-600', 'text-white');
-                        } else if (btn) {
-                            btn.classList.remove('bg-indigo-600', 'text-white');
-                            btn.classList.add('bg-transparent', 'text-gray-400');
-                        }
-                    });
-
-                    // Update plan prices - safely handle cases where elements might not exist
-                    const planCards = document.querySelectorAll('.plan-card');
-
-                    planCards.forEach(card => {
-                        if (!card) return;
-
-                        const priceElement = safeQuerySelector('.plan-price', card);
-                        const totalElement = safeQuerySelector('.plan-total', card);
-                        const originalPriceElement = safeQuerySelector('.original-price', card);
-                        const discountBadge = safeQuerySelector('.discount-badge', card);
-
-                        // Check if all required elements exist
-                        if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) {
-                            console.warn('Missing pricing elements in plan card');
-                            return;
-                        }
-
-                        // Get the price data from data attributes
-
-                        const curr = priceElement.dataset.curr;
-                        const monthlyPrice = parseFloat(priceElement.dataset.monthly);
-                        const periodPrice = parseFloat(priceElement.dataset[period]);
-                        console.log("Hitesh", curr);
-                        // Validate prices
-                        if (isNaN(monthlyPrice) || isNaN(periodPrice)) {
-                            console.error('Invalid price data for period:', period);
-                            return;
-                        }
-
-                        // Calculate the equivalent monthly price for display
-                        let months = 1;
-                        if (period === 'annually') months = 12;
-                        if (period === 'biennially') months = 24;
-                        if (period === 'triennially') months = 36;
-
-                        const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
-
-                        // Update the displayed price
-                        priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
-
-                        // Update the billing description
-                        if (totalElement.dataset[period]) {
-                            totalElement.textContent = totalElement.dataset[period];
-                        }
-
-                        // Update the original price if applicable
-                        if (originalPriceElement.dataset[period]) {
-                            originalPriceElement.textContent = originalPriceElement.dataset[period];
-                        } else {
-                            originalPriceElement.textContent = '';
-                        }
-
-                        // Show/hide discount badge for non-monthly periods
-                        if (period === 'monthly') {
-                            discountBadge.classList.add('hidden');
-                        } else {
-                            // Calculate the actual discount percentage
-                            const fullPrice = monthlyPrice * months;
-                            const discountPercent = Math.round((1 - (periodPrice / fullPrice)) * 100);
-
-                            const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge);
-                            if (discountPercentElement) {
-                                discountPercentElement.textContent = discountPercent;
-                            }
-
-                            if (discountPercent > 0) {
-                                discountBadge.classList.remove('hidden');
-                            } else {
-                                discountBadge.classList.add('hidden');
-                            }
-                        }
-                    });
-                }
-
-                // Set up click events for billing period buttons
-                billingButtons.forEach(button => {
-                    if (button) {
-                        button.addEventListener('click', function () {
-                            const period = this.dataset.period;
-                            updatePrices(period);
-                        });
-                    }
-                });
-
-                // Initialize with default period only if we have billing buttons
-                if (billingButtons.length > 0) {
-                    updatePrices(defaultPeriod);
-                }
-            });
-
-            // Handle currency API errors gracefully
-            if (typeof loadCurrencies === 'function') {
-                // Wrap the currency loading in a try-catch
-                try {
-                    loadCurrencies();
-                } catch (e) {
-                    console.error('Error loading currencies:', e);
-                    // You might want to hide currency switcher or show a message
-                    const currencySwitcher = document.querySelector('.currency-switcher');
-                    if (currencySwitcher) {
-                        currencySwitcher.style.display = 'none';
-                    }
-                }
-            }
-        </script>
-        <style>
-            .discount-badge.hidden {
-                display: none !important;
-            }
-        </style>
-
-        <!-- Section -->
-        <section class="section-dark py-16">
-            <div style="background: rgba(99, 102, 241, 0.1); border-top: 1px solid rgba(55, 65, 81, 0.5); border-bottom: 1px solid rgba(55, 65, 81, 0.5);" class="py-6">
-                <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-server text-2xl text-indigo-400"></i>
-                        <span class="font-semibold text-white">99.99% UPTIME</span>
-                    </div>
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-undo text-2xl text-indigo-400"></i>
-                        <span class="font-semibold text-white">MONEY-BACK GUARANTEE</span>
-                    </div>
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-bolt text-2xl text-indigo-400"></i>
-                        <span class="font-semibold text-white">ULTRA-FAST PLATFORM</span>
-                    </div>
-                </div>
-            </div>
-            <div
-                class="container max-w-screen-xl mx-auto px-6 mb-8 mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-
-                <!-- Left Content -->
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
-                        Why Choose Our WooCommerce Hosting?
-                    </h2>
-
-                    <!-- Lead paragraph (similar style to your original) -->
-                    <p class="text-gray-400 text-lg mb-6">
-                        Running an online store means you can't afford downtime or slow loading times. Our WooCommerce
-                        hosting is designed to
-                        give you:
-                    </p>
-
-                    <!-- Feature list with check icons -->
-                    <ul class="space-y-4 mb-6">
-                        <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <!-- green check icon -->
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-400">
-                                <strong class="text-gray-100">ULightning-fast performance with SSD/NVMe storage</strong>
-                            </p>
-                        </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-400">
-                                <strong class="text-gray-100">100% compatibility with WordPress & WooCommerce</strong>
-                            </p>
-                        </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-400">
-                                <strong class="text-gray-100">Free SSL, daily backups, and full security suite</strong>
-                            </p>
-                        </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-400">
-                                <strong class="text-gray-100">One click installation and easy plugin/theme
-                                    management</strong>
-                            </p>
-                        </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="flex-shrink-0 mt-1">
-                                <svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.12" />
-                                    <path d="M7 12.5l2.5 2.5L17 7" stroke="currentColor" stroke-width="1.75"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                            <p class="text-gray-400">
-                                <strong class="text-gray-100">Support for popular payment gateways, shipping tools, and
-                                    SEO plugins</strong>
-                            </p>
-                        </li>
-                    </ul>
-
-                    <p class="text-gray-400">
-                        Whether you are selling 10 products or 10,000, we've got the power and flexibility you need.
-                    </p>
-                </div>
-
-                <!-- Right Image -->
-                <div class="flex justify-center">
-                    <img src="{{ asset('images/woocommerce1.webp') }}" alt="Web Hosting Illustration"
-                        class="max-w-md w-full">
-                </div>
-
-            </div>
-            <div class="section-darker py-16">
-                <div class="container max-w-screen-xl mx-auto px-4">
-                    <!-- Heading -->
-                    <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center text-white mb-4">
-                        Powerful WooCommerce Hosting for Your Online Store
-                    </h2>
-                    <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-16">
-                        Launch, manage, and scale your WooCommerce store with ease. Enjoy fast performance, secure
-                        checkout, and tools
-                        designed to help you grow your online business.
-                    </p>
-
-
-                    <!-- OS Grid -->
-                    <div
-                        class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-8 items-center justify-center text-center">
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/debian/debian-original.svg"
-                                alt="Debian" class="w-12 h-12">
-                            <span class="text-gray-400 font-medium">Debian</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg"
-                                alt="Ubuntu" class="w-12 h-12">
-                            <span class="text-gray-400 font-medium">Ubuntu</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/centos/centos-original.svg"
-                                alt="CentOS" class="w-12 h-12">
-                            <span class="text-gray-400 font-medium">CentOS</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redhat/redhat-original.svg"
-                                alt="Red Hat" class="w-12 h-12">
-                            <span class="text-gray-400 font-medium">Red Hat</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://img.icons8.com/color/48/000000/linux.png" alt="AlmaLinux"
-                                class="w-12 h-12">
-                            <span class="text-gray-400 font-medium">AlmaLinux</span>
-                        </div>
-                        <div class="flex flex-col items-center space-y-2">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fedora/fedora-original.svg"
-                                alt="Fedora" class="w-12 h-12">
-                            <span class="text-gray-400 font-medium">Fedora</span>
-                        </div>
-                        <!-- <div class="flex flex-col items-center space-y-2">
-                                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg"
-                                                    alt="Windows Server" class="w-12 h-12">
-                                                <span class="text-gray-400 font-medium">Windows Server</span>
-                                            </div> -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WooCommerce Features Section -->
-        <section class="py-16 section-dark">
-            <div class="container max-w-6xl mx-auto px-4">
-                <!-- Section Heading -->
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl font-bold text-white mb-4">Everything Your WooCommerce Store Needs</h2>
-                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">Specialized hosting solutions designed to
-                        maximize your online store's performance and security</p>
-                </div>
-
-                <!-- Features Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                    <!-- Speed Feature -->
-                    <div
-                        class="dark-card rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1">
-                        <div class="p-6">
-                            <div class="w-14 h-14 bg-blue-500/10 rounded-lg flex items-center justify-center mb-5">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-400" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Speed That Boosts Sales</h3>
-                            <p class="text-gray-400 mb-4">In online shopping, every second counts; a slow site can cost
-                                you sales.</p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Built-in caching</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Optimized PHP & MySQL</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Lightweight server stack</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Content Delivery Network (CDN) ready</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-gray-700/50">
-                                <p class="text-blue-400 font-semibold">Result: Fast page loads, better SEO rankings, and
-                                    more sales.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Security Feature -->
-                    <div
-                        class="dark-card rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1">
-                        <div class="p-6">
-                            <div class="w-14 h-14 bg-green-500/10 rounded-lg flex items-center justify-center mb-5">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-400" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Stay Secure & Protected</h3>
-                            <p class="text-gray-400 mb-4">Your store holds customer data and payments; we take that
-                                seriously.</p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Free SSL certificate included</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Daily automatic backups</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">DDoS protection & firewalls</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Malware scanning & brute force defense</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-gray-700/50">
-                                <p class="text-green-400 font-semibold">You're covered from day one.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Management Feature -->
-                    <div
-                        class="dark-card rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1">
-                        <div class="p-6">
-                            <div class="w-14 h-14 bg-purple-500/10 rounded-lg flex items-center justify-center mb-5">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-400" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Simple Store Management</h3>
-                            <p class="text-gray-400 mb-4">Not a tech expert? No problem. With CloudCareHost, you get:
-                            </p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Easy-to-use control panel</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">WordPress auto-installer with WooCommerce</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">One-click updates for plugins & themes</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Staging environment for testing before going live</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-gray-700/50">
-                                <p class="text-purple-400 font-semibold">We handle the tech so you can focus on growing
-                                    your business.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Support Feature -->
-                    <div
-                        class="dark-card rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1">
-                        <div class="p-6">
-                            <div class="w-14 h-14 bg-yellow-500/10 rounded-lg flex items-center justify-center mb-5">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Friendly Support That Cares</h3>
-                            <p class="text-gray-400 mb-4">You're never alone. Our expert team is here to help with:</p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Plugin conflicts</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Speed issues</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Security setup</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Payment gateway problems</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Anything WooCommerce-related!</span>
-                                </li>
-                            </ul>
-                            <div class="mt-5 pt-4 border-t border-gray-700/50">
-                                <p class="text-yellow-400 font-semibold">Reach out via chat, email, or ticket. We are
-                                    real people who love solving real problems.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Store Types Feature -->
-                    <div
-                        class="dark-card rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1">
-                        <div class="p-6">
-                            <div class="w-14 h-14 bg-pink-500/10 rounded-lg flex items-center justify-center mb-5">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-pink-400" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M16 11V7a4 4 极速4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Perfect for All WooCommerce Stores</h3>
-                            <p class="text-gray-400 mb-4">No matter what you sell, our hosting helps you sell better.
-                            </p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 极速 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-极速.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Fashion & apparel stores</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns极速="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0极速-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Digital product sales</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Dropshipping businesses</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0极速"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Subscription-based models</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-400 mt-0.5 mr-2"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    <span class="text-gray-400">Local business eCommerce sites</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- CTA Feature -->
-                    <div
-                        class="rounded-xl overflow-hidden p-8 text-center" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 0.75rem;">
-                        <h3 class="text-2xl font-bold text-white mb-4">Ready to Grow Your Store?</h3>
-                        <p class="text-gray-400 mb-6">Join hundreds of store owners who trust CloudCareHost for
-                            reliable, fast, and affordable WooCommerce hosting.</p>
-                        <a href="#plans"
-                            class="inline-block btn-accent font-semibold px-6 py-3 rounded-lg text-white transition duration-300">
-                            Start Your WooCommerce Journey Today
-                        </a>
-                        <p class="text-gray-500 text-sm mt-4">Quick, easy, and risk-free!</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
-        <div class="section-darker py-16 px-18" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 1rem;">
-            <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
-
-            <div class="space-y-4">
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Can I install WooCommerce with one click?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Yes! We offer 1-click installation for WooCommerce through our control panel.</p>
-                    </div>
-                </div>
-
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Is WooCommerce hosting good for beginners?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Absolutely! Our hosting is beginner-friendly and includes everything you need, like automatic
-                            updates, a user-friendly
-                            dashboard, SSL, backups, and fast support. You don't need to be a developer to get started.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>How fast is your WooCommerce hosting?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Our servers use SSD or NVMe storage, optimized PHP, and built-in caching to ensure fast load
-                            times, even during traffic
-                            spikes. Faster websites mean better customer experiences and higher sales.</p>
-                    </div>
-                </div>
-
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Can I use any WooCommerce plugin or theme?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Yes. You can install any WooCommerce-compatible plugin or theme, including premium ones like
-                            Elementor Pro, Astra, and payment gateways like Stripe, Razorpay, or PayPal.</p>
-                    </div>
-                </div>
-
-                <div class="border-b border-gray-700/50 pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Is your WooCommerce hosting scalable?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Yes. As your store grows, you can easily upgrade your plan to handle more traffic, products,
-                            or orders without downtime. Our hosting is built to scale with your business.</p>
-                    </div>
-                </div>
-
-                <div class="pb-4">
-                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                        <span>Can I migrate my existing WooCommerce store to CloudCareHost?</span>
-                        <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                    </button>
-                    <div class="mt-2 text-gray-400 hidden faq-content">
-                        <p>Absolutely. We offer free WooCommerce migration. Our team will move your store from your old
-                            host without any downtime
-                            or data loss.</p>
-                    </div>
+                <div class="lg:col-span-6 flex justify-center">
+                    <img id="hero" src="{{ asset('images/cloudcarehost-woocommerce-hero.webp') }}"
+                        alt="Ecommerce entrepreneur managing a WooCommerce store with secure hosting and sales tools"
+                        width="1448" height="1086"
+                        class="w-full max-w-[540px] h-auto object-contain" loading="eager"
+                        fetchpriority="high" decoding="async" />
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- Blog Section -->
-        <section class="section-darker py-20">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <!-- Heading + Button -->
-                <div class="flex justify-between items-center mb-10">
-                    <h2 class="text-2xl md:text-3xl font-bold text-white">Find out About WooCommerce Web Hosting Tips</h2>
-                    <a href="{{ url('/articles') }}"
-                        class="btn-accent text-white px-6 py-2 rounded-lg transition">
-                        View all posts
-                    </a>
+    {{-- USP STRIP --}}
+    <section class="hosting-trust-strip">
+        <div class="wcm-wrap">
+            <div class="hosting-trust-box">
+                <div class="hosting-trust-grid">
+                    @foreach([
+                        ['fa-database', 'NVMe SSD Storage'],
+                        ['fa-bolt', 'LiteSpeed Web Server'],
+                        ['fa-lock', 'Free SSL'],
+                        ['fa-exchange-alt', 'Free Migration'],
+                        ['fa-cloud', 'Cloudflare CDN'],
+                        ['fa-headset', '24/7 Support'],
+                    ] as $usp)
+                        <div class="hosting-trust-item"><i class="fas {{ $usp[0] }}"></i><span>{{ $usp[1] }}</span></div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- PLANS (existing pricing + billing cycles) --}}
+    <section class="bg-white pt-6 pb-14 lg:pt-10 lg:pb-20">
+        <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-black text-center text-gray-900 mb-4">WooCommerce Hosting Plans</h2>
+            <p class="text-gray-600 text-lg text-center max-w-3xl mx-auto mb-8">Choose a WooCommerce hosting plan with the right performance, resources, and flexibility to support your store at every stage of growth.</p>
+            <div id="plans" class="flex justify-center mb-8">
+                <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
+                    @include('components.billing-cycle-buttons')
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            @foreach($data as $plan)
+<div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
+    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span></div>
+    @endif
+    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
+    <div class="plan-price-row">
+        <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
+    </div>
+    <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
+    <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+    <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
+    <ul class="text-left space-y-4 mb-8 flex-1">
+        @php $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : []; @endphp
+        @if(is_array($features))
+            @foreach($features as $feature)
+            <li><i class="fas fa-check text-green-500 mr-2"></i> {{ $feature }}</li>
+            @endforeach
+        @endif
+    </ul>
+    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">Select Plan</a>
+</div>
+            @endforeach
+            </div>
+        </div>
+    </section>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const billingButtons = document.querySelectorAll('.billing-btn');
+        const defaultPeriod = document.querySelector('[data-default-billing-cycle="true"]')?.dataset.period
+            || billingButtons[0]?.dataset.period;
+        function safeQuerySelector(selector, parent = document) {
+            try { return parent.querySelector(selector); } catch (e) { return null; }
+        }
+        function updatePrices(period) {
+            billingButtons.forEach(btn => {
+                if (btn && btn.dataset.period === period) {
+                    btn.classList.remove('bg-transparent', 'text-gray-600', 'bg-primary-hover', 'bg-primary', 'text-white');
+                    btn.classList.add('bg-primary-hover', 'text-white');
+                } else if (btn) {
+                    btn.classList.remove('bg-primary', 'bg-primary-hover', 'text-white');
+                    btn.classList.add('bg-transparent', 'text-gray-600');
+                }
+            });
+            document.querySelectorAll('.plan-card').forEach(card => {
+                if (!card) return;
+                const priceElement = safeQuerySelector('.plan-price', card);
+                const totalElement = safeQuerySelector('.plan-total', card);
+                const originalPriceElement = safeQuerySelector('.original-price', card);
+                const discountBadge = safeQuerySelector('.discount-badge', card);
+                if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) return;
+                const curr = priceElement.dataset.curr;
+                const monthlyPrice = parseFloat(priceElement.dataset.monthly);
+                const periodPrice = parseFloat(priceElement.dataset[period]);
+                if (isNaN(monthlyPrice) || isNaN(periodPrice)) return;
+                const activeButton = Array.from(billingButtons)
+                    .find(button => button.dataset.period === period);
+                const months = Number(activeButton?.dataset.months) || 1;
+                priceElement.textContent = `${curr}${(periodPrice / months).toFixed(2)}`;
+                if (totalElement.dataset[period]) totalElement.textContent = totalElement.dataset[period];
+                originalPriceElement.textContent = originalPriceElement.dataset[period] || '';
+                if (period === 'monthly') {
+                    discountBadge.classList.add('hidden');
+                } else {
+                    const discountPercent = Math.round((1 - (periodPrice / (monthlyPrice * months))) * 100);
+                    const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge);
+                    if (discountPercentElement) discountPercentElement.textContent = discountPercent;
+                    discountBadge.classList.toggle('hidden', !(discountPercent > 0));
+                }
+            });
+        }
+        billingButtons.forEach(button => {
+            if (button) button.addEventListener('click', function () { updatePrices(this.dataset.period); });
+        });
+        if (defaultPeriod) updatePrices(defaultPeriod);
+        if (typeof loadCurrencies === 'function') {
+            try { loadCurrencies(); } catch (e) {
+                const currencySwitcher = document.querySelector('.currency-switcher');
+                if (currencySwitcher) currencySwitcher.style.display = 'none';
+            }
+        }
+    });
+    </script>
+
+    {{-- WHAT IS WOOCOMMERCE HOSTING — BENTO --}}
+    <section class="wcm-s-what pt-10 pb-16 lg:pt-14 lg:pb-24">
+        <div class="wcm-wrap">
+            <div class="w-full mb-12">
+                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-indigo-600 mb-3">The foundation</p>
+                <h2 class="text-3xl md:text-4xl font-black mb-5 leading-tight text-slate-900">What Is WooCommerce Hosting?</h2>
+                <p class="text-lg text-slate-600 leading-relaxed mb-4">WooCommerce hosting is web hosting optimized to run WooCommerce stores with the performance, security, resources, and scalability needed for online shopping. Unlike basic hosting, it is designed to support the dynamic workloads created by products, carts, customer accounts, orders, payments, and checkout processes.</p>
+                <p class="text-lg text-slate-600 leading-relaxed">For a WooCommerce store, the hosting environment matters because your website is doing more than serving pages. It is constantly working with WordPress, WooCommerce, databases, PHP processes, plugins, and customer activity.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-4 md:gap-5">
+                {{-- Large: WordPress Compatibility --}}
+                <div class="md:col-span-2 xl:col-span-4 xl:row-span-2 bg-white rounded-[1.75rem] border border-slate-200/80 p-7 md:p-9 shadow-sm min-h-[280px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+                        <i class="fas fa-wordpress text-xl"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">WordPress Compatibility</h3>
+                    <p class="text-slate-600 text-base leading-relaxed flex-1">WooCommerce runs on WordPress, so the hosting environment needs to support WordPress reliably. A compatible setup helps the store, themes, plugins, and WordPress core work together without unnecessary server-side limitations.</p>
                 </div>
 
-                <!-- Cards Grid -->
-                @if($blogs->isNotEmpty())
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                        @foreach($blogs as $blog)
-                            <div class="dark-card rounded-xl overflow-hidden transition hover:border-indigo-500/50">
-                                <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}"
-                                    class="w-full h-40 object-cover">
-                                <div class="p-5">
-                                    <p class="text-sm text-gray-500 font-semibold">CloudCareHost</p>
-
-                                    <h3 class="text-lg font-semibold mb-2 text-gray-100">
-                                        @php
-        $path = $blog->type === 'blog'
-            ? 'single-articles/' . $blog->slug
-            : ($blog->type === 'kb'
-                ? 'knowledge-base/' . $blog->slug
-                : '#');
-                                        @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400 transition-colors">
-                                            {{ Str::limit($blog->title, 70) }}
-                                        </a>
-                                    </h3>
-
-                                    <span class="text-gray-500 text-sm">
-                                        {{-- Example: You can fetch category name if you join categories --}}
-                                        {{ $blog->type ?? 'General' }}
-                                    </span>
-                                </div>
-                            </div>
-                        @endforeach
-
+                {{-- Tall accent: WooCommerce Compatibility --}}
+                <div class="xl:col-span-2 xl:row-span-2 bg-gradient-to-br from-indigo-600 to-sky-500 rounded-[1.75rem] p-7 md:p-8 text-white shadow-lg shadow-indigo-500/20 min-h-[280px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-5">
+                        <i class="fas fa-bag-shopping text-xl"></i>
                     </div>
-                @endif
+                    <h3 class="text-xl md:text-2xl font-black !text-white mb-3">WooCommerce Compatibility</h3>
+                    <p class="text-indigo-50 text-sm md:text-base leading-relaxed">WooCommerce adds ecommerce functionality such as product catalogs, shopping carts, checkout, orders, and inventory management.</p>
+                </div>
+
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] border border-slate-200/80 p-7 shadow-sm min-h-[200px]">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Database Requirements</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Every WooCommerce store relies heavily on its database to manage products, orders, customers, settings, and other store information. Reliable database performance is therefore essential for keeping product pages, account areas, search, cart, and checkout responsive.</p>
+                </div>
+
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] border border-slate-200/80 p-7 shadow-sm min-h-[200px]">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">PHP Resources</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">WooCommerce and many WordPress plugins depend on PHP to process requests and run store functionality. Adequate CPU, RAM, PHP workers, and support for modern PHP versions can help your store handle multiple requests efficiently, particularly during busy periods.</p>
+                </div>
+
+                <div class="xl:col-span-2 bg-slate-900 rounded-[1.75rem] p-7 text-white shadow-lg min-h-[200px] border border-slate-800">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center mb-4">
+                        <i class="fas fa-gauge-high"></i>
+                    </div>
+                    <h3 class="text-xl font-black !text-white mb-2">Performance</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">A fast WooCommerce store creates less friction between browsing and buying. NVMe SSD storage, LiteSpeed, caching, CDN delivery, and a well-configured server can reduce loading times and help pages respond smoothly as visitors browse products or move through checkout.</p>
+                </div>
+
+                <div class="md:col-span-1 xl:col-span-3 bg-white rounded-[1.75rem] border border-slate-200/80 p-7 md:p-8 shadow-sm min-h-[200px]">
+                    <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Security</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">An online store handles valuable business and customer information, making security a core hosting requirement. Features such as SSL, server-level protection, malware detection, firewalls, secure backups, and regular monitoring can add important layers of protection around your WooCommerce website.</p>
+                </div>
+
+                <div class="md:col-span-1 xl:col-span-3 bg-gradient-to-br from-slate-50 to-indigo-50 rounded-[1.75rem] border border-indigo-100 p-7 md:p-8 shadow-sm min-h-[200px]">
+                    <div class="w-11 h-11 rounded-xl bg-white text-indigo-600 flex items-center justify-center mb-4 shadow-sm">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Scalability</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">As your store grows, so do its products, visitors, orders, and resource requirements. Good WooCommerce hosting should make it possible to increase resources as needed, allowing the hosting environment to keep pace with growing traffic and store activity without forcing an unnecessary migration to a completely different platform.</p>
+                </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                // FAQ toggle functionality
-                const faqToggles = document.querySelectorAll('.faq-toggle');
+    {{-- WHY SPECIALIZED --}}
+    <section class="wcm-s-special pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black mb-5">Why Does Your WooCommerce Store Need Specialized Hosting?</h2>
+                <p class="text-lg text-violet-100 leading-relaxed">WooCommerce stores handle more than regular websites. They process products, customer accounts, orders, inventory, carts, payments, and plugins, making reliable hosting essential for smooth store operations.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                @foreach([
+                    ['WooCommerce Stores Are Database-Driven','WooCommerce constantly reads and updates database information, including products, customers, orders, inventory, carts, and checkout details. A well-optimized database environment helps these requests process efficiently.'],
+                    ['Dynamic Pages Need More Server Resources','Pages such as product searches, customer accounts, carts, and checkout require server-side processing. Sufficient CPU, RAM, PHP resources, and database capacity help keep these functions responsive.'],
+                    ['Traffic Spikes Can Affect Store Performance','Sales, promotions, and product launches can bring sudden traffic increases. Hosting with adequate resources, caching, CDN support, and scalability helps your store handle busy periods without unnecessary slowdowns.'],
+                    ['Slow Checkout Can Affect Revenue','Checkout is where browsing turns into a purchase. Slow page responses or delays during cart and checkout can frustrate customers and contribute to abandoned orders. Reliable hosting helps keep the buying process quick and consistent.']
+                ] as $i => $item)
+                    <div class="wcm-glass p-7">
+                        <div class="text-sky-300 font-black text-sm mb-3">0{{ $i + 1 }}</div>
+                        <h3 class="text-xl font-black mb-3">{{ $item[0] }}</h3>
+                        <p class="text-violet-100 text-sm leading-relaxed">{{ $item[1] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
 
-                faqToggles.forEach(toggle => {
-                    toggle.addEventListener('click', function () {
-                        const content = this.parentElement.querySelector('.faq-content');
-                        const icon = this.querySelector('i');
-                        content.classList.toggle('hidden');
-                        icon.classList.toggle('rotate-180');
-                    });
-                });
-            });
-        </script>
-        @push('schema')
+    {{-- WHY CHOOSE --}}
+    <section class="wcm-s-choose pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Why Choose CloudCareHost for WooCommerce Hosting?</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">CloudCareHost combines WooCommerce-focused infrastructure, modern performance technology, security, and responsive support to give online stores a dependable hosting foundation. From launching a new store to handling growing traffic, the environment is built to support the demands of ecommerce.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-14">
+                @foreach([
+                    ['WooCommerce-Optimized Hosting Environment','A hosting setup designed to support WordPress, WooCommerce, plugins, products, orders, and dynamic store functionality.'],
+                    ['NVMe SSD Storage','Faster storage helps your store access files and data more efficiently, supporting quicker page responses.'],
+                    ['LiteSpeed Web Server & Caching','LiteSpeed and caching technology help deliver WooCommerce pages faster while reducing unnecessary server workload.'],
+                    ['Cloudflare CDN','Delivers static website content from locations closer to visitors, helping improve loading times for customers in different regions.'],
+                    ['Free SSL & Website Security','Protect customer connections and strengthen your store with SSL and essential security protection.'],
+                    ['Free WooCommerce Migration','Move an existing WooCommerce store to CloudCareHost without handling the migration process alone.'],
+                    ['24/7 Human Technical Support','Get assistance from a technical support team whenever hosting issues or questions arise.'],
+                    ['Scalable Resources','Upgrade your hosting resources as your product catalog, traffic, and order volume increase.']
+                ] as $row)
+                    <div class="wcm-card p-6 flex gap-4">
+                        <span class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fas fa-check text-xs"></i></span>
+                        <div>
+                            <h3 class="font-black mb-1">{{ $row[0] }}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">{{ $row[1] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="wcm-card p-8">
+                    <h3 class="text-2xl font-black mb-3">Built for Fast WooCommerce Store Performance</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Store speed can influence how customers browse products, interact with your website, and complete purchases. CloudCareHost uses a performance-focused hosting stack to help WooCommerce stores load efficiently and remain responsive under everyday workloads.</p>
+                    <ul class="space-y-3 text-sm">
+                        @foreach([
+                            ['NVMe SSD Storage','Provides faster data access than traditional storage, helping improve overall server responsiveness.'],
+                            ['LiteSpeed Web Server','Built to handle web requests efficiently and deliver dynamic content with lower processing overhead.'],
+                            ['Advanced Caching','Stores frequently requested content to reduce repeated processing and improve page delivery.'],
+                            ['Optimized PHP & PHP Workers','Helps WooCommerce process dynamic requests efficiently, particularly when multiple visitors are active.'],
+                            ['Cloudflare CDN','Distributes static content across a global network to reduce the distance between your store and its visitors.'],
+                            ['Optimized Database Performance','Helps WooCommerce efficiently manage products, customers, orders, inventory, and other store data.'],
+                            ['HTTP/2 & Modern Web Technologies','Supports efficient connections and modern methods of delivering website resources for a smoother browsing experience.']
+                        ] as $p)
+                            <li class="border-t-2 border-[#16111f]/10 pt-3"><strong class="block text-[#16111f]">{{ $p[0] }}</strong><span class="text-slate-600">{{ $p[1] }}</span></li>
+                        @endforeach
+                    </ul>
+                </div>
+                <div class="rounded-3xl bg-white text-slate-900 p-8">
+                    <h3 class="text-2xl font-black mb-3">Secure Hosting for Your WooCommerce Store</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Protect your store, customer data, and business operations with multiple layers of security built into your CloudCareHost hosting environment.</p>
+                    <img src="{{ asset('images/vectors/woocommerce-secure-store.svg') }}"
+                         alt="Online storefront protected by an encrypted connection and security lock"
+                         width="640" height="320" loading="lazy" class="w-full h-auto mb-6 rounded-2xl">
+                    <ul class="space-y-4 text-sm">
+                        @foreach([
+                            ['Free SSL Certificate','Encrypt customer data and create a secure connection across your WooCommerce store.'],
+                            ['Web Application Firewall','Filter suspicious web traffic and help block malicious requests before they reach your website.'],
+                            ['Malware Protection','Detect and protect your store against malicious files and harmful website activity.'],
+                            ['DDoS Protection','Help keep your store accessible by mitigating traffic attacks designed to overwhelm your server.'],
+                            ['Secure Server Infrastructure','Run your WooCommerce store on a hosting environment built with security and reliability in mind.'],
+                            ['Automated Backups','Keep regular copies of your website data so your store can be restored when needed.'],
+                            ['Account & Website Isolation','Help contain security issues by keeping websites and hosting accounts separated from one another.']
+                        ] as $s)
+                            <li><strong class="block text-slate-900">{{ $s[0] }}</strong><span class="text-slate-600">{{ $s[1] }}</span></li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- EVERYTHING YOU NEED --}}
+    <section class="wcm-s-manage pt-4 pb-16 lg:pt-6 lg:pb-24">
+        <div class="wcm-wrap">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Everything You Need to Manage Your WooCommerce Store</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">CloudCareHost gives you the hosting foundation to run your WooCommerce store while WooCommerce provides the tools to manage your day-to-day ecommerce operations.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+                @foreach([
+                    ['WordPress & WooCommerce','Run WordPress and WooCommerce together on a hosting environment built for online stores.'],
+                    ['Product Management','Add products, organize categories, manage prices, and keep your inventory up to date.'],
+                    ['Payment Gateways','Connect supported payment methods and give customers a convenient way to complete purchases.'],
+                    ['Shipping & Tax','Configure shipping methods, delivery options, and tax settings based on your store\'s requirements.'],
+                    ['Themes & Plugins','Customize your store and add new functionality with WooCommerce-compatible themes and plugins.'],
+                    ['Customer Accounts','Let customers manage their profiles, addresses, orders, and account information from one place.']
+                ] as $e)
+                    <div class="rounded-2xl bg-white/90 border border-cyan-100 p-6 shadow-sm">
+                        <h3 class="font-black text-lg mb-2">{{ $e[0] }}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">{{ $e[1] }}</p>
+                    </div>
+                @endforeach
+            </div>
+            <div class="wcm-card p-8 lg:p-10">
+                <h3 class="text-2xl font-black mb-3">Built for the WooCommerce Ecosystem</h3>
+                <p class="text-slate-600 leading-relaxed mb-8 max-w-3xl">WooCommerce works with a wide range of tools that help store owners build, sell, optimize, and manage their businesses. CloudCareHost provides a hosting environment that supports the core WordPress and WooCommerce stack along with the themes, plugins, and services commonly used to extend an online store.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    @foreach([
+                        ['WordPress & WooCommerce','Build the foundation of your store with WordPress and WooCommerce.'],
+                        ['Themes & Elementor','Create and customize storefronts using compatible themes and page-building tools.'],
+                        ['Payment & Shipping Plugins','Add payment methods and shipping functionality suited to your customers and products.'],
+                        ['SEO & Analytics Tools','Optimize product pages, monitor traffic, and understand how visitors interact with your store.'],
+                        ['Caching & Performance Plugins','Improve website performance with compatible caching and optimization tools.'],
+                        ['Security Plugins','Add additional website-level security controls alongside your hosting protection.']
+                    ] as $eco)
+                        <div class="flex gap-3 items-start border-l-4 border-violet-600 pl-4 py-1">
+                            <div>
+                                <div class="font-black">{{ $eco[0] }}</div>
+                                <p class="text-sm text-slate-600">{{ $eco[1] }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- STORE TYPES — BENTO --}}
+    <section class="wcm-s-types pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <h2 class="text-3xl md:text-4xl font-black mb-4 text-white">WooCommerce Hosting for Every Type of Online Store</h2>
+                <p class="text-lg text-slate-200 leading-relaxed">Whether you're launching your first product or managing an established ecommerce business, CloudCareHost provides WooCommerce hosting designed to support different store sizes and business models.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-4 md:gap-5">
+                {{-- Large feature tile --}}
+                <div class="xl:col-span-4 bg-white rounded-[1.75rem] p-7 md:p-9 shadow-xl shadow-black/20 flex flex-col">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+                            <i class="fas fa-store text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">Small Business Stores</h3>
+                        <p class="text-slate-500 text-base leading-relaxed mb-6 max-w-lg">Launch a professional online store without taking on unnecessary hosting complexity.</p>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach(['Ideal for first launches','Simple setup','Managed environment','Room to grow'] as $tag)
+                                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary shadow-sm"><i class="fas fa-check text-[10px]"></i>{{ $tag }}</span>
+                            @endforeach
+                        </div>
+                    </div>
+                    <a href="#plansData" class="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-[#0EA5E9] text-[#0EA5E9] font-bold hover:bg-sky-50 transition-colors w-fit">Get Started</a>
+                </div>
+
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 text-slate-900 shadow-xl shadow-black/20 min-h-[200px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4"><i class="fas fa-chart-line text-xl"></i></div>
+                    <h3 class="text-xl font-black mb-2">Growing Ecommerce Stores</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed flex-1">Support increasing products, visitors, orders, and resource requirements as your business expands.</p>
+                </div>
+
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 shadow-xl shadow-black/20 min-h-[200px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4"><i class="fas fa-bolt text-xl"></i></div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">High-Traffic WooCommerce Stores</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Get a hosting environment designed to handle higher visitor volumes and demanding store activity.</p>
+                </div>
+
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 shadow-xl shadow-black/20 min-h-[210px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4"><i class="fas fa-boxes-stacked text-xl"></i></div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Product Catalog Websites</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Manage large product collections with hosting suited to database-driven WooCommerce websites.</p>
+                </div>
+
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 text-slate-900 shadow-xl shadow-black/20 min-h-[210px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4"><i class="fas fa-file-arrow-down text-xl"></i></div>
+                    <h3 class="text-xl font-black mb-2">Digital Product Stores</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Sell downloads, memberships, courses, software, and other digital products through WooCommerce.</p>
+                </div>
+
+                <div class="xl:col-span-2 bg-white rounded-[1.75rem] p-7 shadow-xl shadow-black/20 min-h-[210px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-4"><i class="fas fa-arrows-rotate text-xl"></i></div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Subscription-Based Stores</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Support recurring products and subscription services with a reliable hosting foundation.</p>
+                </div>
+
+                {{-- B2B tile shares the subscription card's vertical layout and row height. --}}
+                <div class="md:col-span-2 xl:col-span-4 bg-white rounded-[1.75rem] p-7 shadow-xl shadow-black/20 min-h-[210px] flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4"><i class="fas fa-handshake text-xl"></i></div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">B2B WooCommerce Stores</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Build online ordering experiences for business customers, wholesale buyers, and trade-focused ecommerce operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+@include('partials.free-website-migration')
+
+    {{-- VS REGULAR --}}
+    <section class="wcm-s-compare pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <h2 class="text-3xl md:text-4xl font-black text-center mb-4">WooCommerce Hosting vs Regular Web Hosting</h2>
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-10 leading-relaxed">Regular web hosting can be suitable for blogs, portfolios, and simple business websites. A WooCommerce store has different requirements because it handles products, customer accounts, orders, carts, checkout activity, and database-driven requests.</p>
+            <div class="overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <table class="min-w-[820px] w-full text-sm">
+                    <thead class="bg-slate-900 text-white">
+                        <tr>
+                            <th class="px-5 py-4 text-left font-black">Feature</th>
+                            <th class="px-5 py-4 text-left font-black">WooCommerce Hosting</th>
+                            <th class="px-5 py-4 text-left font-black">Regular Web Hosting</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach([
+                            ['WooCommerce Optimization','Environment configured for WooCommerce workloads','General-purpose hosting'],
+                            ['eCommerce Performance','Built to support dynamic store activity','Primarily designed for standard websites'],
+                            ['Dynamic Database Workloads','Better suited to frequent product, order, and customer data requests','Suitable for lighter database workloads'],
+                            ['Caching','Performance caching suited to ecommerce environments','Standard website caching'],
+                            ['eCommerce Security','Security considerations for online stores and customer data','General website security'],
+                            ['Scalability','Resources can be increased as store demands grow','Depends on the hosting plan and infrastructure'],
+                            ['Migration Assistance','Dedicated WooCommerce migration support','May require manual migration'],
+                            ['Store Support','Support focused on hosting and WooCommerce-related requirements','General hosting support']
+                        ] as $r)
+                            <tr class="border-t border-slate-100 {{ $loop->odd ? 'bg-slate-50' : 'bg-white' }}">
+                                <td class="px-5 py-4 font-black">{{ $r[0] }}</td>
+                                <td class="px-5 py-4 text-slate-600">{{ $r[1] }}</td>
+                                <td class="px-5 py-4 text-slate-600">{{ $r[2] }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-8 max-w-3xl mx-auto text-slate-600 leading-relaxed text-lg border-l-4 border-violet-600 pl-5">The key difference is the workload. A regular website mainly delivers content, while a WooCommerce store needs to process ongoing customer and transaction activity. Choosing hosting that is prepared for those demands can give your store a more dependable foundation for growth.</p>
+        </div>
+    </section>
+
+    {{-- VS VPS --}}
+    <section class="wcm-s-vps pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <h2 class="text-3xl md:text-4xl font-black text-center mb-4">WooCommerce Hosting vs VPS Hosting: Which Is Right for You?</h2>
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-12 leading-relaxed">The right hosting depends on your store's size, traffic, technical requirements, and how much server management you want to handle. WooCommerce hosting is usually the simpler choice for store owners, while VPS hosting offers greater control and dedicated resources for more demanding workloads.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="wcm-card p-8">
+                    <div class="wcm-stamp mb-5">Managed start</div>
+                    <h3 class="text-2xl font-black mb-4">WooCommerce Hosting</h3>
+                    <p class="text-xs font-extrabold uppercase tracking-widest mb-3">Best for</p>
+                    <ul class="space-y-2 text-sm text-slate-600 mb-6">
+                        <li>Small businesses launching an online store</li>
+                        <li>New WooCommerce websites</li>
+                        <li>Growing ecommerce stores</li>
+                        <li>Store owners who prefer a managed hosting environment</li>
+                        <li>Businesses that want to focus on selling rather than server administration</li>
+                    </ul>
+                    <p class="text-sm leading-relaxed text-slate-600">WooCommerce hosting is a practical starting point when the priority is getting a store online with the right hosting environment without taking on complex server management.</p>
+                </div>
+                <div class="wcm-card p-8">
+                    <div class="wcm-stamp mb-5" style="background:#c4b5fd">More control</div>
+                    <h3 class="text-2xl font-black mb-4">VPS Hosting</h3>
+                    <p class="text-xs font-extrabold uppercase tracking-widest mb-3">Best for</p>
+                    <ul class="space-y-2 text-sm text-slate-600 mb-6">
+                        <li>Larger or high-traffic WooCommerce stores</li>
+                        <li>Businesses with specific server configurations</li>
+                        <li>Developers and technical teams</li>
+                        <li>Stores requiring greater control over the server environment</li>
+                        <li>Websites with higher CPU, RAM, or processing requirements</li>
+                    </ul>
+                    <p class="text-sm leading-relaxed text-slate-600">A VPS gives you more control over the server environment, making it useful when your store has outgrown standard hosting or requires custom configurations.</p>
+                </div>
+                <div class="rounded-3xl bg-slate-950 text-white p-8">
+                    <div class="wcm-stamp mb-5">Maximum isolation</div>
+                    <h3 class="text-2xl font-black mb-4 !text-white">Dedicated Server</h3>
+                    <p class="text-xs font-extrabold uppercase tracking-widest mb-3 text-white">Best for</p>
+                    <ul class="space-y-2 text-sm text-white mb-6">
+                        <li>Very high-traffic ecommerce stores</li>
+                        <li>Large and resource-intensive databases</li>
+                        <li>Enterprise WooCommerce workloads</li>
+                        <li>Businesses requiring maximum dedicated server resources</li>
+                    </ul>
+                    <p class="text-sm leading-relaxed text-white">Dedicated hosting provides an entire physical server for your business, making it suitable for stores with substantial traffic and consistently demanding workloads.</p>
+                </div>
+            </div>
+            <p class="mt-10 max-w-3xl mx-auto text-center text-slate-600 text-lg leading-relaxed">For most small and growing stores, specialized WooCommerce hosting offers a simpler starting point. As traffic, orders, and resource requirements increase, moving to VPS or dedicated hosting can provide additional capacity and control.</p>
+        </div>
+    </section>
+
+    {{-- SEO / PERFORMANCE --}}
+    <section class="wcm-s-seo pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <h2 class="text-3xl md:text-4xl font-black text-center mb-4">How WooCommerce Hosting Affects SEO and Store Performance</h2>
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-6 leading-relaxed">WooCommerce hosting can influence SEO indirectly by affecting server response times, page performance, website availability, and the overall experience visitors have on your store. Hosting is not a standalone ranking shortcut, but a slow or unreliable server can make it harder to deliver a fast, accessible website.</p>
+            <p class="text-slate-600 text-center max-w-3xl mx-auto mb-12 leading-relaxed">A strong hosting environment gives your website a better technical foundation. From there, factors such as website code, images, themes, plugins, caching, and content also determine the final page experience.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 space-y-4">
+                    @foreach([
+                        ['TTFB','Time to First Byte measures how quickly a visitor\'s browser receives the first byte of data from your server. Server resources, application processing, database performance, and network conditions can all influence TTFB. For WooCommerce stores, efficient server processing can help reduce delays before a page begins loading.'],
+                        ['LCP','Largest Contentful Paint measures how quickly the main visible content on a page loads. A capable hosting environment can help deliver server responses and website resources efficiently, while image optimization, caching, and frontend performance also play important roles.'],
+                        ['INP','Interaction to Next Paint measures how responsive a website feels when visitors interact with it. WooCommerce stores often include interactive elements such as product filters, carts, account areas, and checkout fields, so efficient processing can contribute to a more responsive experience.'],
+                        ['CLS','Cumulative Layout Shift measures unexpected movement of page content while a page loads. Hosting alone does not determine CLS, but reliable resource delivery combined with properly sized images, fonts, and page elements can help create a more stable layout.']
+                    ] as $m)
+                        <div class="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+                            <div class="font-black text-violet-700 tracking-widest text-sm mb-2">{{ $m[0] }}</div>
+                            <p class="text-sm text-slate-600 leading-relaxed">{{ $m[1] }}</p>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="lg:col-span-7 rounded-3xl bg-white text-slate-900 p-8">
+                    <h3 class="text-2xl font-black mb-4">Hosting foundation → shopping experience</h3>
+                    <x-site-image media-key="woocommerce-hosting.performance.primary" id="performance" class="w-full h-auto mb-8 rounded-2xl">
+                        <img src="{{ asset('images/woocommerce-hosting-shopping-experience.webp') }}"
+                             alt="Hosting servers, CDN and caching connect with website optimization to support fast, stable and responsive mobile shopping"
+                             width="1536" height="1024" loading="lazy" decoding="async" class="w-full h-auto mb-8 rounded-2xl">
+                    </x-site-image>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div class="border-2 border-slate-200 p-5">
+                            <h4 class="font-black mb-2">Mobile Performance</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Many customers browse and shop from smartphones, making mobile performance particularly important for ecommerce. A fast server, CDN, caching, optimized images, and a responsive website can work together to create a smoother mobile shopping experience.</p>
+                        </div>
+                        <div class="border-2 border-slate-200 p-5">
+                            <h4 class="font-black mb-2">Website Availability</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">An online store needs to be accessible when customers are ready to shop. Reliable infrastructure, monitoring, security protection, and appropriate resources can help reduce unexpected downtime and keep your WooCommerce store available.</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">CloudCareHost provides the hosting foundation your WooCommerce store needs to deliver a fast, stable, and dependable shopping experience, while your website's theme, plugins, content, and optimization determine how that foundation performs in practice.</p>
+                    <a href="#plansData" class="wcm-cta mt-7">Get WooCommerce Hosting <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- HOW TO CHOOSE --}}
+    <section class="wcm-s-checklist pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <h2 class="text-3xl md:text-4xl font-black text-center mb-4">How to Choose the Best WooCommerce Hosting</h2>
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-12 leading-relaxed">Choosing WooCommerce hosting is about more than finding the cheapest plan. Your hosting should have enough resources for your store today, while giving you room to handle more products, visitors, and orders tomorrow. Use this checklist before choosing a provider.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                @foreach([
+                    ['Check Server Resources','Look at the CPU, RAM, storage, and PHP resources included with the plan. A WooCommerce store needs enough capacity to handle dynamic requests, database activity, plugins, and customer traffic.'],
+                    ['Choose Fast Storage','NVMe SSD storage can provide faster data access than traditional storage. This can help your store respond more quickly when loading website files and retrieving data.'],
+                    ['Check Caching','Caching reduces the amount of work your server needs to perform for repeated requests. Make sure the hosting environment supports caching that works properly with WooCommerce\'s dynamic pages.'],
+                    ['Check CDN Availability','A CDN can deliver static website resources from servers closer to your visitors. This is particularly useful when customers access your store from different locations.'],
+                    ['Look at Security','Check for essential protection such as SSL, firewalls, malware protection, DDoS protection, and regular backups. Ecommerce stores handle valuable customer and business information, so security should never be an afterthought.'],
+                    ['Check Scalability','Your hosting should be able to grow with your store. Look for flexible resources or upgrade options that can accommodate increasing traffic, products, and order volumes.'],
+                    ['Check Migration Support','Moving an existing WooCommerce store can involve transferring files, databases, configurations, and other store data. Free migration assistance can make the transition considerably easier.'],
+                    ['Evaluate Technical Support','When your store is online, hosting problems can quickly become business problems. Look for responsive 24/7 technical support that can help when something goes wrong.'],
+                    ['Check Uptime','Reliable availability matters for ecommerce. Review the provider\'s uptime commitment and understand what infrastructure and monitoring are used to keep websites accessible.'],
+                    ['Compare Total Value','Don\'t compare hosting plans on price alone. Consider the resources, performance features, security, backups, migration assistance, support, and scalability included in the package. The best WooCommerce hosting is the one that provides the right overall value for your store\'s needs.']
+                ] as $c)
+                    <div class="wcm-card p-6 flex gap-4">
+                        <div class="wcm-num shrink-0">{{ $loop->iteration }}</div>
+                        <div>
+                            <h3 class="font-black mb-2">{{ $c[0] }}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">{{ $c[1] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+@include('partials.global-datacenters-contact')
+
+    {{-- TESTIMONIALS --}}
+    @include('partials.customer-testimonials')
+
+
+    {{-- MORE THAN HOSTING --}}
+    <section class="wcm-s-more pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <h2 class="text-3xl md:text-4xl font-black mb-4 max-w-3xl">More Than Hosting for Your WooCommerce Store</h2>
+            <p class="text-lg text-slate-600 max-w-3xl mb-10 leading-relaxed">Your hosting should make running an online store easier, not add another technical burden. CloudCareHost brings together the performance, security, reliability, and support WooCommerce stores need, with flexible resources that can keep pace as the business grows.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                @foreach([
+                    ['Performance','Get a performance-focused hosting environment with NVMe SSD storage, LiteSpeed, caching, and Cloudflare CDN to help your store load quickly and respond smoothly.','fa-gauge-high'],
+                    ['Security','Protect your store with SSL, web application firewall protection, malware protection, DDoS protection, and automated backups.','fa-shield-halved'],
+                    ['Reliability','Keep your store available for customers with dependable infrastructure designed to support consistent website performance.','fa-server'],
+                    ['Migration','Moving from another host? CloudCareHost provides free migration assistance to help transfer your existing WooCommerce store with less hassle.','fa-truck'],
+                    ['Scalability','As your traffic, products, and orders increase, you can upgrade your hosting resources to match your store\'s changing requirements.','fa-layer-group'],
+                    ['Support','Get 24/7 human technical support when you need help with your hosting environment, migration, or technical issues.','fa-headset']
+                ] as $card)
+                    <div class="rounded-2xl bg-gradient-to-br from-slate-50 to-white border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <i class="fas {{ $card[2] }} text-indigo-600 text-xl mb-3"></i>
+                        <h3 class="font-black text-lg mb-2">{{ $card[0] }}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">{{ $card[1] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 3 STEPS --}}
+    <section class="wcm-s-launch pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap">
+            <h2 class="text-3xl md:text-4xl font-black text-center mb-4">Launch Your WooCommerce Store in 3 Simple Steps</h2>
+            <p class="text-lg text-slate-600 text-center max-w-2xl mx-auto mb-12">Getting started doesn't need to be complicated. Choose your hosting, set up your store, and get ready to sell.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                @foreach([
+                    ['Step 1','Choose Your Plan','Pick the CloudCareHost WooCommerce hosting plan that fits your store\'s current needs and expected growth.'],
+                    ['Step 2','Install or Migrate WooCommerce','Start a new WooCommerce store or move your existing website to CloudCareHost with help from our migration team.'],
+                    ['Step 3','Add Products & Start Selling','Customize your storefront, add your products, configure payments and shipping, and launch your store for customers.']
+                ] as $s)
+                    <div class="wcm-offset">
+                        <div class="wcm-card p-8 h-full">
+                            <div class="wcm-num mb-5">{{ $loop->iteration }}</div>
+                            <p class="text-xs font-extrabold uppercase tracking-widest text-violet-700 mb-1">{{ $s[0] }}</p>
+                            <h3 class="text-xl font-black mb-3">{{ $s[1] }}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">{{ $s[2] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+
+    {{-- FAQS --}}
+    <section class="wcm-s-faq pt-2 pb-16 lg:pt-4 lg:pb-24">
+        <div class="wcm-wrap max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-black text-center mb-10">Frequently Asked Questions</h2>
+            <div>
+                @foreach([
+                    ['What is WooCommerce hosting?','WooCommerce hosting is web hosting optimized for WooCommerce stores. It provides the server resources, performance features, security, and scalability needed to run products, carts, checkout, orders, and other ecommerce functions smoothly.'],
+                    ['What is the difference between WordPress hosting and WooCommerce hosting?','WordPress hosting is designed for general WordPress websites, while WooCommerce hosting is better suited to the demands of online stores. WooCommerce hosting typically focuses more on database performance, server resources, caching, security, and handling dynamic ecommerce activity.'],
+                    ['Is WooCommerce hosting suitable for beginners?','Yes. WooCommerce hosting can be a good choice for beginners because it provides a hosting environment designed for online stores without requiring extensive server management. With CloudCareHost, beginners also get technical support when they need assistance.'],
+                    ['Can I migrate my existing WooCommerce website to CloudCareHost?','Yes. CloudCareHost provides free WooCommerce migration assistance to help move your existing store, including its website files and database. The store can be tested before the final DNS switch.'],
+                    ['Does WooCommerce hosting include SSL?','Yes. CloudCareHost WooCommerce hosting includes a free SSL certificate, which encrypts the connection between your website and visitors and helps protect data exchanged during browsing and checkout.'],
+                    ['Can WooCommerce hosting handle high traffic?','Yes, provided the hosting plan has sufficient resources for the traffic and workload. CloudCareHost offers scalable resources, along with performance features such as LiteSpeed, caching, NVMe SSD storage, and Cloudflare CDN to help WooCommerce stores handle increasing demand.'],
+                    ['What hosting is best for a growing WooCommerce store?','The best WooCommerce hosting for a growing store should provide reliable performance, sufficient CPU and RAM, fast storage, caching, security, backups, responsive support, and room to upgrade resources. CloudCareHost combines these capabilities to provide a flexible hosting foundation as your store grows.']
+                ] as $faq)
+                    <div class="wcm-faq-item">
+                        <button type="button" class="wcm-faq-btn">
+                            <span>{{ $faq[0] }}</span>
+                            <i class="fas fa-chevron-down text-violet-700 transition-transform"></i>
+                        </button>
+                        <div class="wcm-faq-content leading-relaxed">{{ $faq[1] }}</div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.wcm-faq-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const item = this.parentElement;
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.wcm-faq-item').forEach(i => i.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        });
+    });
+});
+</script>
+
+@push('schema')
 <script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "ItemList",
-  "name": "WooCommerce Hosting Plans",
-  "itemListElement": [
+{ "@@context": "https://schema.org", "@@type": "ItemList", "name": "WooCommerce Hosting Plans", "itemListElement": [
 @foreach($data as $index => $plan)
-{
-  "@@type": "Product",
-  "position": {{ $index + 1 }},
-  "name": "{{ $plan->name }}",
-  "description": "WooCommerce hosting optimized for online stores, security and speed.",
-  "url": "{{ $plan->product_url }}",
-  "image": "{{ asset('images/woocommerce.webp') }}",
-  "sku": "{{ $plan->slug2 }}",
-  "brand": { "@@type": "Brand", "name": "CloudCareHost" },
-  "offers": {
-    "@@type": "Offer",
-    "priceCurrency": "USD",
-    "price": "{{ $plan->usd_monthly }}",
-    "availability": "https://schema.org/InStock",
-    "url": "{{ $plan->product_url }}"
-  }
-}{{ !$loop->last ? ',' : '' }}
+{ "@@type": "Product", "position": {{ $index + 1 }}, "name": "{{ $plan->name }}", "description": "WooCommerce hosting optimized for online stores, security and speed.", "url": "{{ $plan->product_url }}", "image": "{{ asset('images/vectors/woocommerce-hosting.svg') }}", "sku": "{{ $plan->slug2 }}", "brand": { "@@type": "Brand", "name": "CloudCareHost" }, "offers": { "@@type": "Offer", "priceCurrency": "USD", "price": "{{ $plan->usd_monthly }}", "availability": "https://schema.org/InStock", "url": "{{ $plan->product_url }}" } }{{ !$loop->last ? ',' : '' }}
 @endforeach
-  ]
-}
+] }
 </script>
 @endpush
 @push('schema')
 <script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@@type": "Question",
-      "name": "What is WooCommerce hosting?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "WooCommerce hosting is optimized specifically for WordPress eCommerce stores to improve performance, security, and checkout speed."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Is WooCommerce pre-installed?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. WooCommerce can be installed with one click, and you can request free installation support from our team."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Is this hosting PCI compliant?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. Our WooCommerce hosting environment supports PCI compliance to keep transactions secure."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Can I migrate my existing WooCommerce store?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. We offer free migration for existing WooCommerce stores with zero downtime."
-      }
-    }
-  ]
-}
+{ "@@context": "https://schema.org", "@@type": "FAQPage", "mainEntity": [
+{ "@@type": "Question", "name": "What is WooCommerce hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "WooCommerce hosting is web hosting optimized for WooCommerce stores. It provides the server resources, performance features, security, and scalability needed to run products, carts, checkout, orders, and other ecommerce functions smoothly." } },
+{ "@@type": "Question", "name": "What is the difference between WordPress hosting and WooCommerce hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "WordPress hosting is designed for general WordPress websites, while WooCommerce hosting is better suited to the demands of online stores. WooCommerce hosting typically focuses more on database performance, server resources, caching, security, and handling dynamic ecommerce activity." } },
+{ "@@type": "Question", "name": "Is WooCommerce hosting suitable for beginners?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. WooCommerce hosting can be a good choice for beginners because it provides a hosting environment designed for online stores without requiring extensive server management." } },
+{ "@@type": "Question", "name": "Can I migrate my existing WooCommerce website to CloudCareHost?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. CloudCareHost provides free WooCommerce migration assistance to help move your existing store, including its website files and database." } },
+{ "@@type": "Question", "name": "Does WooCommerce hosting include SSL?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. CloudCareHost WooCommerce hosting includes a free SSL certificate." } },
+{ "@@type": "Question", "name": "Can WooCommerce hosting handle high traffic?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, provided the hosting plan has sufficient resources. CloudCareHost offers scalable resources plus LiteSpeed, caching, NVMe SSD, and Cloudflare CDN." } },
+{ "@@type": "Question", "name": "What hosting is best for a growing WooCommerce store?", "acceptedAnswer": { "@@type": "Answer", "text": "Look for reliable performance, sufficient CPU and RAM, fast storage, caching, security, backups, support, and room to upgrade. CloudCareHost combines these for growing stores." } }
+] }
 </script>
 @endpush
-
+@include('hosting.partials.collection-plans')
 </x-hosting-layout>

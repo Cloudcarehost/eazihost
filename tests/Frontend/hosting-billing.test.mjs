@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const source = fs.readFileSync(new URL('../../resources/views/modern/hosting/partials/collection-plans.blade.php', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('../../resources/views/hosting/partials/collection-plans.blade.php', import.meta.url), 'utf8');
 const cycles = [
     { code: 'monthly', name: '1 Month', months: 1 },
     { code: 'annually', name: '12 Months', months: 12 },

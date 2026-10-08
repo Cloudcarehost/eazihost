@@ -1,913 +1,878 @@
-<x-hosting-layout title="Powerful Dedicated Servers Made Simple"
-    description="Step into the online world with hosting optimized for performance and user-friendliness.">
-    @section('title', 'Dedicated Server Hosting | Powerful & Customizable - CloudCareHost')
-    @section('meta_description', 'Power your business with dedicated servers. Enjoy SSD storage, root access, DDoS protection, and 24/7 support with flexible, scalable plans.')
-    @section('meta_keywords', 'dedicated server hosting, dedicated servers for business, best dedicated hosting, affordable dedicated servers, secure dedicated hosting, managed dedicated servers')
-    @section('meta_author', 'Cloud Care Host')
+<x-hosting-layout title="Dedicated Server Hosting" description="Run demanding websites and applications on fully dedicated hardware with root access, enterprise infrastructure, and 24/7 support.">
+<!-- cch-page-presentation:v2 -->
+@section('title', 'Dedicated Server Hosting | Maximum Power & Control')
+@section('meta_description', 'Take full control with dedicated server hosting built for demanding workloads. Get powerful resources, enterprise-grade security & reliable performance.')
+@section('meta_keywords', 'dedicated server hosting, bare metal server, dedicated servers for business, managed dedicated hosting, enterprise dedicated server, custom dedicated server')
+@section('meta_author', 'CloudCareHost')
 
+@php
+    $startingPrice = null;
+    $maxDiscount = 0;
+    $currencyPrefix = '$';
+    foreach ($data as $plan) {
+        $price = null;
+        $discount = 0;
+        if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
+            $price = $plan->usd_triennially / 36;
+            $discount = $plan->usd_discounted_triennially ?? 0;
+        } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
+            $price = $plan->usd_biennially / 24;
+            $discount = $plan->usd_discounted_biennially ?? 0;
+        } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
+            $price = $plan->usd_annually / 12;
+            $discount = $plan->usd_discounted_annually ?? 0;
+        } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) {
+            $price = $plan->usd_semiannually / 6;
+            $discount = $plan->usd_discounted_semiannually ?? 0;
+        } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) {
+            $price = $plan->usd_quarterly / 3;
+            $discount = $plan->usd_discounted_quarterly ?? 0;
+        } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
+            $price = $plan->usd_monthly;
+            $discount = $plan->usd_discounted_monthly ?? 0;
+        }
+        
+        if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
+            $startingPrice = $price;
+            $maxDiscount = $discount;
+            $currencyPrefix = $plan->usd_prefix ?? $currencyPrefix;
+        }
+    }
+@endphp
 
-    <div class="mb-12">
+<style>
+    /* Dedicated server page styles */
+    .d-page {
+        background: #ffffff;
+        color: #0f172a;
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+        position: relative;
+    }
+    
+    .d-glass-card {
+        background: #ffffff;
+        border: 1px solid #0EA5E9;
+        border-radius: 20px;
+        padding: 2.5rem;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+    .d-glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1), 0 0 20px rgba(14, 165, 233, 0.05);
+        border-color: #0EA5E9;
+    }
 
-        <!-- Hero Section -->
-        <section class="relative overflow-hidden" style="background: #0b0f19;">
-            <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);"></div>
-            <div
-                class="container max-w-screen-xl mx-auto px-4 py-18 flex flex-col lg:flex-row lg:space-x-4 items-center relative z-10">
-                <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left animate__animated animate__fadeInDown">
-                    <h1 class="text-3xl md:text-5xl font-bold font-montserrat text-white mb-6 leading-tight">
-                        Powerful Dedicated Servers Made Simple</h1>
-                    <p class="text-lg text-gray-400 mb-8 animate__animated animate__fadeInDown animate__delay-1s">
-                        Get full control, high speed, and reliable performance, all with friendly support from real
-                        people. CloudCareHost gives
-                        you a server that's 100% yours, perfect for big websites, apps, and businesses that need more.
-                    </p>
+    .c-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #0EA5E9;
+        color: #ffffff !important;
+        border-radius: 12px;
+        padding: 0.85rem 1.75rem;
+        font-weight: 800;
+        border: 1px solid #0EA5E9;
+        box-shadow: 0 6px 14px rgba(14, 165, 233, 0.25);
+        transition: all 0.25s ease;
+    }
+    .c-btn:hover { background: #0284c7; border-color: #0284c7; transform: translateY(-1px); }
+    
+    .d-neon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #0EA5E9;
+        color: #ffffff !important;
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        box-shadow: 0 8px 18px rgba(14, 165, 233, 0.25);
+        transition: all 0.3s ease;
+        border: 1px solid #0EA5E9;
+        position: relative;
+        z-index: 1;
+    }
+    .d-neon-btn:hover { background: #0284c7; border-color: #0284c7; box-shadow: 0 12px 24px rgba(14, 165, 233, 0.35); transform: scale(1.02); }
 
-                    <div
-                        class="flex flex-wrap justify-center mb-8 lg:justify-start gap-3 animate__animated animate__fadeIn animate__delay-2s">
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="text-gray-300 px-4 py-2 rounded-full text-sm font-medium">
-                            Fast & Secure</span>
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="text-gray-300 px-4 py-2 rounded-full text-sm font-medium">
-                            Full Access</span>
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="text-gray-300 px-4 py-2 rounded-full text-sm font-medium">Help When You Need
-                            It</span>
-                        <span style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);" class="text-gray-300 px-4 py-2 rounded-full text-sm font-medium">Easy to Set
-                            Up</span>
-                    </div>
+    .d-btn-solid {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        color: #0EA5E9;
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 800;
+        transition: all 0.3s ease;
+        border: 1px solid #0EA5E9;
+    }
+    .d-btn-solid:hover { background: #0EA5E9; color: #ffffff; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(14,165,233,0.2); }
 
-                    @php
-                        $startingPrice = null;
-                        $maxDiscount = 0;
-                        $currencyPrefix = '$';
-                        
-                        foreach($data as $plan) {
-                            $price = null;
-                            $discount = 0;
-                            
-                            if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
-                                $price = $plan->usd_triennially / 36;
-                                $discount = $plan->usd_discounted_triennially ?? 0;
-                            } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
-                                $price = $plan->usd_biennially / 24;
-                                $discount = $plan->usd_discounted_biennially ?? 0;
-                            } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
-                                $price = $plan->usd_annually / 12;
-                                $discount = $plan->usd_discounted_annually ?? 0;
-                            } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) {
-                                $price = $plan->usd_semiannually / 6;
-                                $discount = $plan->usd_discounted_semiannually ?? 0;
-                            } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) {
-                                $price = $plan->usd_quarterly / 3;
-                                $discount = $plan->usd_discounted_quaterly ?? 0;
-                            } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
-                                $price = $plan->usd_monthly;
-                                $discount = 0;
-                            }
-                            
-                            if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
-                                $startingPrice = $price;
-                                $maxDiscount = $discount;
-                                $currencyPrefix = $plan->usd_prefix;
-                            }
-                        }
-                    @endphp
+    .d-text-gradient {
+        background: linear-gradient(to right, #0EA5E9, #0284c7, #0EA5E9);
+        background-size: 200% auto;
+        color: #0EA5E9;
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: shine 5s linear infinite;
+    }
+    @keyframes shine { to { background-position: 200% center; } }
+    
+    .d-section { padding: 4rem 0; position: relative; z-index: 10; }
+    .d-page > section:not(.section-hero),
+    .d-page .hosting-trust-box { background: #ffffff; background-image: none; }
+    
+    .d-title-lg { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+    .d-title-md { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+    
+    .d-icon-hexagon {
+        width: 60px; height: 60px;
+        background: rgba(0, 240, 255, 0.1);
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        display: flex; align-items: center; justify-content: center;
+        color: #00f0ff; font-size: 1.5rem; margin-bottom: 1.5rem;
+    }
+    
+    
+    /* Kept table styles untouched */
+    .c-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+    .c-table th { padding: 1rem; color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; text-align: left; border-bottom: 2px solid #e2e8f0; }
+    .c-table td { padding: 1.5rem 1rem; background: #ffffff; color: #0f172a; border-bottom: 1px solid #f1f5f9; }
+    .c-table tr { box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+    .c-table tr:hover { transform: translateY(-3px); background: #ffffff; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    .c-table tr td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+    .c-table tr td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+    .c-table .c-btn {
+        white-space: nowrap;
+        width: max-content;
+        flex-shrink: 0;
+    }
+    
+    /* Removed plan price overrides to allow default text colors */
+    
+    .d-step-number {
+        position: absolute; top: -20px; left: -20px;
+        font-size: 8rem; font-weight: 900; color: rgba(255,255,255,0.03);
+        line-height: 1; z-index: -1;
+    }
+</style>
 
-                    @if($startingPrice !== null)
-                        <div class="mb-6 text-left">
-                            <span class="text-xs text-neutral-400 block uppercase tracking-wider mb-1 font-semibold">Starting at</span>
-                            <div class="flex items-baseline gap-2 flex-wrap">
-                                <span class="text-3xl font-extrabold text-white font-montserrat">
-                                    {{ $currencyPrefix }}{{ number_format($startingPrice, 2) }}<span class="text-sm font-normal text-neutral-400">/mo*</span>
-                                </span>
-                                @if($maxDiscount > 0)
-                                    <span class="bg-green-500/10 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full border border-green-500/20">
-                                        Save {{ $maxDiscount }}%
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-                    @endif
+<div class="d-page">
 
-                    <a href="#plansData"
-                        class="btn-accent block w-47 text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
-                        View Hosting Plans
-                    </a>
-                </div>
-
-                <div class="lg:w-1/2 animate__animated animate__fadeInRight animate__delay-1s">
-                    <img src="{{ asset('images/dedicated_hero.png') }}" alt="Cloud Hosting Illustration"
-                        class="max-w-full animate-float">
-                </div>
-            </div>
-        </section>
-
-        <!-- Billing Toggle -->
-        <section class="section-darker py-20">
-            <div id="plansData" class="container max-w-screen-xl mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-center mb-4 text-white">Dedicated Servers Made for
-                    High-Performance Hosting</h2>
-                <p class="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-6">
-                    Power your websites, apps, and business with CloudCareHost Dedicated Servers delivering unmatched
-                    speed, security, and
-                    reliability for ultimate performance and control.
+    {{-- 1. HERO SECTION --}}
+    <section class="bg-hero-gradient section-hero relative pt-8 pb-12 md:pt-12 lg:pb-20 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-sky-100/50 via-white to-white -z-10"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center gap-12">
+            
+            <div class="hosting-hero-copy lg:w-1/2 text-left">
+                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> Bare-Metal Dedicated Servers</h1> <h2 class="d-title-lg mb-6 max-w-4xl text-gray-900">
+                    Dedicated Server <br>Hosting
+                </h2>
+                <p class="text-xl text-slate-500 font-medium mb-10 max-w-lg leading-relaxed">
+                    Get dedicated power, privacy, and control for high-traffic websites, business applications, databases, and demanding workloads with CloudCareHost.
                 </p>
-
-                <div class="flex justify-center mb-8">
-                    <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                        <button data-period="monthly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-indigo-600 text-white">Monthly</button>
-                        <button data-period="quarterly"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            Quarterly @if(($data[0]->usd_discounted_quaterly ?? 0) > 0) (Save {{ $data[0]->usd_discounted_quaterly }}%) @endif
-                        </button>
-                        <button data-period="semiannually"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            Semi-Annually @if(($data[0]->usd_discounted_semiannually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_semiannually }}%) @endif
-                        </button>
-                        <button data-period="annually"
-                            class="px-4 py-2 rounded-md font-medium billing-btn bg-transparent text-gray-400">
-                            Yearly @if(($data[0]->usd_discounted_annually ?? 0) > 0) (Save {{ $data[0]->usd_discounted_annually }}%) @endif
-                        </button>
+                @if($startingPrice !== null)
+                <div class="mb-8" data-hosting-starting-price>
+                    <span class="text-xs uppercase tracking-wider font-bold text-slate-500 block mb-1">Starting From</span>
+                    <div class="hosting-hero-price flex items-baseline gap-3 flex-wrap">
+                        <span class="text-4xl font-extrabold text-gray-900"><span data-starting-price-amount>{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}</span><span class="text-lg text-slate-500 font-normal">/mo</span></span>
+                        @if($maxDiscount > 0)
+                        <span class="inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded" data-starting-price-saving>Save {{ (int) round($maxDiscount) }}%</span>
+                        @endif
                     </div>
                 </div>
+                @endif
+                <div class="hosting-hero-actions flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#plans" class="d-neon-btn group">
+                        Launch your server <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($data as $plan)
-                        <div class="plan-card" data-plan="{{ $plan->slug2 }}">
-                            <div
-                                class="plan-card-dark rounded-3xl overflow-hidden transition-all duration-300">
-                                <div class="p-6">
-                                    <div class="flex justify-between items-start mb-4">
-                                        <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
-                                        @if($loop->first)
-                                            <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Popular</span>
-                                        @elseif($loop->index == 1)
-                                            <span
-                                                class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">BEST
-                                                VALUE</span>
-                                        @endif
-                                    </div>
+            <div class="lg:w-1/2 relative">
+                <div class="absolute inset-0 bg-cyan-500/20 blur-[100px] rounded-full"></div>
+                <x-site-image media-key="dedicated-server.hero.primary" id="hero" class="w-full relative z-10 drop-shadow-xl hover:-translate-y-2 transition-transform duration-700" loading="eager" />
+            </div>
 
-                                    <!-- Discount Badge - Only show for non-monthly periods -->
-                                    <div
-                                        class="bg-red-500 text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-3 discount-badge hidden">
-                                        Save <span class="discount-percent">{{ $plan->usd_discounted_annually }}</span>%
-                                    </div>
+        </div>
+    </section>
 
-                                    <div class="mb-6">
-                                        <div class="text-3xl font-bold mb-1 text-white">
-                                            <span class="plan-price" data-monthly="{{ $plan->usd_monthly }}"
-                                                data-quarterly="{{ $plan->usd_quarterly }}"
-                                                data-semiannually="{{ $plan->usd_semiannually }}"
-                                                data-annually="{{ $plan->usd_annually }}"
-                                                data-curr="{{ $plan->usd_prefix }}">{{ $plan->usd_prefix }}{{ $plan->usd_monthly }}</span>
-                                            <span class="text-sm font-normal text-gray-500">/mo</span>
+    {{-- TRUST STRIP --}}
+    <section class="hosting-trust-strip">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="hosting-trust-box">
+                <div class="hosting-trust-grid">
+                    <div class="hosting-trust-item"><i class="fas fa-microchip"></i><span>Dedicated Resources</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-server"></i><span>Enterprise-Grade Hardware</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-shield-alt"></i><span>Secure Data Centers</span></div>
+                    <div class="hosting-trust-item"><i class="fas fa-headset"></i><span>24/7 Expert Support</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 2. WHAT IS DEDICATED SERVER HOSTING? --}}
+    <section class="d-section relative">
+
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="d-glass-card border-l-4 border-l-cyan-400 p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-visible">
+                <div class="lg:w-1/2 relative">
+
+                    <img src="{{ asset('images/What Is Dedicated Server Hosting.webp') }}" alt="What Is Dedicated Server Hosting?" width="800" height="600" class="w-full h-auto max-w-lg mx-auto relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:-translate-y-2 transition-transform duration-500" loading="lazy" decoding="async">
+                </div>
+                <div class="lg:w-1/2 text-left">
+                    <h2 class="d-title-md mb-6">What Is Dedicated <span class="text-gray-900">Server Hosting?</span></h2>
+                    <p class="text-slate-600 font-medium text-lg leading-relaxed mb-6">
+                        Dedicated server hosting is a type of web hosting where one customer gets an entire physical server instead of sharing its resources with other users.
+                    </p>
+                    <p class="text-slate-600 font-medium text-lg leading-relaxed">
+                        You get dedicated CPU, RAM, storage, bandwidth, and full server-level control, making dedicated servers suitable for high-traffic websites, business applications, databases, and resource-intensive workloads.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 3. PLANS --}}
+    <section id="plans" class="d-section relative z-20">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <h2 class="d-title-md mb-4">Choose the Right <span>Dedicated Server</span> for Your Workload</h2>
+                <p class="text-lg text-slate-500">Scale vertically with our fully customizable bare-metal setups.</p>
+            </div>
+
+            <!-- Billing Toggle -->
+            <div class="flex justify-center mb-8">
+                <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
+                    @include('components.billing-cycle-buttons', [
+                        'buttonClass' => 'clay-billing-btn px-4 py-2 rounded-md font-medium',
+                        'activeExtraClass' => 'active',
+                    ])
+                </div>
+            </div>
+
+            <!-- Plan Table -->
+            <div class="overflow-x-auto pb-4">
+                <table class="c-table min-w-[1000px]">
+                    <thead>
+                        <tr>
+                            <th>Plan Category</th>
+                            <th>Processor</th>
+                            <th>RAM</th>
+                            <th>Storage</th>
+                            <th>Bandwidth</th>
+                            <th>Best For</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($data as $plan)
+                            @php
+                                $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
+                                $features = is_array($features) ? $features : [];
+                                $catText = "Entry Dedicated Server";
+                                if ($loop->iteration === 2) $catText = "Business Dedicated Server";
+                                if ($loop->iteration === 3) $catText = "High-Performance Dedicated Server";
+                                if ($loop->iteration >= 4) $catText = "Enterprise Dedicated Server";
+                            @endphp
+                            <tr class="plan-row group" data-plan="{{ $plan->slug2 ?? '' }}">
+                                <td>
+                                    <div class="font-extrabold text-gray-900 text-lg mb-1">{{ $plan->name }}</div>
+                                    <div class="text-xs font-bold text-sky-600 uppercase tracking-wider">{{ $catText }}</div>
+                                    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+                                        <div class="text-xs font-bold text-sky-600 uppercase tracking-wider">{{ $plan->badge_text }}</div>
+                                    @endif
+                                </td>
+                                <td class="font-semibold text-slate-700">{{ $features[0] ?? '-' }}</td>
+                                <td class="font-semibold text-slate-700">{{ $features[1] ?? '-' }}</td>
+                                <td class="font-semibold text-slate-700">{{ $features[2] ?? '-' }}</td>
+                                <td class="font-semibold text-slate-700">{{ $features[4] ?? ($features[3] ?? '-') }}</td>
+                                <td>
+                                    <span class="inline-block px-3 py-1 bg-white rounded-lg text-sm font-semibold text-slate-600 shadow-sm border border-slate-200">
+                                        {{ $loop->first ? 'Websites' : ($loop->last ? 'Enterprise Apps' : 'Business DBs') }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="flex flex-col">
+                                        <div class="text-2xl font-extrabold text-gray-900 plan-price" 
+                                            data-monthly="{{ $plan->usd_monthly ?? 0 }}" 
+                                            data-quarterly="{{ $plan->usd_quarterly ?? '' }}" 
+                                            data-semiannually="{{ $plan->usd_semiannually ?? '' }}" 
+                                            data-annually="{{ $plan->usd_annually ?? 0 }}" 
+                                            data-biennially="{{ $plan->usd_biennially ?? 0 }}" 
+                                            data-triennially="{{ $plan->usd_triennially ?? 0 }}" 
+                                            data-curr="{!! $plan->usd_prefix ?? '$' !!}">
+                                            {!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}
                                         </div>
-                                        <p class="text-sm text-gray-500 plan-total" data-monthly="Billed monthly"
-                                            data-quarterly="{{ $plan->usd_prefix }}{{ $plan->usd_quarterly }} billed quarterly"
-                                            data-semiannually="{{ $plan->usd_prefix }}{{ $plan->usd_semiannually }} billed semi-annually"
-                                            data-annually="{{ $plan->usd_prefix }}{{ $plan->usd_annually }} billed yearly">
-                                            Billed monthly
-                                        </p>
-                                        <div class="text-xs text-gray-500 line-through mt-1 original-price" data-monthly=""
-                                            data-quarterly="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 3, 2) }}"
-                                            data-semiannually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 6, 2) }}"
-                                            data-annually="Originally {{ $plan->usd_prefix }}{{ number_format($plan->usd_monthly * 12, 2) }}">
-                                        </div>
+                                        <div class="text-xs text-slate-500 font-medium plan-total">Billed monthly</div>
+                                        <div class="text-xs text-emerald-600 font-bold discount-badge hidden mt-1 bg-emerald-100 rounded px-2 py-0.5 w-fit">Save <span class="discount-percent">0</span>%</div>
                                     </div>
+                                </td>
+                                <td>
+                                    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="c-btn !px-6 !py-2 !text-sm group-hover:scale-105">Deploy</a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center font-bold text-slate-500 py-8">Loading plans...</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
 
-                                    <ul class="space-y-2 mb-6">
-                                        @php
-    $features = json_decode($plan->features_json);
-                                        @endphp
-                                        @foreach($features as $feature)
-                                            <li class="flex items-start">
-                                                <i class="fas fa-check-circle text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                                <span class="text-gray-400">{{ $feature }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
+        </div>
+    </section>
 
-                                    <a href="{{ $plan->product_url }}"
-                                        class="btn-accent block w-full text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
-                                        Get Started
-                                    </a>
+        {{-- 5. WHEN IS IT TIME TO CHOOSE --}}
+    <section class="d-section relative">
 
-                                    <!-- Other Billing Options -->
-                                    <div class="mt-4 text-xs text-gray-500">
-                                        @if(($plan->usd_discounted_quaterly ?? 0) > 0)
-                                        <div class="flex justify-between py-1 border-b border-gray-700/50">
-                                            <span>Quarterly</span>
-                                            <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_quarterly }} <span
-                                                    class="text-red-400">({{ $plan->usd_discounted_quaterly }}%
-                                                    OFF)</span></span>
-                                        </div>
-                                        @endif
-                                        <div class="flex justify-between py-1">
-                                            <span>Semi-Annually</span>
-                                            <span class="font-medium">{{ $plan->usd_prefix }}{{ $plan->usd_semiannually }} <span
-                                                    class="text-red-400">({{ $plan->usd_discounted_semiannually }}%
-                                                    OFF)</span></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="d-title-md mb-6 pt-4">When Is It Time to <span>Choose a Dedicated Server?</span></h2>
+                <p class="text-lg text-slate-500">Choose a dedicated server when your website or application needs more performance, control, security, or resources than shared or VPS hosting can provide.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-cyan-400">
+                    <div class="d-icon-hexagon text-cyan-400"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Your Website Receives High Traffic</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Handle high visitor volumes and traffic spikes with dedicated CPU, RAM, storage, and network resources.</p>
+                </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-purple-400">
+                    <div class="d-icon-hexagon text-purple-400"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Your Application Needs Consistent Performance</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Run eCommerce stores, SaaS platforms, databases, and business applications with predictable access to server resources.</p>
+                </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-emerald-400">
+                    <div class="d-icon-hexagon text-cyan-400"><i class="fas fa-sliders-h"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">You Need More Control</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Get root or administrator access and configure the operating system, software, and server environment to match your workload.</p>
+                </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-pink-400 lg:col-span-1 md:col-span-2">
+                    <div class="d-icon-hexagon text-pink-400"><i class="fas fa-shield-virus"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Your Workload Requires Strong Security</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Keep your workloads isolated on physical hardware and apply server-level security controls based on your requirements.</p>
+                </div>
+                <div class="d-glass-card group border-t-2 border-t-transparent hover:border-t-yellow-400 lg:col-span-2 md:col-span-2">
+                    <div class="d-icon-hexagon text-yellow-400"><i class="fas fa-database"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">You Run Resource-Intensive Applications</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Support demanding workloads such as large databases, virtualization, analytics, media processing, and other CPU or memory-intensive applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+{{-- 6. WHY CHOOSE CLOUDCAREHOST --}}
+    <section class="d-section bg-white">
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <h2 class="d-title-md text-gray-900 mb-6 text-center max-w-4xl mx-auto">Why Choose CloudCareHost <span class="text-gray-900">Dedicated Server</span> Hosting?</h2>
+            <p class="text-lg text-slate-500 text-center max-w-3xl mx-auto mb-16">A dedicated server gives your business the freedom to use an entire physical machine for your own workloads. CloudCareHost combines dedicated hardware, server-level control, fast infrastructure, and technical support to give you a hosting environment built around performance and reliability.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach([
+                    ['Dedicated Resources & Strong Isolation', 'Get your own physical server with dedicated CPU, RAM, storage, and network resources. Your workloads are isolated from other customers, so their activity does not consume your server resources.', 'fa-server', 'cyan', 'from-cyan-500/20 to-transparent'],
+                    ['Powerful Performance for Demanding Workloads', 'Run high-traffic websites, databases, eCommerce platforms, SaaS applications, and other resource-intensive workloads with dedicated processing and memory capacity.', 'fa-bolt', 'purple', 'from-purple-500/20 to-transparent'],
+                    ['Fast SSD & NVMe Storage', 'High-speed SSD or NVMe storage provides quick data access and faster file operations, helping applications, databases, and websites remain responsive under demanding workloads.', 'fa-hdd', 'emerald', 'from-emerald-500/20 to-transparent'],
+                    ['Full Root Access & Server Control', 'Configure your server around your requirements with root or administrative access. Install applications, manage services, adjust security settings, and customize the operating environment.', 'fa-terminal', 'pink', 'from-pink-500/20 to-transparent'],
+                    ['Flexible Hardware Configurations', 'Choose CPU, RAM, storage, and other server specifications according to your workload. As your requirements change, you can move to a configuration with greater capacity.', 'fa-cogs', 'yellow', 'from-yellow-500/20 to-transparent'],
+                    ['Reliable Network & 24/7 Technical Support', 'Keep applications connected with reliable network infrastructure and get technical assistance around the clock for server-related configuration, troubleshooting, and hosting concerns.', 'fa-network-wired', 'blue', 'from-blue-500/20 to-transparent'],
+                ] as $ben)
+                <div class="bg-gradient-to-b {{ $ben[4] }} p-[1px] rounded-2xl overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <div class="bg-white h-full rounded-2xl p-8 relative overflow-hidden">
+                        <div class="w-16 h-16 rounded-full bg-{{ $ben[3] }}-500/10 flex items-center justify-center text-{{ $ben[3] }}-400 text-2xl mb-6 shadow-[0_0_20px_rgba(var(--tw-colors-{{ $ben[3] }}-500),_0.2)]">
+                            <i class="fas {{ $ben[2] }}"></i>
                         </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">{{ $ben[0] }}</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">{{ $ben[1] }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 6. ENTERPRISE HARDWARE --}}
+    <section class="d-section relative bg-white">
+
+        
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="d-title-md mb-6"><span>Enterprise-Grade Hardware</span> Built for Demanding Workloads</h2>
+                <p class="text-lg text-slate-500 font-medium">CloudCareHost Dedicated Servers use server-grade hardware designed for workloads that need consistent performance, fast data access, and reliable operation.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+                <!-- Left Features -->
+                <div class="lg:col-span-4 space-y-6">
+                    @foreach([
+                        ['Intel & AMD Server Processors', 'Choose from available Intel Xeon and AMD EPYC processor configurations built for demanding applications, databases, virtualization, and high-traffic websites.', 'fa-microchip', 'cyan'],
+                        ['ECC Memory', 'ECC RAM can detect and correct certain memory errors, helping maintain data integrity and reliable operation during long-running server workloads.', 'fa-memory', 'purple']
+                    ] as $hw)
+                    <div class="bg-white border border-slate-300 rounded-2xl p-6 backdrop-blur-sm lg:text-right hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-{{ $hw[3] }}-500/20 inline-flex items-center justify-center text-{{ $hw[3] }}-400 text-xl mb-4 lg:float-right lg:ml-4">
+                            <i class="fas {{ $hw[2] }}"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 clear-none">{{ $hw[0] }}</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed clear-right">{{ $hw[1] }}</p>
+                    </div>
                     @endforeach
-                    <div class="plan-card" data-plan="dedicated-custom">
-                        <div
-                            class="plan-card-dark rounded-3xl overflow-hidden transition-all duration-300">
-                            <div class="p-6">
-                                <div class="flex justify-between items-start mb-4">
-                                    <h3 class="text-xl font-bold text-white">Custom Dedicated Hosting</h3>
-                                    <span
-                                        class="bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded">Enterprise</span>
-                                </div>
+                </div>
+                
+                <!-- Center Image -->
+                <div class="lg:col-span-4 rounded-3xl overflow-hidden border border-slate-300 relative shadow-[0_0_50px_rgba(0,240,255,0.2)]">
 
-                                <div class="mb-6">
-                                    <div class="text-3xl font-bold mb-1 text-white">
-                                        <span class="plan-price">Custom Pricing</span>
-                                    </div>
-                                    <p class="text-sm text-gray-500 plan-total">Tailored to your business needs</p>
-                                </div>
+                        <img src="{{ asset('images/Enterprise Grade Hardware.webp') }}" alt="Enterprise Grade Hardware" width="800" height="600" class="w-full h-full object-cover relative z-0 transform hover:scale-110 transition-transform duration-1000" loading="lazy" decoding="async">
+                </div>
 
-                                <ul class="space-y-2 mb-6">
-                                    <li class="flex items-start">
-                                        <i class="fas fa-cogs text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                        <span class="text-gray-400">Customizable CPU, RAM & Storage</span>
-                                    </li>
-                                    <li class="flex items-start">
-                                        <i class="fas fa-server text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                        <span class="text-gray-400">Dedicated Bare-Metal Servers</span>
-                                    </li>
-                                    <li class="flex items-start">
-                                        <i class="fas fa-network-wired text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                        <span class="text-gray-400">High-Speed Network & Bandwidth</span>
-                                    </li>
-                                    <li class="flex items-start">
-                                        <i class="fas fa-shield-alt text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                        <span class="text-gray-400">Advanced Security & DDoS Protection</span>
-                                    </li>
-                                    <li class="flex items-start">
-                                        <i class="fas fa-life-ring text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                        <span class="text-gray-400">24/7 Expert Support</span>
-                                    </li>
-                                    <li class="flex items-start">
-                                        <i class="fas fa-sync-alt text-indigo-400 mt-1 mr-2 text-sm"></i>
-                                        <span class="text-gray-400">Flexible Upgrade Options</span>
-                                    </li>
-                                </ul>
-
-                                <a href="https://clients.cloudcarehost.com/contact.php"
-                                    class="btn-accent block w-full text-white text-center py-2 px-4 rounded-lg font-medium transition-colors">
-                                    Contact Us for Custom Plan
-                                </a>
-
-                                <!-- Info Note -->
-                                <div class="mt-4 text-xs text-gray-500">
-                                    <p>Get a personalized quote based on your requirements. Perfect for businesses,
-                                        enterprises, and high-traffic websites.</p>
-                                </div>
-                            </div>
+                <!-- Right Features -->
+                <div class="lg:col-span-4 space-y-6">
+                    @foreach([
+                        ['NVMe SSD Storage', 'NVMe SSDs provide lower storage latency and faster data access than traditional hard drives, making them well suited to databases, applications, and busy websites.', 'fa-bolt', 'emerald'],
+                        ['RAID Storage Options', 'RAID combines multiple drives to provide different levels of performance, redundancy, or both. The suitable RAID level depends on your workload and storage requirements.', 'fa-layer-group', 'yellow']
+                    ] as $hw)
+                    <div class="bg-white border border-slate-300 rounded-2xl p-6 backdrop-blur-sm hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-{{ $hw[3] }}-500/20 flex items-center justify-center text-{{ $hw[3] }}-400 text-xl mb-4">
+                            <i class="fas {{ $hw[2] }}"></i>
                         </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">{{ $hw[0] }}</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">{{ $hw[1] }}</p>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center max-w-5xl mx-auto">
+                <div class="d-glass-card !p-8 border-t-2 border-t-cyan-500">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-network-wired text-cyan-400 mr-2"></i> High-Speed Network</h3>
+                    <p class="text-slate-500">Fast network connectivity helps websites and applications handle traffic efficiently. Available bandwidth and port speeds depend on the selected server configuration.</p>
+                </div>
+                <div class="d-glass-card !p-8 border-t-2 border-t-purple-500">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-server text-purple-400 mr-2"></i> Data Center Infrastructure</h3>
+                    <p class="text-slate-500">Dedicated servers operate within controlled data-center environments supported by power and network redundancy, cooling, physical security, and monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 7. CUSTOM CONFIG LIST --}}
+    <section class="d-section overflow-hidden">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div class="bg-white relative rounded-[3rem] border border-slate-200 shadow-2xl p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-16">
+                <!-- Abstract Bg Glow -->
+
+                
+                <div class="lg:w-1/2 text-center lg:text-left relative z-10">
+                    <h2 class="d-title-md mb-6"><span>Build a Dedicated Server</span> Around Your Requirements</h2>
+                    <p class="text-lg text-slate-500 font-medium mb-10 leading-relaxed">Every workload has different hardware needs. CloudCareHost lets you choose a dedicated server configuration based on your applications, traffic, storage requirements, and level of control.</p>
+                    
+                    <a href="{{ route('contact') }}" class="d-neon-btn text-lg mb-8">Build Your Custom Dedicated Server</a>
+                </div>
+                <div class="lg:w-1/2 grid grid-cols-2 gap-4 relative z-10">
+                    @foreach([
+                        'CPU / Processor', 'CPU Cores', 'RAM Capacity', 'Storage Type', 
+                        'Storage Capacity', 'RAID Configuration', 'Operating System', 
+                        'Control Panel', 'Bandwidth', 'IP Addresses', 'Security Options', 'Management Level'
+                    ] as $conf)
+                    <div class="px-4 py-3 bg-white backdrop-blur-none rounded-xl border border-slate-300 font-bold text-slate-600 text-sm flex items-center gap-3 transition-colors hover:border-pink-500/50 hover:bg-white">
+                        <i class="fas fa-check-circle text-pink-500"></i> {{ $conf }}
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 8. WORKLOADS --}}
+    <section class="d-section bg-white">
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="d-title-md mb-6">Dedicated Servers for <span class="text-gray-900">High-Demand Applications</span> and Workloads</h2>
+                <p class="text-lg text-slate-500">A dedicated server gives demanding workloads access to an entire physical machine. Whether you are running a busy online store, managing large databases, or building business applications, dedicated infrastructure provides the resources and control these environments often require.</p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                @foreach([
+                    ['High-Traffic Websites', 'Handle large visitor volumes and traffic spikes with dedicated CPU, memory, storage, and network resources.', 'fa-users'],
+                    ['E-Commerce Stores', 'Support busy online stores, product catalogs, payment systems, and database-driven workloads with predictable server resources.', 'fa-shopping-cart'],
+                    ['Databases', 'Run resource-intensive databases with dedicated processing power, memory, and fast storage for demanding read and write operations.', 'fa-database'],
+                    ['SaaS Applications', 'Host customer-facing SaaS platforms that need consistent performance, application isolation, and room to scale.', 'fa-cloud'],
+                    ['Virtualization', 'Use dedicated physical hardware as a foundation for virtual machines and isolated application environments, subject to the server\'s available resources.', 'fa-network-wired'],
+                    ['Media & Streaming Platforms', 'Support media libraries, video processing, file delivery, and other workloads that require substantial storage and network capacity.', 'fa-video'],
+                    ['Enterprise Applications', 'Run internal business software, APIs, ERP systems, CRM platforms, and other applications that benefit from dedicated infrastructure.', 'fa-building'],
+                    ['Development & Testing Environments', 'Create controlled environments for developing, testing, staging, and deploying applications without competing for resources on shared hosting.', 'fa-code-branch'],
+                ] as $wl)
+                <div class="flex items-start gap-4 pb-6 border-b border-slate-200 hover:-translate-y-1 transition-transform group cursor-pointer">
+                    <div class="w-12 h-12 shrink-0 rounded-full bg-white flex items-center justify-center text-cyan-600 text-xl group-hover:bg-cyan-500 group-hover:text-white transition-colors shadow-sm">
+                        <i class="fas {{ $wl[2] }}"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">{{ $wl[0] }}</h3>
+                        <p class="text-sm text-slate-500 font-medium leading-relaxed">{{ $wl[1] }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 9. MANAGED VS UNMANAGED & COMPARISONS --}}
+    <section class="d-section relative bg-white !pt-4">
+
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            
+            <div class="mb-24">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <h2 class="d-title-md text-gray-900 mb-4">Managed or Unmanaged Dedicated Server: <br><span>Which One Is Right for You?</span></h2>
+                    <p class="text-lg text-slate-500">The main difference is who manages the server. With managed dedicated hosting, the provider handles key server administration tasks, while unmanaged hosting gives you greater responsibility and control over the server environment.</p>
+                </div>
+
+                <div class="overflow-x-auto pb-4 max-w-4xl mx-auto">
+                    <table class="c-table w-full">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Managed</th>
+                                <th>Unmanaged</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-bold text-gray-900">Hardware Management</td><td>Provider handles hardware-level issues</td><td>Customer manages the server environment</td></tr>
+                            <tr><td class="font-bold text-gray-900">OS Management</td><td>Installation, configuration, and assistance</td><td>Customer handles OS administration</td></tr>
+                            <tr><td class="font-bold text-gray-900">Server Updates</td><td>Provider-assisted or managed</td><td>Customer responsibility</td></tr>
+                            <tr><td class="font-bold text-gray-900">Security Management</td><td>Provider assistance with server security</td><td>Customer manages security</td></tr>
+                            <tr><td class="font-bold text-gray-900">Monitoring</td><td>Provider monitoring and support may be included</td><td>Customer monitors the server</td></tr>
+                            <tr><td class="font-bold text-gray-900">Technical Knowledge Required</td><td>Basic to intermediate</td><td>Advanced</td></tr>
+                            <tr><td class="font-bold text-gray-900">Best For</td><td>Businesses that want technical assistance</td><td>Experienced system administrators and developers</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="flex flex-col md:flex-row rounded-3xl overflow-hidden border border-slate-200 mt-8 max-w-4xl mx-auto shadow-sm">
+                    <div class="flex-1 bg-white p-8 lg:p-10 relative group hover:bg-white transition-colors cursor-pointer">
+
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Choose Managed Hosting</h3>
+                        <p class="text-slate-500 text-sm">Choose managed hosting if you want help with server administration, updates, monitoring, troubleshooting, and routine maintenance while your team focuses on the application or business.</p>
+                    </div>
+                    <div class="flex-1 bg-white p-8 lg:p-10 relative group hover:bg-white transition-colors cursor-pointer">
+
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Choose Unmanaged Hosting</h3>
+                        <p class="text-slate-500 text-sm">Unmanaged hosting suits developers, system administrators, and businesses with the technical expertise to configure, secure, update, and maintain their own server.</p>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const billingButtons = document.querySelectorAll('.billing-btn');
-                const defaultPeriod = 'monthly';
+            <div>
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <h2 class="d-title-md text-gray-900 mb-4">Dedicated Server vs <span class="text-gray-900">VPS</span> vs <span class="text-gray-900">Cloud Hosting</span></h2>
+                    <p class="text-lg text-slate-500">The right hosting environment depends on how much hardware control, scalability, and predictable performance your workload requires.</p>
+                </div>
 
-                // Function to safely get element or return null
-                function safeQuerySelector(selector, parent = document) {
-                    try {
-                        return parent.querySelector(selector);
-                    } catch (e) {
-                        console.error('Error selecting element:', e);
-                        return null;
-                    }
-                }
-
-                // Function to update all plan prices
-                function updatePrices(period) {
-                    // Update button styles
-                    billingButtons.forEach(btn => {
-                        if (btn && btn.dataset.period === period) {
-                            btn.classList.remove('bg-transparent', 'text-gray-400');
-                            btn.classList.add('bg-indigo-600', 'text-white');
-                        } else if (btn) {
-                            btn.classList.remove('bg-indigo-600', 'text-white');
-                            btn.classList.add('bg-transparent', 'text-gray-400');
-                        }
-                    });
-
-                    // Update plan prices - safely handle cases where elements might not exist
-                    const planCards = document.querySelectorAll('.plan-card');
-
-                    planCards.forEach(card => {
-                        if (!card) return;
-
-                        const priceElement = safeQuerySelector('.plan-price', card);
-                        const totalElement = safeQuerySelector('.plan-total', card);
-                        const originalPriceElement = safeQuerySelector('.original-price', card);
-                        const discountBadge = safeQuerySelector('.discount-badge', card);
-
-                        // Check if all required elements exist
-                        if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) {
-                            console.warn('Missing pricing elements in plan card');
-                            return;
-                        }
-
-                        // Get the price data from data attributes
-
-                        const curr = priceElement.dataset.curr;
-                        const monthlyPrice = parseFloat(priceElement.dataset.monthly);
-                        const periodPrice = parseFloat(priceElement.dataset[period]);
-                        console.log("Hitesh", curr);
-                        // Validate prices
-                        if (isNaN(monthlyPrice) || isNaN(periodPrice)) {
-                            console.error('Invalid price data for period:', period);
-                            return;
-                        }
-
-                        // Calculate the equivalent monthly price for display
-                        let months = 1;
-                        if (period === 'quarterly') months = 3;
-                        if (period === 'semiannually') months = 6;
-                        if (period === 'annually') months = 12;
-                        if (period === 'biennially') months = 24;
-                        if (period === 'triennially') months = 36;
-
-                        const equivalentMonthlyPrice = (periodPrice / months).toFixed(2);
-
-                        // Update the displayed price
-                        priceElement.textContent = `${curr}${equivalentMonthlyPrice}`;
-
-                        // Update the billing description
-                        if (totalElement.dataset[period]) {
-                            totalElement.textContent = totalElement.dataset[period];
-                        }
-
-                        // Update the original price if applicable
-                        if (originalPriceElement.dataset[period]) {
-                            originalPriceElement.textContent = originalPriceElement.dataset[period];
-                        } else {
-                            originalPriceElement.textContent = '';
-                        }
-
-                        // Show/hide discount badge for non-monthly periods
-                        if (period === 'monthly') {
-                            discountBadge.classList.add('hidden');
-                        } else {
-                            // Calculate the actual discount percentage
-                            const fullPrice = monthlyPrice * months;
-                            const discountPercent = Math.round(Math.max(0, (1 - (periodPrice / fullPrice)) * 100));
-
-                            const discountPercentElement = safeQuerySelector('.discount-percent', discountBadge);
-                            if (discountPercentElement) {
-                                discountPercentElement.textContent = discountPercent;
-                            }
-
-                            if (discountPercent > 0) {
-                                discountBadge.classList.remove('hidden');
-                            } else {
-                                discountBadge.classList.add('hidden');
-                            }
-                        }
-                    });
-                }
-
-                // Set up click events for billing period buttons
-                billingButtons.forEach(button => {
-                    if (button) {
-                        button.addEventListener('click', function () {
-                            const period = this.dataset.period;
-                            updatePrices(period);
-                        });
-                    }
-                });
-
-                // Initialize with default period only if we have billing buttons
-                if (billingButtons.length > 0) {
-                    updatePrices(defaultPeriod);
-                }
-            });
-
-            // Handle currency API errors gracefully
-            if (typeof loadCurrencies === 'function') {
-                // Wrap the currency loading in a try-catch
-                try {
-                    loadCurrencies();
-                } catch (e) {
-                    console.error('Error loading currencies:', e);
-                    // You might want to hide currency switcher or show a message
-                    const currencySwitcher = document.querySelector('.currency-switcher');
-                    if (currencySwitcher) {
-                        currencySwitcher.style.display = 'none';
-                    }
-                }
-            }
-        </script>
-        <style>
-            .discount-badge.hidden {
-                display: none !important;
-            }
-        </style>
-
-        <!-- Stats Banner Section -->
-        <section class="section-dark py-16">
-            <div style="background: rgba(99, 102, 241, 0.1); border-top: 1px solid rgba(99, 102, 241, 0.2); border-bottom: 1px solid rgba(99, 102, 241, 0.2);" class="py-6">
-                <div class="container max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 text-center gap-6">
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-server text-2xl text-indigo-400"></i>
-                        <span class="font-semibold text-white">99.99% UPTIME</span>
-                    </div>
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-undo text-2xl text-indigo-400"></i>
-                        <span class="font-semibold text-white">MONEY-BACK GUARANTEE</span>
-                    </div>
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-bolt text-2xl text-indigo-400"></i>
-                        <span class="font-semibold text-white">ULTRA-FAST PLATFORM</span>
-                    </div>
+                <div class="overflow-x-auto pb-4 max-w-5xl mx-auto mb-12">
+                    <table class="c-table w-full">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Dedicated Server</th>
+                                <th>VPS Hosting</th>
+                                <th>Cloud Hosting</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-bold text-gray-900">Infrastructure</td><td>Single physical server</td><td>Virtual server on physical infrastructure</td><td>Distributed cloud infrastructure</td></tr>
+                            <tr><td class="font-bold text-gray-900">Resource Type</td><td>Dedicated physical resources</td><td>Allocated virtual resources</td><td>Cloud-based allocated resources</td></tr>
+                            <tr><td class="font-bold text-gray-900">Performance</td><td>High and predictable</td><td>Good and resource-dependent</td><td>Flexible and workload-dependent</td></tr>
+                            <tr><td class="font-bold text-gray-900">Control</td><td>High</td><td>High</td><td>High, depending on platform</td></tr>
+                            <tr><td class="font-bold text-gray-900">Scalability</td><td>Requires hardware upgrade or migration</td><td>Usually easy within platform limits</td><td>Highly flexible</td></tr>
+                            <tr><td class="font-bold text-gray-900">Best For</td><td>Resource-intensive and business-critical workloads</td><td>Growing websites and applications</td><td>Scalable applications and variable workloads</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bg-white border-l-4 border-l-indigo-500 p-6 rounded-r-xl max-w-4xl mx-auto">
+                    <p class="text-slate-600 font-medium text-sm leading-relaxed">A <strong class="text-gray-900">dedicated server</strong> gives you an entire physical machine with dedicated hardware resources and strong control, making it suitable for demanding workloads. A <strong class="text-gray-900">VPS</strong> divides a physical server into isolated virtual environments and is generally more affordable for growing websites and applications. <strong class="text-gray-900">Cloud hosting</strong> uses distributed infrastructure and is designed for flexible scaling. Choose based on your workload, performance requirements, budget, and scalability needs.</p>
                 </div>
             </div>
-        </section>
+            
+        </div>
+    </section>
 
-        <!-- Why Choose CloudCareHost Section -->
-        <section class="py-16 section-darker">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Why Choose CloudCareHost Dedicated Servers?</h2>
-                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">Experience unparalleled performance, security,
-                        and
-                        control with our enterprise-grade dedicated server solutions</p>
+    {{-- 10. SECURITY, PERFORMANCE, ENVIRONMENT --}}
+    <section class="d-section overflow-hidden !pb-4">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            
+            <div class="flex flex-col lg:flex-row gap-16 mb-24 items-center">
+                <div class="lg:w-5/12">
+                    <h2 class="d-title-md mb-6"><span>Dedicated Server Security</span> and Infrastructure Protection</h2>
+                    <p class="text-slate-500 mb-8 font-medium text-lg leading-relaxed">A dedicated server gives you greater control over the security of your physical hosting environment. CloudCareHost supports security practices that help protect the server, applications, data, and administrative access.</p>
                 </div>
+                <div class="lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4 relative">
 
-                <!-- Features Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-
-                    <!-- Feature 1 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-5 group-hover:bg-indigo-500/30 transition-colors">
-                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
-                                </path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-white">Complete Control, Zero Limits</h3>
-                        <p class="text-gray-400">With a dedicated server, you're in charge. Install any software,
-                            customize your
-                            environment, and manage resources your way with no noisy neighbors or restrictions.</p>
+                    @foreach([
+                        ['Dedicated Server Isolation', 'Your workloads run on dedicated physical hardware, reducing exposure to resource and configuration issues caused by other customers sharing the same server.'],
+                        ['DDoS Protection', 'DDoS protection helps detect and mitigate malicious traffic designed to overwhelm your server or network connection.'],
+                        ['Firewall Protection', 'A properly configured firewall can restrict unwanted network traffic and allow only the ports and services your applications need.'],
+                        ['Access Control', 'Control administrative access with strong credentials, limited privileges, secure remote access, and other server-level access policies.'],
+                        ['Operating System Updates', 'Keeping the operating system and installed software patched helps address known security vulnerabilities and reduces avoidable attack risks.'],
+                        ['Backup Options', 'Regular backups provide a recovery point for important websites, applications, databases, and server data. Backup availability and configuration depend on the selected service.']
+                    ] as $sec)
+                    <div class="p-6 bg-white rounded-2xl border border-slate-200 hover:-translate-y-1 transition-all z-10 hover:border-emerald-400 group">
+                        <h4 class="font-bold text-gray-900 mb-2"><i class="fas fa-shield-alt text-emerald-500 mr-2 group-hover:scale-125 transition-transform"></i> {{ $sec[0] }}</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">{{ $sec[1] }}</p>
                     </div>
-
-                    <!-- Feature 2 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-5 group-hover:bg-indigo-500/30 transition-colors">
-                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-white">Unmatched Performance</h3>
-                        <p class="text-gray-400">Our servers are equipped with high-frequency CPUs, DDR4/DDR5 RAM, and
-                            NVMe SSDs
-                            to deliver the power your applications demand.</p>
-                    </div>
-
-                    <!-- Feature 3 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-5 group-hover:bg-indigo-500/30 transition-colors">
-                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-white">Enterprise-Grade Security</h3>
-                        <p class="text-gray-400">We take your data seriously. Every dedicated server includes
-                            hardware-level
-                            isolation, firewall protection, and optional DDoS mitigation.</p>
-                    </div>
-
-                    <!-- Feature 4 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-5 group-hover:bg-indigo-500/30 transition-colors">
-                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-white">Global Datacenter Reach</h3>
-                        <p class="text-gray-400">Deploy your dedicated server closer to your audience. Choose from
-                            multiple
-                            Tier-III+ datacenter locations across the globe.</p>
-                    </div>
-
-                    <!-- Feature 5 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-5 group-hover:bg-indigo-500/30 transition-colors">
-                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-white">Scalable to Fit Any Business</h3>
-                        <p class="text-gray-400">Start with what you need and upgrade anytime. Our dedicated hosting
-                            scales with
-                            your business, ensuring no downtime.</p>
-                    </div>
-
-                    <!-- Feature 6 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-5 group-hover:bg-indigo-500/30 transition-colors">
-                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-white">Expert Support 24/7</h3>
-                        <p class="text-gray-400">Stuck somewhere? Our real engineers are available 24/7 via chat or
-                            ticket.
-                            We're here to assist, from setup to scaling.</p>
-                    </div>
-
-                    <!-- Feature 7 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-5 group-hover:bg-indigo-500/30 transition-colors">
-                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-white">OS & Panel Flexibility</h3>
-                        <p class="text-gray-400">Run the OS of your choice: Linux, Windows, or custom ISOs. Plus, choose
-                            from
-                            popular control panels like cPanel, Plesk, or HestiaCP.</p>
-                    </div>
-
-                    <!-- Feature 8 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-5 group-hover:bg-indigo-500/30 transition-colors">
-                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-white">Automated Backups Available</h3>
-                        <p class="text-gray-400">Safeguard your data with optional daily or weekly backup plans, restore
-                            files
-                            or full system snapshots in just a few clicks.</p>
-                    </div>
+                    @endforeach
                 </div>
-
-                <!-- CTA Button -->
-                <!-- <div class="text-center mt-12">
-                    <a href="#"
-                        class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105">
-                        Explore Dedicated Server Plans
-                    </a>
-                </div> -->
             </div>
-        </section>
 
-        <!-- Dedicated Servers Section -->
-        <section class="section-dark py-16">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <!-- Heading -->
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">What Makes Dedicated Servers the
-                        Backbone of High-Performance Hosting?</h2>
-                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">Experience unparalleled power, control, and
-                        reliability with our enterprise-grade dedicated server solutions</p>
+            <div class="flex flex-col lg:flex-row-reverse gap-16 mb-24 items-center">
+                <div class="lg:w-5/12">
+                    <h2 class="d-title-md mb-6">Infrastructure Designed for <span class="text-gray-900">Reliable Performance</span></h2>
+                    <p class="text-slate-500 mb-8 font-medium text-lg leading-relaxed">Reliable performance comes from more than a powerful processor. Dedicated hardware, fast storage, network connectivity, and a controlled data center environment work together to keep demanding workloads running consistently.</p>
                 </div>
+                <div class="lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4 relative">
 
-                <!-- Features Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-
-                    <!-- Feature 1 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-blue-500/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-500/30 transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-400" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Run Demanding Applications</h3>
-                        <p class="text-gray-400">Have apps that need serious muscle? No problem. Our UK dedicated
-                            servers deliver the raw performance and stability you need for heavy workloads, custom
-                            software, and complex environments without breaking a sweat.</p>
+                    @foreach([
+                        ['Dedicated CPU & RAM', 'Your processing power and memory are reserved for your workloads, providing predictable access to physical server resources.'],
+                        ['High-Performance Storage', 'SSD and NVMe storage can reduce data-access latency and improve the responsiveness of applications, databases, and websites.'],
+                        ['Network Reliability', 'Reliable network connectivity helps maintain consistent communication between your server, applications, APIs, and users.'],
+                        ['Infrastructure Monitoring', 'Monitoring helps identify infrastructure or performance issues so potential problems can be investigated before they become larger disruptions.'],
+                        ['Redundant Data Center Systems', 'Power, cooling, and network redundancy can help data center infrastructure remain operational during individual equipment or connectivity failures.']
+                    ] as $perf)
+                    <div class="p-6 bg-white rounded-2xl border border-slate-200 hover:-translate-y-1 transition-all z-10 hover:border-cyan-400 group {{ $loop->last ? 'sm:col-span-2' : '' }}">
+                        <h4 class="font-bold text-gray-900 mb-2"><i class="fas fa-tachometer-alt text-cyan-500 mr-2 group-hover:scale-125 transition-transform"></i> {{ $perf[0] }}</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">{{ $perf[1] }}</p>
                     </div>
-
-                    <!-- Feature 2 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-green-500/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-500/30 transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-400" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Power Your Online Store</h3>
-                        <p class="text-gray-400">Your eCommerce site deserves better than shared resources. With our
-                            dedicated servers, your store gets faster load times, smoother checkouts, and room to grow
-                            even during sales spikes.</p>
-                    </div>
-
-                    <!-- Feature 3 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-purple-500/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-purple-500/30 transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-400" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Build Hybrid Infrastructure</h3>
-                        <p class="text-gray-400">Combine powerful hardware with flexible cloud tools ideal for dev
-                            setups, SaaS, or business apps.</p>
-                    </div>
-
-                    <!-- Feature 4 -->
-                    <div
-                        class="dark-card rounded-xl p-6 transition-all duration-300 group">
-                        <div
-                            class="w-14 h-14 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-orange-500/30 transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-400" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Solve Complex IT Challenges</h3>
-                        <p class="text-gray-400">Managing remote teams, large databases, or enterprise systems? Our
-                            servers give you full control and high availability, making it easier to handle critical IT
-                            operations with confidence.</p>
-                    </div>
-
+                    @endforeach
                 </div>
-
-                <!-- CTA Button -->
-                <!-- <div class="text-center mt-12">
-                    <a href="#"
-                        class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-lg transition inline-flex items-center">
-                        Explore Dedicated Server Plans
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20"
-                            fill="currentColor">
-                            <path fill-rule="evenodd"
-                                d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                                clip-rule="evenodd" />
-                        </svg>
-                    </a>
-                </div> -->
             </div>
-        </section>
+            
+            
+        </div>
+    </section>
 
-        <!-- FAQ Section -->
-        <div class="section-darker py-16">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <div class="dark-card rounded-xl p-8 px-18">
-                    <h2 class="text-3xl font-bold font-montserrat mb-8 text-center text-white">Frequently Asked Questions</h2>
+    @include('partials.os-control-panels')
 
-                    <div class="space-y-4">
-                        <div class="border-b border-gray-700/50 pb-4">
-                            <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                                <span>Who should use a dedicated server?</span>
-                                <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                            </button>
-                            <div class="mt-2 text-gray-400 hidden faq-content">
-                                <p>Dedicated servers are ideal for businesses or developers who need: </br>
-                                    High performance for heavy apps </br>
-                                    Full control and root access </br>
-                                    Reliable hosting for large websites or eCommerce stores </br>
-                                    Better security for sensitive data
-                                </p>
-                            </div>
-                        </div>
+    {{-- 11. HOW IT WORKS & MIGRATION --}}
+    <section class="d-section bg-white relative !pt-8 !pb-4">
 
-                        <div class="border-b border-gray-700/50 pb-4">
-                            <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                                <span>Where are your datacenters located?</span>
-                                <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                            </button>
-                            <div class="mt-2 text-gray-400 hidden faq-content">
-                                <p>We offer global datacenter locations so you can host your server close to your audience for
-                                    faster performance and lower latency.</p>
-                            </div>
-                        </div>
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <h2 class="d-title-md text-gray-900 mb-16 text-center">How <span>Dedicated Server Hosting</span> Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 relative">
+                <!-- Abstract glowing path -->
 
-                        <div class="border-b border-gray-700/50 pb-4">
-                            <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                                <span>How long does it take to set up a dedicated server?</span>
-                                <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                            </button>
-                            <div class="mt-2 text-gray-400 hidden faq-content">
-                                <p>Most servers are deployed within a few hours, depending on the configuration you choose.</p>
-                            </div>
-                        </div>
+                @foreach([
+                    ['1', 'Choose Your Server', 'Select the CPU, RAM, storage, network capacity, and specs that match your workload.', 'cyan'],
+                    ['2', 'Choose Environment', 'Select your preferred operating system, control panel, and required software stack.', 'purple'],
+                    ['3', 'Complete Your Order', 'Review your configuration, hosting requirements, and available options before checkout.', 'pink'],
+                    ['4', 'Server Provisioning', 'CloudCareHost prepares the physical server, installs the selected environment.', 'amber'],
+                    ['5', 'Access Your Server', 'Once provisioning is complete, you receive the credentials and access details needed.', 'emerald'],
+                    ['6', 'Launch Your Workload', 'Upload your website, database, complete configuration, and make the server live.', 'sky']
+                ] as $step)
+                <div class="text-center hover:-translate-y-2 transition-transform duration-300 relative group p-4">
+                    <div class="w-16 h-16 border-2 border-{{ $step[3] }}-200 bg-white text-{{ $step[3] }}-500 font-black text-2xl rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:border-{{ $step[3] }}-500 transition-colors">{{ $step[0] }}</div>
+                    <h3 class="font-bold text-gray-900 text-xl mb-3">{{ $step[1] }}</h3>
+                    <p class="text-sm text-slate-500 font-medium leading-relaxed">{{ $step[2] }}</p>
+                </div>
+                @endforeach
+            </div>
 
-                        <div class="pb-4">
-                            <button class="flex justify-between items-center w-full text-left font-medium text-gray-100 faq-toggle">
-                                <span>Can I install a control panel on my dedicated server?</span>
-                                <i class="fas fa-chevron-down transition-transform text-gray-400"></i>
-                            </button>
-                            <div class="mt-2 text-gray-400 hidden faq-content">
-                                <p>Absolutely! Our dedicated servers support popular control panels like cPanel, Plesk,
-                                    CyberPanel, Hestia, Cloudpanel, and
-                                    ISPManager. If you buy a license from us, we'll take care of the installation for free, so
-                                    you don't have to worry about
-                                    setup.</p>
-                            </div>
-                        </div>
+        </div>
+    </section>
+
+    @include('partials.free-website-migration', ['showCustomConfig' => true])
+
+    {{-- TESTIMONIALS --}}
+    @include('partials.customer-testimonials')
+
+
+@include('partials.global-datacenters-contact')
+
+    {{-- 12. FAQS --}}
+    <section class="d-section bg-white relative z-20 !pt-8">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="d-title-md text-gray-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg text-slate-500">Common questions about Dedicated Server Hosting.</p>
+            </div>
+
+            <div class="space-y-4">
+                @foreach([
+                    ['What is the difference between a dedicated server and VPS?', 'A dedicated server gives you an entire physical server with dedicated hardware resources. A VPS runs as a virtual server on shared physical infrastructure. Dedicated servers generally provide greater hardware control, isolation, and predictable performance.'],
+                    ['Who should use a dedicated server?', 'A dedicated server is suitable for businesses, developers, and organizations running high-traffic websites, large databases, eCommerce platforms, SaaS applications, virtualization environments, or other workloads that require dedicated resources.'],
+                    ['Is a dedicated server faster than VPS hosting?', 'A dedicated server can deliver more consistent performance than a VPS because its physical CPU, RAM, storage, and network resources are not shared with other VPS customers. Actual performance depends on the server hardware and workload.'],
+                    ['Can I choose my dedicated server configuration?', 'Yes. Dedicated server configurations can be selected based on requirements such as CPU, cores, RAM, storage, RAID, operating system, bandwidth, IP addresses, and management options. Available configurations depend on the provider.'],
+                    ['Do I get root access?', 'Yes, dedicated servers generally provide root access on Linux or administrative access on Windows. This allows you to install software, configure services, manage users, and customize the server environment.'],
+                    ['Is managed dedicated server hosting available?', 'Managed dedicated hosting can be available for customers who want assistance with server administration, updates, monitoring, security configuration, and troubleshooting. The exact management services depend on the selected CloudCareHost plan.'],
+                    ['Can I upgrade my dedicated server?', 'Yes, upgrades may be possible depending on the server platform and available hardware. Some upgrades can be performed by adding resources, while larger hardware changes may require migration to another server configuration.'],
+                    ['Can I host multiple websites on a dedicated server?', 'Yes. You can host multiple websites on a dedicated server, provided the server has sufficient CPU, RAM, storage, bandwidth, and software resources for all the websites and their workloads.'],
+                    ['How long does dedicated server setup take?', 'Dedicated server setup time depends on the selected configuration, hardware availability, operating system, software requirements, and provisioning process. The exact deployment time is confirmed when you order your server.']
+                ] as $index => $faq)
+                <div class="border-b border-slate-200 overflow-hidden group">
+                    <button class="faq-toggle w-full py-5 flex items-center justify-between text-left font-bold text-slate-700 hover:text-cyan-500 transition-colors">
+                        <span class="pr-8 text-lg">{{ $faq[0] }}</span>
+                        <i class="fas fa-plus text-cyan-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden pb-6 text-slate-500 font-medium leading-relaxed">
+                        {{ $faq[1] }}
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- CTA --}}
+    <section class="d-section relative overflow-hidden bg-white">
+
+        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="relative rounded-[3rem] p-12 lg:p-20 text-center border border-indigo-500/30 overflow-hidden shadow-2xl bg-white">
+                <!-- Decorative elements inside card -->
+
+
+
+                
+                <div class="relative z-10">
+                    <h2 class="text-4xl lg:text-6xl font-extrabold mb-8 text-gray-900 tracking-tight">Ready to Experience True <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Bare-Metal Power?</span></h2>
+                    <p class="text-xl text-slate-600 mb-12 max-w-3xl mx-auto font-medium">Join the businesses that trust CloudCareHost for their mission-critical applications and high-traffic websites.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-6 items-center">
+                        <a href="#plans" class="d-neon-btn text-lg !px-10">View Dedicated Plans</a>
+                        <a href="{{ route('contact') }}" class="px-8 py-3 rounded-full text-lg font-bold text-primary border-2 border-primary hover:border-primary hover:bg-white hover:text-primary transition-all shadow-lg">Talk to Sales</a>
                     </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- Blog Section -->
-        <section class="section-dark py-20">
-            <div class="container max-w-screen-xl mx-auto px-4">
-                <!-- Heading + Button -->
-                <div class="flex justify-between items-center mb-10">
-                    <h2 class="text-2xl md:text-3xl font-bold text-white">Find out About Dedicated Web Hosting Tips</h2>
-                    <a href="{{ url('/articles') }}"
-                        class="btn-accent text-white px-6 py-2 rounded-lg transition">
-                        View all posts
-                    </a>
-                </div>
+</div>
 
-                <!-- Cards Grid -->
-                @if($blogs->isNotEmpty())
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                        @foreach($blogs as $blog)
-                            <div class="dark-card rounded-xl overflow-hidden transition">
-                                <img src="{{ asset($blog->thumbnail) }}" alt="{{ $blog->title }}"
-                                    class="w-full h-40 object-cover">
-                                <div class="p-5">
-                                    <p class="text-sm text-gray-500 font-semibold">CloudCareHost</p>
-
-                                    <h3 class="text-lg font-semibold mb-2 text-gray-100">
-                                        @php
-        $path = $blog->type === 'blog'
-            ? 'single-articles/' . $blog->slug
-            : ($blog->type === 'kb'
-                ? 'knowledge-base/' . $blog->slug
-                : '#');
-                                        @endphp
-                                        <a href="{{ url($path) }}" class="hover:text-indigo-400 transition-colors">
-                                            {{ Str::limit($blog->title, 70) }}
-                                        </a>
-                                    </h3>
-
-                                    <span class="text-gray-500 text-sm">
-                                        {{-- Example: You can fetch category name if you join categories --}}
-                                        {{ $blog->type ?? 'General' }}
-                                    </span>
-                                </div>
-                            </div>
-                        @endforeach
-
-                    </div>
-                @endif
-            </div>
-        </section>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                // FAQ toggle functionality
-                const faqToggles = document.querySelectorAll('.faq-toggle');
-
-                faqToggles.forEach(toggle => {
-                    toggle.addEventListener('click', function () {
-                        const content = this.parentElement.querySelector('.faq-content');
-                        const icon = this.querySelector('i');
-                        content.classList.toggle('hidden');
-                        icon.classList.toggle('rotate-180');
+<script>
+    (function () {
+        const initDedicatedPage = function () {
+            // FAQ Toggle Logic
+            document.querySelectorAll('.faq-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function () {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    document.querySelectorAll('.faq-content').forEach(c => {
+                        if(c !== content && !c.classList.contains('hidden')) {
+                            c.classList.add('hidden');
+                            c.previousElementSibling.querySelector('i').classList.remove('fa-minus', 'rotate-180');
+                            c.previousElementSibling.querySelector('i').classList.add('fa-plus');
+                        }
                     });
+
+                    if (content.classList.contains('hidden')) {
+                        content.classList.remove('hidden');
+                        icon.classList.remove('fa-plus');
+                        icon.classList.add('fa-minus', 'rotate-180');
+                    } else {
+                        content.classList.add('hidden');
+                        icon.classList.remove('fa-minus', 'rotate-180');
+                        icon.classList.add('fa-plus');
+                    }
                 });
             });
-        </script>
+
+            // Billing Toggle Logic
+            const billingButtons = document.querySelectorAll('.clay-billing-btn');
+            
+            function updatePrices(period) {
+                billingButtons.forEach(btn => {
+                    const isActive = btn.dataset.period === period;
+                    if(isActive) {
+                        btn.classList.add('active', 'bg-primary-hover', 'text-white');
+                        btn.classList.remove('bg-transparent', 'text-gray-600', 'text-slate-600', 'hover:bg-slate-100', 'border-transparent', 'bg-[#0EA5E9]', 'bg-sky-500', 'bg-cyan-500', 'text-gray-900');
+                    } else {
+                        btn.classList.remove('active', 'bg-primary-hover', 'text-white', 'bg-[#0EA5E9]', 'bg-sky-500', 'bg-cyan-500', 'text-gray-900');
+                        btn.classList.add('bg-transparent', 'text-gray-600');
+                    }
+                });
+
+                document.querySelectorAll('.plan-row').forEach(row => {
+                    const priceElement = row.querySelector('.plan-price');
+                    const totalElement = row.querySelector('.plan-total');
+                    const discountBadge = row.querySelector('.discount-badge');
+                    if (!priceElement) return;
+
+                    const curr = priceElement.dataset.curr || '$';
+                    const monthlyPrice = parseFloat(priceElement.dataset.monthly);
+                    const periodPrice = parseFloat(priceElement.dataset[period]);
+                    
+                    if (isNaN(monthlyPrice) || isNaN(periodPrice) || periodPrice <= 0) return;
+
+                    const activeButton = Array.from(billingButtons)
+                        .find(button => button.dataset.period === period);
+                    const months = Number(activeButton?.dataset.months) || 1;
+
+                    const displayPrice = (periodPrice / months).toFixed(2);
+                    priceElement.innerHTML = curr + displayPrice;
+
+                    if (totalElement) {
+                        totalElement.textContent = period === 'monthly' ? 'Billed monthly' : 'Billed every ' + months + ' months';
+                    }
+
+                    if (discountBadge) {
+                        const fullPrice = monthlyPrice * months;
+                        const discountPercent = Math.round(Math.max(0, (1 - (periodPrice / fullPrice)) * 100));
+                        const spanPercent = discountBadge.querySelector('.discount-percent');
+                        if (spanPercent) spanPercent.textContent = discountPercent;
+                        
+                        if(period === 'monthly' || discountPercent <= 0) {
+                            discountBadge.classList.add('hidden');
+                        } else {
+                            discountBadge.classList.remove('hidden');
+                        }
+                    }
+                });
+            }
+
+            billingButtons.forEach(button => {
+                button.addEventListener('click', () => updatePrices(button.dataset.period));
+            });
+            
+            const defaultBillingButton = document.querySelector('[data-default-billing-cycle="true"]')
+                || billingButtons[0];
+            if (defaultBillingButton) updatePrices(defaultBillingButton.dataset.period);
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDedicatedPage);
+        } else {
+            initDedicatedPage();
+        }
+    })();
+</script>
 
 @push('schema')
 <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
-  "@@type": "ItemList",
-  "name": "Dedicated Server Hosting Plans",
-  "itemListElement": [
-@foreach($data as $index => $plan)
-{
   "@@type": "Product",
-  "position": {{ $index+1 }},
-  "name": "{{ $plan->name }}",
-  "url": "{{ $plan->product_url }}",
-  "image": "{{ asset('images/dedicated.webp') }}",
-  "description": "High-performance dedicated server hosting plan with full root access and enterprise-grade hardware.",
-  "sku": "{{ $plan->slug2 }}",
+  "name": "Dedicated Server Hosting",
+  "description": "Enterprise-grade bare-metal dedicated servers with 100% resource allocation and NVMe storage.",
   "brand": {
     "@@type": "Brand",
     "name": "CloudCareHost"
   },
   "offers": {
-    "@@type": "Offer",
+    "@@type": "AggregateOffer",
     "priceCurrency": "USD",
-    "price": "{{ $plan->usd_monthly }}",
-    "availability": "https://schema.org/InStock",
-    "url": "{{ $plan->product_url }}",
-    "priceValidUntil": "2035-12-31",
-    "businessFunction": "https://schema.org/ProvideService"
+    "lowPrice": "{{ isset($startingPrice) ? number_format($startingPrice, 2, '.', '') : '0.00' }}",
+    "offerCount": "{{ count($data) }}"
   }
-}{{ !$loop->last ? ',' : '' }}
-@endforeach
-  ]
 }
 </script>
 @endpush
-@push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@@type": "Question",
-      "name": "Who should use a dedicated server?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Dedicated servers are ideal for businesses or developers who need high performance applications, full root access, reliable hosting for large websites or eCommerce stores, and enhanced security for sensitive data."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Where are your datacenters located?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "We offer global datacenter locations so you can host your server close to your audience for faster performance and lower latency."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "How long does it take to set up a dedicated server?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Most dedicated servers are deployed within a few hours depending on the configuration selected."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Can I install a control panel on my dedicated server?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. Our dedicated servers support cPanel, Plesk, CyberPanel, HestiaCP, CloudPanel and ISPManager. If you purchase a license from us we will install it for free."
-      }
-    }
-  ]
-}
-</script>
-@endpush
-
-
+@include('hosting.partials.collection-plans')
 </x-hosting-layout>

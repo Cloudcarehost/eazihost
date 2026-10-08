@@ -1,10 +1,9 @@
 <?php
 
-use App\Http\Controllers\KBController;
+use App\Http\Controllers\KbController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HostingController;
 use App\Http\Controllers\BlogController;
-use App\Http\Controllers\SSLController;
 use App\Http\Controllers\PlanController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DomainController;
@@ -34,7 +33,7 @@ use App\Http\Controllers\ContentMediaController;
 // Route::get('/', function () {
 //     return view('welcome');
 // });
-Route::get('/', [\App\Http\Controllers\PublishedHostingController::class, 'home'])->name('user.home');
+Route::get('/', [HostingController::class, 'userHome'])->name('user.home');
 
 Route::get('/terms-of-service', function () {
     return view('user.terms');
@@ -98,22 +97,24 @@ Route::post('/api/currency/set', function (Illuminate\Http\Request $request) {
 })->name('api.currency.set');
 
 // Hosting Routes
-Route::get('/shared-hosting', [\App\Http\Controllers\PublishedHostingController::class, 'shared'])->name('hosting.shared');
-Route::get('/wordpress-hosting', [\App\Http\Controllers\PublishedHostingController::class, 'wordpress'])->name('hosting.wordpress');
-Route::get('/woocommerce-hosting', [HostingController::class, 'woocommerce'])->name('hosting.woocommerce');
+Route::get('/shared-hosting', fn (HostingPageController $controller) => $controller->show('shared'))->name('hosting.shared');
+Route::get('/managed-wordpress-hosting', fn (HostingPageController $controller) => $controller->show('wordpress'))->name('hosting.wordpress');
+Route::get('/woocommerce-hosting', fn (HostingPageController $controller) => $controller->show('woocommerce'))->name('hosting.woocommerce');
 Route::get('/vps-hosting', fn (HostingPageController $controller) => $controller->show('vps'))->name('hosting.vps');
-Route::get('/cloud-hosting', [HostingController::class, 'cloud'])->name('hosting.cloud');
-Route::get('/dedicated-server', [HostingController::class, 'dedicated'])->name('hosting.dedicated');
-Route::get('/nodejs-hosting', [HostingController::class, 'nodejs'])->name('hosting.nodejs');
-Route::get('/reseller-hosting', [HostingController::class, 'reseller'])->name('hosting.reseller');
+Route::get('/cloud-hosting', fn (HostingPageController $controller) => $controller->show('cloud'))->name('hosting.cloud');
+Route::get('/dedicated-server', fn (HostingPageController $controller) => $controller->show('dedicated'))->name('hosting.dedicated');
+Route::get('/nodejs-hosting', fn (HostingPageController $controller) => $controller->show('nodejs'))->name('hosting.nodejs');
+Route::get('/reseller-hosting', fn (HostingPageController $controller) => $controller->show('reseller'))->name('hosting.reseller');
 Route::get('/compare-hosting', [HostingController::class, 'compare'])->name('hosting.compare');
-Route::get('/ai-website-builder', function () {
-    return view('user.ai-builder');
+Route::get('/ai-website-builder', function (\App\Services\PlanCollectionService $plans) {
+    $planData = $plans->get(config('services.ai_builder.collection_slug', 'wordpress-hosting'), session('currency'));
+    return view('user.ai-builder', compact('planData'));
 })->name('ai-builder');
 
 // Legacy Hosting Redirects
 Route::redirect('/hosting/shared', '/shared-hosting', 301);
-Route::redirect('/hosting/wordpress', '/wordpress-hosting', 301);
+Route::redirect('/hosting/wordpress', '/managed-wordpress-hosting', 301);
+Route::redirect('/wordpress-hosting', '/managed-wordpress-hosting', 301);
 Route::redirect('/hosting/woo-commerce', '/woocommerce-hosting', 301);
 Route::redirect('/hosting/vps', '/vps-hosting', 301);
 Route::redirect('/hosting/dedicated', '/dedicated-server', 301);
@@ -251,15 +252,16 @@ Route::redirect('/articles', '/blog', 301)->name('articles');
 Route::get('/single-articles/{slug}', function ($slug) {
     return redirect()->route('single-blog', ['slug' => $slug], 301);
 });
-Route::get('/knowledge-base', [KBController::class, 'publicIndex'])->name('knowledge-base');
-Route::get('/knowledge-base/{slug}', [KBController::class, 'publicShow'])->name('single-kb');
+Route::get('/knowledge-base', [KbController::class, 'publicIndex'])->name('knowledge-base');
+Route::get('/knowledge-base/{slug}', [KbController::class, 'publicShow'])->name('single-kb');
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->middleware('throttle:10,1')->name('newsletter.subscribe');
 Route::get('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
 Route::post('/content/{blog}/feedback', [ContentFeedbackController::class, 'store'])->middleware('throttle:20,1')->name('content.feedback');
 Route::post('/promotions/{placement}/impression', [PromotionTrackingController::class, 'impression'])->middleware('throttle:60,1')->name('promotions.impression');
 Route::get('/promotions/{placement}/go', [PromotionTrackingController::class, 'click'])->middleware('throttle:60,1')->name('promotions.click');
 
-Route::get('/domain-name', [DomainController::class, 'getDomainName'])->name('domain-name');
+Route::get('/domains', [DomainController::class, 'getDomainName'])->name('domain-name');
+Route::redirect('/domain-name', '/domains', 301);
 Route::post('/domain-search', [DomainController::class, 'searchDomain'])
     ->middleware('throttle:domain-search')
     ->name('domain.search');
@@ -274,7 +276,7 @@ Route::get('/refund-policy', function () {
     return view('user.refund-policy');
 })->name('refund-policy');
 
-Route::get('/ssl', [SSLController::class, 'ssl'])->name('ssl');
+Route::get('/ssl-certificates', fn (HostingPageController $controller) => $controller->show('ssl'))->name('ssl');
 
 Route::get('/website-migration', function () {
     return view('user.website-migration');

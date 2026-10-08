@@ -3,18 +3,18 @@
 
 <head>
     <meta charset="utf-8">
-    @include('modern.partials.search-indexing')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Canonical URL -->
-    <link rel="canonical" href="{{ \App\Support\CanonicalUrl::forRequest(request()) }}">
+    <link rel="canonical" href="{{ \App\Support\CanonicalUrl::forRequest(request(), $meta['canonical'] ?? null) }}">
     <title>@yield('title', 'Cloud Care Host')</title>
     <meta name="description"
         content="@yield('meta_description', 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.')">
     <meta name="author" content="@yield('meta_author', 'Cloud Care Host')">
     <meta name="title" content="@yield('meta_title', 'Cloud Care Host')">
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    @include('partials.social-image')
+    <link rel="icon" href="{{ asset('images/fevicon new 1.png') }}?v={{ time() }}" type="image/png">
 
     <!-- Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -271,18 +271,19 @@
 
 <body class="font-sans antialiased" style="background-color: #000000; color: #ffffff;">
     <!-- Top Bar -->
-    @include('user.partials.top-bar')
+    @include('legacy.user.top-bar')
 
     <!-- Navigation -->
-    @include('user.partials.navigation')
+    @include('legacy.user.navigation')
 
     <!-- Page Content -->
-    <main>
+    <main class="cch-public-content">
         {{ $slot }}
     </main>
+    <script src="{{ asset('js/public-page-contrast.js') }}?v=20261008-palette" defer></script>
 
     <!-- Footer -->
-    @include('user.partials.footer')
+    @include('legacy.user.footer')
 
     <!-- Back to Top Button -->
     <div class="flex flex-col gap-2 justify-center items-center absolute bottom-20 right-8">
@@ -348,17 +349,7 @@
             });
         </script>
     @endpush
-    <script type="text/javascript">
-        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-        (function () {
-            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/68cae78c4318b419244f3468/1j5p8s04t';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
-    </script>
+    @include('partials.tawk-to')
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KNXQTHM01H"></script>
     <script>

@@ -1,615 +1,1048 @@
-<header class="sticky top-0 z-50 border-b" style="background: rgba(11, 15, 25, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-color: rgba(55, 65, 81, 0.4);">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <nav class="flex justify-between items-center py-4">
-            <!-- Logo -->
-            <a href="{{ route('user.home') }}" class="flex items-center flex-shrink-0">
-                <!-- Logo Icon -->
-                <div
-                    class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-tr from-indigo-600 via-purple-500 to-pink-500 rounded-xl sm:rounded-2xl flex items-center justify-center mr-2 sm:mr-3 shadow-lg shadow-indigo-500/20">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24" class="sm:w-7 sm:h-7">
-                        <!-- Cloud Shape -->
-                        <path d="M7 18a5 5 0 010-10 6.5 6.5 0 0112.5 1.5A4.5 4.5 0 0119 18H7z" />
-                        <!-- Hosting / Network Lines -->
-                        <path d="M9 20h6M12 16v8" stroke="white" stroke-width="2" stroke-linecap="round" />
-                    </svg>
-                </div>
+<header class="site-header bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="w-full max-w-[1360px] mx-auto px-4 xl:px-6">
+        <nav class="flex items-center justify-between gap-4 py-1.5 md:py-2 min-h-[72px]">
 
-                <!-- Logo Text -->
-                <div>
-                    <div
-                        class="text-xl sm:text-2xl leading-none font-extrabold font-montserrat bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                        CloudCare
-                    </div>
-                    <div class="text-[10px] sm:text-sm tracking-widest text-gray-500 font-medium font-montserrat uppercase">
-                        Host
-                    </div>
-                </div>
+            {{-- Logo --}}
+            <a href="{{ url('/') }}" class="flex items-center justify-center shrink-0 ml-4 md:ml-8 xl:ml-16">
+                <img src="{{ asset('images/cloudcarehost-logo.jpeg') }}" alt="CloudCareHost Logo"
+                    class="h-14 md:h-[64px] w-auto object-contain transform hover:scale-105 transition-transform duration-300 relative -top-2.5">
             </a>
 
-            <!-- Desktop Navigation with Dropdowns -->
-            <ul class="hidden lg:flex gap-5 xl:gap-6 items-center">
-
-                <!-- Domains -->
-                <li class="relative group">
-                    <a href="{{route('domain-name')}}"
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
-                        Domain
-                    </a>
+            {{-- Desktop menu --}}
+            <ul class="hidden xl:flex flex-1 items-center justify-center gap-1 xl:gap-2 mx-4">
+                <li class="relative nav-item">
+                    <a href="{{ route('domain-name') }}" class="nav-link">Domain</a>
                 </li>
 
-                <!-- Hosting Dropdown -->
-                <li class="relative group">
-                    <button
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
-                        Cloud Hosting <i
-                            class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
+                <li class="relative nav-item group">
+                    <button type="button" class="nav-link nav-link-btn">
+                        Cloud Hosting
+                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
                     </button>
-                    <div
-                        class="absolute left-0 mt-2 w-72 rounded-xl shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2"
-                        style="background: #1e293b; border: 1px solid rgba(55, 65, 81, 0.6);">
-                        <div class="py-2">
-                            <!-- Shared Hosting -->
-                            <a href="{{ route('hosting.shared') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fas fa-server text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Shared Hosting</div>
-                                    <div class="text-xs text-gray-500 mt-1">Perfect for small websites and blogs</div>
-                                </div>
-                            </a>
-
-                            <!-- WordPress Hosting -->
-                            <a href="{{ route('hosting.wordpress') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fab fa-wordpress text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">WordPress Hosting</div>
-                                    <div class="text-xs text-gray-500 mt-1">Optimized for WordPress performance</div>
-                                </div>
-                            </a>
-
-                            <!-- VPS Hosting -->
-                            <a href="{{ route('hosting.vps') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fas fa-cloud text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">VPS Hosting</div>
-                                    <div class="text-xs text-gray-500 mt-1">Dedicated resources for growing sites</div>
-                                </div>
-                            </a>
-
-                            <!-- Dedicated Hosting -->
-                            <a href="{{ route('hosting.dedicated') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fas fa-tachometer-alt text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Dedicated Hosting</div>
-                                    <div class="text-xs text-gray-500 mt-1">Full server control for high traffic</div>
-                                </div>
-                            </a>
-
-                            <!-- NodeJS Hosting -->
-                            <a href="{{ route('hosting.nodejs') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fab fa-node-js text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Node.js Hosting</div>
-                                    <div class="text-xs text-gray-500 mt-1">Blazing fast & developer-friendly</div>
-                                </div>
-                            </a>
-                        </div>
+                    <div class="nav-dropdown">
+                        <a href="{{ route('hosting.shared') }}" class="nav-dropdown-item">
+                            <i class="fas fa-server text-primary"></i>
+                            <span><strong>Shared Hosting</strong><small>Perfect for small websites and
+                                    blogs</small></span>
+                        </a>
+                        <a href="{{ route('hosting.wordpress') }}" class="nav-dropdown-item">
+                            <i class="fab fa-wordpress text-primary"></i>
+                            <span><strong>WordPress Hosting</strong><small>Optimized for WordPress
+                                    performance</small></span>
+                        </a>
+                        <a href="{{ route('hosting.vps') }}" class="nav-dropdown-item">
+                            <i class="fas fa-cloud text-primary"></i>
+                            <span><strong>VPS Hosting</strong><small>Dedicated resources for growing
+                                    sites</small></span>
+                        </a>
+                        <a href="{{ route('hosting.dedicated') }}" class="nav-dropdown-item">
+                            <i class="fas fa-tachometer-alt text-primary"></i>
+                            <span><strong>Dedicated Hosting</strong><small>Full server control for high
+                                    traffic</small></span>
+                        </a>
+                        <a href="{{ route('hosting.nodejs') }}" class="nav-dropdown-item">
+                            <i class="fas fa-code text-primary"></i>
+                            <span><strong>Node.js Hosting</strong><small>Blazing fast &
+                                    developer-friendly</small></span>
+                        </a>
                     </div>
                 </li>
 
-                <!-- Business Solution Dropdown -->
-                <li class="relative group">
-                    <button
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
-                        Business Solution <i
-                            class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
+                <li class="relative nav-item group">
+                    <button type="button" class="nav-link nav-link-btn">
+                        Business
+                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
                     </button>
-                    <div
-                        class="absolute left-0 mt-2 w-72 rounded-xl shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2"
-                        style="background: #1e293b; border: 1px solid rgba(55, 65, 81, 0.6);">
-                        <div class="py-2">
-                            <!-- WooCommerce Hosting -->
-                            <a href="{{ route('hosting.woocommerce') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fab fa-wordpress-simple text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">WooCommerce Hosting</div>
-                                    <div class="text-xs text-gray-500 mt-1">Optimized for online stores</div>
-                                </div>
-                            </a>
-
-                            <!-- Reseller Hosting -->
-                            <a href="{{ route('hosting.reseller') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fas fa-users text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Reseller Hosting</div>
-                                    <div class="text-xs text-gray-500 mt-1">Start your own hosting business</div>
-                                </div>
-                            </a>
-                        </div>
+                    <div class="nav-dropdown">
+                        <a href="{{ route('hosting.woocommerce') }}" class="nav-dropdown-item">
+                            <i class="fab fa-wordpress-simple text-primary"></i>
+                            <span><strong>WooCommerce Hosting</strong><small>Optimized for online stores</small></span>
+                        </a>
+                        <a href="{{ route('hosting.reseller') }}" class="nav-dropdown-item">
+                            <i class="fas fa-users text-primary"></i>
+                            <span><strong>Reseller Hosting</strong><small>Start your own hosting business</small></span>
+                        </a>
                     </div>
                 </li>
 
-                <li class="relative group">
-                    <a href="{{route('development')}}"
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
-                        Development
+                <li class="relative nav-item flex items-center">
+                    <a href="{{ route('ai-builder') }}"
+                        class="nav-link font-bold text-gray-900 group-hover:text-primary transition-all flex items-center gap-1.5">
+                        <i class="fas fa-magic text-[#0EA5E9]"></i>
+                        AI Builder
+                        <span
+                            class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#0EA5E9] rounded-full shadow-sm ml-1">New</span>
                     </a>
                 </li>
 
-                <!-- Help & Resources Dropdown -->
-                <li class="relative group">
-                    <button
-                        class="flex items-center text-gray-300 hover:text-indigo-400 font-medium transition-colors text-sm relative after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all group-hover:after:w-full">
-                        Support <i
-                            class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
+                <li class="relative nav-item">
+                    <a href="{{ route('development') }}" class="nav-link">Development</a>
+                </li>
+
+                <li class="relative nav-item group">
+                    <button type="button" class="nav-link nav-link-btn">
+                        Help
+                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
                     </button>
-                    <div
-                        class="absolute left-0 mt-2 w-72 rounded-xl shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2"
-                        style="background: #1e293b; border: 1px solid rgba(55, 65, 81, 0.6);">
-                        <div class="py-2">
-                            <!-- Knowledgebase -->
-                            <a href="{{ route('knowledge-base') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fas fa-book text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Knowledgebase</div>
-                                    <div class="text-xs text-gray-500 mt-1">Guides, tutorials and FAQs</div>
-                                </div>
-                            </a>
-
-                            <!-- Contact Us -->
-                            <a href="{{ route('contact') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fas fa-headset text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Contact Us</div>
-                                    <div class="text-xs text-gray-500 mt-1">24/7 expert support</div>
-                                </div>
-                            </a>
-
-                            <!-- Blog -->
-                            <a href="{{ route('articles') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fas fa-newspaper text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">Blog</div>
-                                    <div class="text-xs text-gray-500 mt-1">Latest news and tips</div>
-                                </div>
-                            </a>
-
-                            <!-- About Us -->
-                            <a href="{{ route('about-us') }}"
-                                class="flex items-start px-4 py-3 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors group/item">
-                                <div class="mr-3 mt-0.5 text-indigo-400">
-                                    <i class="fas fa-info-circle text-lg"></i>
-                                </div>
-                                <div>
-                                    <div class="font-medium group-hover/item:text-indigo-400">About Us</div>
-                                    <div class="text-xs text-gray-500 mt-1">Learn about CloudCareHost</div>
-                                </div>
-                            </a>
-                        </div>
+                    <div class="nav-dropdown">
+                        <a href="{{ route('knowledge-base') }}" class="nav-dropdown-item">
+                            <i class="fas fa-book text-primary"></i>
+                            <span><strong>Knowledgebase</strong><small>Guides, tutorials and FAQs</small></span>
+                        </a>
+                        <a href="{{ route('contact') }}" class="nav-dropdown-item">
+                            <i class="fas fa-headset text-primary"></i>
+                            <span><strong>Contact Us</strong><small>24/7 expert support</small></span>
+                        </a>
+                        <a href="{{ route('blog') }}" class="nav-dropdown-item">
+                            <i class="fas fa-newspaper text-primary"></i>
+                            <span><strong>Blog</strong><small>Latest news and tips</small></span>
+                        </a>
                     </div>
                 </li>
             </ul>
 
-            <!-- Auth Links (Desktop) -->
-            <div class="hidden lg:flex items-center gap-3">
-                <!-- Currency Selector -->
-                <div class="relative group">
-                    <button class="flex items-center text-gray-300 hover:text-indigo-400 font-medium text-sm px-3 py-2 rounded-lg transition-colors" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(55, 65, 81, 0.4);">
-                        <span id="current-currency-symbol">{{ session('currency') == 'INR' ? '₹' : (session('currency') == 'EUR' ? '€' : (session('currency') == 'AED' ? 'د.إ.' : (session('currency') == 'AUD' ? 'A$' : '$'))) }}</span>
-                        <span class="ml-1" id="current-currency-code">{{ session('currency', 'USD') }}</span>
-                        <i class="fas fa-chevron-down ml-1.5 text-[10px]"></i>
+            {{-- Desktop actions --}}
+            <div class="hidden xl:flex items-center gap-3 shrink-0 mr-4 md:mr-8 xl:mr-16">
+                <div class="relative nav-item group">
+                    <button type="button" class="nav-link nav-link-btn px-2">
+                        <span id="current-currency-symbol">$</span>
+                        <span class="ml-1" id="current-currency-code">USD</span>
+                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
                     </button>
-                    <div
-                        class="absolute right-0 mt-2 w-40 rounded-xl shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2"
-                        style="background: #1e293b; border: 1px solid rgba(55, 65, 81, 0.6);">
-                        <div class="py-2 max-h-60 overflow-y-auto" id="currency-dropdown">
-                            <div class="px-4 py-2 text-gray-500 text-sm">Loading...</div>
-                        </div>
+                    <div class="nav-dropdown nav-dropdown-sm right-0 left-auto">
+                        <div class="py-1 max-h-60 overflow-y-auto" id="currency-dropdown"></div>
                     </div>
                 </div>
                 <a href="https://clients.cloudcarehost.com/login"
-                    class="btn-accent text-sm px-4 py-2 rounded-lg font-medium">CLIENT
-                    AREA</a>
+                    class="cch-btn whitespace-nowrap px-4 py-2 text-sm rounded-md">Client Area</a>
             </div>
 
-            <!-- Mobile Menu Button -->
-            <button class="lg:hidden flex flex-col gap-1.5 p-2" id="mobileMenuButton" aria-label="Toggle menu">
-                <span class="w-6 h-0.5 bg-gray-300 transition-all"></span>
-                <span class="w-6 h-0.5 bg-gray-300 transition-all"></span>
-                <span class="w-6 h-0.5 bg-gray-300 transition-all"></span>
+            {{-- Mobile toggle --}}
+            <button type="button" class="xl:hidden flex flex-col gap-1.5 p-2" id="mobileMenuButton"
+                aria-label="Open menu">
+                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
+                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
+                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
             </button>
         </nav>
     </div>
 
-    <!-- Mobile Menu -->
-    <div class="lg:hidden fixed left-[-100%] top-[64px] w-full shadow-2xl transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-64px)]"
-        id="mobileMenu" style="background: #0f172a;">
+    {{-- Mobile menu --}}
+    <div class="xl:hidden fixed left-[-100%] top-[72px] w-full bg-white border-t border-gray-200 shadow-lg transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-72px)]"
+        id="mobileMenu">
         <div class="container mx-auto px-4">
-            <!-- Mobile Navigation with Accordion -->
             <ul class="flex flex-col gap-1">
-
-                <!-- Currency Selector Mobile -->
-                <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
-                    <button class="w-full flex justify-between items-center py-3 text-gray-300 font-medium"
-                        onclick="toggleMobileDropdown('currency-dropdown-mobile')">
-                        <span><i class="fas fa-coins mr-2 text-indigo-400"></i>Currency</span>
-                        <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="currency-chevron-mobile"></i>
-                    </button>
-                    <ul class="pl-4 hidden" id="currency-dropdown-mobile">
-                        <li>
-                            <div class="py-2 text-gray-400" id="mobile-currency-list">
-                                Loading currencies...
-                            </div>
-                        </li>
-                    </ul>
+                <li class="border-b border-gray-100">
+                    <a href="{{ route('domain-name') }}"
+                        class="block py-3 text-gray-800 font-medium hover:text-primary">Domain</a>
                 </li>
-
-                <!-- Domains -->
-                <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
-                    <a href="{{route('domain-name')}}" class="w-full flex justify-between items-center py-3 text-gray-300 font-medium hover:text-indigo-400 transition-colors">
-                        <span><i class="fas fa-globe mr-2 text-indigo-400"></i>Domains</span>
-                    </a>
-                </li>
-
-                <!-- Hosting Accordion -->
-                <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
-                    <button class="w-full flex justify-between items-center py-3 text-gray-300 font-medium"
+                <li class="border-b border-gray-100">
+                    <button type="button"
+                        class="w-full flex justify-between items-center py-3 text-gray-800 font-medium"
                         onclick="toggleMobileDropdown('hosting-dropdown')">
-                        <span><i class="fas fa-server mr-2 text-indigo-400"></i>Cloud Hosting</span>
-                        <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="hosting-chevron"></i>
+                        <span>Cloud Hosting</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform" id="hosting-chevron"></i>
                     </button>
-                    <ul class="pl-4 hidden" id="hosting-dropdown">
-                        <li>
-                            <a href="{{ route('hosting.shared') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-server text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>Shared Hosting</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Perfect for small websites</div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('hosting.wordpress') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fab fa-wordpress text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>WordPress Hosting</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Optimized for WordPress</div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('hosting.vps') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-cloud text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>VPS Hosting</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Dedicated resources</div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('hosting.dedicated') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-tachometer-alt text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>Dedicated Hosting</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Full server control</div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('hosting.nodejs') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fab fa-node-js text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>Node.js Hosting</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Developer-friendly</div>
-                                </div>
-                            </a>
-                        </li>
+                    <ul class="pl-4 pb-2 hidden" id="hosting-dropdown">
+                        <li><a href="{{ route('hosting.shared') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">Shared Hosting</a></li>
+                        <li><a href="{{ route('hosting.wordpress') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">WordPress Hosting</a></li>
+                        <li><a href="{{ route('hosting.vps') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">VPS Hosting</a></li>
+                        <li><a href="{{ route('hosting.dedicated') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">Dedicated Hosting</a></li>
+                        <li><a href="{{ route('hosting.nodejs') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">Node.js Hosting</a></li>
                     </ul>
                 </li>
-
-                <!-- Business Solution Accordion -->
-                <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
-                    <button class="w-full flex justify-between items-center py-3 text-gray-300 font-medium"
+                <li class="border-b border-gray-100">
+                    <button type="button"
+                        class="w-full flex justify-between items-center py-3 text-gray-800 font-medium"
                         onclick="toggleMobileDropdown('business-dropdown')">
-                        <span><i class="fas fa-briefcase mr-2 text-indigo-400"></i>Business Solution</span>
-                        <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="business-chevron"></i>
+                        <span>Business</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform" id="business-chevron"></i>
                     </button>
-                    <ul class="pl-4 hidden" id="business-dropdown">
-                        <li>
-                            <a href="{{ route('hosting.woocommerce') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fab fa-wordpress-simple text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>WooCommerce Hosting</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Optimized for online stores</div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('hosting.reseller') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-users text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>Reseller Hosting</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Start your hosting business</div>
-                                </div>
-                            </a>
-                        </li>
+                    <ul class="pl-4 pb-2 hidden" id="business-dropdown">
+                        <li><a href="{{ route('hosting.woocommerce') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">WooCommerce Hosting</a></li>
+                        <li><a href="{{ route('hosting.reseller') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">Reseller Hosting</a></li>
                     </ul>
                 </li>
-
-                <!-- Development -->
-                <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
-                    <a href="{{route('development')}}" class="w-full flex justify-between items-center py-3 text-gray-300 font-medium hover:text-indigo-400 transition-colors">
-                        <span><i class="fas fa-code mr-2 text-indigo-400"></i>Development</span>
+                <li class="border-b border-gray-100">
+                    <a href="{{ route('ai-builder') }}"
+                        class="flex items-center gap-2 py-3 text-gray-900 font-bold hover:text-[#0EA5E9]">
+                        <i class="fas fa-magic text-[#0EA5E9]"></i>
+                        <span>AI Builder</span>
+                        <span
+                            class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#0EA5E9] rounded-full shadow-sm">New</span>
                     </a>
                 </li>
-
-                <!-- Help & Resources Accordion -->
-                <li style="border-bottom: 1px solid rgba(55, 65, 81, 0.4);">
-                    <button class="w-full flex justify-between items-center py-3 text-gray-300 font-medium"
+                <li class="border-b border-gray-100">
+                    <a href="{{ route('development') }}"
+                        class="block py-3 text-gray-800 font-medium hover:text-primary">Development</a>
+                </li>
+                <li class="border-b border-gray-100">
+                    <button type="button"
+                        class="w-full flex justify-between items-center py-3 text-gray-800 font-medium"
                         onclick="toggleMobileDropdown('help-dropdown')">
-                        <span><i class="fas fa-life-ring mr-2 text-indigo-400"></i>Support</span>
-                        <i class="fas fa-chevron-down text-xs transition-transform text-gray-500" id="help-chevron"></i>
+                        <span>Help</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform" id="help-chevron"></i>
                     </button>
-                    <ul class="pl-4 hidden" id="help-dropdown">
-                        <li>
-                            <a href="{{ route('knowledge-base') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-book text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>Knowledgebase</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Guides and tutorials</div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('contact') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-headset text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>Contact Us</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">24/7 support</div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('articles') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-newspaper text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>Blog</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">News and tips</div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('about-us') }}"
-                                class="flex items-start py-2.5 text-gray-400 hover:text-indigo-400 transition-colors">
-                                <i class="fas fa-info-circle text-indigo-500/60 mt-1 mr-3 w-4"></i>
-                                <div>
-                                    <div>About Us</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Learn about CloudCareHost</div>
-                                </div>
-                            </a>
-                        </li>
+                    <ul class="pl-4 pb-2 hidden" id="help-dropdown">
+                        <li><a href="{{ route('knowledge-base') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">Knowledgebase</a></li>
+                        <li><a href="{{ route('contact') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">Contact Us</a></li>
+                        <li><a href="{{ route('blog') }}"
+                                class="block py-2 text-gray-600 hover:text-primary">Blog</a></li>
                     </ul>
                 </li>
             </ul>
 
-            <div class="mt-6 pt-6" style="border-top: 1px solid rgba(55, 65, 81, 0.4);">
+            <div class="mt-6 pt-6 border-t border-gray-100">
+                <p class="text-sm font-bold text-gray-800 mb-2">Currency</p>
+                <div class="flex flex-col gap-2 mb-4" id="mobile-currency-dropdown"></div>
                 <a href="https://clients.cloudcarehost.com/login"
-                    class="block btn-accent px-4 py-3 rounded-lg font-medium text-center">CLIENT
-                    AREA</a>
+                    class="block text-center cch-btn px-4 py-3 rounded-lg font-bold">Client Area</a>
             </div>
         </div>
     </div>
 </header>
 
-<!-- Mobile Menu JavaScript -->
 <script>
-    // Toggle mobile menu
-    const mobileMenuButton = document.getElementById('mobileMenuButton');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const bars = mobileMenuButton ? mobileMenuButton.querySelectorAll('span') : [];
+    /*
+     * ============================================================
+     * CLOUDCAREHOST CURRENCY
+     * ============================================================
+     *
+     * FRONTEND CHANGE:
+     *
+     * 1. Check localStorage first.
+     * 2. If a currency is already stored, do NOT call countries.dev.
+     * 3. If there is no saved currency, call countries.dev/ip once.
+     * 4. Save country + detected currency in localStorage.
+     * 5. Manual selection overwrites the automatic preference.
+     * 6. Manual selection reloads the page so every page component
+     *    uses the new saved currency.
+     *
+     * Shared promise:
+     *
+     *     window.cchCurrencyReady
+     *
+     * The homepage uses this promise so countries.dev is not called
+     * a second time.
+     */
 
-    if (mobileMenuButton) {
-        mobileMenuButton.addEventListener('click', function () {
-            // Toggle menu visibility
-            mobileMenu.classList.toggle('left-[-100%]');
-            mobileMenu.classList.toggle('left-0');
+    document.addEventListener(
+        'DOMContentLoaded',
+        function() {
 
-            // Toggle hamburger icon
-            if (mobileMenu.classList.contains('left-0')) {
-                bars[0].style.transform = 'translateY(8px) rotate(45deg)';
-                bars[1].style.opacity = '0';
-                bars[2].style.transform = 'translateY(-8px) rotate(-45deg)';
-            } else {
-                bars[0].style.transform = '';
-                bars[1].style.opacity = '';
-                bars[2].style.transform = '';
+            const mobileMenuButton =
+                document.getElementById(
+                    'mobileMenuButton'
+                );
+
+            const mobileMenu =
+                document.getElementById(
+                    'mobileMenu'
+                );
+
+            const bars =
+                mobileMenuButton ?
+                mobileMenuButton.querySelectorAll(
+                    'span'
+                ) : [];
+
+
+            /*
+             * Mobile menu behavior is unchanged.
+             */
+            if (
+                mobileMenuButton &&
+                mobileMenu
+            ) {
+
+                mobileMenuButton.addEventListener(
+                    'click',
+                    function(e) {
+
+                        e.stopPropagation();
+
+                        mobileMenu.classList.toggle(
+                            'left-[-100%]'
+                        );
+
+                        mobileMenu.classList.toggle(
+                            'left-0'
+                        );
+
+                        if (
+                            mobileMenu.classList.contains(
+                                'left-0'
+                            )
+                        ) {
+
+                            if (bars[0]) {
+                                bars[0].style.transform =
+                                    'translateY(8px) rotate(45deg)';
+                            }
+
+                            if (bars[1]) {
+                                bars[1].style.opacity =
+                                    '0';
+                            }
+
+                            if (bars[2]) {
+                                bars[2].style.transform =
+                                    'translateY(-8px) rotate(-45deg)';
+                            }
+
+                        } else {
+
+                            if (bars[0]) {
+                                bars[0].style.transform =
+                                    '';
+                            }
+
+                            if (bars[1]) {
+                                bars[1].style.opacity =
+                                    '';
+                            }
+
+                            if (bars[2]) {
+                                bars[2].style.transform =
+                                    '';
+                            }
+                        }
+                    }
+                );
+
+
+                document.addEventListener(
+                    'click',
+                    function(event) {
+
+                        if (
+                            !mobileMenu.classList.contains(
+                                'left-[-100%]'
+                            )
+                        ) {
+
+                            if (
+                                !mobileMenu.contains(
+                                    event.target
+                                ) &&
+                                !mobileMenuButton.contains(
+                                    event.target
+                                )
+                            ) {
+
+                                mobileMenu.classList.add(
+                                    'left-[-100%]'
+                                );
+
+                                mobileMenu.classList.remove(
+                                    'left-0'
+                                );
+
+                                if (bars[0]) {
+                                    bars[0].style.transform =
+                                        '';
+                                }
+
+                                if (bars[1]) {
+                                    bars[1].style.opacity =
+                                        '';
+                                }
+
+                                if (bars[2]) {
+                                    bars[2].style.transform =
+                                        '';
+                                }
+                            }
+                        }
+                    }
+                );
             }
-        });
-    }
 
-    // Function to toggle mobile dropdowns
-    function toggleMobileDropdown(dropdownId) {
-        const dropdown = document.getElementById(dropdownId);
-        const chevronId = dropdownId.replace('-dropdown', '-chevron').replace('-mobile', '-mobile');
-        const chevron = document.getElementById(chevronId);
+
+            /*
+             * Currency dropdown click handling.
+             */
+            document.addEventListener(
+                'click',
+                function(e) {
+
+                    const option =
+                        e.target.closest(
+                            '.currency-option'
+                        );
+
+                    if (!option) {
+                        return;
+                    }
+
+                    e.preventDefault();
+
+                    setCurrency(
+                        option.dataset.code
+                    );
+                }
+            );
+
+
+            /*
+             * Populate the dropdown and initialize the currency.
+             */
+            fetchCurrencies();
+        }
+    );
+
+
+    /*
+     * ============================================================
+     * MOBILE DROPDOWN
+     * ============================================================
+     */
+    window.toggleMobileDropdown = function(
+        dropdownId
+    ) {
+
+        const dropdown =
+            document.getElementById(
+                dropdownId
+            );
+
+        if (!dropdown) {
+            return;
+        }
+
+        const chevronId =
+            dropdownId.replace(
+                '-dropdown',
+                '-chevron'
+            );
+
+        const chevron =
+            document.getElementById(
+                chevronId
+            );
+
+        dropdown.classList.toggle(
+            'hidden'
+        );
+
+        if (chevron) {
+            chevron.classList.toggle(
+                'rotate-180'
+            );
+        }
+    };
+
+
+    /*
+     * ============================================================
+     * FALLBACK CURRENCIES
+     * ============================================================
+     */
+    const FALLBACK_CURRENCIES = [{
+            code: 'USD',
+            symbol: '$',
+            name: 'US Dollar'
+        },
+        {
+            code: 'EUR',
+            symbol: '€',
+            name: 'Euro'
+        },
+        {
+            code: 'INR',
+            symbol: '₹',
+            name: 'Indian Rupee'
+        },
+        {
+            code: 'AUD',
+            symbol: 'A$',
+            name: 'Australian Dollar'
+        },
+        {
+            code: 'AED',
+            symbol: 'AED',
+            name: 'UAE Dirham'
+        }
+    ];
+
+
+    /*
+     * ============================================================
+     * CURRENCY DROPDOWN
+     * ============================================================
+     */
+    function populateCurrencies(data) {
+
+        const dropdown =
+            document.getElementById(
+                'currency-dropdown'
+            );
 
         if (dropdown) {
-            dropdown.classList.toggle('hidden');
+            dropdown.innerHTML = '';
         }
-        if (chevron) {
-            chevron.classList.toggle('rotate-180');
+
+        const mDropdown =
+            document.getElementById(
+                'mobile-currency-dropdown'
+            );
+
+        if (mDropdown) {
+            mDropdown.innerHTML = '';
         }
+
+
+        data.forEach(
+            currency => {
+
+                if (dropdown) {
+
+                    const option =
+                        document.createElement(
+                            'a'
+                        );
+
+                    option.href = '#';
+
+                    option.className =
+                        'block px-4 py-2 text-gray-700 hover:bg-sky-50 hover:text-primary transition-colors cursor-pointer currency-option';
+
+                    option.dataset.code =
+                        currency.code;
+
+                    option.textContent =
+                        `${currency.symbol} ${currency.code} - ${currency.name}`;
+
+                    dropdown.appendChild(
+                        option
+                    );
+                }
+
+
+                if (mDropdown) {
+
+                    const mOption =
+                        document.createElement(
+                            'a'
+                        );
+
+                    mOption.href = '#';
+
+                    mOption.className =
+                        'block px-3 py-2 text-gray-700 hover:bg-sky-50 border border-gray-100 rounded-lg cursor-pointer currency-option text-sm';
+
+                    mOption.dataset.code =
+                        currency.code;
+
+                    mOption.innerHTML =
+                        `<span class="font-bold text-primary">${currency.symbol}</span> ${currency.code} - ${currency.name}`;
+
+                    mDropdown.appendChild(
+                        mOption
+                    );
+                }
+            }
+        );
     }
 
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function (event) {
-        if (mobileMenu && mobileMenuButton && !mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
-            mobileMenu.classList.add('left-[-100%]');
-            mobileMenu.classList.remove('left-0');
-            if (bars.length) {
-                bars[0].style.transform = '';
-                bars[1].style.opacity = '';
-                bars[2].style.transform = '';
-            }
-        }
-    });
 
-    // ===== Currency Selector =====
-    document.addEventListener('DOMContentLoaded', function () {
-        fetchCurrencies();
-
-        // Event delegation for currency clicks
-        document.addEventListener('click', function (e) {
-            if (e.target.classList.contains('currency-option')) {
-                e.preventDefault();
-                setCurrency(e.target.dataset.code, e.target.dataset.symbol);
-            }
-        });
-    });
-
-    // Fetch currencies from API
+    /*
+     * ============================================================
+     * CURRENCIES FROM OUR LOCAL API
+     * ============================================================
+     */
     async function fetchCurrencies() {
+
         try {
-            const response = await fetch('/api/currencies');
-            if (!response.ok) throw new Error('API returned ' + response.status);
-            const currencies = await response.json();
-            populateCurrencyDropdowns(currencies);
-            setCurrentCurrency();
+
+            const response =
+                await fetch(
+                    '{{ route('api.currencies') }}', {
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    }
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    'Currency API unavailable'
+                );
+            }
+
+            const data =
+                await response.json();
+
+            populateCurrencies(data);
+
+            /*
+             * FRONTEND CHANGE:
+             *
+             * Resolve the shared promise from the navigation itself.
+             * This allows the homepage to wait for the same currency
+             * decision without making another countries.dev request.
+             */
+            window.cchCurrencyReady =
+                initializeCurrency(data);
+
+            const code =
+                await window.cchCurrencyReady;
+
+            /*
+             * FRONTEND CHANGE:
+             *
+             * Tell other components, including the homepage pricing
+             * section, that the currency is ready.
+             */
+            window.dispatchEvent(
+                new CustomEvent(
+                    'cch:currency-ready', {
+                        detail: {
+                            code: code
+                        }
+                    }
+                )
+            );
+
+            return code;
+
         } catch (error) {
-            console.error('Error loading currencies:', error);
-            // Fallback: populate with default currencies
-            const fallbackCurrencies = [
-                {code: 'USD', symbol: '$', name: 'US Dollar'},
-                {code: 'EUR', symbol: '€', name: 'Euro'},
-                {code: 'AUD', symbol: 'A$', name: 'Australian Dollar'},
-                {code: 'INR', symbol: '₹', name: 'Indian Rupee'},
-                {code: 'AED', symbol: 'AED', name: 'UAE Dirham'}
-            ];
-            populateCurrencyDropdowns(fallbackCurrencies);
-            setCurrentCurrency();
+
+            console.error(
+                'Unable to load currencies:',
+                error
+            );
+
+            populateCurrencies(
+                FALLBACK_CURRENCIES
+            );
+
+            window.cchCurrencyReady =
+                initializeCurrency(
+                    FALLBACK_CURRENCIES
+                );
+
+            const code =
+                await window.cchCurrencyReady;
+
+            window.dispatchEvent(
+                new CustomEvent(
+                    'cch:currency-ready', {
+                        detail: {
+                            code: code
+                        }
+                    }
+                )
+            );
+
+            return code;
         }
     }
 
-    // Populate both desktop and mobile currency dropdowns
-    function populateCurrencyDropdowns(currencies) {
-        const desktopDropdown = document.getElementById('currency-dropdown');
-        const mobileDropdown = document.getElementById('mobile-currency-list');
 
-        if (desktopDropdown) {
-            desktopDropdown.innerHTML = '';
-            currencies.forEach(currency => {
-                const option = document.createElement('a');
-                option.href = '#';
-                option.className = 'block px-4 py-2 text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors currency-option text-sm';
-                option.dataset.code = currency.code;
-                option.dataset.symbol = currency.symbol;
-                option.textContent = `${currency.symbol} ${currency.code}`;
-                desktopDropdown.appendChild(option);
+    /*
+     * ============================================================
+     * CURRENCY INITIALIZATION
+     * ============================================================
+     */
+    async function initializeCurrency(
+        currencies
+    ) {
+
+        /*
+         * FRONTEND CHANGE:
+         *
+         * Manual OR automatic preference already exists.
+         * Use it immediately.
+         *
+         * countries.dev is NOT called again.
+         */
+        const storedCurrency =
+            localStorage.getItem(
+                'cch_currency'
+            );
+
+        if (storedCurrency) {
+
+            const found =
+                currencies.find(
+                    currency =>
+                    currency.code ===
+                    storedCurrency
+                );
+
+            if (found) {
+
+                updateCurrencyIndicator(
+                    found.code,
+                    found.symbol
+                );
+
+                return found.code;
+            }
+        }
+
+
+        /*
+         * No currency exists yet.
+         *
+         * Detect the visitor once.
+         */
+        return detectCurrencyFromCountry(
+            currencies
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * COUNTRIES.DEV
+     * ============================================================
+     */
+    async function detectCurrencyFromCountry(
+        currencies
+    ) {
+
+        try {
+
+            /*
+             * FRONTEND CHANGE:
+             * First-visit IP/country detection.
+             *
+             * Only this function calls countries.dev.
+             */
+            const response =
+                await fetch(
+                    'https://countries.dev/ip', {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    }
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    'countries.dev request failed'
+                );
+            }
+
+            const data =
+                await response.json();
+
+            const countryCode =
+                data.countryCode ||
+                data.country?.alpha2Code ||
+                null;
+
+            let detectedCurrency =
+                data.country?.currencies?.[0]?.code ||
+                null;
+
+            /*
+             * FRONTEND CHANGE:
+             *
+             * For now, visitors from the Europe region should use EUR,
+             * regardless of the country's primary currency returned by
+             * countries.dev.
+             *
+             * All other regions keep the existing currency detection logic.
+             */
+            const region =
+                data.country?.region || '';
+
+            if (
+                String(region).toLowerCase() ===
+                'europe'
+            ) {
+                detectedCurrency = 'EUR';
+            }
+
+
+            if (countryCode) {
+
+                localStorage.setItem(
+                    'cch_country_code',
+                    countryCode
+                );
+            }
+
+
+            const supportedCurrency =
+                currencies.find(
+                    currency =>
+                    currency.code ===
+                    detectedCurrency
+                );
+
+
+            if (!supportedCurrency) {
+
+                /*
+                 * Unsupported currency:
+                 * use USD on this visit but don't save a false
+                 * automatic preference.
+                 */
+                updateCurrencyIndicator(
+                    'USD',
+                    '$'
+                );
+
+                return 'USD';
+            }
+
+
+            /*
+             * FRONTEND CHANGE:
+             * Save the detected currency.
+             */
+            localStorage.setItem(
+                'cch_currency',
+                supportedCurrency.code
+            );
+
+            localStorage.setItem(
+                'cch_currency_source',
+                'auto'
+            );
+
+
+            updateCurrencyIndicator(
+                supportedCurrency.code,
+                supportedCurrency.symbol
+            );
+
+
+            /*
+             * FRONTEND CHANGE:
+             *
+             * First-visit currency uses the stable page-reload flow.
+             *
+             * 1. Save detected currency in localStorage.
+             * 2. Synchronize Laravel session.
+             * 3. Reload the page once.
+             *
+             * The homepage will then render/load using the saved currency.
+             * On subsequent visits countries.dev is skipped because
+             * cch_currency already exists in localStorage.
+             */
+            syncCurrencyWithServer(
+                supportedCurrency.code,
+                true
+            );
+
+
+            return supportedCurrency.code;
+
+        } catch (error) {
+
+            console.error(
+                'Unable to detect currency:',
+                error
+            );
+
+            updateCurrencyIndicator(
+                'USD',
+                '$'
+            );
+
+            return 'USD';
+        }
+    }
+
+
+    /*
+     * ============================================================
+     * UPDATE NAV CURRENCY INDICATOR
+     * ============================================================
+     */
+    function updateCurrencyIndicator(
+        code,
+        symbol = ''
+    ) {
+
+        const symbolEl =
+            document.getElementById(
+                'current-currency-symbol'
+            );
+
+        const codeEl =
+            document.getElementById(
+                'current-currency-code'
+            );
+
+
+        if (symbolEl) {
+
+            symbolEl.textContent =
+                symbol || code;
+        }
+
+
+        if (codeEl) {
+
+            codeEl.textContent =
+                code;
+        }
+    }
+
+
+    /*
+     * ============================================================
+     * MANUAL CURRENCY SELECTION
+     * ============================================================
+     */
+    function setCurrency(code) {
+
+        if (!code) {
+            return;
+        }
+
+        code =
+            String(code).toUpperCase();
+
+
+        /*
+         * FRONTEND CHANGE:
+         *
+         * Manual selection has priority over automatic detection.
+         *
+         * Save BEFORE reload so the homepage immediately knows
+         * which currency to request.
+         */
+        localStorage.setItem(
+            'cch_currency',
+            code
+        );
+
+        localStorage.setItem(
+            'cch_currency_source',
+            'manual'
+        );
+
+
+        /*
+         * Update the visible selector immediately.
+         */
+        const option =
+            document.querySelector(
+                `.currency-option[data-code="${code}"]`
+            );
+
+        if (option) {
+
+            const symbol =
+                option.textContent
+                .trim()
+                .split(/\s+/)[0];
+
+            updateCurrencyIndicator(
+                code,
+                symbol
+            );
+        }
+
+
+        /*
+         * Keep the existing Laravel session compatible with the
+         * rest of the website.
+         *
+         * The page is reloaded after the request completes.
+         */
+        syncCurrencyWithServer(
+            code,
+            true
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * SERVER SESSION COMPATIBILITY
+     * ============================================================
+     */
+    function syncCurrencyWithServer(
+        code,
+        reloadAfter = false
+    ) {
+
+        const metaTag =
+            document.querySelector(
+                'meta[name="csrf-token"]'
+            );
+
+
+        /*
+         * If this layout/page has no CSRF token, localStorage still
+         * contains the authoritative frontend preference.
+         */
+        if (!metaTag) {
+
+            if (reloadAfter) {
+                window.location.reload();
+            }
+
+            return Promise.resolve();
+        }
+
+
+        return fetch(
+                '{{ route('api.currency.set') }}', {
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json',
+
+                        'X-CSRF-TOKEN': metaTag.content,
+
+                        'Accept': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        code: code
+                    })
+                }
+            )
+            .then(response => response.json())
+            .then(data => {
+
+                /*
+                 * FRONTEND CHANGE:
+                 *
+                 * Manual selection always re-renders the page.
+                 * localStorage has already been updated.
+                 */
+                if (reloadAfter) {
+
+                    window.location.reload();
+                }
+
+                return data;
+            })
+            .catch(error => {
+
+                console.error(
+                    'Error syncing currency:',
+                    error
+                );
+
+                /*
+                 * Even if the compatibility session request fails,
+                 * the localStorage preference is valid for the frontend.
+                 */
+                if (reloadAfter) {
+
+                    window.location.reload();
+                }
             });
-        }
-
-        if (mobileDropdown) {
-            mobileDropdown.innerHTML = '';
-            currencies.forEach(currency => {
-                const option = document.createElement('div');
-                option.className = 'py-2.5 px-2 text-gray-400 hover:bg-indigo-500/10 hover:text-indigo-400 transition-colors cursor-pointer currency-option rounded-lg';
-                option.dataset.code = currency.code;
-                option.dataset.symbol = currency.symbol;
-                option.textContent = `${currency.symbol} ${currency.code}`;
-                mobileDropdown.appendChild(option);
-            });
-        }
-    }
-
-    // Set current currency from localStorage
-    function setCurrentCurrency() {
-        const savedCurrency = localStorage.getItem('selectedCurrency');
-        const savedSymbol = localStorage.getItem('selectedCurrencySymbol');
-
-        if (savedCurrency && savedSymbol) {
-            updateCurrencyDisplay(savedCurrency, savedSymbol);
-        } else {
-            updateCurrencyDisplay('USD', '$');
-        }
-    }
-
-    // Set currency — redirects with query param, middleware handles session & strips param
-    function setCurrency(code, symbol) {
-        // Save to localStorage immediately
-        localStorage.setItem('selectedCurrency', code);
-        localStorage.setItem('selectedCurrencySymbol', symbol);
-
-        // Update display
-        updateCurrencyDisplay(code, symbol);
-
-        // Show notification
-        showCurrencyNotification(`Currency changed to ${code}`);
-
-        // Redirect with query param. CurrencyMiddleware will catch, save to session, and redirect to clean URL
-        const url = new URL(window.location.href);
-        url.searchParams.set('currency', code);
-        window.location.href = url.toString();
-    }
-
-    // Update currency display in header
-    function updateCurrencyDisplay(code, symbol) {
-        const symbolEl = document.getElementById('current-currency-symbol');
-        const codeEl = document.getElementById('current-currency-code');
-        if (symbolEl) symbolEl.textContent = symbol;
-        if (codeEl) codeEl.textContent = code;
-    }
-
-    // Notification toast
-    function showCurrencyNotification(message) {
-        const notification = document.createElement('div');
-        notification.className = 'fixed bottom-4 right-4 px-5 py-3 rounded-xl shadow-2xl z-50 text-sm font-medium transition-all duration-300';
-        notification.style.cssText = 'background: linear-gradient(135deg, #4f46e5, #6366f1); color: white;';
-        notification.textContent = message;
-        document.body.appendChild(notification);
-
-        setTimeout(() => {
-            notification.style.opacity = '0';
-            notification.style.transform = 'translateY(10px)';
-            setTimeout(() => notification.remove(), 300);
-        }, 2500);
     }
 </script>

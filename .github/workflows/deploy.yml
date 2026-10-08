@@ -3,44 +3,60 @@ name: CI/CD Deploy
 on:
   push:
     branches:
-      - staging     # auto deploy to staging
-  workflow_dispatch:   # allow manual trigger for production
+      - staging     # auto deploy to staging on every push
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Deploy target"
+        required: true
+        default: staging
+        type: choice
+        options:
+          - staging
+          - production
 
 jobs:
   deploy-staging:
-    if: github.ref == 'refs/heads/staging'
+    if: github.ref == 'refs/heads/staging' || (github.event_name == 'workflow_dispatch' && inputs.target == 'staging')
     runs-on: ubuntu-latest
     environment:
       name: staging
-      url: https://staging.cloudcarehost.com
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Deploy to Staging with password
+      - name: Deploy to Staging
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           password: ${{ secrets.DEPLOY_PASSWORD }}
           port: 22
-          script: /home/cloudcarehost/ci-cd/deploy.sh staging
+          script_stop: true
+          command_timeout: 10m
+          script: |
+            set -euo pipefail
+            echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Starting staging deploy"
+            test -x /home/cloudcarehost/ci-cd/deploy.sh
+            /home/cloudcarehost/ci-cd/deploy.sh staging
+            echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Staging deploy finished OK"
 
   deploy-production:
-    if: github.event_name == 'workflow_dispatch'   # manual only
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'production'
     runs-on: ubuntu-latest
     environment:
       name: production
       url: https://cloudcarehost.com
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Deploy to Production with password
+      - name: Deploy to Production
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           password: ${{ secrets.DEPLOY_PASSWORD }}
           port: 22
-          script: /home/cloudcarehost/ci-cd/deploy.sh production
+          script_stop: true
+          command_timeout: 10m
+          script: |
+            set -euo pipefail
+            echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Starting production deploy"
+            test -x /home/cloudcarehost/ci-cd/deploy.sh
+            /home/cloudcarehost/ci-cd/deploy.sh production
+            echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Production deploy finished OK"

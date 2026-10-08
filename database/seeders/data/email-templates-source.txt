@@ -1,4 +1,4 @@
-TEMPLATE 01 — GENERAL HOSTING INQUIRY
+TEMPLATE 01 — GENERAL HOSTING INQUIRY 
 
 Subject:- Thank You for Contacting CloudCareHost — Let's Find the Right Hosting
 
@@ -97,7 +97,7 @@ Powerful, Secure & Scalable Web Hosting — Made Simple
 
 
 
-TEMPLATE 02 — "WHICH HOSTING SHOULD I BUY?"
+TEMPLATE 02 — "WHICH HOSTING SHOULD I BUY?" 
 
 
 Subject:- Which CloudCareHost Hosting Plan Is Right for You?
@@ -200,7 +200,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 03 — SHARED HOSTING QUOTATION
+TEMPLATE 03 — SHARED HOSTING QUOTATION 
 
 Subject:- CloudCareHost Shared Hosting — Plans & Pricing
 
@@ -286,7 +286,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 04 — WORDPRESS HOSTING
+TEMPLATE 04 — WORDPRESS HOSTING 
 
 Subject:- CloudCareHost WordPress Hosting — Fast, Secure & Managed for WordPress
 
@@ -367,7 +367,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 05 — WOOCOMMERCE HOSTING
+TEMPLATE 05 — WOOCOMMERCE HOSTING 
 
 Subject:- CloudCareHost WooCommerce Hosting — Plans & Pricing
 
@@ -473,7 +473,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 06 — VPS SALES EMAIL
+TEMPLATE 06 — VPS SALES EMAIL 
 
 Subject:- CloudCareHost VPS Hosting — Dedicated Resources & Root Access
 
@@ -579,7 +579,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 07 — VPS CUSTOM QUOTE
+TEMPLATE 07 — VPS CUSTOM QUOTE 
 
 Subject:- CloudCareHost — Custom VPS Configuration Proposal
 
@@ -644,7 +644,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 08 — DEDICATED SERVER QUOTATION
+TEMPLATE 08 — DEDICATED SERVER QUOTATION 
 
 Subject:- CloudCareHost Dedicated Server — Plans & Pricing
 
@@ -749,7 +749,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 09 — RESELLER HOSTING
+TEMPLATE 09 — RESELLER HOSTING 
 
 Subject:- CloudCareHost Reseller Hosting — Start Your Own Hosting Business
 
@@ -852,7 +852,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 10 — FREE MIGRATION OFFER
+TEMPLATE 10 — FREE MIGRATION OFFER 
 
 Subject:- Move Your Website to CloudCareHost — Free Migration Assistance
 
@@ -915,7 +915,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 11 — UPGRADE RECOMMENDATION
+TEMPLATE 11 — UPGRADE RECOMMENDATION 
 
 Subject:- Your Website Is Growing — Let's Upgrade Your CloudCareHost Resources
 
@@ -979,7 +979,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 12 — HOSTING RENEWAL REMINDER
+TEMPLATE 12 — HOSTING RENEWAL REMINDER 
 
 Subject:- CloudCareHost Hosting Renewal Reminder — [DOMAIN]
 
@@ -1047,7 +1047,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 13 — PAYMENT RECEIVED
+TEMPLATE 13 — PAYMENT RECEIVED 
 
 Subject:- Payment Received Successfully — CloudCareHost
 
@@ -1102,7 +1102,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 14 — NEW HOSTING WELCOME EMAIL
+TEMPLATE 14 — NEW HOSTING WELCOME EMAIL 
 
 Subject:- Welcome to CloudCareHost — Your Hosting Service Is Ready
 
@@ -1144,7 +1144,7 @@ Welcome to CloudCareHost.
 Powerful, Secure & Scalable Web Hosting — Made Simple.
 Best Regards,
 CloudCareHost Team
-TEMPLATE 15 — DOMAIN + HOSTING RECOMMENDATION
+TEMPLATE 15 — DOMAIN + HOSTING RECOMMENDATION 
 
 Subject:- Domain + Hosting Solution for Your Website — CloudCareHost
 
@@ -1201,7 +1201,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 16 — WEBSITE PERFORMANCE / RESOURCE ISSUE
+TEMPLATE 16 — WEBSITE PERFORMANCE / RESOURCE ISSUE 
 
 Subject:-  Website Performance Review — CloudCareHost
 
@@ -1232,7 +1232,7 @@ We'll review the available information and recommend the appropriate solution.
 If your current hosting resources are insufficient, we can also recommend an upgrade or migration to VPS/Dedicated hosting.
 Best Regards,
 CloudCareHost Technical Support
-TEMPLATE 17 — VPS VS SHARED HOSTING
+TEMPLATE 17 — VPS VS SHARED HOSTING 
 
 Subject:- Shared Hosting vs VPS — Which One Should You Choose?
 
@@ -1293,7 +1293,7 @@ https://www.linkedin.com/company/cloud-care-host
 For technical issues or hosting-related queries, contact our support team.
 https://www.cloudcarehost.com/contact
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-TEMPLATE 18 — VPS VS DEDICATED SERVER
+TEMPLATE 18 — VPS VS DEDICATED SERVER 
 
 Subject:- VPS vs Dedicated Server — Which Is Better for Your Project?
 
@@ -1358,7 +1358,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 19 — RESELLER HOSTING SALES FOLLOW-UP
+TEMPLATE 19 — RESELLER HOSTING SALES FOLLOW-UP 
 
 Subject:- Build Your Own Hosting Brand with CloudCareHost Reseller Hosting
 
@@ -1419,7 +1419,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 20 — ABANDONED ORDER FOLLOW-UP
+TEMPLATE 20 — ABANDONED ORDER FOLLOW-UP 
 
 Subject:- Need Help Completing Your CloudCareHost Order?
 
@@ -1487,7 +1487,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 21 — CUSTOM ENTERPRISE REQUIREMENT
+TEMPLATE 21 — CUSTOM ENTERPRISE REQUIREMENT 
 
 Subject:- CloudCareHost — Custom Infrastructure Solution
 
@@ -1555,7 +1555,7 @@ https://www.cloudcarehost.com/contact
 
 
 
-TEMPLATE 22 — SUPPORT ESCALATION
+TEMPLATE 22 — SUPPORT ESCALATION 
 
 Subject:- Your CloudCareHost Support Request Has Been Escalated
 
@@ -1585,7 +1585,7 @@ CloudCareHost Technical Support
 
 
 
-TEMPLATE 23 — ISSUE RESOLVED
+TEMPLATE 23 — ISSUE RESOLVED 
 
 Subject:- Resolved — CloudCareHost Support Request [#TICKET]
 
@@ -1617,7 +1617,7 @@ CloudCareHost Technical Support
 
 
 
-TEMPLATE 24 — "WHY CLOUDCAREHOST?"
+TEMPLATE 24 — "WHY CLOUDCAREHOST?" 
 
 Subject:- Why Choose CloudCareHost for Your Website?
 
@@ -1676,7 +1676,7 @@ CloudCareHost Team
 
 
 
-TEMPLATE 25 — UNIVERSAL "I DON'T KNOW WHAT I NEED"
+TEMPLATE 25 — UNIVERSAL "I DON'T KNOW WHAT I NEED" 
 
 Subject:- Let's Find the Perfect CloudCareHost Plan for You
 
@@ -1717,3 +1717,25 @@ We look forward to helping you.
 Best Regards,
 CloudCareHost Team
 Powerful, Secure & Scalable Web Hosting — Made Simple
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
