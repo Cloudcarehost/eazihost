@@ -1,4 +1,4 @@
-/* Recheck text when dynamic prices render or the viewport changes. */
+/* Apply the shared Node.js text palette and recheck dynamic content contrast. */
 (() => {
  const scope = document.querySelector('.cch-public-content');
  if (!scope) return;
@@ -44,7 +44,7 @@
    // Preserve the requested white label on solid brand-blue buttons, including nested spans.
    const button=el.closest('a,button,[role="button"],input[type="submit"]');
    const buttonColor=button?parse(getComputedStyle(button).backgroundColor):null;
-   const badge=el.closest('.discount-badge,.plan-card > .absolute.top-0 span');
+   const badge=el.closest('.hero-discount-badge,.nj-save,[data-starting-price-saving],.discount-badge,.ai-plan-badge,.plan-card > .absolute.top-0 span');
    if(badge || (buttonColor && buttonColor[3]===1 && buttonColor[0]<60 && buttonColor[1]>=80 && buttonColor[1]<=200 && buttonColor[2]>150 && buttonColor[2]>buttonColor[1]+25)) {
     if(!originals.has(el))originals.set(el,{value:el.style.getPropertyValue('color'),priority:el.style.getPropertyPriority('color')});
     el.classList.add('cch-contrast-adjusted');el.style.setProperty('color','#fff','important');return;
@@ -53,10 +53,23 @@
    if (!el.getClientRects().length||s.visibility==='hidden'||s.webkitTextFillColor==='transparent'||!color||color[3]===0) return;
    const bg=background(el),large=parseFloat(s.fontSize)>=24||(parseFloat(s.fontSize)>=18.66&&Number(s.fontWeight)>=700);
    const contrast=value=>Math.min(...bg.map(b=>ratio(blend(value,b),b)));
-   if (contrast(color)>=(large?3:4.5)) return;
+   const heading = el.closest('h1,h2,h3,h4,h5,h6,summary,th');
+   const action = el.closest('a,button,[role="button"]');
+   const dark = bg.every(b=>luminance(b)<0.15);
+   const palette = dark
+    ? (heading ? [255,255,255,1] : [213,226,237,1])
+    : (heading || action ? [9,44,77,1] : [83,101,121,1]);
+   // Filled actions retain the appropriate light label, including nested text.
+   const filledAction = buttonColor && buttonColor[3] > 0.5;
+   const target = filledAction && contrast([255,255,255,1]) > contrast(palette)
+    ? [255,255,255,1] : palette;
    if (!originals.has(el)) originals.set(el,{value:el.style.getPropertyValue('color'),priority:el.style.getPropertyPriority('color')});
    el.classList.add('cch-contrast-adjusted');
-   el.style.setProperty('color',contrast([30,41,59,1])>contrast([248,250,252,1])?'#1e293b':'#f8fafc','important');
+   el.style.setProperty('color',`rgb(${target.slice(0,3).join(', ')})`,'important');
+   if (contrast(target)>=(large?3:4.5)) return;
+   if (!originals.has(el)) originals.set(el,{value:el.style.getPropertyValue('color'),priority:el.style.getPropertyPriority('color')});
+   el.classList.add('cch-contrast-adjusted');
+   el.style.setProperty('color',contrast([9,44,77,1])>contrast([255,255,255,1])?'#092c4d':'#fff','important');
   });
  }
  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(apply);};

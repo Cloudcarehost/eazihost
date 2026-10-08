@@ -87,9 +87,13 @@
                 transform: translateY(0px) rotate(0deg);
             }
         }
-    </style>
+    .ai-body-art { width:100%; max-width:560px; margin:24px auto; }
+.ai-body-art img { display:block; width:100%; height:auto; max-height:340px; object-fit:contain; }
+@media(max-width:767px) { .ai-body-art { margin:20px auto; } .ai-body-art img { max-height:260px; } }
+</style>
 
-    <div class="ai-theme-bg overflow-hidden pt-6 md:pt-8 text-gray-800 font-sans">
+    <link rel="stylesheet" href="{{ asset('css/ai-builder-responsive.css') }}?v=1">
+    <div class="ai-builder-page ai-theme-bg overflow-hidden pt-6 md:pt-8 text-gray-800 font-sans">
 
         <!-- 1. HERO SECTION -->
         <section class="relative pt-6 pb-16 md:pt-10 md:pb-24 px-4 z-10">
@@ -174,67 +178,14 @@
             </div>
         </section>
 
-        <!-- 3. PLANS SECTION (Placeholder or standard cards) -->
-        <section id="plans" class="py-24 relative z-10">
-            <div class="max-w-6xl mx-auto px-4 text-center">
-                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Choose Your Plan</h2>
-                <p class="text-xl text-gray-600 mb-16 max-w-2xl mx-auto">All plans include the AI Website Builder,
-                    Secure Hosting, and a free SSL Certificate.</p>
-
-                <div class="grid md:grid-cols-3 gap-8">
-                    <!-- Basic -->
-                    <div class="clay-card p-10 flex flex-col" style="border-width: 2px; border-color: #0EA5E9;">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Starter AI</h3>
-                        <div class="text-4xl font-black text-[#0EA5E9] mb-6">$4.99<span
-                                class="text-xl text-gray-500 font-medium">/mo</span></div>
-                        <ul class="text-left space-y-4 mb-8 flex-1">
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Unmetered AI Generation</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> 1 Website Built</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Free SSL Certificate</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> 10GB NVMe Storage</li>
-                        </ul>
-                        <button class="w-full clay-btn py-4 text-white">Select Plan</button>
-                    </div>
-                    <!-- Pro -->
-                    <div class="clay-card p-10 flex flex-col transform scale-105 relative"
-                        style="border-width: 2px; border-color: #0EA5E9;">
-                        <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span
-                                class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">Most
-                                Popular</span></div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Pro AI Engine</h3>
-                        <div class="text-4xl font-black text-[#0EA5E9] mb-6">$9.99<span
-                                class="text-xl text-gray-500 font-medium">/mo</span></div>
-                        <ul class="text-left space-y-4 mb-8 flex-1">
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Unmetered AI Generation</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Up to 5 Websites</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Free SSL & Free Domain</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> 50GB NVMe Storage</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> E-Commerce Features</li>
-                        </ul>
-                        <button class="w-full clay-btn py-4 text-white">Select Plan</button>
-                    </div>
-                    <!-- Agency -->
-                    <div class="clay-card p-10 flex flex-col" style="border-width: 2px; border-color: #0EA5E9;">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Agency AI</h3>
-                        <div class="text-4xl font-black text-[#0EA5E9] mb-6">$19.99<span
-                                class="text-xl text-gray-500 font-medium">/mo</span></div>
-                        <ul class="text-left space-y-4 mb-8 flex-1">
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Unlimited AI Generation</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Unlimited Websites</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Free SSL & Free Domain</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> 100GB NVMe Storage</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i> Priority Support</li>
-                        </ul>
-                        <button class="w-full clay-btn py-4 text-white">Select Plan</button>
-                    </div>
-                </div>
-            </div>
-        </section>
+        @include('user.partials.ai-builder-plans')
 
         <!-- 4. WHAT IS AI WEBSITE BUILDER & 5. 4 SIMPLE STEPS -->
         <section class="py-24 px-4 relative z-10">
             <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
                 <div>
+
+<div class="ai-body-art"><img src="{{ asset('images/ai-builder-generation.webp') }}" srcset="{{ asset('images/ai-builder-generation.webp') }} 700w, {{ asset('images/ai-builder-generation@2x.webp') }} 1400w" sizes="(min-width:1024px) 520px, 90vw" width="1400" height="1050" loading="lazy" decoding="async" alt="AI transforming a website idea into a finished desktop and mobile website"></div>
                     <span class="text-[#0EA5E9] font-bold uppercase tracking-widest text-sm mb-3 block">What is
                         it?</span>
                     <h2 class="text-4xl md:text-5xl font-black mb-6 text-gray-900 leading-tight">What Is an AI Website
@@ -281,57 +232,16 @@
                         <h2 class="text-3xl font-black text-gray-900 mb-10">Create Your Website with AI in Four Simple
                             Steps</h2>
 
-                        <div
-                            class="space-y-8 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
-                            <div
-                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                                <div
-                                    class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">
-                                    1</div>
-                                <div
-                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-0 md:mr-8 text-left">
-                                    <h3 class="font-bold text-gray-900 mb-1">Describe Your Website</h3>
-                                    <p class="text-gray-600 text-sm">Tell the AI about your business, website purpose,
-                                        industry, preferred style, and the pages you need.</p>
-                                </div>
-                            </div>
-                            <div
-                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active text-right">
-                                <div
-                                    class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">
-                                    2</div>
-                                <div
-                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-8 md:mr-0 text-left">
-                                    <h3 class="font-bold text-gray-900 mb-1">Generate Your Website</h3>
-                                    <p class="text-gray-600 text-sm">AI turns your input into a website with a suitable
-                                        structure, design, content, and relevant visual elements.</p>
-                                </div>
-                            </div>
-                            <div
-                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                                <div
-                                    class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">
-                                    3</div>
-                                <div
-                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-0 md:mr-8 text-left">
-                                    <h3 class="font-bold text-gray-900 mb-1">Customize Your Website</h3>
-                                    <p class="text-gray-600 text-sm">Edit the generated content, images, sections,
-                                        colors, and other design elements to match your brand.</p>
-                                </div>
-                            </div>
-                            <div
-                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active text-right">
-                                <div
-                                    class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#0EA5E9] text-white font-bold shrink-0 z-10 shadow-lg">
-                                    4</div>
-                                <div
-                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[1.5rem] bg-white shadow-sm border border-gray-100 ml-4 md:ml-8 md:mr-0 text-left">
-                                    <h3 class="font-bold text-gray-900 mb-1">Publish Your Website</h3>
-                                    <p class="text-gray-600 text-sm">Review your pages, make the final changes, and
-                                        publish your website when everything looks right.</p>
-                                </div>
-                            </div>
-                        </div>
+                        <ol class="ai-build-steps">
+                            @foreach([
+                                ['Describe Your Website', 'Tell the AI about your business, purpose, preferred style, and the pages you need.'],
+                                ['Generate Your Website', 'Let AI create your starting layout, content, and design.'],
+                                ['Customize Your Website', 'Edit text, images, colors, and sections to match your brand.'],
+                                ['Publish Your Website', 'Review your pages, make final changes, and launch when you’re ready.']
+                            ] as $step)
+                                <li><span class="ai-step-number">{{ $loop->iteration }}</span><div><h3>{{ $step[0] }}</h3><p>{{ $step[1] }}</p></div></li>
+                            @endforeach
+                        </ol>
                     </div>
                 </div>
             </div>
@@ -515,6 +425,8 @@
                             AI gives you the starting point, but you stay in control of the final website. Make changes
                             to the content, design, pages, and media whenever you want.
                         </p>
+
+<div class="ai-body-art"><img src="{{ asset('images/ai-builder-customization.webp') }}" srcset="{{ asset('images/ai-builder-customization.webp') }} 700w, {{ asset('images/ai-builder-customization@2x.webp') }} 1400w" sizes="(min-width:1024px) 520px, 90vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Website editor with color palettes, image choices, and customizable content blocks"></div>
                     </div>
                 </div>
             </div>

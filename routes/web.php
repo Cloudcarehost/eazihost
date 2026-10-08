@@ -106,8 +106,9 @@ Route::get('/dedicated-server', fn (HostingPageController $controller) => $contr
 Route::get('/nodejs-hosting', fn (HostingPageController $controller) => $controller->show('nodejs'))->name('hosting.nodejs');
 Route::get('/reseller-hosting', fn (HostingPageController $controller) => $controller->show('reseller'))->name('hosting.reseller');
 Route::get('/compare-hosting', [HostingController::class, 'compare'])->name('hosting.compare');
-Route::get('/ai-website-builder', function () {
-    return view('user.ai-builder');
+Route::get('/ai-website-builder', function (\App\Services\PlanCollectionService $plans) {
+    $planData = $plans->get(config('services.ai_builder.collection_slug', 'wordpress-hosting'), session('currency'));
+    return view('user.ai-builder', compact('planData'));
 })->name('ai-builder');
 
 // Legacy Hosting Redirects

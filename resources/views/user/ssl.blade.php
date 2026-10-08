@@ -24,10 +24,11 @@
                         </a>
                     </div>
                 </div>
-                <div class="hidden lg:flex justify-end relative">
+                <div class="flex justify-center lg:justify-end relative">
                     <div class="relative w-full max-w-md xl:max-w-lg">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-sky-100 to-primary/10 rounded-full animate-pulse blur-3xl"></div>
-                        <x-site-image media-key="ssl.hero.primary" id="hero" class="relative z-10 w-full object-contain drop-shadow-2xl floating-animation" loading="eager" />
+                        <x-site-image media-key="ssl.hero.primary" id="hero" class="relative z-10 w-full h-auto object-contain" loading="eager" width="1448" height="1086">
+                            <img src="{{ asset('images/ssl-human-hero-v2.webp') }}" srcset="{{ asset('images/ssl-human-hero-v2.webp') }} 800w, {{ asset('images/ssl-human-hero-v2@2x.webp') }} 1448w" sizes="(min-width: 1024px) 512px, 90vw" alt="Security professional helping protect a website with SSL encryption" id="hero" width="1448" height="1086" class="relative z-10 w-full h-auto object-contain" loading="eager" decoding="async" fetchpriority="high">
+                        </x-site-image>
                     </div>
                 </div>
             </div>
@@ -356,10 +357,12 @@
     <section class="py-24 bg-white">
         <div class="container mx-auto px-6 max-w-screen-xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
-                <div class="lg:col-span-4 sticky top-24 h-max">
+                <div class="lg:col-span-4 lg:sticky lg:top-24 h-max">
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-poppins">Types of SSL Certificates</h2>
                     <p class="text-gray-600 text-lg mb-8">SSL certificates differ mainly in how the website is validated and how many domains or subdomains the certificate can secure. Choosing the right type depends on the website's identity requirements and domain structure.</p>
-                    <x-site-image media-key="ssl.security.primary" id="ssl-types" class="w-full max-w-xs opacity-80 mix-blend-multiply" />
+                    <x-site-image media-key="ssl.security.primary" id="ssl-types" class="w-full h-auto object-contain" loading="lazy" width="1448" height="1086">
+                            <img src="{{ asset('images/ssl-encrypted-connection-v2.webp') }}" srcset="{{ asset('images/ssl-encrypted-connection-v2.webp') }} 800w, {{ asset('images/ssl-encrypted-connection-v2@2x.webp') }} 1448w" sizes="(min-width: 1024px) 512px, 90vw" alt="SSL encryption protecting data between a browser and a web server" id="ssl-types" width="1448" height="1086" class="w-full h-auto object-contain" loading="lazy" decoding="async" >
+                        </x-site-image>
                 </div>
                 <div class="lg:col-span-8 space-y-6">
                     <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow group">

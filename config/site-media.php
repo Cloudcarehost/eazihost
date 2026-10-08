@@ -121,8 +121,8 @@ return [
             'section_label' => 'Hero',
             'label' => 'SSL Hero Image',
             'description' => 'Background image displayed in the SSL page hero section.',
-            'fallback_path' => 'images/vectors/ssl-hero.svg',
-            'default_alt' => 'SSL certificate security illustration',
+            'fallback_path' => 'images/ssl-human-hero-v2.webp',
+            'default_alt' => 'Security professional helping protect a website with SSL encryption',
             'page_url' => '/ssl',
             'anchor' => 'hero',
             'recommended_width' => 1920,
@@ -301,8 +301,8 @@ return [
         ],
         'ssl.security.primary' => [
             'page_label' => 'SSL Certificates', 'section_label' => 'Certificate Types', 'label' => 'SSL Certificate Types Image',
-            'description' => 'Illustration displayed beside the SSL certificate types section.', 'fallback_path' => 'images/vectors/ssl-security.svg',
-            'default_alt' => 'Types of SSL certificates', 'page_url' => '/ssl', 'anchor' => 'ssl-types',
+            'description' => 'Illustration displayed beside the SSL certificate types section.', 'fallback_path' => 'images/ssl-encrypted-connection-v2.webp',
+            'default_alt' => 'SSL encryption protecting data between a browser and a web server', 'page_url' => '/ssl', 'anchor' => 'ssl-types',
             'recommended_width' => 1000, 'recommended_height' => 800, 'sort_order' => 350,
         ],
         'shared-hosting.features.performance' => [
@@ -313,7 +313,7 @@ return [
         ],
         'shared-hosting.features.security' => [
             'page_label' => 'Shared Hosting', 'section_label' => 'Features', 'label' => 'Shared Hosting Security Image',
-            'description' => 'Artwork displayed beside the hosting security content.', 'fallback_path' => 'images/vectors/ssl-security.svg',
+            'description' => 'Artwork displayed beside the hosting security content.', 'fallback_path' => 'images/ssl-encrypted-connection-v2.webp',
             'default_alt' => 'Hosting security', 'page_url' => '/shared-hosting', 'anchor' => 'features',
             'recommended_width' => 1000, 'recommended_height' => 800, 'sort_order' => 401,
         ],

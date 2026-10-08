@@ -106,16 +106,17 @@ final class HostingSeoService
         $description = $this->text($xpath->evaluate('string(//head/meta[@name="description"]/@content)'));
         $url = $this->pageUrl($request, $slug);
         $origin = $this->origin($url);
-        $image = $this->absoluteUrl($xpath->evaluate('string(//img[@id="hero"]/@src)'), $origin)
-            ?? $origin.'/images/cloudcarehost-logo.jpeg';
+        $image = (new HeroImageService())->resolve($html, $request);
         $organization = ['@type' => 'Organization', 'name' => 'CloudCareHost'];
 
         // Replace old page scripts with one graph, preserving company details.
         foreach ($xpath->query('//script[@type="application/ld+json"]') as $script) {
             $old = json_decode($script->textContent, true);
-            if (is_array($old) && ($old['@type'] ?? null) === 'Organization') {
-                $organization = $old;
-                unset($organization['@context']);
+            foreach (is_array($old) ? ($old['@graph'] ?? [$old]) : [] as $node) {
+                if (($node['@type'] ?? null) === 'Organization') {
+                    $organization = $node;
+                    unset($organization['@context']);
+                }
             }
         }
         $organization['@id'] = $origin.'/#organization';
@@ -126,11 +127,13 @@ final class HostingSeoService
             [
                 '@type' => 'WebSite', '@id' => $origin.'/#website',
                 'url' => $origin.'/', 'name' => 'CloudCareHost',
+                'inLanguage' => 'en-US',
                 'publisher' => ['@id' => $organization['@id']],
             ],
             [
                 '@type' => 'CollectionPage', '@id' => $url.'#webpage',
                 'url' => $url, 'name' => $title, 'description' => $description,
+                'inLanguage' => 'en-US',
                 'isPartOf' => ['@id' => $origin.'/#website'],
                 'breadcrumb' => ['@id' => $url.'#breadcrumb'],
                 'mainEntity' => ['@id' => $url.'#service'],
