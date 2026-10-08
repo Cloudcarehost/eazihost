@@ -801,15 +801,12 @@
     </style>
     <section class="wp-suite relative z-10" aria-labelledby="wp-suite-title">
         <div class="container max-w-screen-xl mx-auto px-4">
-            <div class="wp-suite-shell">
-                <div class="wp-suite-intro">
-                    <div class="wp-suite-emblem" aria-hidden="true">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
-                    </div>
-                    <span class="wp-suite-eyebrow">The complete WordPress stack</span>
-                    <h2 id="wp-suite-title" class="font-poppins">Everything Your WordPress Website Needs</h2>
-                    <p>Good hosting is not just about having more features. What matters is how those features work together to make your website faster, safer, easier to manage, and more dependable.</p>
-                </div>
+            <div class="wp-section-intro">
+                <span class="wp-suite-eyebrow">The complete WordPress stack</span>
+                <h2 id="wp-suite-title" class="font-poppins">Everything Your WordPress Website Needs</h2>
+                <p>Good hosting is not just about having more features. What matters is how those features work together to make your website faster, safer, easier to manage, and more dependable.</p>
+            </div>
+            <div class="wp-suite-shell wp-suite-full">
                 <div class="wp-suite-features">
                     <ul class="wp-suite-list">
                         <li class="wp-suite-feature">
@@ -937,8 +934,8 @@
                 </table>
             </div>
         </div>
-    </section> <!-- 10. Performance Optimization & 11. Security -->
-    <section class="bg-white py-8 lg:py-16 !pt-8 relative z-10  overflow-hidden">
+    </section> <!-- 10. Performance Optimization -->
+    <section class="wp-performance-section bg-white py-8 lg:py-16 !pt-8 relative z-10 overflow-hidden">
         <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
 
             <!-- Top Title -->
@@ -954,12 +951,12 @@
                     protocols to keep your website completely dependable and lightning-fast.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div class="w-full">
 
                 <!-- Left Column: Performance (5 Columns wide) -->
-                <div class="lg:col-span-5 flex flex-col h-full">
+                <div class="w-full">
                     <div
-                        class="bg-gray-50 rounded-[2.5rem] p-8 md:p-10 border border-gray-200 relative shadow-inner overflow-hidden flex-grow flex flex-col justify-between group">
+                        class="wp-performance-panel bg-gray-50 rounded-[2.5rem] p-8 md:p-10 border border-gray-200 relative shadow-inner overflow-hidden flex-grow flex flex-col justify-between group">
                         <div
                             class="absolute top-0 right-0 p-8 opacity-[0.03] transform group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
                             <i class="fas fa-rocket text-[14rem]"></i>
@@ -1002,28 +999,20 @@
                                     class="bg-white p-4 lg:p-5 rounded-2xl border border-gray-200 border-gray-100 shadow-sm hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all group/item flex items-center gap-4">
                                     <div
                                         class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors flex-shrink-0">
-                                        <i class="fas fa-microchip"></i></div>
-                                    <div>
-                                        <h4 class="font-bold text-gray-900 text-sm">Advanced Object Caching</h4>
-                                        <p class="text-xs text-gray-500">Caching reduces repeated work for the server by keeping frequently requested data readily available. This can make a noticeable difference for content-heavy and regularly visited websites.</p>
-                                    </div>
-                                </div>
-
-                                <div
-                                    class="bg-white p-4 lg:p-5 rounded-2xl border border-gray-200 border-gray-100 shadow-sm hover:shadow-[0_8px_30px_rgb(20,110,245,0.08)] transition-all group/item flex items-center gap-4">
-                                    <div
-                                        class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors flex-shrink-0">
                                         <i class="fas fa-globe"></i></div>
                                     <div>
                                         <h4 class="font-bold text-gray-900 text-sm">CDN & HTTP/3 Support</h4>
                                         <p class="text-xs text-gray-500">A content delivery network can serve static website assets from locations closer to visitors, helping improve delivery speed for audiences spread across different regions.</p>
                                     </div>
-                                </div><div class="bg-white p-4 lg:p-5 rounded-2xl border border-gray-200 shadow-sm"><h4 class="font-bold text-gray-900 text-sm">HTTP/3 Support</h4><p class="text-xs text-gray-500">Modern HTTP/3 connections are designed for efficient web communication and can help improve how browsers establish and maintain connections with your website.</p></div>
+                                </div>
                             </div>
                         </div>
 
+                        <div class="wp-performance-art">
+                            <img src="{{ asset('images/wordpress-performance.webp') }}" alt="Fast website performance with a speed gauge, NVMe storage, and optimized servers" width="1000" height="1250" loading="lazy" decoding="async">
+                        </div>
                         <div
-                            class="mt-8 relative z-10 bg-blue-600 text-white p-6 rounded-2xl shadow-xl shadow-blue-500/20 border border-gray-200 border-blue-500 hover:-translate-y-1 transition-transform">
+                            class="wp-performance-insights mt-8 relative z-10 bg-blue-600 text-white p-6 rounded-2xl shadow-xl shadow-blue-500/20 border border-gray-200 border-blue-500 hover:-translate-y-1 transition-transform">
                             <h4 class="font-bold text-sm mb-2 flex items-center gap-2"><i class="fas fa-chart-line"></i>
                                 Performance Visitors Can Feel</h4>
                             <p class="text-xs text-blue-100 leading-relaxed mb-4">Website speed is not just a technical metric. It affects what people experience when they visit your site.</p><ul class="list-disc pl-5 space-y-2 text-sm text-blue-100"><li>Quicker page loading</li><li>Smoother browsing on mobile devices</li><li>Better interaction with website elements</li><li>More responsive shopping and enquiry journeys</li><li>A stronger overall user experience</li></ul><p class="text-xs text-blue-100 leading-relaxed mt-4">Metrics such as LCP and INP are useful indicators of how quickly important page content appears and how responsive a website feels to user interactions.</p><h4 class="font-bold text-sm mt-5 mb-2">Why Website Speed Matters</h4><p class="text-xs text-blue-100 leading-relaxed">Visitors care about whether pages open quickly, buttons respond, and they can complete what they came to do. Better performance can support user engagement, conversions, and the overall quality of the website experience. It also gives businesses a stronger technical foundation for ongoing SEO and website improvements.</p>
@@ -1031,9 +1020,17 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Security Bento Grid (7 Columns wide) -->
-                <div class="lg:col-span-7 flex flex-col">
-                    <div class="mb-8">
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Security & Reliability -->
+    <section class="wp-security-section bg-white py-8 lg:py-16">
+        <div class="container max-w-screen-xl mx-auto px-4">
+            <div>
+
+                <div class="flex flex-col">
+                    <div class="mb-8 text-center">
                         <h2 class="text-2xl md:text-3xl font-bold font-poppins text-gray-900 mb-2 tracking-tight">
                             Security & Reliability</h2>
                         <p class="text-gray-500 text-sm">Multi-layered protection keeping your data entirely
@@ -1041,11 +1038,11 @@
                     </div>
 
                     <div
-                        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[minmax(140px,auto)] flex-grow">
+                        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 content-start wp-security-grid">
 
                         <!-- 1. SSL -->
                         <div
-                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-blue-500 shadow-sm hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-all group flex flex-col justify-center gap-3 relative overflow-hidden">
+                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-blue-500 shadow-sm hover:shadow-[0_8px_30px_rgb(20,110,245,0.12)] transition-all group flex flex-col justify-start gap-3 relative overflow-hidden">
                             <div
                                 class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors relative z-10">
                                 <i class="fas fa-lock"></i></div>
@@ -1057,7 +1054,7 @@
 
                         <!-- 2. WAF -->
                         <div
-                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-indigo-500 shadow-sm hover:shadow-[0_8px_30px_rgb(99,102,241,0.12)] transition-all group flex flex-col justify-center gap-3 relative overflow-hidden">
+                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-indigo-500 shadow-sm hover:shadow-[0_8px_30px_rgb(99,102,241,0.12)] transition-all group flex flex-col justify-start gap-3 relative overflow-hidden">
                             <div
                                 class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors relative z-10">
                                 <i class="fas fa-shield-alt"></i></div>
@@ -1069,15 +1066,15 @@
 
                         <!-- 3. Backups (HERO CARD - Spans 2 Rows, Col 1-2) -->
                         <div
-                            class="md:col-span-2 md:row-span-2 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden group hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-600/20 transition-all flex flex-col justify-start">
+                            class="sm:col-span-2 md:col-span-4 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-6 shadow-xl text-white relative overflow-hidden group hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-600/20 transition-all flex flex-col justify-start">
                             <div
                                 class="absolute -right-4 -bottom-4 opacity-[0.08] transform group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-700">
                                 <i class="fas fa-history text-9xl"></i>
                             </div>
                             <div
-                                class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xl mb-4 relative z-10">
+                                class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xl mb-3 relative z-10">
                                 <i class="fas fa-sync"></i></div>
-                            <div class="relative z-10 mt-6">
+                            <div class="relative z-10">
                                 <h4 class="font-bold text-2xl mb-2">Automated Backups</h4>
                                 <p class="text-sm text-blue-100 leading-relaxed">Backups give you a recovery option when something goes wrong. They can be particularly valuable after accidental changes, failed updates, or unexpected website issues.</p>
                             </div>
@@ -1085,7 +1082,7 @@
 
                         <!-- 4. Malware -->
                         <div
-                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-rose-500 shadow-sm hover:shadow-[0_8px_30px_rgb(244,63,94,0.12)] transition-all group flex flex-col justify-center gap-3 relative overflow-hidden">
+                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-rose-500 shadow-sm hover:shadow-[0_8px_30px_rgb(244,63,94,0.12)] transition-all group flex flex-col justify-start gap-3 relative overflow-hidden">
                             <div
                                 class="w-10 h-10 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center group-hover:bg-rose-500 group-hover:text-white transition-colors relative z-10">
                                 <i class="fas fa-bug"></i></div>
@@ -1097,7 +1094,7 @@
 
                         <!-- 5. Monitoring -->
                         <div
-                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-sky-500 shadow-sm hover:shadow-[0_8px_30px_rgb(14,165,233,0.12)] transition-all group flex flex-col justify-center gap-3 relative overflow-hidden">
+                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-sky-500 shadow-sm hover:shadow-[0_8px_30px_rgb(14,165,233,0.12)] transition-all group flex flex-col justify-start gap-3 relative overflow-hidden">
                             <div
                                 class="w-10 h-10 rounded-full bg-sky-50 text-sky-500 flex items-center justify-center group-hover:bg-sky-500 group-hover:text-white transition-colors relative z-10">
                                 <i class="fas fa-eye"></i></div>
@@ -1109,7 +1106,7 @@
 
                         <!-- 6. DDoS -->
                         <div
-                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-purple-500 shadow-sm hover:shadow-[0_8px_30px_rgb(168,85,247,0.12)] transition-all group flex flex-col justify-center gap-3 relative overflow-hidden">
+                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-purple-500 shadow-sm hover:shadow-[0_8px_30px_rgb(168,85,247,0.12)] transition-all group flex flex-col justify-start gap-3 relative overflow-hidden">
                             <div
                                 class="w-10 h-10 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors relative z-10">
                                 <i class="fas fa-network-wired"></i></div>
@@ -1121,7 +1118,7 @@
 
                         <!-- 7. Login -->
                         <div
-                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-amber-500 shadow-sm hover:shadow-[0_8px_30px_rgb(245,158,11,0.12)] transition-all group flex flex-col justify-center gap-3 relative overflow-hidden">
+                            class="md:col-span-2 bg-white rounded-3xl p-6 border border-gray-200 hover:border-amber-500 shadow-sm hover:shadow-[0_8px_30px_rgb(245,158,11,0.12)] transition-all group flex flex-col justify-start gap-3 relative overflow-hidden">
                             <div
                                 class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-colors relative z-10">
                                 <i class="fas fa-key"></i></div>
@@ -1150,20 +1147,13 @@
                     <i class="fas fa-magic text-[20rem]"></i>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
-                    <div class="lg:col-span-5">
-                        <div
-                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
-                            <i class="fas fa-magic"></i> Hands-Off Management
-                        </div>
-                        <h2 class="text-3xl lg:text-4xl font-bold mb-6 font-poppins text-gray-900 leading-tight">A Fully
-                            Managed <span class="text-blue-600">WordPress Experience</span></h2>
-                        <p class="text-gray-600 mb-8 leading-relaxed text-lg">WordPress gives you plenty of control, but
-                            you should not have to spend every week maintaining the technical side of your website.
-                            CloudCareHost takes care of routine hosting responsibilities so you can get back to
-                            business.</p>
-                    </div>
-                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="wp-section-intro relative z-10">
+                    <span class="wp-suite-eyebrow">Hands-Off Management</span>
+                    <h2>A Fully Managed WordPress Experience</h2>
+                    <p>WordPress gives you plenty of control, but you should not have to spend every week maintaining the technical side of your website. CloudCareHost takes care of routine hosting responsibilities so you can get back to business.</p>
+                </div>
+                <div class="relative z-10">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         <div
                             class="bg-white border border-gray-200 border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md hover:border-blue-200 transition-all group/card">
                             <div
