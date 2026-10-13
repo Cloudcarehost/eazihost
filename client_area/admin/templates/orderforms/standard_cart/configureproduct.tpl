@@ -17,6 +17,7 @@ var _localLang = {
 
             <div class="header-lined">
                 <h1 class="font-size-36">{$LANG.orderconfigure}</h1>
+                <p class="cch-lead">{$LANG.orderForm.configureDesiredOptions}</p>
             </div>
 
             {include file="orderforms/standard_cart/sidebar-categories-collapsed.tpl"}
@@ -28,7 +29,7 @@ var _localLang = {
                 <div class="row">
                     <div class="secondary-cart-body">
 
-                        <p>{$LANG.orderForm.configureDesiredOptions}</p>
+                        <p class="w-hidden">{$LANG.orderForm.configureDesiredOptions}</p>
 
                         <div class="product-info">
                             <p class="product-title">{$productinfo.name}</p>

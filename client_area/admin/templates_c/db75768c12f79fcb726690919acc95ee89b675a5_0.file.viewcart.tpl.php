@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.3, created on 2026-09-07 15:18:06
-  from '/home/cloudcarehost/web/clients.cloudcarehost.com/public_html/templates/orderforms/standard_cart/viewcart.tpl' */
+/* Smarty version 4.5.3, created on 2026-10-13 21:37:31
+  from 'C:\Users\Public\CloudCare\staging\client_area\admin\templates\orderforms\standard_cart\viewcart.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.3',
-  'unifunc' => 'content_6a9ed5ae6c8152_20736962',
+  'unifunc' => 'content_6ace887b551030_71044910',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
-    '567e0ce84d2133504de2eff57c3c53b25112cee7' => 
+    'db75768c12f79fcb726690919acc95ee89b675a5' => 
     array (
-      0 => '/home/cloudcarehost/web/clients.cloudcarehost.com/public_html/templates/orderforms/standard_cart/viewcart.tpl',
-      1 => 1788293268,
+      0 => 'C:\\Users\\Public\\CloudCare\\staging\\client_area\\admin\\templates\\orderforms\\standard_cart\\viewcart.tpl',
+      1 => 1791919960,
       2 => 'file',
     ),
   ),
@@ -25,7 +25,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     'file:orderforms/standard_cart/recommendations-modal.tpl' => 1,
   ),
 ),false)) {
-function content_6a9ed5ae6c8152_20736962 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6ace887b551030_71044910 (Smarty_Internal_Template $_smarty_tpl) {
 if ($_smarty_tpl->tpl_vars['checkout']->value) {?>
 
     <?php $_smarty_tpl->_subTemplateRender("file:orderforms/".((string)$_smarty_tpl->tpl_vars['carttpl']->value)."/checkout.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), 0, true);
@@ -60,6 +60,7 @@ if ($_smarty_tpl->tpl_vars['checkout']->value) {?>
                 <div class="header-lined">
                     <h1 class="font-size-36"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['cartreviewcheckout'];?>
 </h1>
+                    <p class="cch-lead">Please review your product configuration and continue to checkout.</p>
                 </div>
 
                 <?php $_smarty_tpl->_subTemplateRender("file:orderforms/standard_cart/sidebar-categories-collapsed.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), 0, false);

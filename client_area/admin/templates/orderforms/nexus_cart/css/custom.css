@@ -99,3 +99,37 @@
     --vl-letter-spacing: var(--letter-spacing);
     --vl-disabled-opacity: var(--disabled-opacity);
 }
+
+/* CloudCare visual skin for the cart. Steps, prices, and product data stay as they are. */
+:host, :root {
+    --vl-primary: #0ea5e9;
+    --vl-primary-lifted: #0284c7;
+    --vl-primary-accented: #0369a1;
+    --vl-info: #0ea5e9;
+    --vl-info-lifted: #0284c7;
+    --vl-info-accented: #0369a1;
+    --vl-bg: #ffffff;
+    --vl-bg-muted: #f8fafc;
+    --vl-bg-lifted: #f3f6fa;
+    --vl-border: #e5e7eb;
+    --vl-border-muted: #e5e7eb;
+    --vl-text: #111827;
+    --vl-text-accented: #374151;
+    --vl-text-lifted: #6b7280;
+    --vl-rounding-sm: 12px;
+    --vl-rounding-md: 16px;
+    --vl-rounding-lg: 9999px;
+}
+
+:host button,
+:host [type="submit"],
+:host [type="button"] {
+    font-family: Poppins, sans-serif;
+}
+
+:host input,
+:host textarea,
+:host select {
+    border-color: #e5e7eb;
+    border-radius: 12px;
+}

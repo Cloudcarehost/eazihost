@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.3, created on 2026-09-30 14:22:16
-  from '/home/cloudcarehost/web/clients.cloudcarehost.com/public_html/templates/orderforms/standard_cart/configureproduct.tpl' */
+/* Smarty version 4.5.3, created on 2026-10-13 21:42:46
+  from 'C:\Users\Public\CloudCare\staging\client_area\admin\templates\orderforms\standard_cart\configureproduct.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.3',
-  'unifunc' => 'content_6abd1b186e76d6_92881605',
+  'unifunc' => 'content_6ace89b6ea9523_80308098',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
-    '70e5a6daf9310d33b1a2b5cc8aef0835452b50b4' => 
+    '8eeff9d18dbbc7974b130683ae8b59e45b8fb5cd' => 
     array (
-      0 => '/home/cloudcarehost/web/clients.cloudcarehost.com/public_html/templates/orderforms/standard_cart/configureproduct.tpl',
-      1 => 1788293268,
+      0 => 'C:\\Users\\Public\\CloudCare\\staging\\client_area\\admin\\templates\\orderforms\\standard_cart\\configureproduct.tpl',
+      1 => 1791919960,
       2 => 'file',
     ),
   ),
@@ -24,7 +24,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     'file:orderforms/standard_cart/recommendations-modal.tpl' => 1,
   ),
 ),false)) {
-function content_6abd1b186e76d6_92881605 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6ace89b6ea9523_80308098 (Smarty_Internal_Template $_smarty_tpl) {
 $_smarty_tpl->_subTemplateRender("file:orderforms/standard_cart/common.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), 0, false);
 ?>
 
@@ -51,6 +51,8 @@ var _localLang = {
             <div class="header-lined">
                 <h1 class="font-size-36"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['orderconfigure'];?>
 </h1>
+                <p class="cch-lead"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['orderForm']['configureDesiredOptions'];?>
+</p>
             </div>
 
             <?php $_smarty_tpl->_subTemplateRender("file:orderforms/standard_cart/sidebar-categories-collapsed.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), 0, false);
@@ -64,7 +66,7 @@ var _localLang = {
                 <div class="row">
                     <div class="secondary-cart-body">
 
-                        <p><?php echo $_smarty_tpl->tpl_vars['LANG']->value['orderForm']['configureDesiredOptions'];?>
+                        <p class="w-hidden"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['orderForm']['configureDesiredOptions'];?>
 </p>
 
                         <div class="product-info">

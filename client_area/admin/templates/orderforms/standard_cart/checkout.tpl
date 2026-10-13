@@ -24,7 +24,14 @@
         <div class="cart-body">
             <div class="header-lined">
                 <h1 class="font-size-36">{$LANG.orderForm.checkout}</h1>
+                <p class="cch-lead">Please enter your personal details and billing information to checkout.</p>
             </div>
+            <ol class="cch-steps">
+                <li class="is-current"><span>1</span> Contact &amp; Billing</li>
+                <li><span>2</span> Domain Contact</li>
+                <li><span>3</span> Account &amp; Payment</li>
+                <li><span>4</span> Review Order</li>
+            </ol>
             {include file="orderforms/standard_cart/sidebar-categories-collapsed.tpl"}
 
             <div class="already-registered clearfix">
@@ -68,6 +75,9 @@
                 {if $isTaxInclusiveDeduct}
                     <input type="hidden" id="isTaxInclusiveDeduct" value="true">
                 {/if}
+
+                <div class="row cch-checkout-layout">
+                    <div class="secondary-cart-body">
 
                 {if $custtype neq "new" && $loggedin}
                     <div class="sub-heading">
@@ -176,8 +186,9 @@
                         {include file="orderforms/standard_cart/linkedaccounts.tpl" linkContext="checkout-new"}
                     </div>
 
+                    <div class="cch-icon-card">
                     <div class="sub-heading">
-                        <span class="primary-bg-color">{$LANG.orderForm.personalInformation}</span>
+                        <span class="primary-bg-color"><i class="fas fa-user"></i> {$LANG.orderForm.personalInformation}</span>
                     </div>
 
                     <div class="row">
@@ -214,9 +225,11 @@
                             </div>
                         </div>
                     </div>
+                    </div>
 
+                    <div class="cch-icon-card">
                     <div class="sub-heading">
-                        <span class="primary-bg-color">{$LANG.orderForm.billingAddress}</span>
+                        <span class="primary-bg-color"><i class="fas fa-location-dot"></i> {$LANG.orderForm.billingAddress}</span>
                     </div>
 
                     <div class="row">
@@ -295,6 +308,7 @@
                                 </div>
                             </div>
                         {/if}
+                    </div>
                     </div>
 
                     {if $customfields}
@@ -568,10 +582,6 @@
                     <span class="primary-bg-color">{$LANG.orderForm.paymentDetails}</span>
                 </div>
 
-                <div class="alert alert-success text-center large-text" role="alert" id="totalDueToday">
-                    {$LANG.ordertotalduetoday}: &nbsp; <strong id="totalCartPrice">{$total}</strong>
-                </div>
-
                 <div id="applyCreditContainer" class="apply-credit-container{if !$canUseCreditOnCheckout} w-hidden{/if}" data-apply-credit="{$applyCredit}">
                     <p>{lang key='cart.availableCreditBalance' amount=$creditBalance}</p>
 
@@ -740,6 +750,15 @@
                     {/if}
                 {/if}
 
+                    </div>
+                    <div class="secondary-cart-sidebar">
+                        <div class="order-summary">
+                            <h2>{$LANG.ordersummary}</h2>
+                            <div class="alert alert-success text-center large-text" role="alert" id="totalDueToday">
+                                {$LANG.ordertotalduetoday}: &nbsp; <strong id="totalCartPrice">{$total}</strong>
+                            </div>
+                        </div>
+
                 {if $shownotesfield}
 
                     <div class="sub-heading">
@@ -784,6 +803,8 @@
                         {if $inExpressCheckout}{$LANG.confirmAndPay}{else}{$LANG.completeorder}{/if}
                         &nbsp;<i class="fas fa-arrow-circle-right"></i>
                     </button>
+                </div>
+                    </div>
                 </div>
             </form>
 

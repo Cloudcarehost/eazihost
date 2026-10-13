@@ -11,14 +11,78 @@
         </div>
     </section>
 
-    <footer id="footer" class="footer">
-        <div class="container">
-            <ul class="list-inline mb-7 text-center float-lg-right">
-                {include file="$template/includes/social-accounts.tpl"}
-
-                {if $languagechangeenabled && count($locales) > 1 || $currencies}
-                    <li class="list-inline-item">
-                        <button type="button" class="btn" data-toggle="modal" data-target="#modalChooseLanguage">
+    {include file="$template/includes/cch-site.tpl"}
+    <footer id="footer" class="footer cch-site-footer">
+        <div class="cch-chrome">
+            <div class="row cch-footer-links">
+                <div class="col-6 col-lg">
+                    <h3>Hosting Solutions</h3>
+                    <ul>
+                        <li><a href="{$cchSite}/shared-hosting">Shared Hosting</a></li>
+                        <li><a href="{$cchSite}/managed-wordpress-hosting">WordPress Hosting</a></li>
+                        <li><a href="{$cchSite}/vps-hosting">VPS Hosting</a></li>
+                        <li><a href="{$cchSite}/nodejs-hosting">Node.js Hosting</a></li>
+                        <li><a href="{$cchSite}/dedicated-server">Dedicated Server</a></li>
+                        <li><a href="{$cchSite}/reseller-hosting">Reseller Hosting</a></li>
+                        <li><a href="{$cchSite}/woocommerce-hosting">WooCommerce Hosting</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="{$cchSite}/domains">Domain Names</a></li>
+                        <li><a href="{$cchSite}/ssl-certificates">SSL Certificates</a></li>
+                        <li><a href="{$cchSite}/website-migration">Website Migration</a></li>
+                        <li><a href="{$cchSite}/backups-security">Backups &amp; Security</a></li>
+                        <li><a href="{$cchSite}/development">Development</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="{$cchSite}/about-us">About CloudCareHost</a></li>
+                        <li><a href="{$cchSite}/contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="{$cchSite}/knowledge-base">Knowledge Base</a></li>
+                        <li><a href="{$cchSite}/blog">Blogs</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg">
+                    <h3>Get in Touch</h3>
+                    <ul class="cch-footer-contact">
+                        <li><a href="tel:+918788217891"><i class="fas fa-phone-alt"></i> +91 8788217891</a></li>
+                        <li><a href="mailto:support@cloudcarehost.com"><i class="fas fa-envelope"></i> support@cloudcarehost.com</a></li>
+                    </ul>
+                    <h4>Follow Us</h4>
+                    <div class="cch-social">
+                        <a href="https://www.facebook.com/share/1AztuATB6S/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/cloudcarehost" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/cloud-care-host/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cch-footer-bar">
+            <div class="cch-chrome cch-footer-bar-row">
+                <p class="copyright mb-0">&copy; {$date_year} {$companyname}. All Rights Reserved.</p>
+                <div class="cch-footer-legal">
+                    <a href="{$cchSite}/terms-of-service">Terms of Service</a>
+                    <a href="{$cchSite}/privacy-policy">Privacy Policy</a>
+                    <a href="{$cchSite}/refund-policy">Refund Policy</a>
+                </div>
+                <div class="cch-footer-end">
+                    <div class="cch-pay" aria-hidden="true">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                    </div>
+                    {if $languagechangeenabled && count($locales) > 1 || $currencies}
+                        <button type="button" class="btn cch-locale-btn" data-toggle="modal" data-target="#modalChooseLanguage">
                             <div class="d-inline-block align-middle">
                                 <div class="iti-flag {if $activeLocale.countryCode === '001'}us{else}{$activeLocale.countryCode|lower}{/if}"></div>
                             </div>
@@ -27,26 +91,9 @@
                             {$activeCurrency.prefix}
                             {$activeCurrency.code}
                         </button>
-                    </li>
-                {/if}
-            </ul>
-
-            <ul class="nav justify-content-center justify-content-lg-start mb-7">
-                <li class="nav-item">
-                    <a class="nav-link" href="{$WEB_ROOT}/contact.php">
-                        {lang key='contactus'}
-                    </a>
-                </li>
-                {if $acceptTOS}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{$tosURL}" target="_blank">{lang key='ordertos'}</a>
-                    </li>
-                {/if}
-            </ul>
-
-            <p class="copyright mb-0">
-                {lang key="copyrightFooterNotice" year=$date_year company=$companyname}
-            </p>
+                    {/if}
+                </div>
+            </div>
         </div>
     </footer>
 

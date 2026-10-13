@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.3, created on 2026-09-06 11:11:34
-  from '/home/cloudcarehost/web/clients.cloudcarehost.com/public_html/templates/orderforms/standard_cart/configureproductdomain.tpl' */
+/* Smarty version 4.5.3, created on 2026-10-13 21:42:04
+  from 'C:\Users\Public\CloudCare\staging\client_area\admin\templates\orderforms\standard_cart\configureproductdomain.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.3',
-  'unifunc' => 'content_6a9d4a669ae758_68959487',
+  'unifunc' => 'content_6ace898c8e6584_98601395',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
-    'a4d67f5752af5876876c3af215c739e1d202d314' => 
+    '5213e8e3015ce39de769458db5e4bae961382041' => 
     array (
-      0 => '/home/cloudcarehost/web/clients.cloudcarehost.com/public_html/templates/orderforms/standard_cart/configureproductdomain.tpl',
-      1 => 1788293268,
+      0 => 'C:\\Users\\Public\\CloudCare\\staging\\client_area\\admin\\templates\\orderforms\\standard_cart\\configureproductdomain.tpl',
+      1 => 1791920166,
       2 => 'file',
     ),
   ),
@@ -24,7 +24,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     'file:orderforms/standard_cart/recommendations-modal.tpl' => 1,
   ),
 ),false)) {
-function content_6a9d4a669ae758_68959487 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6ace898c8e6584_98601395 (Smarty_Internal_Template $_smarty_tpl) {
 $_smarty_tpl->_subTemplateRender("file:orderforms/standard_cart/common.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), 0, false);
 ?>
 
@@ -37,9 +37,23 @@ $_smarty_tpl->_subTemplateRender("file:orderforms/standard_cart/common.tpl", $_s
         </div>
 
         <div class="cart-body">
-            <div class="header-lined">
-                <h1 class="font-size-36"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['domaincheckerchoosedomain'];?>
+            <div class="header-lined cch-domain-head">
+                <div>
+                    <p class="cch-kicker">Domain registration</p>
+                    <h1 class="font-size-36"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['domaincheckerchoosedomain'];?>
 </h1>
+                    <p class="cch-lead">Find the perfect domain name for your website.</p>
+                </div>
+                <div class="cch-domain-art" aria-hidden="true">
+                    <svg viewBox="0 0 180 120" width="180" height="120">
+                        <rect x="18" y="22" width="144" height="86" rx="14" fill="#dbeafe" stroke="#60a5fa" stroke-width="4"/>
+                        <rect x="18" y="22" width="144" height="22" rx="14" fill="#bfdbfe"/>
+                        <circle cx="34" cy="33" r="4" fill="#3b82f6"/>
+                        <circle cx="48" cy="33" r="4" fill="#93c5fd"/>
+                        <rect x="46" y="58" width="88" height="28" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="3"/>
+                        <text x="62" y="77" fill="#1d4ed8" font-size="14" font-weight="700">WWW.</text>
+                    </svg>
+                </div>
             </div>
             <?php $_smarty_tpl->_subTemplateRender("file:orderforms/standard_cart/sidebar-categories-collapsed.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), 0, false);
 ?>

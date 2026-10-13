@@ -26,16 +26,40 @@
             <div class="list-group collapsable-card-body{if $panel->getChildrenAttribute('class')} {$panel->getChildrenAttribute('class')}{/if}">
                 {foreach $panel->getChildren() as $child}
                     {if $child->getUri()}
+                        {assign var="cchSide" value=$child->getLabel()|lower}
                         <a menuItemName="{$child->getName()}" href="{$child->getUri()}" class="list-group-item list-group-item-action{if $child->isDisabled()} disabled{/if}{if $child->getClass()} {$child->getClass()}{/if}{if $child->isCurrent()} active{/if}"{if $child->getAttribute('dataToggleTab')} data-toggle="tab"{/if}{if $child->getAttribute('target')} target="{$child->getAttribute('target')}"{/if} id="{$child->getId()}">
-                            {if $child->hasIcon()}
-                                <i class="{$child->getIcon()}"></i>&nbsp;
-                            {/if}
-
-                            {$child->getLabel()}
-
+                            <span class="cch-side-ico">
+                                {if $cchSide|strstr:"wordpress"}
+                                    <i class="fab fa-wordpress"></i>
+                                {elseif $cchSide|strstr:"woo"}
+                                    <i class="fab fa-woocommerce"></i>
+                                {elseif $cchSide|strstr:"node"}
+                                    <i class="fab fa-node-js"></i>
+                                {elseif $cchSide|strstr:"django"}
+                                    <span class="cch-mark">dj</span>
+                                {elseif $cchSide|strstr:"ssl"}
+                                    <i class="fas fa-lock"></i>
+                                {elseif $cchSide|strstr:"reseller"}
+                                    <i class="fas fa-user"></i>
+                                {elseif $cchSide|strstr:"register"}
+                                    <i class="fas fa-globe"></i>
+                                {elseif $cchSide|strstr:"transfer"}
+                                    <i class="fas fa-right-left"></i>
+                                {elseif $cchSide|strstr:"cart"}
+                                    <i class="fas fa-cart-shopping"></i>
+                                {elseif $cchSide|strstr:"vps" or $cchSide|strstr:"dedicated" or $cchSide|strstr:"shared"}
+                                    <i class="fas fa-server"></i>
+                                {elseif $child->hasIcon()}
+                                    <i class="{$child->getIcon()}"></i>
+                                {else}
+                                    <i class="fas fa-server"></i>
+                                {/if}
+                            </span>
+                            <span class="cch-side-label">{$child->getLabel()}</span>
                             {if $child->hasBadge()}
-                                &nbsp;<span class="badge">{$child->getBadge()}</span>
+                                <span class="badge">{$child->getBadge()}</span>
                             {/if}
+                            <i class="fas fa-chevron-right cch-side-go"></i>
                         </a>
                     {else}
                         <div menuItemName="{$child->getName()}" class="list-group-item{if $child->getClass()} {$child->getClass()}{/if}" id="{$child->getId()}">

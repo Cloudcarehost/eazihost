@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.3, created on 2026-09-09 07:35:25
+/* Smarty version 4.5.3, created on 2026-10-13 22:05:05
   from 'mailMessage:plaintext' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.3',
-  'unifunc' => 'content_6aa10c3deebe53_33098502',
+  'unifunc' => 'content_6ace8ef16ad0a8_91364783',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'dac51ccee8dbecedf9afb805fb153d5c6bf41d7a' => 
     array (
       0 => 'mailMessage:plaintext',
-      1 => 1788939325,
+      1 => 1791921905,
       2 => 'mailMessage',
     ),
   ),
@@ -20,7 +20,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   array (
   ),
 ),false)) {
-function content_6aa10c3deebe53_33098502 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6ace8ef16ad0a8_91364783 (Smarty_Internal_Template $_smarty_tpl) {
 ?>Dear <?php echo $_smarty_tpl->tpl_vars['client_first_name']->value;?>
 ,
 

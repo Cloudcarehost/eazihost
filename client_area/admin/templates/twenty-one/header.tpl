@@ -7,14 +7,15 @@
     {include file="$template/includes/head.tpl"}
     {$headoutput}
 </head>
-<body class="primary-bg-color" data-phone-cc-input="{$phoneNumberInputStyle}">
+<body class="primary-bg-color{if $templatefile == 'homepage'} cch-home{/if}" data-phone-cc-input="{$phoneNumberInputStyle}">
     {if $captcha}{$captcha->getMarkup()}{/if}
     {$headeroutput}
 
+    {include file="$template/includes/cch-site.tpl"}
     <header id="header" class="header">
         {if $loggedin}
             <div class="topbar">
-                <div class="container">
+                <div class="cch-chrome">
                     <div class="d-flex">
                         <div class="mr-auto">
                             <button type="button" class="btn" data-toggle="popover" id="accountNotifications" data-placement="bottom">
@@ -77,62 +78,67 @@
             </div>
         {/if}
 
-        <div class="navbar navbar-light">
-            <div class="container">
-                <a class="navbar-brand mr-3" href="{$WEB_ROOT}/index.php">
-                    {if $assetLogoPath}
-                        <img src="{$assetLogoPath}" alt="{$companyname}" class="logo-img">
-                    {else}
-                        {$companyname}
-                    {/if}
+        <div class="navbar navbar-expand-xl navbar-light cch-site-nav">
+            <div class="cch-chrome">
+                <a class="navbar-brand" href="{$cchSite}/">
+                    <img src="{$WEB_ROOT}/assets/img/cloudcarehost-logo.jpeg" alt="{$companyname}" class="logo-img">
                 </a>
 
-                <form method="post" action="{routePath('knowledgebase-search')}" class="form-inline ml-auto">
-                    <div class="input-group search d-none d-xl-flex">
-                        <div class="input-group-prepend">
-                            <button class="btn btn-default" type="submit">
-                                <i class="fas fa-search"></i>
-                            </button>
-                        </div>
-                        <input class="form-control appended-form-control font-weight-light" type="text" name="search" placeholder="{lang key="searchOurKnowledgebase"}...">
-                    </div>
-                </form>
-
-                <ul class="navbar-nav toolbar">
-                    <li class="nav-item ml-3">
-                        <a class="btn nav-link cart-btn" href="{$WEB_ROOT}/cart.php?a=view">
-                            <i class="far fa-shopping-cart fa-fw"></i>
-                            <span id="cartItemCount" class="badge badge-info">{$cartitemcount}</span>
-                            <span class="sr-only">{lang key="carttitle"}</span>
-                        </a>
-                    </li>
-                    <li class="nav-item ml-3 d-xl-none">
-                        <button class="btn nav-link" type="button" data-toggle="collapse" data-target="#mainNavbar">
-                            <span class="fas fa-bars fa-fw"></span>
-                        </button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="navbar navbar-expand-xl main-navbar-wrapper">
-            <div class="container">
                 <div class="collapse navbar-collapse" id="mainNavbar">
-                    <form method="post" action="{routePath('knowledgebase-search')}" class="d-xl-none">
-                        <div class="input-group search w-100 mb-2">
-                            <div class="input-group-prepend">
-                                <button class="btn btn-default" type="submit">
-                                    <i class="fas fa-search"></i>
-                                </button>
+                    <ul id="cch-nav" class="navbar-nav cch-main-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{$cchSite}/domains">Domain</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="cchHostingMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Cloud Hosting</a>
+                            <div class="dropdown-menu" aria-labelledby="cchHostingMenu">
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/shared-hosting"><i class="fas fa-server"></i><span><strong>Shared Hosting</strong><small>Perfect for small websites and blogs</small></span></a>
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/managed-wordpress-hosting"><i class="fab fa-wordpress"></i><span><strong>WordPress Hosting</strong><small>Optimized for WordPress performance</small></span></a>
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/vps-hosting"><i class="fas fa-cloud"></i><span><strong>VPS Hosting</strong><small>Dedicated resources for growing sites</small></span></a>
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/dedicated-server"><i class="fas fa-tachometer-alt"></i><span><strong>Dedicated Hosting</strong><small>Full server control for high traffic</small></span></a>
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/nodejs-hosting"><i class="fas fa-code"></i><span><strong>Node.js Hosting</strong><small>Blazing fast and developer-friendly</small></span></a>
                             </div>
-                            <input class="form-control prepended-form-control" type="text" name="search" placeholder="{lang key="searchOurKnowledgebase"}...">
-                        </div>
-                    </form>
-                    <ul id="nav" class="navbar-nav mr-auto">
-                        {include file="$template/includes/navbar.tpl" navbar=$primaryNavbar}
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="cchBusinessMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Business</a>
+                            <div class="dropdown-menu" aria-labelledby="cchBusinessMenu">
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/woocommerce-hosting"><i class="fab fa-woocommerce"></i><span><strong>WooCommerce Hosting</strong><small>Optimized for online stores</small></span></a>
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/reseller-hosting"><i class="fas fa-users"></i><span><strong>Reseller Hosting</strong><small>Start your own hosting business</small></span></a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link cch-ai-link" href="{$cchSite}/ai-website-builder"><i class="fas fa-magic"></i> AI Builder <span class="cch-new">New</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{$cchSite}/development">Development</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="cchHelpMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Help</a>
+                            <div class="dropdown-menu" aria-labelledby="cchHelpMenu">
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/knowledge-base"><i class="fas fa-book"></i><span><strong>Knowledgebase</strong><small>Guides, tutorials and FAQs</small></span></a>
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/contact"><i class="fas fa-headset"></i><span><strong>Contact Us</strong><small>24/7 expert support</small></span></a>
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/blog"><i class="fas fa-newspaper"></i><span><strong>Blog</strong><small>Latest news and tips</small></span></a>
+                            </div>
+                        </li>
                     </ul>
-                    <ul class="navbar-nav ml-auto">
+                </div>
+
+                <div class="cch-nav-actions">
+                    <ul class="navbar-nav toolbar">
+                        <li class="nav-item">
+                            <a class="nav-link cart-btn" href="{$WEB_ROOT}/cart.php?a=view">
+                                <i class="far fa-shopping-cart fa-fw"></i>
+                                <span id="cartItemCount" class="badge badge-info">{$cartitemcount}</span>
+                                <span class="sr-only">{lang key="carttitle"}</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav cch-account-nav">
                         {include file="$template/includes/navbar.tpl" navbar=$secondaryNavbar rightDrop=true}
                     </ul>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Open menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -141,7 +147,7 @@
     {include file="$template/includes/network-issues-notifications.tpl"}
 
     <nav class="master-breadcrumb" aria-label="breadcrumb">
-        <div class="container">
+        <div class="cch-chrome">
             {include file="$template/includes/breadcrumb.tpl"}
         </div>
     </nav>
@@ -156,7 +162,7 @@
     {/if}
 
     <section id="main-body">
-        <div class="{if !$skipMainBodyContainer}container{/if}">
+        <div class="{if $templatefile == 'homepage'}cch-home-wrap{elseif !$skipMainBodyContainer}container{/if}">
             <div class="{if !$inShoppingCart && ($primarySidebar->hasChildren() || $secondarySidebar->hasChildren())}row{/if}">
 
             {if !$inShoppingCart && ($primarySidebar->hasChildren() || $secondarySidebar->hasChildren())}

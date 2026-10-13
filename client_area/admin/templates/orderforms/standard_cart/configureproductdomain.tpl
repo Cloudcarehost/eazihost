@@ -8,8 +8,22 @@
         </div>
 
         <div class="cart-body">
-            <div class="header-lined">
-                <h1 class="font-size-36">{$LANG.domaincheckerchoosedomain}</h1>
+            <div class="header-lined cch-domain-head">
+                <div>
+                    <p class="cch-kicker">Domain registration</p>
+                    <h1 class="font-size-36">{$LANG.domaincheckerchoosedomain}</h1>
+                    <p class="cch-lead">Find the perfect domain name for your website.</p>
+                </div>
+                <div class="cch-domain-art" aria-hidden="true">
+                    <svg viewBox="0 0 180 120" width="180" height="120">
+                        <rect x="18" y="22" width="144" height="86" rx="14" fill="#dbeafe" stroke="#60a5fa" stroke-width="4"/>
+                        <rect x="18" y="22" width="144" height="22" rx="14" fill="#bfdbfe"/>
+                        <circle cx="34" cy="33" r="4" fill="#3b82f6"/>
+                        <circle cx="48" cy="33" r="4" fill="#93c5fd"/>
+                        <rect x="46" y="58" width="88" height="28" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="3"/>
+                        <text x="62" y="77" fill="#1d4ed8" font-size="14" font-weight="700">WWW.</text>
+                    </svg>
+                </div>
             </div>
             {include file="orderforms/standard_cart/sidebar-categories-collapsed.tpl"}
             <form id="frmProductDomain">

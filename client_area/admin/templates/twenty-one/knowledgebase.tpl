@@ -1,4 +1,5 @@
-<form role="form" method="post" action="{routePath('knowledgebase-search')}" class="mb-4">
+{include file="$template/includes/cch-site.tpl"}
+<form role="form" method="get" action="{$cchSite}/knowledge-base" class="mb-4">
     <div class="input-group input-group-lg kb-search">
         <input type="text" id="inputKnowledgebaseSearch" name="search" class="form-control font-weight-light" placeholder="{lang key='clientHomeSearchKb'}" />
         <div class="input-group-append">

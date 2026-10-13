@@ -23,6 +23,7 @@
             <div class="cart-body">
                 <div class="header-lined">
                     <h1 class="font-size-36">{$LANG.cartreviewcheckout}</h1>
+                    <p class="cch-lead">Please review your product configuration and continue to checkout.</p>
                 </div>
 
                 {include file="orderforms/standard_cart/sidebar-categories-collapsed.tpl"}
