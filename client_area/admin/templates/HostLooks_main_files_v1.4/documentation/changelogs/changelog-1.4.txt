@@ -1,0 +1,21 @@
+==============================
+01 January, 2018 - Version 1.4
+==============================
+
+-------------------------------------------------------------------------------------------
+Backup your theme/style folder and files before applying these updates.
+-------------------------------------------------------------------------------------------
+The best way is to use a compare tool, like: https://sourceforge.net/projects/kdiff3/files/
+and use it to compare the 'folders' (the version you're using with the new version)
+-------------------------------------------------------------------------------------------
+Updating HTML Templates Requres Manual Work.
+-------------------------------------------------------------------------------------------
+
+
+*. WHMCS template updated to be compatible with latest "WHMCS Version 7.4.2"
+----------------------------------------------------------------------------
+
+	*. Simply Replace The Following Files:
+	--------------------------------------
+		-> js/scripts.js
+		-> js/scripts.min.js

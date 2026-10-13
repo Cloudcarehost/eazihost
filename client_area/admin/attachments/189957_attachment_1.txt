@@ -1,0 +1,5 @@
+Reporting-MTA: dns; server.cloudcarehost.com
+
+Action: failed
+Final-Recipient: rfc822;john@cloudcarehost.com
+Status: 5.0.0

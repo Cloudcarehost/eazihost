@@ -1,0 +1,21 @@
+<?php
+$license = 'lesead-5f805077b5';
+$db_host = 'localhost';
+$db_port = '';
+$db_username = 'cloudcarehost_whmcs';
+$db_password = 'Cloudcarehost@#321';
+$db_name = 'cloudcarehost_whmcs';
+$db_tls_ca = '';
+$db_tls_ca_path = '';
+$db_tls_cert = '';
+$db_tls_cipher = '';
+$db_tls_key = '';
+$db_tls_verify_cert = '';
+$cc_encryption_hash = '2pvfAKaPGFjmX1xqwubNTroCkdZecujqqKhmv3s67RcO1JHaz56td1seBRXpqKwy';
+$templates_compiledir = 'templates_c';
+$mysql_charset = 'utf8';
+$display_errors = true;
+$whmcs_system_url = 'https://clients.cloudcarehost.com/';
+$whmcs_admin_url = 'https://clients.cloudcarehost.com/admin/';
+$disable_admin_ip_validation = true;
+$trusted_proxies = ['127.0.0.1', '222.167.207.129'];

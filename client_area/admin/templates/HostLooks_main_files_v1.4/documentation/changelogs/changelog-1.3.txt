@@ -1,0 +1,58 @@
+===============================
+23 November, 2017 - Version 1.3
+===============================
+
+-------------------------------------------------------------------------------------------
+Backup your theme/style folder and files before applying these updates.
+-------------------------------------------------------------------------------------------
+The best way is to use a compare tool, like: https://sourceforge.net/projects/kdiff3/files/
+and use it to compare the 'folders' (the version you're using with the new version)
+-------------------------------------------------------------------------------------------
+Updating HTML Templates Requres Manual Work.
+-------------------------------------------------------------------------------------------
+
+
+*. WHMCS template updated to be compatible with latest "WHMCS Version 7.4.1"
+----------------------------------------------------------------------------
+
+	*. Simply Add The Following Files:
+	----------------------------------
+		-> css/index.php
+		-> error/index.php
+		-> fonts/index.php
+		-> img/flags.png
+		-> img/flags@2x.png
+		-> img/index.php
+		-> includes/index.php
+		-> js/index.php
+		-> oauth/index.php
+		-> store/index.php
+		-> index.php
+
+	*. Simply Replace The Following Files:
+	--------------------------------------
+		-> css/theme/theme.css
+		-> css/theme/theme-overrides.css
+		-> css/theme/theme-responsive.css
+		-> css/all.css
+		-> css/all.min.css
+		-> css/styles.css
+		-> js/main.js
+		-> js/scripts.js
+		-> js/scripts.min.js
+		-> store/spamexperts/index.tpl
+		-> store/spamexperts/master.js
+		-> store/weebly/upgrade.tpl
+		-> creditcard.tpl
+		-> knowledgebase.tpl
+
+	*. Simply Replace The Following Codes:
+	--------------------------------------
+		-> header.tpl
+			=> Deleted:
+			-----------
+			Line 14: <body id="body">
+			
+			=> Added:
+			---------
+			Line 14: <body id="body" data-phone-cc-input="{$phoneNumberInputStyle}">
