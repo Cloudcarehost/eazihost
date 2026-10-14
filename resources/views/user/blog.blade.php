@@ -1,36 +1,37 @@
 <x-user-layout>
 <!-- cch-page-presentation:v2 -->
     <!-- Hero Section -->
-    <section class="bg-white relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-gray-200">
-        <!-- Abstract gradient blobs -->
-        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
-        
-        <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
-            <div class="max-w-4xl mx-auto text-center">
-                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span>Latest from CloudCareHost</h1>
-                <h2 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight leading-tight">
+    <section class="bg-gradient-to-br from-blue-950 via-sky-800 to-cyan-500 py-20 text-white md:py-24">
+        <div class="container max-w-screen-xl mx-auto px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold"><span class="h-2 w-2 shrink-0 rounded-full bg-white"></span>Latest from CloudCareHost</h1>
+                <h2 class="mt-6 text-4xl font-bold tracking-tight md:text-6xl">
                     Insights for the <br>
                     Modern Web
                 </h2>
-                <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                <p class="mx-auto mt-4 max-w-2xl text-lg text-sky-100">
                     Expert tutorials, tech insights, and product updates to help you build and scale faster.
                 </p>
-                
-                <!-- Search Form -->
-                <div class="max-w-xl mx-auto">
-                    <form action="{{ route('blog') }}" method="GET" class="relative group">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <i class="fas fa-search text-gray-400 group-focus-within:text-primary transition-colors"></i>
-                        </div>
-                        <input type="text" name="search" placeholder="Search insights, tutorials, updates..." value="{{ request('search') }}" class="w-full pl-12 pr-4 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm">
+
+                <div class="mx-auto mt-8 max-w-3xl">
+                    <form action="{{ route('blog') }}" method="GET" class="flex rounded-2xl bg-white p-2 shadow-2xl">
+                        <i class="fa-solid fa-magnifying-glass my-auto ml-4 text-slate-400"></i>
+                        <input type="text" name="search" placeholder="Search insights, tutorials, updates..." value="{{ request('search') }}" class="min-w-0 flex-1 border-0 px-4 py-3 text-slate-900 focus:ring-0">
                         @if(request('category'))
                             <input type="hidden" name="category" value="{{ request('category') }}">
                         @endif
-                        <button type="submit" class="absolute right-2 top-2 bottom-2 bg-primary hover:bg-primary-hover text-white px-6 rounded-lg font-medium transition-colors shadow-lg">
+                        <button type="submit" class="rounded-xl bg-primary px-6 py-3 font-bold text-white">
                             Search
                         </button>
                     </form>
+                    @if($popularTopics->isNotEmpty())
+                        <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
+                            <span class="text-sky-100">Popular:</span>
+                            @foreach($popularTopics as $category)
+                                <a href="{{ route('blog', ['category' => $category->id]) }}" class="rounded-full bg-white/10 px-3 py-1 hover:bg-white/20">{{ $category->name }}</a>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -61,10 +62,10 @@
                 <div class="mt-16"><div class="mb-6"><p class="text-sm font-bold uppercase tracking-widest text-primary">Trending now</p><h2 class="mt-2 text-3xl font-bold text-slate-900">Popular with readers</h2></div><div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">@foreach($trendingBlogs as $content) @include('user.partials.content-card') @endforeach</div></div>
             @endif
 
-            @if(!$isArchive && $categories->isNotEmpty())
+            @if(!$isArchive && $topicCategories->isNotEmpty())
                 <div class="mt-16"><div class="mb-6"><p class="text-sm font-bold uppercase tracking-widest text-primary">Browse by topic</p><h2 class="mt-2 text-3xl font-bold text-slate-900">Find the right answer faster</h2></div><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach($categories as $category)
-                        <a href="{{ route('blog', ['category' => $category->id]) }}" class="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-primary hover:shadow-lg"><div class="flex items-start justify-between"><div><i class="{{ $category->icon ?: 'fa-solid fa-book-open' }} text-lg text-primary"></i><h3 class="mt-3 text-lg font-bold text-slate-900">{{ $category->name }}</h3><p class="mt-2 text-sm leading-6 text-slate-600">{{ $category->description ?: 'Explore practical '.$category->name.' articles and guides.' }}</p></div><i class="fa-solid fa-arrow-right text-primary"></i></div><p class="mt-5 text-sm font-semibold text-slate-500">{{ $category->blogs_count }} article{{ $category->blogs_count == 1 ? '' : 's' }}</p></a>
+                    @foreach($topicCategories as $category)
+                        @include('user.partials.topic-card', ['category' => $category, 'listingRoute' => 'blog'])
                     @endforeach
                 </div></div>
             @endif
