@@ -103,16 +103,6 @@ footer :is(p, li, a, span) {
 
     .cch-public-content .billing-toggle-dark {
         max-width: 100%;
-        flex-wrap: wrap;
-        gap: .5rem;
-    }
-    .cch-public-content .billing-toggle-dark .billing-btn {
-        min-height: 44px;
-        min-width: 0;
-        white-space: normal;
-        padding: .65rem .75rem;
-        font-size: .8125rem;
-        line-height: 1.4;
     }
     .cch-public-content .plan-price-row { flex-wrap: wrap; row-gap: .25rem; }
     .cch-public-content .plan-card > .absolute:has(> span) {

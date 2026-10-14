@@ -844,21 +844,36 @@ section:has(.plan-card),
     letter-spacing: 0.05em !important;
 }
 
-/* --- Billing toggle (WooCommerce pill style — all hosting pages) --- */
+/* --- Billing toggle (equal period cards — all hosting pages) --- */
 .billing-toggle-dark,
 .billing-toggle-light,
 .billing-toggle {
     background: var(--billing-toggle-bg) !important;
     border: var(--billing-toggle-border) !important;
     border-radius: var(--billing-toggle-radius) !important;
-    padding: var(--billing-toggle-py) var(--billing-toggle-px, 6px) !important;
-    display: inline-flex !important;
-    flex-wrap: wrap !important;
-    gap: 0.35rem !important;
-    align-items: center !important;
-    justify-content: center !important;
-    max-width: 100% !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    padding: var(--billing-toggle-py) var(--billing-toggle-px, 0.75rem) !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    width: 100% !important;
+    max-width: 36rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow: visible !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+}
+
+@media (min-width: 640px) {
+    .billing-toggle-dark,
+    .billing-toggle-light,
+    .billing-toggle {
+        grid-template-columns: none !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: minmax(0, 1fr) !important;
+        max-width: 46rem !important;
+    }
 }
 
 /* Consistent space between billing pills and plan cards */
@@ -924,18 +939,81 @@ div:has(> .billing-toggle) {
 .billing-toggle-dark .clay-billing-btn,
 .billing-toggle-light .clay-billing-btn,
 .billing-toggle .clay-billing-btn {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.4rem !important;
+    min-height: 4.6rem !important;
+    width: 100% !important;
     padding: var(--billing-btn-py) var(--billing-btn-px) !important;
     border-radius: var(--billing-btn-radius) !important;
     font-weight: var(--billing-btn-font-weight) !important;
-    transition: all var(--transition-duration-base) var(--transition-easing) !important;
-    color: var(--billing-btn-idle-text) !important;
-    background: transparent !important;
+    transition: background-color var(--transition-duration-base) var(--transition-easing), border-color var(--transition-duration-base) var(--transition-easing), box-shadow var(--transition-duration-base) var(--transition-easing), color var(--transition-duration-base) var(--transition-easing) !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
     border: 1px solid transparent !important;
     cursor: pointer !important;
-    font-size: var(--font-size-sm) !important;
-    line-height: 1.25rem !important;
-    box-shadow: none !important;
-    white-space: nowrap !important;
+    font-size: 0.95rem !important;
+    line-height: 1.2 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    white-space: normal !important;
+}
+
+.billing-period-name {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.billing-save-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.35rem;
+    min-width: 4.5rem;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.billing-toggle .billing-btn:nth-child(4n+1) .billing-save-label,
+.billing-toggle-dark .billing-btn:nth-child(4n+1) .billing-save-label,
+.billing-toggle-light .billing-btn:nth-child(4n+1) .billing-save-label,
+.billing-toggle-dark .clay-billing-btn:nth-child(4n+1) .billing-save-label {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.billing-toggle .billing-btn:nth-child(4n+2) .billing-save-label,
+.billing-toggle-dark .billing-btn:nth-child(4n+2) .billing-save-label,
+.billing-toggle-light .billing-btn:nth-child(4n+2) .billing-save-label,
+.billing-toggle-dark .clay-billing-btn:nth-child(4n+2) .billing-save-label {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.billing-toggle .billing-btn:nth-child(4n+3) .billing-save-label,
+.billing-toggle-dark .billing-btn:nth-child(4n+3) .billing-save-label,
+.billing-toggle-light .billing-btn:nth-child(4n+3) .billing-save-label,
+.billing-toggle-dark .clay-billing-btn:nth-child(4n+3) .billing-save-label {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.billing-toggle .billing-btn:nth-child(4n+4) .billing-save-label,
+.billing-toggle-dark .billing-btn:nth-child(4n+4) .billing-save-label,
+.billing-toggle-light .billing-btn:nth-child(4n+4) .billing-save-label,
+.billing-toggle-dark .clay-billing-btn:nth-child(4n+4) .billing-save-label {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.billing-save-label.is-blank,
+.billing-save-label:empty {
+    display: none !important;
 }
 
 .billing-toggle-dark .billing-btn:hover,
@@ -944,8 +1022,19 @@ div:has(> .billing-toggle) {
 .billing-toggle-dark .clay-billing-btn:hover,
 .billing-toggle-light .clay-billing-btn:hover,
 .billing-toggle .clay-billing-btn:hover {
-    color: var(--color-text-primary) !important;
+    color: #0f172a !important;
     background: #f1f5f9 !important;
+    border-color: transparent !important;
+}
+
+.billing-toggle-dark .billing-btn:focus-visible,
+.billing-toggle-light .billing-btn:focus-visible,
+.billing-toggle .billing-btn:focus-visible,
+.billing-toggle-dark .clay-billing-btn:focus-visible,
+.billing-toggle-light .clay-billing-btn:focus-visible,
+.billing-toggle .clay-billing-btn:focus-visible {
+    outline: 2px solid #0EA5E9 !important;
+    outline-offset: 2px !important;
 }
 
 .billing-toggle-dark .billing-btn.active,
@@ -986,6 +1075,93 @@ div:has(> .billing-toggle) {
 .billing-toggle .clay-billing-btn.active:hover {
     background: var(--billing-btn-active-bg) !important;
     color: var(--billing-btn-active-text) !important;
+    border-color: var(--billing-btn-active-bg) !important;
+}
+
+.billing-toggle-dark .billing-btn.active .billing-save-label:not(.is-blank),
+.billing-toggle-dark .billing-btn.bg-primary-hover .billing-save-label:not(.is-blank),
+.billing-toggle-dark .billing-btn.bg-primary .billing-save-label:not(.is-blank),
+.billing-toggle-light .billing-btn.active .billing-save-label:not(.is-blank),
+.billing-toggle .billing-btn.active .billing-save-label:not(.is-blank),
+.billing-toggle-dark .clay-billing-btn.active .billing-save-label:not(.is-blank) {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+@media (min-width: 640px) {
+    .billing-toggle-dark,
+    .billing-toggle-light,
+    .billing-toggle {
+        display: inline-flex !important;
+        flex-wrap: wrap !important;
+        grid-template-columns: none !important;
+        grid-auto-flow: unset !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        max-width: 100% !important;
+        gap: 0.35rem !important;
+        padding: 6px !important;
+        border-radius: 9999px !important;
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .billing-toggle-dark .billing-btn,
+    .billing-toggle-light .billing-btn,
+    .billing-toggle .billing-btn,
+    .billing-toggle-dark .clay-billing-btn,
+    .billing-toggle-light .clay-billing-btn,
+    .billing-toggle .clay-billing-btn {
+        flex-direction: row !important;
+        gap: 0.35rem !important;
+        width: auto !important;
+        min-height: 0 !important;
+        padding: 0.65rem 1.5rem !important;
+        border-radius: 9999px !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        box-shadow: none !important;
+        color: #4b5563 !important;
+        font-size: 0.875rem !important;
+        white-space: nowrap !important;
+    }
+
+    .billing-toggle-dark .billing-btn:hover,
+    .billing-toggle-light .billing-btn:hover,
+    .billing-toggle .billing-btn:hover,
+    .billing-toggle-dark .clay-billing-btn:hover,
+    .billing-toggle-light .clay-billing-btn:hover,
+    .billing-toggle .clay-billing-btn:hover {
+        background: #f1f5f9 !important;
+        color: #111827 !important;
+        border-color: transparent !important;
+    }
+
+    .billing-toggle-dark .billing-save-label,
+    .billing-toggle-light .billing-save-label,
+    .billing-toggle .billing-save-label {
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        color: inherit !important;
+        font-size: inherit !important;
+        font-weight: inherit !important;
+    }
+
+    .billing-toggle-dark .billing-save-label:not(.is-blank)::before,
+    .billing-toggle-light .billing-save-label:not(.is-blank)::before,
+    .billing-toggle .billing-save-label:not(.is-blank)::before {
+        content: "(";
+    }
+
+    .billing-toggle-dark .billing-save-label:not(.is-blank)::after,
+    .billing-toggle-light .billing-save-label:not(.is-blank)::after,
+    .billing-toggle .billing-save-label:not(.is-blank)::after {
+        content: ")";
+    }
 }
 
 .billing-toggle button {

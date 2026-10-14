@@ -1876,9 +1876,8 @@
           );
           if (!wrap) return;
           const rounded = roundSave(value);
-          wrap.innerHTML = rounded > 0
-            ? `(Save ${rounded}%)`
-            : '';
+          wrap.textContent = rounded > 0 ? `Save ${rounded}%` : '';
+          wrap.classList.toggle('is-blank', rounded <= 0);
         };
 
         if (currentPlans.length > 0) {

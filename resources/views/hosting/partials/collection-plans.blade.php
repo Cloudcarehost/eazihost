@@ -183,9 +183,11 @@
                 const rounded = Number.isFinite(labelNum) && labelNum > 0
                     ? Math.round(labelNum)
                     : Math.round(discount);
-                button.textContent = rounded > 0
-                    ? `${cycle.name} (Save ${rounded}%)`
-                    : cycle.name;
+                const label = button.querySelector('.billing-save-label');
+                if (label) {
+                    label.textContent = rounded > 0 ? `Save ${rounded}%` : '';
+                    label.classList.toggle('is-blank', rounded <= 0);
+                }
             });
 
             if (activePeriod) applyPeriod(activePeriod);
