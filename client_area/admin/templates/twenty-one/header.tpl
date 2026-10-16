@@ -102,7 +102,7 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="cchBusinessMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Business</a>
                             <div class="dropdown-menu" aria-labelledby="cchBusinessMenu">
-                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/woocommerce-hosting"><i class="fab fa-woocommerce"></i><span><strong>WooCommerce Hosting</strong><small>Optimized for online stores</small></span></a>
+                                <a class="dropdown-item cch-drop-item" href="{$cchSite}/woocommerce-hosting"><i class="fab fa-wordpress-simple"></i><span><strong>WooCommerce Hosting</strong><small>Optimized for online stores</small></span></a>
                                 <a class="dropdown-item cch-drop-item" href="{$cchSite}/reseller-hosting"><i class="fas fa-users"></i><span><strong>Reseller Hosting</strong><small>Start your own hosting business</small></span></a>
                             </div>
                         </li>

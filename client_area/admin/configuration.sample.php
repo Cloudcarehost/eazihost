@@ -32,3 +32,7 @@ $cc_encryption_hash = '';
 
 // The directory to cache compiled templates.
 $templates_compiledir = 'templates_c';
+
+// Public origin of the marketing site, with no trailing slash.
+// includes/hooks/cch_site_url.php passes this to templates as {$cchSite}.
+$cch_site_url = '';

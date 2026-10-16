@@ -32,7 +32,7 @@
                                 {if $cchSide|strstr:"wordpress"}
                                     <i class="fab fa-wordpress"></i>
                                 {elseif $cchSide|strstr:"woo"}
-                                    <i class="fab fa-woocommerce"></i>
+                                    <i class="fab fa-wordpress-simple"></i>
                                 {elseif $cchSide|strstr:"node"}
                                     <i class="fab fa-node-js"></i>
                                 {elseif $cchSide|strstr:"django"}

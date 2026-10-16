@@ -11,7 +11,7 @@
                 {if $cchName|strstr:"wordpress"}
                     {assign var="cchIcon" value="fab fa-wordpress"}
                 {elseif $cchName|strstr:"woo"}
-                    {assign var="cchIcon" value="fab fa-woocommerce"}
+                    {assign var="cchIcon" value="fab fa-wordpress-simple"}
                 {elseif $cchName|strstr:"node"}
                     {assign var="cchIcon" value="fab fa-node-js"}
                 {elseif $cchName|strstr:"django"}

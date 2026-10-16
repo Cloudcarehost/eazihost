@@ -9,7 +9,7 @@
 <link href="{$WEB_ROOT}/assets/fonts/css/fontawesome-brands.min.css" rel="stylesheet">
 <link href="{$WEB_ROOT}/assets/fonts/css/fontawesome-duotone.min.css" rel="stylesheet">
 {assetExists file="custom.css"}
-<link href="{$__assetPath__}" rel="stylesheet">
+<link href="{$__assetPath__}?v={$versionHash}-cch-hover" rel="stylesheet">
 {/assetExists}
 
 <script>

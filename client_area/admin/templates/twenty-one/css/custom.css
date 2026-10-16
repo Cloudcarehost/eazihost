@@ -252,11 +252,55 @@ header.header .cch-main-nav .nav-item.show > .nav-link {
 
 header.header .cch-main-nav .dropdown-menu {
     min-width: 18rem;
-    margin-top: 0.5rem;
+    margin-top: 0;
     padding: 0.5rem 0;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+@media (min-width: 1200px) {
+    header.header .cch-main-nav > .dropdown:hover > .nav-link,
+    header.header .cch-main-nav > .dropdown:focus-within > .nav-link,
+    header.header .cch-account-nav > .dropdown:hover > a,
+    header.header .cch-account-nav > .dropdown:focus-within > a {
+        color: #0284c7;
+        background: #f0f9ff;
+    }
+
+    header.header .cch-main-nav > .dropdown > .dropdown-menu,
+    header.header .cch-account-nav > .dropdown > .dropdown-menu {
+        display: block;
+        top: 100%;
+        margin-top: 0.35rem;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(0.35rem);
+        transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+    }
+
+    header.header .cch-main-nav > .dropdown > .dropdown-menu::before,
+    header.header .cch-account-nav > .dropdown > .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -0.45rem;
+        height: 0.45rem;
+    }
+
+    header.header .cch-main-nav > .dropdown:hover > .dropdown-menu,
+    header.header .cch-main-nav > .dropdown:focus-within > .dropdown-menu,
+    header.header .cch-main-nav > .dropdown.show > .dropdown-menu,
+    header.header .cch-account-nav > .dropdown:hover > .dropdown-menu,
+    header.header .cch-account-nav > .dropdown:focus-within > .dropdown-menu,
+    header.header .cch-account-nav > .dropdown.show > .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
 }
 
 header.header .cch-drop-item {
