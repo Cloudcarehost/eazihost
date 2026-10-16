@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.3, created on 2026-10-13 20:08:17
+/* Smarty version 4.5.3, created on 2026-10-16 10:29:20
   from 'C:\Users\Public\CloudCare\staging\client_area\admin\templates\orderforms\standard_cart\common.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.3',
-  'unifunc' => 'content_6ace7391e67456_76739581',
+  'unifunc' => 'content_6ad1e060d89f97_69712497',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '226b600715564f88e87b0154474f70a1b09a7867' => 
     array (
       0 => 'C:\\Users\\Public\\CloudCare\\staging\\client_area\\admin\\templates\\orderforms\\standard_cart\\common.tpl',
-      1 => 1788293268,
+      1 => 1792139314,
       2 => 'file',
     ),
   ),
@@ -20,7 +20,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   array (
   ),
 ),false)) {
-function content_6ace7391e67456_76739581 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6ad1e060d89f97_69712497 (Smarty_Internal_Template $_smarty_tpl) {
 ?><link rel="stylesheet" type="text/css" href="<?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['assetPath'][0], array( array('file'=>'all.min.css'),$_smarty_tpl ) );?>
 ?v=<?php echo $_smarty_tpl->tpl_vars['versionHash']->value;?>
 " />
@@ -35,7 +35,7 @@ while ($_block_repeat) {
 ob_start();?>
 <link rel="stylesheet" type="text/css" href="<?php echo $_smarty_tpl->tpl_vars['__assetPath__']->value;?>
 ?v=<?php echo $_smarty_tpl->tpl_vars['versionHash']->value;?>
-" />
+-cch-domains4" />
 <?php $_block_repeat=false;
 echo $_block_plugin1::assetExists(array('file'=>"custom.css"), ob_get_clean(), $_smarty_tpl, $_block_repeat);
 }

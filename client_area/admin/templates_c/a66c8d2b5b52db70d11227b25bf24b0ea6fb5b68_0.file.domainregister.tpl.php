@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.3, created on 2026-10-13 21:46:22
+/* Smarty version 4.5.3, created on 2026-10-16 10:24:54
   from 'C:\Users\Public\CloudCare\staging\client_area\admin\templates\orderforms\standard_cart\domainregister.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.3',
-  'unifunc' => 'content_6ace8a8e0dcf16_88987690',
+  'unifunc' => 'content_6ad1df569e2940_29950338',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'a66c8d2b5b52db70d11227b25bf24b0ea6fb5b68' => 
     array (
       0 => 'C:\\Users\\Public\\CloudCare\\staging\\client_area\\admin\\templates\\orderforms\\standard_cart\\domainregister.tpl',
-      1 => 1788293268,
+      1 => 1792139058,
       2 => 'file',
     ),
   ),
@@ -23,7 +23,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     'file:orderforms/standard_cart/sidebar-categories-collapsed.tpl' => 1,
   ),
 ),false)) {
-function content_6ace8a8e0dcf16_88987690 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6ad1df569e2940_29950338 (Smarty_Internal_Template $_smarty_tpl) {
 $_smarty_tpl->_subTemplateRender("file:orderforms/standard_cart/common.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), 0, false);
 ?>
 
@@ -153,6 +153,10 @@ includes/verifyimage.php" align="middle" />
             </div>
 
             <div id="DomainSearchResults" class="w-hidden">
+                <div class="cch-domain-results-head">
+                    <h2>Domain Search Results</h2>
+                    <p>Check the availability of your desired domain name and explore alternative options.</p>
+                </div>
                 <div id="primarySuggestionHeading" class="primary-domain-header"><i class="fa-regular fa-sparkles"></i> <?php echo $_smarty_tpl->tpl_vars['LANG']->value['domainSearch']['topSuggestion'];?>
 </div>
                 <div id="primaryExactHeading" class="primary-domain-header"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['domainSearch']['exactMatch'];?>
@@ -164,12 +168,21 @@ includes/verifyimage.php" align="middle" />
                         <p class="domain-invalid domain-checker-invalid"><?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'orderForm.domainLetterOrNumber'),$_smarty_tpl ) );?>
 <span class="domain-length-restrictions"><?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'orderForm.domainLengthRequirements'),$_smarty_tpl ) );?>
 </span></p>
-                        <p class="domain-unavailable domain-checker-unavailable"><?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'orderForm.domainIsUnavailable'),$_smarty_tpl ) );?>
-</p>
+                        <div class="domain-unavailable domain-checker-unavailable cch-domain-alert is-unavailable">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                            <span class="cch-domain-status-copy">
+                                <?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'orderForm.domainIsUnavailable'),$_smarty_tpl ) );?>
+
+                                <span class="cch-domain-status-help">This domain is already registered. Try one of the alternatives below or choose a different domain name.</span>
+                            </span>
+                        </div>
                         <p class="domain-tld-unavailable domain-checker-unavailable"><?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'orderForm.domainHasUnavailableTld'),$_smarty_tpl ) );?>
 </p>
-                        <p class="domain-available domain-checker-available"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['domainavailablemessage'];?>
-</p>
+                        <div class="domain-available domain-checker-available cch-domain-alert is-available">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span class="cch-domain-status-copy"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['domainavailablemessage'];?>
+</span>
+                        </div>
                         <a class="domain-contact-support btn btn-primary"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['domainContactUs'];?>
 </a>
                         <div id="idnLanguageSelector" class="form-group idn-language-selector w-hidden">
@@ -243,8 +256,9 @@ $_smarty_tpl->tpl_vars['data']->do_else = false;
 "><?php echo $_smarty_tpl->tpl_vars['data']->value['groupDisplayName'];?>
 </div>
                                         <?php }?>
-                                        <?php echo $_smarty_tpl->tpl_vars['data']->value['tld'];?>
-
+                                        <span class="cch-tld-mark" aria-hidden="true"><i class="fas fa-globe"></i></span>
+                                        <span class="cch-tld-name"><?php echo $_smarty_tpl->tpl_vars['data']->value['tld'];?>
+</span>
                                         <span class="domain-lookup-loader domain-lookup-spotlight-loader">
                                             <i class="fas fa-spinner fa-spin"></i>
                                         </span>
@@ -287,8 +301,9 @@ $_smarty_tpl->smarty->ext->_foreach->restore($_smarty_tpl, 1);?>
 
                 <div class="suggested-domains<?php if (!$_smarty_tpl->tpl_vars['showSuggestionsContainer']->value) {?> w-hidden<?php }?>">
                     <div class="panel-heading card-header">
-                        <?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'orderForm.suggestedDomains'),$_smarty_tpl ) );?>
-
+                        <span class="cch-suggest-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> <?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'orderForm.suggestedDomains'),$_smarty_tpl ) );?>
+</span>
+                        <span class="cch-suggest-note">Popular alternatives based on your search.</span>
                     </div>
                     <div id="suggestionsLoader" class="panel-body card-body domain-lookup-loader domain-lookup-suggestions-loader">
                         <i class="fas fa-spinner fa-spin"></i> <?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'orderForm.generatingSuggestions'),$_smarty_tpl ) );?>
@@ -300,6 +315,7 @@ $_smarty_tpl->smarty->ext->_foreach->restore($_smarty_tpl, 1);?>
                     </div>
                     <div id="domainSuggestions" class="domain-lookup-result list-group w-hidden">
                         <div class="domain-suggestion list-group-item w-hidden">
+                            <span class="cch-domain-mark" aria-hidden="true"><i class="fas fa-globe"></i></span>
                             <span class="domain"></span><span class="extension"></span>
                             <span class="promo w-hidden">
                                 <span class="sales-group-hot w-hidden"><?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'domainCheckerSalesGroup.hot'),$_smarty_tpl ) );?>
@@ -312,7 +328,7 @@ $_smarty_tpl->smarty->ext->_foreach->restore($_smarty_tpl, 1);?>
                             <div class="actions">
                                 <span class="price"></span>
                                 <button type="button" class="btn btn-add-to-cart" data-whois="1" data-domain="">
-                                    <span class="to-add"><?php echo $_smarty_tpl->tpl_vars['LANG']->value['addtocart'];?>
+                                    <span class="to-add"><i class="fas fa-shopping-cart" aria-hidden="true"></i> <?php echo $_smarty_tpl->tpl_vars['LANG']->value['addtocart'];?>
 </span>
                                     <span class="loading">
                                         <i class="fas fa-spinner fa-spin"></i> <?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'loading'),$_smarty_tpl ) );?>
@@ -331,8 +347,7 @@ $_smarty_tpl->smarty->ext->_foreach->restore($_smarty_tpl, 1);?>
                         </div>
                     </div>
                     <div class="panel-footer card-footer more-suggestions text-center w-hidden">
-                        <a id="moreSuggestions" href="#" onclick="loadMoreSuggestions();return false;"><?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'domainsmoresuggestions'),$_smarty_tpl ) );?>
-</a>
+                        <a id="moreSuggestions" href="#" onclick="loadMoreSuggestions();return false;"><i class="fas fa-chevron-down" aria-hidden="true"></i> Show more suggestions</a>
                         <span id="noMoreSuggestions" class="no-more small w-hidden"><?php echo call_user_func_array( $_smarty_tpl->smarty->registered_plugins[Smarty::PLUGIN_FUNCTION]['lang'][0], array( array('key'=>'domaincheckernomoresuggestions'),$_smarty_tpl ) );?>
 </span>
                     </div>

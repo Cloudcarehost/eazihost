@@ -83,15 +83,28 @@
             </div>
 
             <div id="DomainSearchResults" class="w-hidden">
+                <div class="cch-domain-results-head">
+                    <h2>Domain Search Results</h2>
+                    <p>Check the availability of your desired domain name and explore alternative options.</p>
+                </div>
                 <div id="primarySuggestionHeading" class="primary-domain-header"><i class="fa-regular fa-sparkles"></i> {$LANG.domainSearch.topSuggestion}</div>
                 <div id="primaryExactHeading" class="primary-domain-header">{$LANG.domainSearch.exactMatch}</div>
                 <div id="searchDomainInfo" class="domain-checker-result-headline">
                     <p id="primaryLookupSearching" class="domain-lookup-loader domain-lookup-primary-loader domain-searching"><i class="fas fa-spinner fa-spin"></i> {lang key='orderForm.searching'}...</p>
                     <div id="primaryLookupResult" class="domain-lookup-result w-hidden">
                         <p class="domain-invalid domain-checker-invalid">{lang key='orderForm.domainLetterOrNumber'}<span class="domain-length-restrictions">{lang key='orderForm.domainLengthRequirements'}</span></p>
-                        <p class="domain-unavailable domain-checker-unavailable">{lang key='orderForm.domainIsUnavailable'}</p>
+                        <div class="domain-unavailable domain-checker-unavailable cch-domain-alert is-unavailable">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                            <span class="cch-domain-status-copy">
+                                {lang key='orderForm.domainIsUnavailable'}
+                                <span class="cch-domain-status-help">This domain is already registered. Try one of the alternatives below or choose a different domain name.</span>
+                            </span>
+                        </div>
                         <p class="domain-tld-unavailable domain-checker-unavailable">{lang key='orderForm.domainHasUnavailableTld'}</p>
-                        <p class="domain-available domain-checker-available">{$LANG.domainavailablemessage}</p>
+                        <div class="domain-available domain-checker-available cch-domain-alert is-available">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span class="cch-domain-status-copy">{$LANG.domainavailablemessage}</span>
+                        </div>
                         <a class="domain-contact-support btn btn-primary">{$LANG.domainContactUs}</a>
                         <div id="idnLanguageSelector" class="form-group idn-language-selector w-hidden">
                             <div class="row">
@@ -139,7 +152,8 @@
                                         {if $data.group}
                                             <div class="spotlight-tld-{$data.group}">{$data.groupDisplayName}</div>
                                         {/if}
-                                        {$data.tld}
+                                        <span class="cch-tld-mark" aria-hidden="true"><i class="fas fa-globe"></i></span>
+                                        <span class="cch-tld-name">{$data.tld}</span>
                                         <span class="domain-lookup-loader domain-lookup-spotlight-loader">
                                             <i class="fas fa-spinner fa-spin"></i>
                                         </span>
@@ -172,7 +186,8 @@
 
                 <div class="suggested-domains{if !$showSuggestionsContainer} w-hidden{/if}">
                     <div class="panel-heading card-header">
-                        {lang key='orderForm.suggestedDomains'}
+                        <span class="cch-suggest-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> {lang key='orderForm.suggestedDomains'}</span>
+                        <span class="cch-suggest-note">Popular alternatives based on your search.</span>
                     </div>
                     <div id="suggestionsLoader" class="panel-body card-body domain-lookup-loader domain-lookup-suggestions-loader">
                         <i class="fas fa-spinner fa-spin"></i> {lang key='orderForm.generatingSuggestions'}
@@ -182,6 +197,7 @@
                     </div>
                     <div id="domainSuggestions" class="domain-lookup-result list-group w-hidden">
                         <div class="domain-suggestion list-group-item w-hidden">
+                            <span class="cch-domain-mark" aria-hidden="true"><i class="fas fa-globe"></i></span>
                             <span class="domain"></span><span class="extension"></span>
                             <span class="promo w-hidden">
                                 <span class="sales-group-hot w-hidden">{lang key='domainCheckerSalesGroup.hot'}</span>
@@ -191,7 +207,7 @@
                             <div class="actions">
                                 <span class="price"></span>
                                 <button type="button" class="btn btn-add-to-cart" data-whois="1" data-domain="">
-                                    <span class="to-add">{$LANG.addtocart}</span>
+                                    <span class="to-add"><i class="fas fa-shopping-cart" aria-hidden="true"></i> {$LANG.addtocart}</span>
                                     <span class="loading">
                                         <i class="fas fa-spinner fa-spin"></i> {lang key='loading'}
                                     </span>
@@ -205,7 +221,7 @@
                         </div>
                     </div>
                     <div class="panel-footer card-footer more-suggestions text-center w-hidden">
-                        <a id="moreSuggestions" href="#" onclick="loadMoreSuggestions();return false;">{lang key='domainsmoresuggestions'}</a>
+                        <a id="moreSuggestions" href="#" onclick="loadMoreSuggestions();return false;"><i class="fas fa-chevron-down" aria-hidden="true"></i> Show more suggestions</a>
                         <span id="noMoreSuggestions" class="no-more small w-hidden">{lang key='domaincheckernomoresuggestions'}</span>
                     </div>
                     <div class="text-center domain-suggestions-warning">
