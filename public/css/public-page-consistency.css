@@ -202,3 +202,17 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
 @media(max-width:1023px) { .wp-performance-art { height:320px; } }
 @media(max-width:639px) { .wp-performance-art { height:260px; } }
 @media(min-width:1024px) { .cch-public-content .wp-performance-art { align-self:stretch; } }
+
+/* Keep domain testimonials and FAQs on the surrounding dark page canvas. */
+.cch-public-content.cch-domain-page .page-domains-unique :is(.cch-reviews,.cch-faq-section) {
+    background:#030712 !important;
+    background-image:none !important;
+}
+.cch-public-content.cch-domain-page .page-domains-unique .cch-reviews .hover-lift {
+    background:#ffffff05;
+    border-color:#ffffff1a;
+}
+.cch-public-content.cch-domain-page .page-domains-unique .cch-faq-section :is(.cch-faq-heading,summary) { color:#fff !important; }
+.cch-public-content.cch-domain-page .page-domains-unique .cch-faq-section :is(.cch-faq-kicker,.cch-shared-faq-answer,.cch-shared-faq-answer p) { color:#cbd5e1 !important; }
+.cch-public-content.cch-domain-page .page-domains-unique .cch-shared-faq details { border-top-color:#ffffff26 !important; }
+.cch-public-content.cch-domain-page .page-domains-unique .cch-shared-faq summary::after { border-color:#ffffff40; }
