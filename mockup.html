@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudCareHost Redesign Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --navy: #1A2B4C;
+        --accent: #2563EB;
+        --accent-light: #EFF6FF;
+        --gray-bg: #F8FAFC;
+        --white: #FFFFFF;
+        --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--gray-bg);
+        color: var(--navy);
+        margin: 0;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+    }
+
+    .section-header {
+        margin-bottom: 24px;
+    }
+
+    .section-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #64748B;
+        margin-bottom: 8px;
+    }
+
+    .section-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* --- KNOWLEDGE BASE: BROWSE HELP BY TASK --- */
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .task-card {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .task-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+        border-bottom: 4px solid var(--accent);
+    }
+
+    .task-card.large { grid-column: span 2; }
+    .task-card.medium { grid-column: span 1; }
+
+    .task-icon {
+        font-size: 24px;
+        margin-bottom: 16px;
+        background: var(--accent-light);
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+    }
+
+    .task-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0 0 8px 0;
+    }
+
+    .task-desc {
+        font-size: 14px;
+        color: #64748B;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    /* --- BLOG: FIND THE RIGHT ANSWER FASTER --- */
+    .topic-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .topic-card {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border-top: 4px solid var(--accent); /* Dynamic color border */
+    }
+
+    .topic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+        background: var(--accent-light);
+    }
+
+    .topic-card h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0 0 8px 0;
+    }
+
+    .topic-card p {
+        font-size: 14px;
+        color: #64748B;
+        margin: 0 0 16px 0;
+        line-height: 1.5;
+    }
+
+    .article-count {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent);
+        background: rgba(37, 99, 235, 0.1);
+        padding: 4px 10px;
+        border-radius: 20px;
+        display: inline-block;
+    }
+</style>
+</head>
+<body>
+
+    <!-- KNOWLEDGE BASE SECTION -->
+    <section>
+        <div class="section-header">
+            <div class="section-label">Popular Topics</div>
+            <h2 class="section-title">Browse help by task</h2>
+        </div>
+        <div class="bento-grid">
+            <div class="task-card large">
+                <div>
+                    <div class="task-icon">🚀</div>
+                    <h3 class="task-title">Getting Started</h3>
+                    <p class="task-desc">Set up your account, launch your first service, and configure initial settings.</p>
+                </div>
+                <span class="article-count" style="margin-top:20px;">12 Articles</span>
+            </div>
+            <div class="task-card medium">
+                <div>
+                    <div class="task-icon">🛠️</div>
+                    <h3 class="task-title">Manage Services</h3>
+                    <p class="task-desc">Servers, cPanel, CyberPanel, and Domains.</p>
+                </div>
+                <span class="article-count" style="margin-top:20px;">8 Articles</span>
+            </div>
+            <div class="task-card medium">
+                <div>
+                    <div class="task-icon">🔒</div>
+                    <h3 class="task-title">Security & DNS</h3>
+                    <p class="task-desc">SSL, Permalinks, and Troubleshooting.</p>
+                </div>
+                <span class="article-count" style="margin-top:20px;">5 Articles</span>
+            </div>
+            <div class="task-card medium">
+                <div>
+                    <div class="task-icon">💳</div>
+                    <h3 class="task-title">Billing & Account</h3>
+                    <p class="task-desc">Invoices, upgrades, and profile management.</p>
+                </div>
+                <span class="article-count" style="margin-top:20px;">3 Articles</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section>
+        <div class="section-header">
+            <div class="section-label">Browse by Topic</div>
+            <h2 class="section-title">Find the right answer faster</h2>
+        </div>
+        <div class="topic-grid">
+            <div class="topic-card" style="border-top-color: #8B5CF6;">
+                <h3>Automation</h3>
+                <p>Streamline your workflow with expert automation guides.</p>
+                <span class="article-count" style="color:#8B5CF6; background:rgba(139,92,246,0.1);">14 Articles</span>
+            </div>
+            <div class="topic-card" style="border-top-color: #0D9488;">
+                <h3>WordPress</h3>
+                <p>Master WP with our tutorials, fixes, and optimization tips.</p>
+                <span class="article-count" style="color:#0D9488; background:rgba(13,148,136,0.1);">22 Articles</span>
+            </div>
+            <div class="topic-card" style="border-top-color: #F59E0B;">
+                <h3>Business & Marketing</h3>
+                <p>Scale your agency and grow your online presence.</p>
+                <span class="article-count" style="color:#F59E0B; background:rgba(245,158,11,0.1);">9 Articles</span>
+            </div>
+            <div class="topic-card" style="border-top-color: #EF4444;">
+                <h3>Development</h3>
+                <p>Custom code, API integrations, and server management.</p>
+                <span class="article-count" style="color:#EF4444; background:rgba(239,68,68,0.1);">18 Articles</span>
+            </div>
+            <div class="topic-card" style="border-top-color: #3B82F6;">
+                <h3>CPanel</h3>
+                <p>Everything you need to know about managing CPanel.</p>
+                <span class="article-count" style="color:#3B82F6; background:rgba(59,130,246,0.1);">7 Articles</span>
+            </div>
+            <div class="topic-card" style="border-top-color: #10B981;">
+                <h3>Domains</h3>
+                <p>DNS settings, transfers, and domain management.</p>
+                <span class="article-count" style="color:#10B981; background:rgba(16,185,129,0.1);">4 Articles</span>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

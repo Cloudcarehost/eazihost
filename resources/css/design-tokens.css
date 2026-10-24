@@ -325,18 +325,18 @@
   --feature-icon-color:  var(--color-primary);
   --feature-icon-font-size: 1.5rem;
 
-  /* Billing toggle — WooCommerce-style pill */
-  --billing-toggle-bg:     #ffffff;
-  --billing-toggle-border: 1px solid #e2e8f0;
-  --billing-toggle-radius: var(--radius-full);
-  --billing-toggle-py:     6px;
-  --billing-toggle-px:     6px;
+  /* Billing toggle — equal period cards */
+  --billing-toggle-bg:     #f8fafc;
+  --billing-toggle-border: 1px solid #e6edf5;
+  --billing-toggle-radius: 1.5rem;
+  --billing-toggle-py:     0.75rem;
+  --billing-toggle-px:     0.75rem;
   --billing-btn-active-bg:   #0EA5E9;
   --billing-btn-active-text: #ffffff;
-  --billing-btn-active-shadow: 0 0 15px rgba(14,165,233,0.25);
-  --billing-btn-radius:    var(--radius-full);
-  --billing-btn-px:        1.5rem;
-  --billing-btn-py:        0.65rem;
+  --billing-btn-active-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
+  --billing-btn-radius:    1rem;
+  --billing-btn-px:        0.6rem;
+  --billing-btn-py:        0.85rem;
   --billing-btn-font-weight: var(--font-weight-semi);
   --billing-btn-idle-text: var(--primitive-gray-600);
 

@@ -26,9 +26,7 @@
         @if($isDefault) data-default-billing-cycle="true" @endif
         class="{{ $buttonClass }} {{ $isDefault ? 'bg-primary-hover text-white '.$activeExtraClass : 'bg-transparent text-gray-600' }}{{ $responsiveClass }}"
     >
-        {{ $billingCycle->name }}
-        <span class="billing-save-label" data-save-period="{{ $billingCycle->code }}">
-            @if($discount > 0)(Save {{ (int) round($discount) }}%)@endif
-        </span>
+        <span class="billing-period-name">{{ $billingCycle->name }}</span>
+        <span class="billing-save-label{{ $discount > 0 ? '' : ' is-blank' }}" data-save-period="{{ $billingCycle->code }}">@if($discount > 0)Save {{ (int) round($discount) }}%@endif</span>
     </button>
 @endforeach

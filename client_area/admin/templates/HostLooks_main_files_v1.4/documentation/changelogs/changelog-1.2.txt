@@ -1,0 +1,238 @@
+==============================
+11 October, 2017 - Version 1.2
+==============================
+
+-------------------------------------------------------------------------------------------
+Backup your theme/style folder and files before applying these updates.
+-------------------------------------------------------------------------------------------
+The best way is to use a compare tool, like: https://sourceforge.net/projects/kdiff3/files/
+and use it to compare the 'folders' (the version you're using with the new version)
+-------------------------------------------------------------------------------------------
+Updating HTML Templates Requres Manual Work.
+-------------------------------------------------------------------------------------------
+
+
+*. WHMCS template updated to be compatible with latest "WHMCS Version 7.3.0"
+----------------------------------------------------------------------------
+
+	*. Simply Replace The Following Files:
+	--------------------------------------
+		-> css/theme/theme-overrides.css
+		-> css/all.css
+		-> css/all.min.css
+		-> css/invoice.css
+		-> css/styles.css
+		-> css/help.md (+Add)
+		-> error/page-not-found.tpl
+		-> includes/captcha.tpl
+		-> includes/verifyemail.tpl
+		-> includes/linkedaccounts.tpl (+Add)
+		-> js/scripts.js
+		-> js/scripts.min.js
+		-> js/whmcs.js
+		-> store/spamexperts/index.tpl
+		-> store/ssl/dv.tpl
+		-> store/ssl/ev.tpl
+		-> store/ssl/index.tpl
+		-> store/ssl/ov.tpl
+		-> store/ssl/wildcard.tpl
+		-> store/weebly/index.tpl
+		-> store/weebly/upgrade.tpl
+		-> clientareaaddcontact.tpl
+		-> clientareacontacts.tpl
+		-> clientareacreditcard.tpl
+		-> clientareasecurity.tpl
+		-> clientregister.tpl
+		-> knowledgebasearticle.tpl
+		-> login.tpl
+		-> twitterfeed.tpl
+		-> viewinvoice.tpl
+
+	*. Simply Replace The Following Codes:
+	--------------------------------------
+		-> header.tpl
+			=> Deleted:
+			-----------
+			Line 106:<section id="header">
+			Line 107:    <div class="container">
+			Line 108:        <!-- Top Bar -->
+			Line 109:        <div id="top-nav">
+			Line 110:            <!-- Language -->
+			Line 111:            {if $languagechangeenabled && count($locales) > 1}
+			Line 112:                <div class="pull-right nav">
+			Line 113:                    <a href="#" class="quick-nav" data-toggle="popover" id="languageChooser"><i class="fa fa-language"></i> {$LANG.chooselanguage} <span class="caret"></span></a>
+			Line 114:                    <div id="languageChooserContent" class="hidden">
+			Line 115:                        <ul>
+			Line 116:                            {foreach from=$locales item=locale}
+			Line 117:                                <li><a href="{$currentpagelinkback}language={$locale.language}">{$locale.localisedName}</a></li>
+			Line 118:                            {/foreach}
+			Line 119:                        </ul>
+			Line 120:                    </div>
+			Line 121:                </div>
+			Line 122:            {/if}
+			Line 123:            <!-- Login/Account Notifications -->
+			Line 124:            {if $loggedin}
+			Line 125:                <div class="pull-right nav">
+			Line 126:                    <a href="#" class="quick-nav" data-toggle="popover" id="accountNotifications" data-placement="bottom" title="{lang key="notifications"}"><i class="fa fa-info"></i> {$LANG.notifications} ({$clientAlerts|count})</a>
+			Line 127:                    <div id="accountNotificationsContent" class="hidden">
+			Line 128:                        {foreach $clientAlerts as $alert}
+			Line 129:                            <div class="clientalert text-{$alert->getSeverity()}">{$alert->getMessage()}{if $alert->getLinkText()} <a href="{$alert->getLink()}" class="btn btn-xs btn-{$alert->getSeverity()}">{$alert->getLinkText()}</a>{/if}</div>
+			Line 130:                        {foreachelse}
+			Line 131:                            <div class="clientalert text-success"><i class="fa fa-check-square-o"></i> {$LANG.notificationsnone}</div>
+			Line 132:                        {/foreach}
+			Line 133:                    </div>
+			Line 134:                </div>
+			Line 135:            {else}
+			Line 136:                <div class="pull-right nav">
+			Line 137:                    <a href="#" class="quick-nav" data-toggle="popover" id="loginOrRegister" data-placement="bottom"><i class="fa fa-user"></i> {$LANG.login}</a>
+			Line 138:                    <div id="loginOrRegisterContent" class="hidden">
+			Line 139:                        <form action="{if $systemsslurl}{$systemsslurl}{else}{$systemurl}{/if}dologin.php" method="post" role="form">
+			Line 140:                            <div class="form-group">
+			Line 141:                                <input type="email" name="username" class="form-control" placeholder="{$LANG.clientareaemail}" required />
+			Line 142:                            </div>
+			Line 143:                            <div class="form-group">
+			Line 144:                                <div class="input-group">
+			Line 145:                                    <input type="password" name="password" class="form-control" placeholder="{$LANG.loginpassword}" autocomplete="off" required />
+			Line 146:                                    <span class="input-group-btn">
+			Line 147:                                        <input type="submit" class="btn btn-primary" value="{$LANG.login}" />
+			Line 148:                                    </span>
+			Line 149:                                </div>
+			Line 150:                            </div>
+			Line 151:                            <label class="checkbox-inline">
+			Line 152:                                <input type="checkbox" name="rememberme" /> {$LANG.loginrememberme} &bull; <a href="{$WEB_ROOT}/pwreset.php">{$LANG.forgotpw}</a>
+			Line 153:                            </label>
+			Line 154:                        </form>
+			Line 155:                        {if $condlinks.allowClientRegistration}
+			Line 156:                            <hr />
+			Line 157:                            {$LANG.newcustomersignup|sprintf2:"<a href=\"$WEB_ROOT/register.php\">":"</a>"}
+			Line 158:                        {/if}
+			Line 159:                    </div>
+			Line 160:                </div>
+			Line 161:            {/if}
+			Line 162:            <!-- Shopping Cart -->
+			Line 163:            <div class="pull-right nav">
+			Line 164:                <a href="{$WEB_ROOT}/cart.php?a=view" class="quick-nav"><i class="fa fa-shopping-cart"></i> <span class="hidden-xs">{$LANG.viewcart} (</span><span id="cartItemCount">{$cartitemcount}</span><span class="hidden-xs">)</span></a>
+			Line 165:            </div>
+			Line 166:
+			Line 167:            {if $adminMasqueradingAsClient}
+			Line 168:                <!-- Return to admin link -->
+			Line 169:                <div class="alert alert-danger admin-masquerade-notice">
+			Line 170:                    {$LANG.adminmasqueradingasclient}<br />
+			Line 171:                    <a href="{$WEB_ROOT}/logout.php?returntoadmin=1" class="alert-link">{$LANG.logoutandreturntoadminarea}</a>
+			Line 172:                </div>
+			Line 173:            {elseif $adminLoggedIn}
+			Line 174:                <!-- Return to admin link -->
+			Line 175:                <div class="alert alert-danger admin-masquerade-notice">
+			Line 176:                    {$LANG.adminloggedin}<br />
+			Line 177:                    <a href="{$WEB_ROOT}/logout.php?returntoadmin=1" class="alert-link">{$LANG.returntoadminarea}</a>
+			Line 178:                </div>
+			Line 179:            {/if}
+			Line 180:
+			Line 181:        </div>
+			Line 182:    </div>
+			Line 183:</section>
+			
+			=> Added:
+			---------
+			Line 106:<section id="header">
+			Line 107:    <div class="container">
+			Line 108:		<ul class="top-nav">
+			Line 109:			{if $languagechangeenabled && count($locales) > 1}
+			Line 110:				<li>
+			Line 111:					<a href="#" class="choose-language" data-toggle="popover" id="languageChooser">
+			Line 112:						{$activeLocale.localisedName}
+			Line 113:						<b class="caret"></b>
+			Line 114:					</a>
+			Line 115:					<div id="languageChooserContent" class="hidden">
+			Line 116:						<ul>
+			Line 117:							{foreach $locales as $locale}
+			Line 118:								<li>
+			Line 119:									<a href="{$currentpagelinkback}language={$locale.language}">{$locale.localisedName}</a>
+			Line 120:								</li>
+			Line 121:							{/foreach}
+			Line 122:						</ul>
+			Line 123:					</div>
+			Line 124:				</li>
+			Line 125:			{/if}
+			Line 126:			{if $loggedin}
+			Line 127:				<li>
+			Line 128:					<a href="#" data-toggle="popover" id="accountNotifications" data-placement="bottom">
+			Line 129:						{$LANG.notifications}
+			Line 130:						{if count($clientAlerts) > 0}<span class="label label-info">NEW</span>{/if}
+			Line 131:						<b class="caret"></b>
+			Line 132:					</a>
+			Line 133:					<div id="accountNotificationsContent" class="hidden">
+			Line 134:						<ul class="client-alerts">
+			Line 135:						{foreach $clientAlerts as $alert}
+			Line 136:							<li>
+			Line 137:								<a href="{$alert->getLink()}">
+			Line 138:									<i class="fa fa-fw fa-{if $alert->getSeverity() == 'danger'}exclamation-circle{elseif $alert->getSeverity() == 'warning'}warning{elseif $alert->getSeverity() == 'info'}info-circle{else}check-circle{/if}"></i>
+			Line 139:									<div class="message">{$alert->getMessage()}</div>
+			Line 140:								</a>
+			Line 141:							</li>
+			Line 142:						{foreachelse}
+			Line 143:							<li class="none">
+			Line 144:								{$LANG.notificationsnone}
+			Line 145:							</li>
+			Line 146:						{/foreach}
+			Line 147:						</ul>
+			Line 148:					</div>
+			Line 149:				</li>
+			Line 150:				<li class="primary-action">
+			Line 151:					<a href="{$WEB_ROOT}/logout.php" class="btn">
+			Line 152:						{$LANG.clientareanavlogout}
+			Line 153:					</a>
+			Line 154:				</li>
+			Line 155:			{else}
+			Line 156:				<li>
+			Line 157:					<a href="{$WEB_ROOT}/clientarea.php">{$LANG.login}</a>
+			Line 158:				</li>
+			Line 159:				{if $condlinks.allowClientRegistration}
+			Line 160:					<li>
+			Line 161:						<a href="{$WEB_ROOT}/register.php">{$LANG.register}</a>
+			Line 162:					</li>
+			Line 163:				{/if}
+			Line 164:				<li class="primary-action">
+			Line 165:					<a href="{$WEB_ROOT}/cart.php?a=view" class="btn">
+			Line 166:						{$LANG.viewcart}
+			Line 167:					</a>
+			Line 168:				</li>
+			Line 169:			{/if}
+			Line 170:			{if $adminMasqueradingAsClient || $adminLoggedIn}
+			Line 171:				<li>
+			Line 172:					<a href="{$WEB_ROOT}/logout.php?returntoadmin=1" class="btn btn-logged-in-admin" data-toggle="tooltip" data-placement="bottom" title="{if $adminMasqueradingAsClient}{$LANG.adminmasqueradingasclient} {$LANG.logoutandreturntoadminarea}{else}{$LANG.adminloggedin} {$LANG.returntoadminarea}{/if}">
+			Line 173:						<i class="fa fa-sign-out"></i>
+			Line 174:					</a>
+			Line 175:				</li>
+			Line 176:			{/if}
+			Line 177:		</ul>
+			Line 178:    </div>
+			Line 179:</section>
+		
+		-> footer.tpl
+			=> Deleted:
+			-----------
+			Line 1 :	        </div><!-- /.main-content -->
+			Line 2 :	        {if !$inShoppingCart && $secondarySidebar->hasChildren()}
+			Line 3 :	            <div class="col-md-3 pull-md-left sidebar">
+			Line 4 :	                {include file="$template/includes/sidebar.tpl" sidebar=$secondarySidebar}
+			Line 5 :	            </div>
+			Line 6 :	        {/if}
+			Line 7 :	    </div>
+			Line 8 :	    <div class="clearfix"></div>
+			Line 9 :    </div>
+			Line 10:</section>
+			
+			=> Added:
+			---------
+			Line 1 :
+			Line 2 :                </div><!-- /.main-content -->
+			Line 3 :                {if !$inShoppingCart && $secondarySidebar->hasChildren()}
+			Line 4 :                    <div class="col-md-3 pull-md-left sidebar">
+			Line 5 :                        {include file="$template/includes/sidebar.tpl" sidebar=$secondarySidebar}
+			Line 6 :                    </div>
+			Line 7 :                {/if}
+			Line 8 :            <div class="clearfix"></div>
+			Line 9 :        </div>
+			Line 10:    </div>
+			Line 11:</section>

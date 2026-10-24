@@ -1,6 +1,6 @@
 {{-- Centralized design system — load on every layout --}}
-<link href="{{ asset('css/design-tokens.css') }}?v=20260906d" rel="stylesheet">
-<link href="{{ asset('css/site-components.css') }}?v=20261007-tawk-theme" rel="stylesheet">
+<link href="{{ asset('css/design-tokens.css') }}?v=20261014-billing-pills" rel="stylesheet">
+<link href="{{ asset('css/site-components.css') }}?v=20261014-billing-pills" rel="stylesheet">
 <link href="{{ asset('css/mobile-responsive.css') }}?v=20261004" rel="stylesheet">
 
 <style type="text/tailwindcss">

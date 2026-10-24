@@ -41,7 +41,21 @@ class KBController extends Controller
 
         $searchAnalytics->record($request, 'kb', $searchTerm, $kbs->total());
 
-        $categories = Category::where('type', 'kb')->whereNull('parent_id')->with([
+        $kbArticleCategoryIds = Blog::published()
+            ->where('type', 'kb')
+            ->whereNotNull('category_id')
+            ->distinct()
+            ->pluck('category_id');
+        $rootIds = $kbArticleCategoryIds->merge(
+            Category::whereIn('id', $kbArticleCategoryIds)->whereNotNull('parent_id')->pluck('parent_id')
+        )->unique()->values();
+
+        $categories = Category::query()
+            ->whereNull('parent_id')
+            ->where(function ($query) use ($rootIds) {
+                $query->where('type', 'kb')->orWhereIn('id', $rootIds);
+            })
+            ->with([
             'subcategories' => fn ($query) => $query->withCount(['blogs' => fn ($blogs) => $blogs->published()->where('type', 'kb')]),
         ])->withCount([
             'blogs' => function ($query) use ($searchTerm) {
@@ -57,6 +71,10 @@ class KBController extends Controller
         $categories->each(function (Category $category) {
             $category->setAttribute('blogs_count', $category->blogs_count + $category->subcategories->sum('blogs_count'));
         });
+        $categories = $categories->filter(fn (Category $category) => $category->blogs_count > 0)
+            ->sortByDesc('blogs_count')
+            ->values();
+        Category::attachPreviewPosts($categories, 'kb');
 
         $popularKbs = $trending->forType('kb', 6);
         $showSearchResults = $searchTerm !== '' || $request->filled('category');

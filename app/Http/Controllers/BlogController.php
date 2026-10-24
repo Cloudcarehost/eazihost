@@ -382,6 +382,15 @@ class BlogController extends Controller
         $categories->each(function (Category $category) {
             $category->setAttribute('blogs_count', $category->blogs_count + $category->subcategories->sum('blogs_count'));
         });
+        $popularTopics = $categories
+            ->filter(fn (Category $category) => $category->blogs_count > 0)
+            ->sortByDesc('blogs_count')
+            ->take(6)
+            ->values();
+        $topicCategories = $categories
+            ->filter(fn (Category $category) => $category->blogs_count > 0)
+            ->values();
+        Category::attachPreviewPosts($topicCategories, 'blog');
 
         $tags = \App\Models\Tag::where('type', 'blog')->withCount(['blogs' => function ($query) {
             $query->published()->where('type', 'blog');
@@ -418,7 +427,7 @@ class BlogController extends Controller
             });
         }
 
-        return view('user.blog', compact('blogs', 'categories', 'tags', 'audiences', 'featuredBlog', 'editorPicks', 'trendingBlogs', 'isArchive'));
+        return view('user.blog', compact('blogs', 'categories', 'tags', 'audiences', 'featuredBlog', 'editorPicks', 'trendingBlogs', 'isArchive', 'popularTopics', 'topicCategories'));
     }
 
     /**
