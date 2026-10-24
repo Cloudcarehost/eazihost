@@ -10,7 +10,7 @@ const baseUrl=process.env.CCH_BASE_URL || 'http://127.0.0.1:8000';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CCH_CHROME_PATH || undefined});
 const context=await browser.newContext({ignoreHTTPSErrors:true});
 await context.route(/tawk|google-analytics|googletagmanager|facebook\.net/,r=>r.abort());
-const paths=process.env.CCH_PATHS?.split(',') || ['/', '/shared-hosting','/managed-wordpress-hosting','/woocommerce-hosting','/vps-hosting','/dedicated-server','/nodejs-hosting','/reseller-hosting','/domains','/ssl-certificates','/website-migration','/backups-security','/development','/ai-website-builder','/about-us','/contact','/blog','/knowledge-base','/terms-of-service','/privacy-policy','/refund-policy','/sitemap','/guides','/compare-hosting'];
+const paths=process.env.CCH_PATHS?.split(',') || ['/', '/shared-hosting','/wordpress-hosting','/woocommerce-hosting','/vps-hosting','/dedicated-server','/nodejs-hosting','/reseller-hosting','/domain','/ssl-certificates','/website-migration','/backups-security','/development','/ai-website-builder','/about-us','/contact','/blog','/knowledge-base','/terms-of-service','/privacy-policy','/refund-policy','/sitemap','/guides','/compare-hosting'];
 if (!process.env.CCH_PATHS) {
  for (const listing of ['/blog','/knowledge-base']) {
   try { const response=await context.request.get(baseUrl+listing);const html=await response.text();
