@@ -24,7 +24,7 @@ class SearchEngineIndexing
                 'Content-Type' => 'text/plain; charset=UTF-8',
                 'Cache-Control' => 'no-store',
             ]);
-        } elseif (!$indexable && $request->is('sitemap.xml', '*/sitemap.xml')) {
+        } elseif (!$indexable && !app()->environment('local') && $request->is('sitemap.xml', '*/sitemap.xml')) {
             $response = response('', 404, ['Cache-Control' => 'no-store']);
         } else {
             $response = $next($request);

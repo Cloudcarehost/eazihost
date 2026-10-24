@@ -243,6 +243,7 @@ Route::post('/getplansdata', [PlanController::class, 'getplansdata'])->name('pla
 
 // Replace your current articles route with:
 Route::get('/blog', [BlogController::class, 'publicIndex'])->name('blog');
+Route::get('/blog/sitemap.xml', [SitemapController::class, 'blogs'])->name('sitemap.blogs');
 
 // Replace your current single-articles route with:
 Route::get('/blog/{slug}', [BlogController::class, 'publicShow'])->name('single-blog');
@@ -253,6 +254,7 @@ Route::get('/single-articles/{slug}', function ($slug) {
     return redirect()->route('single-blog', ['slug' => $slug], 301);
 });
 Route::get('/knowledge-base', [KbController::class, 'publicIndex'])->name('knowledge-base');
+Route::get('/knowledge-base/sitemap.xml', [SitemapController::class, 'kb'])->name('sitemap.kb');
 Route::get('/knowledge-base/{slug}', [KbController::class, 'publicShow'])->name('single-kb');
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->middleware('throttle:10,1')->name('newsletter.subscribe');
 Route::get('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
@@ -293,10 +295,6 @@ Route::get('/development', [BlogController::class, 'showDevelopment'])->name('de
 
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
-// Sitemap Routes
-Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap.index');
-Route::get('/blog/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'blogs'])->name('sitemap.blogs');
-Route::get('/knowledge-base/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'kb'])->name('sitemap.kb');
 
 // Category Routes
 // Moved to auth group
