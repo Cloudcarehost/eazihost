@@ -98,7 +98,7 @@ Route::post('/api/currency/set', function (Illuminate\Http\Request $request) {
 
 // Hosting Routes
 Route::get('/shared-hosting', fn (HostingPageController $controller) => $controller->show('shared'))->name('hosting.shared');
-Route::get('/managed-wordpress-hosting', fn (HostingPageController $controller) => $controller->show('wordpress'))->name('hosting.wordpress');
+Route::get('/wordpress-hosting', fn (HostingPageController $controller) => $controller->show('wordpress'))->name('hosting.wordpress');
 Route::get('/woocommerce-hosting', fn (HostingPageController $controller) => $controller->show('woocommerce'))->name('hosting.woocommerce');
 Route::get('/vps-hosting', fn (HostingPageController $controller) => $controller->show('vps'))->name('hosting.vps');
 Route::get('/cloud-hosting', fn (HostingPageController $controller) => $controller->show('cloud'))->name('hosting.cloud');
@@ -113,8 +113,8 @@ Route::get('/ai-website-builder', function (\App\Services\PlanCollectionService 
 
 // Legacy Hosting Redirects
 Route::redirect('/hosting/shared', '/shared-hosting', 301);
-Route::redirect('/hosting/wordpress', '/managed-wordpress-hosting', 301);
-Route::redirect('/wordpress-hosting', '/managed-wordpress-hosting', 301);
+Route::redirect('/hosting/wordpress', '/wordpress-hosting', 301);
+Route::redirect('/managed-wordpress-hosting', '/wordpress-hosting', 301);
 Route::redirect('/hosting/woo-commerce', '/woocommerce-hosting', 301);
 Route::redirect('/hosting/vps', '/vps-hosting', 301);
 Route::redirect('/hosting/dedicated', '/dedicated-server', 301);
@@ -262,8 +262,9 @@ Route::post('/content/{blog}/feedback', [ContentFeedbackController::class, 'stor
 Route::post('/promotions/{placement}/impression', [PromotionTrackingController::class, 'impression'])->middleware('throttle:60,1')->name('promotions.impression');
 Route::get('/promotions/{placement}/go', [PromotionTrackingController::class, 'click'])->middleware('throttle:60,1')->name('promotions.click');
 
-Route::get('/domains', [DomainController::class, 'getDomainName'])->name('domain-name');
-Route::redirect('/domain-name', '/domains', 301);
+Route::get('/domain', [DomainController::class, 'getDomainName'])->name('domain-name');
+Route::redirect('/domains', '/domain', 301);
+Route::redirect('/domain-name', '/domain', 301);
 Route::post('/domain-search', [DomainController::class, 'searchDomain'])
     ->middleware('throttle:domain-search')
     ->name('domain.search');
