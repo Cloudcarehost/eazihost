@@ -1,5 +1,0 @@
-Reporting-MTA: dns; server.cloudcarehost.com
-
-Action: delayed
-Final-Recipient: rfc822;Hello@pulpymedia.com
-Status: 4.0.0
