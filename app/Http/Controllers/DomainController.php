@@ -26,7 +26,7 @@ class DomainController extends Controller
             ->values()
             ->all();
 
-        return view('domains.index', compact('tldPricing'));
+        return view('user.domain-name', compact('tldPricing'));
     }
 
     public function searchDomain(Request $request): JsonResponse

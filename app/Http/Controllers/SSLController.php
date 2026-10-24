@@ -2,16 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\DB;
+use App\Services\PlanCollectionService;
 
 
 class SSLController extends Controller
 {
-    public function ssl()
+    public function ssl(PlanCollectionService $plans)
     {
-        $data = DB::table('plans')
-            ->where('slug', 'ssl')
-            ->get();
+        $data = $plans->legacyPlans('ssl', session('currency'));
         return view('user.ssl', compact('data'));
     }
 }

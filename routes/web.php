@@ -249,7 +249,7 @@ Route::get('/blog/sitemap.xml', [SitemapController::class, 'blogs'])->name('site
 Route::get('/blog/{slug}', [BlogController::class, 'publicShow'])->name('single-blog');
 
 // Legacy Articles Redirects
-Route::redirect('/articles', '/blog', 301);
+Route::redirect('/articles', '/blog', 301)->name('articles');
 Route::get('/single-articles/{slug}', function ($slug) {
     return redirect()->route('single-blog', ['slug' => $slug], 301);
 });

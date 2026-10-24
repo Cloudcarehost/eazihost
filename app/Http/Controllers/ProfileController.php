@@ -33,11 +33,11 @@ class ProfileController extends Controller
             $image = $request->file('avatar');
             $filename = $user->id . '_' . time() . '.' . $image->getClientOriginalExtension();
             $path = public_path('images/users');
-            
+
             if (!file_exists($path)) {
                 mkdir($path, 0755, true);
             }
-            
+
             if ($user->avatar && file_exists(public_path($user->avatar))) {
                 @unlink(public_path($user->avatar));
             }

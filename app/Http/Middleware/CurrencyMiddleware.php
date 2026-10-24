@@ -20,11 +20,11 @@ class CurrencyMiddleware
         // Check if currency is in the query string
         if ($request->has('currency')) {
             $code = strtoupper($request->query('currency'));
-            
+
             // Validate code
             if (array_key_exists($code, $this->currencies)) {
                 session(['currency' => $code]);
-                
+
                 // Get clean URL without the currency query parameter
                 $url = $request->url();
                 $query = $request->query();
