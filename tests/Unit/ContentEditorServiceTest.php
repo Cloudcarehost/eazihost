@@ -44,13 +44,13 @@ it('applies the shared formatting and sanitization rules to knowledge base conte
 
     $content = (new ContentEditorService())->prepare(
         $knowledgeBaseArticle,
-        '<h2>SSH setup 🚀</h2><ul><li>Open the terminal</li></ul><table><tr><td>Command</td></tr></table><script>alert(1)</script>'
+        '<h2>SSH setup 🚀</h2><ul><li>Open the terminal</li></ul><table><tbody><tr><td>Command</td></tr></tbody></table><script>alert(1)</script>'
     );
 
     expect($content)
         ->toContain('<h2>SSH setup 🚀</h2>')
         ->toContain('<ul><li>Open the terminal</li></ul>')
-        ->toContain('<table><tr><td>Command</td></tr></table>')
+        ->toContain('<table><tbody><tr><td>Command</td></tr></tbody></table>')
         ->not->toContain('<script');
 });
 
@@ -82,7 +82,7 @@ it('processes blog and knowledge base formatting with the same rules', function 
     $knowledgeBaseArticle->id = 27;
     $html = '<p>Introduction</p><p></p><h2>Heading</h2><ol><li>Step one</li></ol>'
         .'<blockquote>Important</blockquote><pre><code>php artisan</code></pre>'
-        .'<table><tr><th>Command</th></tr><tr><td>serve</td></tr></table>';
+        .'<table><tbody><tr><th>Command</th></tr><tr><td>serve</td></tr></tbody></table>';
 
     $blogContent = $service->prepare($blog, $html);
     $knowledgeBaseContent = $service->prepare($knowledgeBaseArticle, $html);
@@ -92,7 +92,7 @@ it('processes blog and knowledge base formatting with the same rules', function 
         ->toContain('<p></p>')
         ->toContain('<blockquote>Important</blockquote>')
         ->toContain('<pre><code>php artisan</code></pre>')
-        ->toContain('<table><tr><th>Command</th></tr><tr><td>serve</td></tr></table>');
+        ->toContain('<table><tbody><tr><th>Command</th></tr><tr><td>serve</td></tr></tbody></table>');
 });
 
 it('keeps approved video embeds and removes unapproved iframe sources', function () {

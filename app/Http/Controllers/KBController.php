@@ -12,7 +12,7 @@ use App\Services\ContentTrendingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-class KbController extends Controller
+class KBController extends Controller
 {
     /**
      * Public index -> only show items where type = 'kb'
