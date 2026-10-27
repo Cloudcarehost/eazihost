@@ -120,6 +120,13 @@
       max-width: 100%;
       object-fit: contain;
       object-position: center bottom;
+      border: 0 !important;
+      border-radius: 0;
+      box-shadow: none !important;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+      mask-composite: intersect;
       -webkit-user-drag: none;
       user-select: none;
     }
@@ -242,24 +249,27 @@
   </style>
 
   <!-- 1. HERO SECTION & 2. TRUST SECTION -->
-  <section class="home-brand-hero bg-hero-gradient section-hero relative">
-    <div class="container max-w-screen-xl mx-auto px-4">
+  <section class="home-brand-hero home-diwali-hero bg-hero-gradient section-hero relative">
+    <div class="diwali-lights" aria-hidden="true">
+      @foreach(range(1, 12) as $light)<span style="--light:{{ $light }}"></span>@endforeach
+    </div>
+    <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
         <div class="hosting-hero-copy text-left">
           <h1
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
             <span class="w-2 h-2 bg-primary rounded-full"></span>
-            Fast, Secure &amp; Reliable Web Hosting
+            Celebrate Diwali with CloudCareHost
           </h1>
 
           <h2
             class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight font-poppins leading-tight mb-6">
-            Reliable Hosting for Every Website
+            Let Your Website Shine This Diwali
           </h2>
 
           <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-0 mb-8">
-            Build and grow online with fast, secure hosting, flexible resources, and dependable support
-            designed to keep websites performing smoothly from day one.
+            Celebrate brighter digital beginnings. Launch your next idea with fast, secure web hosting,
+            flexible resources, and dependable support to help your business glow.
           </p>
 
           @if($startingPrice !== null)
@@ -282,7 +292,7 @@
           @endif
 
           <div class="hosting-hero-actions flex justify-center">
-            <a href="#plans" class="cch-btn cch-btn-lg">Get Started</a>
+            <a href="#plans" class="cch-btn cch-btn-lg">Light Up Your Website</a>
           </div>
         </div>
 
@@ -294,9 +304,9 @@
             <div
               class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
               aria-hidden="true"></div>
-            <img src="{{ asset('images/cloudcarehost-homepage-hero.webp') }}"
-              alt="CloudCareHost hosting — grow without limits with fast, secure, and reliable infrastructure"
-              width="1672" height="941" class="home-hero-img relative z-10 animate-float" loading="eager"
+            <img src="{{ asset('images/Diwali web hosting.png') }}"
+              alt="Let your online dreams glow this Diwali with CloudCareHost web hosting"
+              width="1536" height="1024" class="home-hero-img relative z-10 animate-float" loading="eager"
               decoding="async" fetchpriority="high">
           </div>
         </div>
