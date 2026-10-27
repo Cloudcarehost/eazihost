@@ -216,3 +216,19 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
 .cch-public-content.cch-domain-page .page-domains-unique .cch-faq-section :is(.cch-faq-kicker,.cch-shared-faq-answer,.cch-shared-faq-answer p) { color:#cbd5e1 !important; }
 .cch-public-content.cch-domain-page .page-domains-unique .cch-shared-faq details { border-top-color:#ffffff26 !important; }
 .cch-public-content.cch-domain-page .page-domains-unique .cch-shared-faq summary::after { border-color:#ffffff40; }
+
+/* Diwali treatment stays within the homepage hero. */
+.cch-public-content .home-diwali-hero { overflow:hidden; isolation:isolate; background-image:radial-gradient(ellipse at 85% 55%,#c77b1e24,transparent 60%),radial-gradient(ellipse at 5% 100%,#e4a83916,transparent 45%) !important; padding-top:70px; }
+.home-diwali-hero .diwali-lights { position:absolute; inset:0 0 auto; height:65px; display:flex; justify-content:space-around; pointer-events:none; border-top:1px solid #e8b65755; }
+.diwali-lights > span { width:1px; height:24px; background:#b78c4770; position:relative; }
+.diwali-lights > span:nth-child(3n) { height:42px; }
+.diwali-lights > span:nth-child(3n + 1) { height:24px; }
+.diwali-lights > span:nth-child(3n + 2) { height:34px; }
+.diwali-lights > span::after { content:''; position:absolute; bottom:-7px; left:-3px; width:7px; height:10px; border-radius:50%; background:#ffe4a0; box-shadow:0 0 10px #ffcf70,0 0 24px #ffc24b88; }
+.cch-public-content .home-diwali-hero .hosting-hero-copy h1 { background:#ffffff0c !important; border-color:#e9bb6270 !important; box-shadow:none; }
+.home-diwali-hero .hosting-hero-copy h1 > span { background:#f4c668 !important; box-shadow:0 0 12px #f4c66888; }
+.cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn { background:#f4c668 !important; border-color:#f4c668 !important; color:#062b50 !important; box-shadow:0 4px 24px #edb75122; }
+.cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn:hover { background:#ffe0a0 !important; }
+.home-diwali-hero .home-hero-img { animation:none; }
+.home-diwali-hero .home-hero-media > .absolute { display:none; }
+@media(max-width:767px) { .cch-public-content .home-diwali-hero { padding-top:60px; } .diwali-lights > span:nth-child(even) { visibility:hidden; } }
