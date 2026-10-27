@@ -219,16 +219,19 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
 
 /* Diwali treatment stays within the homepage hero. */
 .cch-public-content .home-diwali-hero { overflow:hidden; isolation:isolate; background-image:radial-gradient(ellipse at 85% 55%,#c77b1e24,transparent 60%),radial-gradient(ellipse at 5% 100%,#e4a83916,transparent 45%) !important; padding-top:70px; }
-.home-diwali-hero .diwali-lights { position:absolute; inset:0 0 auto; height:65px; display:flex; justify-content:space-around; pointer-events:none; border-top:1px solid #e8b65755; }
-.diwali-lights > span { width:1px; height:24px; background:#b78c4770; position:relative; }
-.diwali-lights > span:nth-child(3n) { height:42px; }
-.diwali-lights > span:nth-child(3n + 1) { height:24px; }
-.diwali-lights > span:nth-child(3n + 2) { height:34px; }
-.diwali-lights > span::after { content:''; position:absolute; bottom:-7px; left:-3px; width:7px; height:10px; border-radius:50%; background:#ffe4a0; box-shadow:0 0 10px #ffcf70,0 0 24px #ffc24b88; }
+.home-diwali-hero .diwali-lights { position:absolute; inset:0 0 auto; height:76px; z-index:2; display:flex; justify-content:space-around; pointer-events:none; border-top:1px solid #e8b65755; }
+.diwali-lights > span { flex:0 0 2px; width:2px; height:32px; background:#b78c4770; position:relative; }
+.diwali-lights > span:nth-child(3n) { height:54px; }
+.diwali-lights > span:nth-child(3n + 1) { height:32px; }
+.diwali-lights > span:nth-child(3n + 2) { height:44px; }
+.diwali-lights > span::after { content:''; position:absolute; bottom:-10px; left:-5px; width:12px; height:16px; border-radius:50%; background:#ffe4a0; box-shadow:0 0 12px 3px #ffcf70,0 0 30px 7px #ffc24b88; }
 .cch-public-content .home-diwali-hero .hosting-hero-copy h1 { background:#ffffff0c !important; border-color:#e9bb6270 !important; box-shadow:none; }
 .home-diwali-hero .hosting-hero-copy h1 > span { background:#f4c668 !important; box-shadow:0 0 12px #f4c66888; }
-.cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn { background:#f4c668 !important; border-color:#f4c668 !important; color:#062b50 !important; box-shadow:0 4px 24px #edb75122; }
-.cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn:hover { background:#ffe0a0 !important; }
+.cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn { background:#0ea5e9 !important; border-color:#0ea5e9 !important; color:#fff !important; box-shadow:0 0 16px #0ea5e970,0 0 32px #0ea5e940; animation:diwali-button-glow 3s ease-in-out infinite; }
+.cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn:hover { background:#0284c7 !important; }
 .home-diwali-hero .home-hero-img { animation:none; }
 .home-diwali-hero .home-hero-media > .absolute { display:none; }
-@media(max-width:767px) { .cch-public-content .home-diwali-hero { padding-top:60px; } .diwali-lights > span:nth-child(even) { visibility:hidden; } }
+@media(max-width:767px) { .cch-public-content .home-diwali-hero { padding-top:60px; } .diwali-lights > span:nth-child(even) { visibility:visible; } }
+
+@keyframes diwali-button-glow { 0%,100% { box-shadow:0 0 12px #0ea5e960,0 0 26px #0ea5e930; } 50% { box-shadow:0 0 20px #0ea5e990,0 0 38px #0ea5e950; } }
+@media(prefers-reduced-motion:reduce) { .cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn { animation:none; } }
