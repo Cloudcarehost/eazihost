@@ -34,8 +34,8 @@
 
 <x-user-layout>
 <!-- cch-page-presentation:v2 -->
-  @section('title', 'CloudCareHost | Reliable Hosting Built for Growth')
-  @section('meta_description', 'Power your website with reliable, high-performance hosting built for speed, security & growth. Get dependable infrastructure and expert support.')
+  @section('title', 'Diwali Web Hosting Offers & Deals 2026 | CloudCareHost')
+  @section('meta_description', 'Celebrate Diwali with exclusive web hosting deals from CloudCareHost. Enjoy festive savings on reliable, high-performance hosting for your website.')
 
   <style>
     /* Advanced Premium UI Styles */
@@ -245,7 +245,12 @@
   </style>
 
   <!-- 1. HERO SECTION & 2. TRUST SECTION -->
-  <section class="home-brand-hero home-diwali-hero bg-hero-gradient section-hero relative">
+  <section class="home-brand-hero home-diwali-hero home-diwali-navy bg-hero-gradient section-hero relative">
+    <div class="diwali-fireworks" aria-hidden="true">
+      <span class="diwali-burst diwali-burst-1"><svg viewBox="0 0 120 120" fill="none" focusable="false"><path d="M 72.00 60.00 L 108.00 60.00 M 71.09 64.59 L 104.35 78.37 M 68.49 68.49 L 93.94 93.94 M 64.59 71.09 L 78.37 104.35 M 60.00 72.00 L 60.00 108.00 M 55.41 71.09 L 41.63 104.35 M 51.51 68.49 L 26.06 93.94 M 48.91 64.59 L 15.65 78.37 M 48.00 60.00 L 12.00 60.00 M 48.91 55.41 L 15.65 41.63 M 51.51 51.51 L 26.06 26.06 M 55.41 48.91 L 41.63 15.65 M 60.00 48.00 L 60.00 12.00 M 64.59 48.91 L 78.37 15.65 M 68.49 51.51 L 93.94 26.06 M 71.09 55.41 L 104.35 41.63" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="60" cy="5" r="1.5" fill="currentColor"/><circle cx="108" cy="91" r="1.5" fill="currentColor"/><circle cx="14" cy="89" r="1.5" fill="currentColor"/></svg></span>
+      <span class="diwali-burst diwali-burst-2"><svg viewBox="0 0 120 120" fill="none" focusable="false"><path d="M 72.00 60.00 L 108.00 60.00 M 71.09 64.59 L 104.35 78.37 M 68.49 68.49 L 93.94 93.94 M 64.59 71.09 L 78.37 104.35 M 60.00 72.00 L 60.00 108.00 M 55.41 71.09 L 41.63 104.35 M 51.51 68.49 L 26.06 93.94 M 48.91 64.59 L 15.65 78.37 M 48.00 60.00 L 12.00 60.00 M 48.91 55.41 L 15.65 41.63 M 51.51 51.51 L 26.06 26.06 M 55.41 48.91 L 41.63 15.65 M 60.00 48.00 L 60.00 12.00 M 64.59 48.91 L 78.37 15.65 M 68.49 51.51 L 93.94 26.06 M 71.09 55.41 L 104.35 41.63" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="60" cy="5" r="1.5" fill="currentColor"/><circle cx="108" cy="91" r="1.5" fill="currentColor"/><circle cx="14" cy="89" r="1.5" fill="currentColor"/></svg></span>
+      <span class="diwali-burst diwali-burst-3"><svg viewBox="0 0 120 120" fill="none" focusable="false"><path d="M 72.00 60.00 L 108.00 60.00 M 71.09 64.59 L 104.35 78.37 M 68.49 68.49 L 93.94 93.94 M 64.59 71.09 L 78.37 104.35 M 60.00 72.00 L 60.00 108.00 M 55.41 71.09 L 41.63 104.35 M 51.51 68.49 L 26.06 93.94 M 48.91 64.59 L 15.65 78.37 M 48.00 60.00 L 12.00 60.00 M 48.91 55.41 L 15.65 41.63 M 51.51 51.51 L 26.06 26.06 M 55.41 48.91 L 41.63 15.65 M 60.00 48.00 L 60.00 12.00 M 64.59 48.91 L 78.37 15.65 M 68.49 51.51 L 93.94 26.06 M 71.09 55.41 L 104.35 41.63" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="60" cy="5" r="1.5" fill="currentColor"/><circle cx="108" cy="91" r="1.5" fill="currentColor"/><circle cx="14" cy="89" r="1.5" fill="currentColor"/></svg></span>
+    </div>
     <div class="diwali-lights" aria-hidden="true">
       @foreach(range(1, 12) as $light)<span style="--light:{{ $light }}"></span>@endforeach
     </div>
@@ -300,9 +305,10 @@
             <div
               class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
               aria-hidden="true"></div>
-            <img src="{{ asset('images/Diwali web hosting.png') }}"
-              alt="Let your online dreams glow this Diwali with CloudCareHost web hosting"
-              width="1536" height="1024" class="home-hero-img relative z-10 animate-float" loading="eager"
+            <img src="{{ asset('images/diwali-hero-transparent.webp') }}"
+              srcset="{{ asset('images/diwali-hero-transparent-640.webp') }} 640w, {{ asset('images/diwali-hero-transparent-960.webp') }} 960w, {{ asset('images/diwali-hero-transparent.webp') }} 1254w" sizes="(min-width:1280px) 620px, (min-width:1024px) 50vw, (min-width:640px) 608px, 92vw"
+              alt="Diwali hosting celebration with festive lanterns, a woman using a laptop, and 75 percent off artwork"
+              width="1254" height="1254" class="home-hero-img relative z-10" loading="eager"
               decoding="async" fetchpriority="high">
           </div>
         </div>
