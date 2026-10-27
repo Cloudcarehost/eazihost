@@ -43,7 +43,7 @@
     @include('user.partials.navigation')
 
     <main class="cch-public-content {{ request()->routeIs('domain-name') ? 'cch-domain-page' : '' }}">{!! app(\App\Services\PublicPagePresentationService::class)->prepare((string) $slot) !!}</main>
-    <link rel="stylesheet" href="{{ asset('css/public-page-consistency.css') }}?v=20261005-mobile-cta">
+    <link rel="stylesheet" href="{{ asset('css/public-page-consistency.css') }}?v={{ filemtime(public_path('css/public-page-consistency.css')) }}">
     <script src="{{ asset('js/public-page-contrast.js') }}?v=20261008-palette" defer></script>
 
     <link rel="stylesheet" href="{{ asset('css/shared-faq.css') }}?v=1">
