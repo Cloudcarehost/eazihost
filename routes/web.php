@@ -223,7 +223,7 @@ Route::middleware(['auth'])->group(function () {
     Route::prefix('blogs')->group(function () {
         Route::get('/create', [BlogController::class, 'create'])->name('blogs.create');
         Route::post('/', [BlogController::class, 'store'])->name('blogs.store');
-        Route::get('/{slug}', [BlogController::class, 'show'])->name('blogs.show');
+        Route::get('/{blog:slug}', [BlogController::class, 'show'])->name('blogs.show');
         Route::get('/{blog}/edit', [BlogController::class, 'edit'])->name('blogs.edit');
         Route::put('/{blog}', [BlogController::class, 'update'])->name('blogs.update');
         Route::delete('/{blog}', [BlogController::class, 'destroy'])->name('blogs.destroy');

@@ -123,10 +123,6 @@
       border: 0 !important;
       border-radius: 0;
       box-shadow: none !important;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
-      mask-composite: intersect;
       -webkit-user-drag: none;
       user-select: none;
     }
