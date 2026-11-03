@@ -13,10 +13,14 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
+    # Keep the blog index trailing slash as its canonical URL.
+    RewriteCond %{THE_REQUEST} \s/+blog[?\s]
+    RewriteRule ^blog$ /blog/ [L,R=301,NE]
+
     # Use the original browser request, not an internal /public rewrite.
-    # Keep the same page and query string while removing trailing slashes.
-    # Content routes must normalize even if the deployment has matching directories.
-    RewriteCond %{THE_REQUEST} \s/+((?:blog|knowledge-base)(?:/[^?\s]+)?)/+[?\s]
+    # Normalize blog articles and knowledge-base routes without changing pages.
+    # Exclude the blog index so /blog/ remains canonical.
+    RewriteCond %{THE_REQUEST} \s/+((?:blog/(?:[^/?\s]+/)*[^/?\s]+|knowledge-base(?:/(?:[^/?\s]+/)*[^/?\s]+)?))/+[?\s]
     RewriteRule ^ /%1 [L,R=301,NE]
 
     RewriteCond %{REQUEST_FILENAME} !-d
