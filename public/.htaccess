@@ -15,6 +15,10 @@
 
     # Use the original browser request, not an internal /public rewrite.
     # Keep the same page and query string while removing trailing slashes.
+    # Content routes must normalize even if the deployment has matching directories.
+    RewriteCond %{THE_REQUEST} \s/+((?:blog|knowledge-base)(?:/[^?\s]+)?)/+[?\s]
+    RewriteRule ^ /%1 [L,R=301,NE]
+
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)/+[?\s]
     RewriteRule ^ /%1 [L,R=301,NE]
