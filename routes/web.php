@@ -242,14 +242,14 @@ Route::get('/quotes/{token}', [LeadQuotationController::class, 'publicShow'])->w
 Route::post('/getplansdata', [PlanController::class, 'getplansdata'])->name('plans.getplansdata');
 
 // Replace your current articles route with:
-Route::get('/blog', [BlogController::class, 'publicIndex'])->name('blog');
+Route::get('/blog/', [BlogController::class, 'publicIndex'])->name('blog');
 Route::get('/blog/sitemap.xml', [SitemapController::class, 'blogs'])->name('sitemap.blogs');
 
 // Replace your current single-articles route with:
 Route::get('/blog/{slug}', [BlogController::class, 'publicShow'])->name('single-blog');
 
 // Legacy Articles Redirects
-Route::redirect('/articles', '/blog', 301)->name('articles');
+Route::redirect('/articles', '/blog/', 301)->name('articles');
 Route::get('/single-articles/{slug}', function ($slug) {
     return redirect()->route('single-blog', ['slug' => $slug], 301);
 });

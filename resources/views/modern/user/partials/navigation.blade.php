@@ -93,7 +93,7 @@
                             <i class="fas fa-headset text-primary"></i>
                             <span><strong>Contact Us</strong><small>24/7 expert support</small></span>
                         </a>
-                        <a href="{{ url('/blog') }}" class="nav-dropdown-item">
+                        <a href="{{ url('/blog/') }}" class="nav-dropdown-item">
                             <i class="fas fa-newspaper text-primary"></i>
                             <span><strong>Blog</strong><small>Latest news and tips</small></span>
                         </a>
@@ -195,7 +195,7 @@
                                 class="block py-2 text-gray-600 hover:text-primary">Knowledgebase</a></li>
                         <li><a href="{{ route('contact') }}"
                                 class="block py-2 text-gray-600 hover:text-primary">Contact Us</a></li>
-                        <li><a href="{{ url('/blog') }}"
+                        <li><a href="{{ url('/blog/') }}"
                                 class="block py-2 text-gray-600 hover:text-primary">Blog</a></li>
                     </ul>
                 </li>
