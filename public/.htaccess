@@ -23,6 +23,8 @@
     RewriteCond %{THE_REQUEST} \s/+((?:blog/(?:[^/?\s]+/)*[^/?\s]+|knowledge-base(?:/(?:[^/?\s]+/)*[^/?\s]+)?))/+[?\s]
     RewriteRule ^ /%1 [L,R=301,NE]
 
+    # The canonical blog index ends with a slash; do not strip it back to /blog.
+    RewriteCond %{THE_REQUEST} !\s/+blog/+[?\s]
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)/+[?\s]
     RewriteRule ^ /%1 [L,R=301,NE]
