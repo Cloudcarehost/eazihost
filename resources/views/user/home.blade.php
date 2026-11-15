@@ -1,7 +1,7 @@
 @php 
   $startingPrice = null;
   $maxDiscount = 0;
-  $currencyPrefix = '$';
+  $currencyPrefix = data_get($data->first(), 'currency.symbol', '$');
   foreach ($data as $plan) {
     $price = null;
     $discount = 0;
@@ -27,15 +27,15 @@
     if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
       $startingPrice = $price;
       $maxDiscount = $discount;
-      $currencyPrefix = $plan->usd_prefix;
+      $currencyPrefix = data_get($plan, 'currency.symbol', $currencyPrefix);
     }
   } 
 @endphp
 
 <x-user-layout>
 <!-- cch-page-presentation:v2 -->
-  @section('title', 'Diwali Web Hosting Offers & Deals 2026 | CloudCareHost')
-  @section('meta_description', 'Celebrate Diwali with exclusive web hosting deals from CloudCareHost. Enjoy festive savings on reliable, high-performance hosting for your website.')
+  @section('title', 'Black Friday Web Hosting Deals 2026 | CloudCareHost')
+  @section('meta_description', 'Explore CloudCareHost Black Friday web hosting deals. Get fast, secure hosting, flexible plans, and dependable support for your website.')
 
   <style>
     /* Advanced Premium UI Styles */
@@ -245,55 +245,52 @@
   </style>
 
   <!-- 1. HERO SECTION & 2. TRUST SECTION -->
-  <section class="home-brand-hero home-diwali-hero home-diwali-navy bg-hero-gradient section-hero relative">
-    <div class="diwali-fireworks" aria-hidden="true">
-      <span class="diwali-burst diwali-burst-1"><svg viewBox="0 0 120 120" fill="none" focusable="false"><path d="M 72.00 60.00 L 108.00 60.00 M 71.09 64.59 L 104.35 78.37 M 68.49 68.49 L 93.94 93.94 M 64.59 71.09 L 78.37 104.35 M 60.00 72.00 L 60.00 108.00 M 55.41 71.09 L 41.63 104.35 M 51.51 68.49 L 26.06 93.94 M 48.91 64.59 L 15.65 78.37 M 48.00 60.00 L 12.00 60.00 M 48.91 55.41 L 15.65 41.63 M 51.51 51.51 L 26.06 26.06 M 55.41 48.91 L 41.63 15.65 M 60.00 48.00 L 60.00 12.00 M 64.59 48.91 L 78.37 15.65 M 68.49 51.51 L 93.94 26.06 M 71.09 55.41 L 104.35 41.63" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="60" cy="5" r="1.5" fill="currentColor"/><circle cx="108" cy="91" r="1.5" fill="currentColor"/><circle cx="14" cy="89" r="1.5" fill="currentColor"/></svg></span>
-      <span class="diwali-burst diwali-burst-2"><svg viewBox="0 0 120 120" fill="none" focusable="false"><path d="M 72.00 60.00 L 108.00 60.00 M 71.09 64.59 L 104.35 78.37 M 68.49 68.49 L 93.94 93.94 M 64.59 71.09 L 78.37 104.35 M 60.00 72.00 L 60.00 108.00 M 55.41 71.09 L 41.63 104.35 M 51.51 68.49 L 26.06 93.94 M 48.91 64.59 L 15.65 78.37 M 48.00 60.00 L 12.00 60.00 M 48.91 55.41 L 15.65 41.63 M 51.51 51.51 L 26.06 26.06 M 55.41 48.91 L 41.63 15.65 M 60.00 48.00 L 60.00 12.00 M 64.59 48.91 L 78.37 15.65 M 68.49 51.51 L 93.94 26.06 M 71.09 55.41 L 104.35 41.63" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="60" cy="5" r="1.5" fill="currentColor"/><circle cx="108" cy="91" r="1.5" fill="currentColor"/><circle cx="14" cy="89" r="1.5" fill="currentColor"/></svg></span>
-      <span class="diwali-burst diwali-burst-3"><svg viewBox="0 0 120 120" fill="none" focusable="false"><path d="M 72.00 60.00 L 108.00 60.00 M 71.09 64.59 L 104.35 78.37 M 68.49 68.49 L 93.94 93.94 M 64.59 71.09 L 78.37 104.35 M 60.00 72.00 L 60.00 108.00 M 55.41 71.09 L 41.63 104.35 M 51.51 68.49 L 26.06 93.94 M 48.91 64.59 L 15.65 78.37 M 48.00 60.00 L 12.00 60.00 M 48.91 55.41 L 15.65 41.63 M 51.51 51.51 L 26.06 26.06 M 55.41 48.91 L 41.63 15.65 M 60.00 48.00 L 60.00 12.00 M 64.59 48.91 L 78.37 15.65 M 68.49 51.51 L 93.94 26.06 M 71.09 55.41 L 104.35 41.63" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="60" cy="5" r="1.5" fill="currentColor"/><circle cx="108" cy="91" r="1.5" fill="currentColor"/><circle cx="14" cy="89" r="1.5" fill="currentColor"/></svg></span>
-    </div>
-    <div class="diwali-lights" aria-hidden="true">
-      @foreach(range(1, 12) as $light)<span style="--light:{{ $light }}"></span>@endforeach
-    </div>
+  <section class="home-brand-hero home-black-friday bg-hero-gradient section-hero relative">
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
         <div class="hosting-hero-copy text-left">
           <h1
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
             <span class="w-2 h-2 bg-primary rounded-full"></span>
-            Celebrate Diwali with CloudCareHost
+            Black Friday Hosting Deals
           </h1>
 
           <h2
             class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight font-poppins leading-tight mb-6">
-            Let Your Website Shine This Diwali
+            Black Friday Hosting, Built for What’s Next
           </h2>
 
           <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-0 mb-8">
-            Celebrate brighter digital beginnings. Launch your next idea with fast, secure web hosting,
-            flexible resources, and dependable support to help your business glow.
+            Find the right hosting for your next big idea. Explore fast, secure plans with flexible resources
+            and dependable support, with Black Friday savings available for a limited time.
           </p>
 
-          @if($startingPrice !== null)
-            <div class="mb-8">
-              <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
-              <div class="text-4xl font-extrabold text-gray-900 font-poppins">
-                <div class="hosting-hero-price flex items-center justify-start flex-wrap gap-3">
-                  <div class="hero-price-container">
-                    <span class="hero-currency">{!! $currencyPrefix !!}</span><span
-                      class="hero-price">{{ number_format($startingPrice, 2) }}</span><span
-                      class="text-lg text-gray-500 font-normal">/mo</span>
-                  </div>
-                  <div
-                    class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
-                    Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
-                  </div>
+          <div class="mb-8">
+            <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
+            <div class="text-4xl font-extrabold text-gray-900 font-poppins">
+              <div class="hosting-hero-price flex items-center justify-start flex-wrap gap-3">
+                <div class="hero-price-container">
+                  <span class="hero-currency">{{ $currencyPrefix }}</span><span
+                    class="hero-price">{{ $startingPrice !== null ? number_format($startingPrice, 2) : '...' }}</span><span
+                    class="text-lg text-gray-500 font-normal">/mo</span>
+                </div>
+                <div
+                  class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
+                  Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
                 </div>
               </div>
             </div>
-          @endif
+          </div>
+
+          <div class="home-black-friday-highlight" role="note" aria-label="Black Friday limited-time hosting offer">
+            <span class="home-black-friday-highlight__spark" aria-hidden="true">✦</span>
+            <span>BLACK FRIDAY</span>
+            <span class="home-black-friday-highlight__divider" aria-hidden="true"></span>
+            <span>LIMITED-TIME HOSTING SAVINGS</span>
+          </div>
 
           <div class="hosting-hero-actions flex justify-center">
-            <a href="#plans" class="cch-btn cch-btn-lg">Light Up Your Website</a>
+            <a href="#plans" class="cch-btn cch-btn-lg">Explore Black Friday Deals</a>
           </div>
         </div>
 
@@ -305,9 +302,8 @@
             <div
               class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
               aria-hidden="true"></div>
-            <img src="{{ asset('images/diwali-hero-transparent.webp') }}"
-              srcset="{{ asset('images/diwali-hero-transparent-640.webp') }} 640w, {{ asset('images/diwali-hero-transparent-960.webp') }} 960w, {{ asset('images/diwali-hero-transparent.webp') }} 1254w" sizes="(min-width:1280px) 620px, (min-width:1024px) 50vw, (min-width:640px) 608px, 92vw"
-              alt="Diwali hosting celebration with festive lanterns, a woman using a laptop, and 75 percent off artwork"
+            <img src="{{ asset('images/black-friday-hosting-hero.webp') }}"
+              alt="Black Friday hosting illustration with a customer, laptop, and secure server infrastructure"
               width="1254" height="1254" class="home-hero-img relative z-10" loading="eager"
               decoding="async" fetchpriority="high">
           </div>
@@ -1822,6 +1818,45 @@
               }
             }
           });
+
+        updateHeroPrice(period);
+      }
+
+      function updateHeroPrice(period) {
+        const currencyElement = document.querySelector('.hero-currency');
+        const priceElement = document.querySelector('.hero-price');
+        if (!currencyElement || !priceElement || !Array.isArray(currentPlans)) return;
+
+        const candidates = currentPlans
+          .map(plan => {
+            const monthly = Number(plan?.monthly_equivalents?.[period]);
+            if (Number.isFinite(monthly) && monthly >= 0) return { plan, monthly };
+            const total = Number(plan?.prices?.[period]);
+            const months = periodMonths(period);
+            return Number.isFinite(total) && total >= 0 && months > 0
+              ? { plan, monthly: total / months }
+              : null;
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.monthly - b.monthly);
+
+        currencyElement.textContent = currentCurrency.symbol || '$';
+        if (candidates.length) {
+          const cheapest = candidates[0];
+          priceElement.textContent = cheapest.monthly.toFixed(2);
+          const discount = Number(cheapest.plan?.discounts?.[period]);
+          const saveLabel = cheapest.plan?.save_labels?.[period] || '';
+          const labelValue = Number(String(saveLabel).replace(/[^\d.]/g, ''));
+          const percent = Number.isFinite(labelValue) && labelValue > 0
+            ? Math.round(labelValue)
+            : Number.isFinite(discount) && discount > 0 ? Math.round(discount) : 0;
+          const badge = document.querySelector('.hero-discount-badge');
+          const percentElement = document.querySelector('.hero-discount-percent');
+          if (badge && percentElement) {
+            percentElement.textContent = String(percent);
+            badge.classList.toggle('hidden', percent <= 0);
+          }
+        }
       }
 
 

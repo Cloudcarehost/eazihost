@@ -217,52 +217,33 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
 .cch-public-content.cch-domain-page .page-domains-unique .cch-shared-faq details { border-top-color:#ffffff26 !important; }
 .cch-public-content.cch-domain-page .page-domains-unique .cch-shared-faq summary::after { border-color:#ffffff40; }
 
-/* Diwali treatment stays within the homepage hero. */
-.cch-public-content .home-diwali-hero { overflow:hidden; isolation:isolate; background-image:radial-gradient(ellipse at 85% 55%,#c77b1e24,transparent 60%),radial-gradient(ellipse at 5% 100%,#e4a83916,transparent 45%) !important; padding-top:70px; }
-.home-diwali-hero .diwali-lights { position:absolute; inset:0 0 auto; height:76px; z-index:2; display:flex; justify-content:space-around; pointer-events:none; border-top:1px solid #e8b65755; }
-.diwali-lights > span { flex:0 0 2px; width:2px; height:32px; background:#b78c4770; position:relative; }
-.diwali-lights > span:nth-child(3n) { height:54px; }
-.diwali-lights > span:nth-child(3n + 1) { height:32px; }
-.diwali-lights > span:nth-child(3n + 2) { height:44px; }
-.diwali-lights > span::after { content:''; position:absolute; bottom:-10px; left:-5px; width:12px; height:16px; border-radius:50%; background:#ffe4a0; box-shadow:0 0 12px 3px #ffcf70,0 0 30px 7px #ffc24b88; }
-.cch-public-content .home-diwali-hero .hosting-hero-copy h1 { background:#ffffff0c !important; border-color:#e9bb6270 !important; box-shadow:none; }
-.home-diwali-hero .hosting-hero-copy h1 > span { background:#f4c668 !important; box-shadow:0 0 12px #f4c66888; }
-.cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn { background:#0ea5e9 !important; border-color:#0ea5e9 !important; color:#fff !important; box-shadow:0 0 16px #0ea5e970,0 0 32px #0ea5e940; animation:diwali-button-glow 3s ease-in-out infinite; }
-.cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn:hover { background:#0284c7 !important; }
-.home-diwali-hero .home-hero-img { animation:none; }
-.home-diwali-hero .home-hero-media > .absolute { display:none; }
-@media(max-width:767px) { .cch-public-content .home-diwali-hero { padding-top:60px; } .diwali-lights > span:nth-child(even) { visibility:visible; } }
-
-@keyframes diwali-button-glow { 0%,100% { box-shadow:0 0 12px #0ea5e960,0 0 26px #0ea5e930; } 50% { box-shadow:0 0 20px #0ea5e990,0 0 38px #0ea5e950; } }
-@media(prefers-reduced-motion:reduce) { .cch-public-content .home-diwali-hero .hosting-hero-actions .cch-btn { animation:none; } }
-
-/* Bright, staggered firework bursts remain visible over the hero artwork. */
-.home-diwali-hero .diwali-fireworks { position:absolute; inset:0; pointer-events:none; z-index:11; overflow:hidden; }
-.diwali-burst { position:absolute; display:block; width:240px; height:240px; color:#ffd47d; opacity:0; transform:scale(.15); animation:diwali-burst 4s ease-out infinite; }
-.diwali-burst svg { display:block; width:100%; height:100%; filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px #ffc85c80); }
-.diwali-burst svg path { stroke-width:2.5; }
-.diwali-burst-1 { left:38%; top:4%; animation-delay:-.5s; }
-.diwali-burst-2 { right:1%; top:12%; animation-delay:-1.8s; color:#fff0c2; width:290px; height:290px; }
-.diwali-burst-3 { left:48%; bottom:2%; animation-delay:-3.1s; width:220px; height:220px; }
-@keyframes diwali-burst { 0% { opacity:0; transform:scale(.12); } 12% { opacity:1; transform:scale(.45); } 35% { opacity:.9; transform:scale(.95); } 65% { opacity:0; transform:scale(1.25); } 100% { opacity:0; transform:scale(1.25); } }
-@media(max-width:767px) { .diwali-burst { width:160px; height:160px; } .diwali-burst-1 { left:auto; right:0; top:48%; } .diwali-burst-2 { width:190px; height:190px; top:auto; bottom:5%; right:auto; left:0; } .diwali-burst-3 { display:none; } }
-@media(prefers-reduced-motion:reduce) { .diwali-burst { animation:none; transform:scale(1); opacity:.15; } }
-
-/* Keep the Diwali photograph on the exact Node.js hero navy. */
-.cch-public-content .home-diwali-navy {
+/* Black Friday homepage hero on the same navy used by the Node.js hero. */
+.cch-public-content .home-black-friday {
     background:#062b50 !important;
     background-image:none !important;
+    overflow:hidden;
+    isolation:isolate;
 }
-.cch-public-content .home-diwali-navy .hosting-hero-copy :is(h1,h2,.hero-price-container,.hero-price-container span) { color:#fff !important; }
-.cch-public-content .home-diwali-navy .hosting-hero-copy > p,
-.cch-public-content .home-diwali-navy .hosting-hero-copy .text-gray-500 { color:#d5e2ed !important; }
-.cch-public-content .home-diwali-navy .hosting-hero-copy h1 { background:#ffffff0c !important; border-color:#e9bb6270 !important; }
-.home-diwali-navy .home-hero-media { background:transparent; border:0; box-shadow:none; }
-.home-diwali-navy .home-hero-img {
+.cch-public-content .home-black-friday .hosting-hero-copy :is(h1,h2,.hero-price-container,.hero-price-container span) { color:#fff !important; }
+.cch-public-content .home-black-friday .hosting-hero-copy > p,
+.cch-public-content .home-black-friday .hosting-hero-copy .text-gray-500 { color:#d5e2ed !important; }
+.cch-public-content .home-black-friday .hosting-hero-copy h1 { background:#ffffff0c !important; border-color:#d9ad5c88 !important; box-shadow:none; }
+.home-black-friday .hosting-hero-copy h1 > span { background:#e8b95d !important; box-shadow:0 0 10px #e8b95d88; }
+.home-black-friday-highlight { width:max-content; max-width:100%; display:flex; align-items:center; gap:10px; margin:0 0 20px; padding:9px 13px; border:1px solid #f5bd4f70; border-radius:999px; background:linear-gradient(100deg,#f5bd4f1c,#f5bd4f08 70%); color:#ffe09a; font-size:10px; line-height:1.25; font-weight:800; letter-spacing:.12em; box-shadow:inset 0 0 18px #f5bd4f0c,0 6px 20px #020e1d30; }
+.home-black-friday-highlight__spark { color:#f5bd4f; font-size:15px; text-shadow:0 0 12px #f5bd4f; animation:black-friday-spark 2s ease-in-out infinite; }
+.home-black-friday-highlight__divider { height:13px; width:1px; background:#f5bd4f80; }
+.cch-public-content .home-black-friday .hosting-hero-actions .cch-btn { background:#0ea5e9 !important; border-color:#0ea5e9 !important; color:#fff !important; box-shadow:0 0 0 1px #ffffff20,0 8px 24px #0284c766,0 0 28px #0ea5e966; animation:black-friday-button-glow 2.8s ease-in-out infinite; }
+.cch-public-content .home-black-friday .hosting-hero-actions .cch-btn:hover { background:#0284c7 !important; border-color:#0284c7 !important; transform:translateY(-2px); box-shadow:0 10px 30px #0284c788,0 0 34px #0ea5e977; }
+.home-black-friday .home-hero-media { background:transparent; border:0; box-shadow:none; }
+.home-black-friday .home-hero-media > .absolute { display:none !important; }
+.home-black-friday .home-hero-img {
     border:0 !important;
     border-radius:0;
     box-shadow:none !important;
+    animation:none;
 }
-.home-diwali-navy .diwali-lights { border-top-color:#a8753866; }
-.home-diwali-navy .diwali-burst { color:#ffd47d; }
-.home-diwali-navy .diwali-burst-2 { color:#fff0c2; }
+@keyframes black-friday-button-glow { 0%,100% { box-shadow:0 0 0 1px #ffffff20,0 8px 24px #0284c766,0 0 22px #0ea5e955; } 50% { box-shadow:0 0 0 2px #f5bd4f70,0 10px 30px #0284c788,0 0 34px #0ea5e988; } }
+@keyframes black-friday-spark { 0%,100% { opacity:.72; transform:scale(.9) rotate(0); } 50% { opacity:1; transform:scale(1.15) rotate(18deg); } }
+@media(max-width:767px) { .cch-public-content .home-black-friday { padding-top:20px; } }
+@media(max-width:480px) { .home-black-friday-highlight { gap:7px; padding:8px 10px; font-size:9px; letter-spacing:.08em; } }
+@media(prefers-reduced-motion:reduce) { .cch-public-content .home-black-friday .hosting-hero-actions .cch-btn,.home-black-friday-highlight__spark { animation:none; } }
