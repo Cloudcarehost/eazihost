@@ -20,7 +20,7 @@
                 </p>
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <a href="#hosting-options" class="cch-btn cch-btn-lg w-full sm:w-auto">Explore Hosting Plans <span class="ml-2" aria-hidden="true">↓</span></a>
-                    <a href="{{ route('hosting.compare') }}" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-5 font-semibold text-white transition hover:border-white/50 hover:bg-white/5">Compare plans</a>
+                    <a href="{{ route('contact') }}" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-5 font-semibold text-white transition hover:border-white/50 hover:bg-white/5">Talk to our team</a>
                 </div>
                 <div class="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-sky-100/80">
                     <span class="inline-flex items-center gap-2"><i class="fas fa-check text-sky-300" aria-hidden="true"></i> SSD-powered speed</span>
@@ -110,8 +110,7 @@
                     <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-300">Compare plan features or talk with our team to find the right setup for your website.</p>
                 </div>
                 <div class="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                    <a href="{{ route('hosting.compare') }}" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-sky-500 px-5 font-semibold text-white transition hover:bg-sky-600">Compare hosting</a>
-                    <a href="{{ route('contact') }}" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-5 font-semibold text-white transition hover:bg-white/10">Contact our team</a>
+                    <a href="{{ route('contact') }}" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-sky-500 px-5 font-semibold text-white transition hover:bg-sky-600">Contact our team</a>
                 </div>
             </div>
         </div>

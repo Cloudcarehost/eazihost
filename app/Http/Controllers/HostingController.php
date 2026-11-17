@@ -120,7 +120,9 @@ class HostingController extends Controller
 
     public function compare()
     {
-        return view('hosting.compare');
+        return response()
+            ->view('hosting.compare')
+            ->header('X-Robots-Tag', 'noindex, nofollow, noarchive');
     }
 
     public function checkout($plan)
