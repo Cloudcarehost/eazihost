@@ -8,6 +8,72 @@ use Illuminate\Support\Facades\DB;
 
 class PlanCollectionService
 {
+    /** Return the catalog's lowest monthly equivalent for several categories in one query. */
+    public function startingPrices(array $collectionSlugs, ?string $currencyCode = null): array
+    {
+        $currency = $this->currency($currencyCode);
+        if (!$currency || $collectionSlugs === []) {
+            return ['currency' => $currency, 'starting_prices' => []];
+        }
+
+        $rows = DB::table('plan_collections as pc')
+            ->join('plan_collection_items as pci', 'pci.plan_collection_id', '=', 'pc.id')
+            ->join('plans as p', 'p.id', '=', 'pci.plan_id')
+            ->join('plan_groups as pg', 'pg.id', '=', 'p.plan_group_id')
+            ->join('plan_prices as pp', function ($join) use ($currency) {
+                $join->on('pp.plan_id', '=', 'p.id')
+                    ->where('pp.currency_id', '=', $currency->id);
+            })
+            ->join('billing_cycles as bc', 'bc.id', '=', 'pp.billing_cycle_id')
+            ->leftJoin('plan_group_billing_cycle_settings as pgbcs', function ($join) {
+                $join->on('pgbcs.plan_group_id', '=', 'pg.id')
+                    ->on('pgbcs.billing_cycle_id', '=', 'bc.id');
+            })
+            ->whereIn('pc.slug', $collectionSlugs)
+            ->where('pc.is_active', 1)
+            ->where('pci.is_visible', 1)
+            ->where('p.is_active', 1)
+            ->where('p.pay_type', 'recurring')
+            ->where('pg.is_active', 1)
+            ->whereNotNull('pp.price')
+            ->whereRaw('COALESCE(pgbcs.is_enabled, 1) = 1')
+            ->get([
+                'pc.slug as collection_slug',
+                'p.id as plan_id',
+                'bc.months',
+                'pp.price',
+                'pp.monthly_equivalent',
+            ]);
+
+        $longestCycleByPlan = [];
+        foreach ($rows as $row) {
+            $key = $row->collection_slug.':'.$row->plan_id;
+            $months = max(1, (int) $row->months);
+            if (isset($longestCycleByPlan[$key]) && $longestCycleByPlan[$key]['months'] >= $months) {
+                continue;
+            }
+
+            $monthly = is_numeric($row->monthly_equivalent)
+                ? (float) $row->monthly_equivalent
+                : round((float) $row->price / $months, 4);
+            $longestCycleByPlan[$key] = [
+                'collection' => $row->collection_slug,
+                'months' => $months,
+                'amount' => round($monthly, 2),
+            ];
+        }
+
+        $startingPrices = [];
+        foreach ($longestCycleByPlan as $planPrice) {
+            $slug = $planPrice['collection'];
+            if (!isset($startingPrices[$slug]) || $planPrice['amount'] < $startingPrices[$slug]['amount']) {
+                $startingPrices[$slug] = ['amount' => $planPrice['amount']];
+            }
+        }
+
+        return ['currency' => $currency, 'starting_prices' => $startingPrices];
+    }
+
     public function get(string $collectionSlug, ?string $currencyCode = null): array
     {
         $currency = $this->currency($currencyCode);

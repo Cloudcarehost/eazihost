@@ -112,6 +112,7 @@ Route::get('/ai-website-builder', function (\App\Services\PlanCollectionService 
 })->name('ai-builder');
 
 // Legacy Hosting Redirects
+Route::redirect('/ssl', '/ssl-certificates', 301);
 Route::redirect('/hosting/shared', '/shared-hosting', 301);
 Route::redirect('/hosting/wordpress', '/wordpress-hosting', 301);
 Route::redirect('/managed-wordpress-hosting', '/wordpress-hosting', 301);

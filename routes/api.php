@@ -33,6 +33,11 @@ Route::get(
     [PlanController::class, 'getPlansData']
 );
 
+Route::get(
+    '/hosting-prices',
+    [\App\Http\Controllers\HostingController::class, 'hostingPrices']
+);
+
 /*
  * WHMCS currency catalogue synchronization.
  * Uses SYSTEM_API_ID / SYSTEM_API_SECRET.

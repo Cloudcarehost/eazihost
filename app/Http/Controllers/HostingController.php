@@ -16,7 +16,55 @@ class HostingController extends Controller
 
     public function index()
     {
-        return view('hosting.index');
+        $hostingCards = [
+            ['name' => 'Shared Hosting', 'collection' => 'shared-hosting', 'route' => 'hosting.shared', 'icon' => 'fa-server', 'description' => 'A reliable, easy-to-manage foundation for personal sites, blogs, and small businesses.'],
+            ['name' => 'WordPress Hosting', 'collection' => 'wordpress-hosting', 'route' => 'hosting.wordpress', 'icon' => 'fa-wordpress', 'description' => 'WordPress-ready hosting with practical tools for speed, security, and everyday site management.'],
+            ['name' => 'WooCommerce Hosting', 'collection' => 'woocommerce-hosting', 'route' => 'hosting.woocommerce', 'icon' => 'fa-cart-shopping', 'description' => 'Give your online store dependable performance as your products and customer traffic grow.'],
+            ['name' => 'VPS Hosting', 'collection' => 'vps-hosting', 'route' => 'hosting.vps', 'icon' => 'fa-cube', 'description' => 'Get dedicated resources and greater control for applications and growing websites.'],
+            ['name' => 'Dedicated Server Hosting', 'collection' => 'dedicated-server', 'route' => 'hosting.dedicated', 'icon' => 'fa-database', 'description' => 'Run demanding workloads on dedicated hardware with room to configure your environment.'],
+            ['name' => 'Node.js Hosting', 'collection' => 'nodejs-hosting', 'route' => 'hosting.nodejs', 'icon' => 'fa-code', 'description' => 'Deploy Node.js applications with a hosting plan designed for modern development workflows.'],
+            ['name' => 'Reseller Hosting', 'collection' => 'reseller-hosting', 'route' => 'hosting.reseller', 'icon' => 'fa-people-arrows-left-right', 'description' => 'Start offering hosting to your own customers with tools to manage multiple accounts.'],
+        ];
+
+        $pricing = $this->planCollections->startingPrices(
+            array_column($hostingCards, 'collection'),
+            session('currency')
+        );
+        $currency = $pricing['currency'];
+        foreach ($hostingCards as &$card) {
+            $card['starting_price'] = $pricing['starting_prices'][$card['collection']]['amount'] ?? null;
+            $card['currency_symbol'] = $currency?->symbol ?? '$';
+            $card['decimal_places'] = (int) ($currency?->decimal_places ?? 2);
+        }
+        unset($card);
+
+        return view('hosting.index', compact('hostingCards'));
+    }
+
+    public function hostingPrices(Request $request)
+    {
+        $collections = [
+            'shared-hosting', 'wordpress-hosting', 'woocommerce-hosting', 'vps-hosting',
+            'dedicated-server', 'nodejs-hosting', 'reseller-hosting',
+        ];
+        $pricing = $this->planCollections->startingPrices(
+            $collections,
+            (string) $request->query('currency', '')
+        );
+
+        if (!$pricing['currency']) {
+            return response()->json(['ok' => false, 'message' => 'No active currency configuration found.'], 500);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'currency' => [
+                'code' => $pricing['currency']->code,
+                'symbol' => $pricing['currency']->symbol,
+                'decimal_places' => (int) $pricing['currency']->decimal_places,
+            ],
+            'starting_prices' => $pricing['starting_prices'],
+        ]);
     }
 
     public function shared(Request $request)

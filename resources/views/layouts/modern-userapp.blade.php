@@ -115,6 +115,7 @@
         gtag('config', 'G-KNXQTHM01H');
     </script>
 
+    @stack('scripts')
     @include('partials.page-schema')
     @stack('schema')
 </body>

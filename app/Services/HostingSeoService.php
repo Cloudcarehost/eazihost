@@ -21,7 +21,9 @@ final class HostingSeoService
 
     public function pageUrl(Request $request, string $slug): string
     {
-        return \App\Support\CanonicalUrl::forRequest($request, '/'.rawurlencode($slug));
+        $path = $slug === 'ssl' ? '/ssl-certificates' : '/'.rawurlencode($slug);
+
+        return \App\Support\CanonicalUrl::forRequest($request, $path);
     }
 
     /** Prices are actual billing-period totals, not advertised monthly equivalents. */
