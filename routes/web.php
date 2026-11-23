@@ -244,7 +244,6 @@ Route::post('/getplansdata', [PlanController::class, 'getplansdata'])->name('pla
 
 // Replace your current articles route with:
 Route::get('/blog', [BlogController::class, 'publicIndex'])->name('blog');
-Route::get('/blog/', [BlogController::class, 'publicIndex']);
 Route::get('/blog/sitemap.xml', [SitemapController::class, 'blogs'])->name('sitemap.blogs');
 
 // Replace your current single-articles route with:
