@@ -4,6 +4,7 @@
     </IfModule>
 
     RewriteEngine On
+    RewriteBase /
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
@@ -13,20 +14,14 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Keep the blog index trailing slash as its canonical URL.
-    RewriteCond %{THE_REQUEST} \s/+blog[?\s]
-    RewriteRule ^blog$ /blog/ [L,R=301,NE]
-
     # Use the original browser request, not an internal /public rewrite.
-    # Normalize blog articles and knowledge-base routes without changing pages.
-    # Exclude the blog index so /blog/ remains canonical.
-    RewriteCond %{THE_REQUEST} \s/+((?:blog/(?:[^/?\s]+/)*[^/?\s]+|knowledge-base(?:/(?:[^/?\s]+/)*[^/?\s]+)?))/+[?\s]
-    RewriteRule ^ /%1 [L,R=301,NE]
-
-    # The canonical blog index ends with a slash; do not strip it back to /blog.
-    RewriteCond %{THE_REQUEST} !\s/+blog/+[?\s]
+    # Keep the same page and query string while removing trailing slashes.
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)/+[?\s]
+    RewriteRule ^ /%1 [L,R=301,NE]
+
+    # Strip /public/ from requested URLs
+    RewriteCond %{THE_REQUEST} \s/+public/?([^\s?]*)[?\s] [NC]
     RewriteRule ^ /%1 [L,R=301,NE]
 
     # Send Requests To Front Controller...

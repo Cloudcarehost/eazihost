@@ -1,4 +1,12 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteBase /
+
+# Strip /public/ from requested URLs
+RewriteCond %{THE_REQUEST} \s/+public/?([^\s?]*)[?\s] [NC]
+RewriteRule ^ /%1 [L,R=301,NE]
+
+# Rewrite all requests to public/ folder internally
+RewriteCond %{REQUEST_URI} !^/public/
 RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
