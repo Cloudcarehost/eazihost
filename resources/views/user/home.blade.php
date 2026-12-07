@@ -256,12 +256,12 @@
           </h1>
 
           <h2
-            class="mb-6 font-poppins text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-            A better hosting experience start this Christmas
+            class="mb-6 font-poppins text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+            Make this Christmas big
           </h2>
 
           <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-0 mb-8">
-            Make this Christmas the perfect time to launch your website or upgrade your hosting. Enjoy an exclusive 75% OFF web hosting with CloudCareHost and give your online journey a stronger start with reliable, affordable hosting.
+            Celebrate Christmas with 75% OFF web hosting at CloudCareHost. Find your perfect hosting plan and save big this festive season.
           </p>
 
           <div class="mb-8">
@@ -289,7 +289,7 @@
           </div>
 
           <div class="hosting-hero-actions flex justify-center">
-            <a href="#plans" class="cch-btn cch-btn-lg">Explore Christmas 75% OFF Deals</a>
+            <a href="#plans" class="cch-btn cch-btn-lg">Shop Christmas Deals</a>
           </div>
         </div>
 

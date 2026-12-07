@@ -225,6 +225,7 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
     isolation:isolate;
 }
 .cch-public-content .home-christmas .hosting-hero-copy :is(h1,h2,.hero-price-container,.hero-price-container span) { color:#321217 !important; }
+.cch-public-content .home-christmas .hosting-hero-copy h2 { font-size:clamp(1.75rem,3.2vw,2.75rem) !important; line-height:1.15 !important; }
 .cch-public-content .home-christmas .hosting-hero-copy > p,
 .cch-public-content .home-christmas .hosting-hero-copy .text-gray-500 { color:#665456 !important; }
 .cch-public-content .home-christmas .hosting-hero-copy h1 { background:transparent !important; border:0 !important; box-shadow:none !important; }
