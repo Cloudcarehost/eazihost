@@ -34,8 +34,9 @@
 
 <x-user-layout>
 <!-- cch-page-presentation:v2 -->
-  @section('title', 'Black Friday Web Hosting Deals 2026 | CloudCareHost')
-  @section('meta_description', 'Explore CloudCareHost Black Friday web hosting deals. Get fast, secure hosting, flexible plans, and dependable support for your website.')
+  @section('title', 'Christmas Web Hosting Deals 2026 | Save 75%')
+  @section('meta_title', 'Christmas Web Hosting Deals 2026 | Save 75%')
+  @section('meta_description', 'Celebrate Christmas with 75% OFF web hosting at CloudCareHost. Get reliable, affordable hosting for your website and start building your online presence.')
 
   <style>
     /* Advanced Premium UI Styles */
@@ -245,24 +246,22 @@
   </style>
 
   <!-- 1. HERO SECTION & 2. TRUST SECTION -->
-  <section class="home-brand-hero home-black-friday bg-hero-gradient section-hero relative">
+  <section class="home-brand-hero home-christmas bg-hero-gradient section-hero relative">
     <div class="container max-w-screen-xl mx-auto px-4 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-12">
         <div class="hosting-hero-copy text-left">
           <h1
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm">
-            <span class="w-2 h-2 bg-primary rounded-full"></span>
-            Black Friday Hosting Deals
+            class="home-christmas-eyebrow mb-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[.14em]">
+            <span aria-hidden="true">✦</span> Christmas Web Hosting Sale 2026
           </h1>
 
           <h2
-            class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight font-poppins leading-tight mb-6">
-            Black Friday Hosting, Built for What’s Next
+            class="mb-6 font-poppins text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
+            A better hosting experience start this Christmas
           </h2>
 
           <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-0 mb-8">
-            Find the right hosting for your next big idea. Explore fast, secure plans with flexible resources
-            and dependable support, with Black Friday savings available for a limited time.
+            Make this Christmas the perfect time to launch your website or upgrade your hosting. Enjoy an exclusive 75% OFF web hosting with CloudCareHost and give your online journey a stronger start with reliable, affordable hosting.
           </p>
 
           <div class="mb-8">
@@ -282,15 +281,15 @@
             </div>
           </div>
 
-          <div class="home-black-friday-highlight" role="note" aria-label="Black Friday limited-time hosting offer">
-            <span class="home-black-friday-highlight__spark" aria-hidden="true">✦</span>
-            <span>BLACK FRIDAY</span>
-            <span class="home-black-friday-highlight__divider" aria-hidden="true"></span>
-            <span>LIMITED-TIME HOSTING SAVINGS</span>
+          <div class="home-christmas-highlight" role="note" aria-label="Christmas limited-time hosting offer">
+            <span class="home-christmas-highlight__spark" aria-hidden="true">❄</span>
+            <span>CHRISTMAS SALE</span>
+            <span class="home-christmas-highlight__divider" aria-hidden="true"></span>
+            <span>75% OFF WEB HOSTING</span>
           </div>
 
           <div class="hosting-hero-actions flex justify-center">
-            <a href="#plans" class="cch-btn cch-btn-lg">Explore Black Friday Deals</a>
+            <a href="#plans" class="cch-btn cch-btn-lg">Explore Christmas 75% OFF Deals</a>
           </div>
         </div>
 
@@ -302,8 +301,8 @@
             <div
               class="absolute -bottom-8 left-[10%] w-24 h-24 sm:w-32 sm:h-32 bg-sky-100/60 rounded-full blur-2xl pointer-events-none"
               aria-hidden="true"></div>
-            <img src="{{ asset('images/black-friday-hosting-hero.webp') }}"
-              alt="Black Friday hosting illustration with a customer, laptop, and secure server infrastructure"
+            <img src="{{ asset('images/christmas-hosting-hero.png') }}"
+              alt="Santa Claus at a laptop beside glowing cloud hosting servers, with a Christmas sale gift and festive lights"
               width="1254" height="1254" class="home-hero-img relative z-10" loading="eager"
               decoding="async" fetchpriority="high">
           </div>
@@ -481,7 +480,7 @@
     </div>
   </section>
 
-  <!-- 5. HOSTING SOLUTIONS GRID (Bento Box) -->
+  <!-- 5. HOSTING SOLUTIONS GRID (Hostinger-style Expanding Red Cards) -->
   <section id="solutions" class="py-6 md:py-16 bg-white relative ">
     <div class="container max-w-screen-xl mx-auto px-4">
       <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 font-poppins mb-4 text-center">Hosting
@@ -490,120 +489,136 @@
         new website, growing business, online store, or resource-heavy application, CloudCareHost offers hosting
         solutions suited to different website requirements.</p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Shared Hosting (Large) -->
-        <a href="{{ route('hosting.shared') }}"
-          class="bento-card col-span-1 md:col-span-2 lg:col-span-1 group relative bg-gradient-to-br from-blue-50 to-white">
-
-          <div class="p-6 md:p-8 flex flex-col gap-6 relative z-10 min-h-[280px]">
-            <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center shadow-sm shrink-0">
-              <i class="fas fa-server text-blue-600 text-xl"></i>
+      <div class="cch-expand-stack">
+        <div class="cch-expand-row" data-expand-row>
+          <!-- Shared Hosting -->
+          <a href="{{ route('hosting.shared') }}" class="cch-expand-card group">
+            <div class="cch-expand-top">
+              <span class="cch-expand-pill" aria-hidden="true">Shared</span>
+              <span class="cch-expand-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
             </div>
-            <div class="flex-1 ">
-              <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3 font-poppins">Shared
-                Hosting</h3>
-              <p class="text-neutral-500 font-medium text-base md:text-lg leading-relaxed">An affordable
-                starting point for personal websites, blogs, portfolios, and small business websites
-                that need reliable everyday hosting.</p>
+            <div class="cch-expand-body">
+              <div class="cch-expand-icon" aria-hidden="true">
+                <i class="fas fa-server"></i>
+              </div>
+              <h3 class="font-poppins">Shared Hosting</h3>
+              <p>An affordable starting point for personal websites, blogs, portfolios, and small business websites that need reliable everyday hosting.</p>
             </div>
-          </div>
-        </a>
+            <span class="cch-expand-watermark" aria-hidden="true"><i class="fas fa-server"></i></span>
+          </a>
 
-        <!-- WordPress Hosting -->
-        <a href="{{ route('hosting.wordpress') }}"
-          class="bento-card group relative bg-gradient-to-br from-[#0073AA]/10 to-white">
-
-          <div class="p-6 flex flex-col gap-4 relative z-10">
-            <i class="fab fa-wordpress text-3xl text-[#0073AA] shrink-0"></i>
-            <div class="">
-              <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">WordPress Hosting</h3>
-              <p class="text-neutral-500 text-sm font-medium leading-relaxed">Optimized hosting for
-                WordPress websites, offering a convenient environment for creating, managing, and
-                growing content-driven websites.</p>
+          <!-- WordPress Hosting -->
+          <a href="{{ route('hosting.wordpress') }}" class="cch-expand-card group">
+            <div class="cch-expand-top">
+              <span class="cch-expand-pill" aria-hidden="true">WordPress</span>
+              <span class="cch-expand-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
             </div>
-          </div>
-        </a>
-
-        <!-- Cloud Hosting -->
-        <a href="{{ route('hosting.cloud') }}"
-          class="bento-card group relative bg-gradient-to-br from-sky-100/80 to-white">
-
-          <div class="p-6 flex flex-col gap-4 relative z-10">
-            <div class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center shrink-0">
-              <i class="fas fa-cloud text-sky-600 text-xl"></i>
+            <div class="cch-expand-body">
+              <div class="cch-expand-icon" aria-hidden="true">
+                <i class="fab fa-wordpress"></i>
+              </div>
+              <h3 class="font-poppins">WordPress Hosting</h3>
+              <p>Optimized hosting for WordPress websites, offering a convenient environment for creating, managing, and growing content-driven websites.</p>
             </div>
-            <div class="">
-              <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">Cloud Hosting</h3>
-              <p class="text-neutral-500 text-sm font-medium leading-relaxed">Flexible cloud
-                infrastructure for websites that need scalable resources, dependable performance, and
-                room to handle changing demands.</p>
+            <span class="cch-expand-watermark" aria-hidden="true"><i class="fab fa-wordpress"></i></span>
+          </a>
+
+          <!-- Cloud Hosting -->
+          <a href="{{ route('hosting.cloud') }}" class="cch-expand-card is-active group">
+            <div class="cch-expand-top">
+              <span class="cch-expand-pill" aria-hidden="true">Cloud</span>
+              <span class="cch-expand-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
             </div>
-          </div>
-        </a>
-
-        <!-- VPS Hosting -->
-        <a href="{{ route('hosting.vps') }}"
-          class="bento-card col-span-1 group relative bg-gray-900 text-white border-gray-800">
-          <div class="absolute inset-0 opacity-20 rounded-[2rem]"
-            style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.35' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E&quot;);">
-          </div>
-
-          <div class="p-6 flex flex-col gap-5 relative z-10 min-h-[260px]">
-            <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center shrink-0">
-              <i class="fas fa-hdd text-white text-xl"></i>
+            <div class="cch-expand-body">
+              <div class="cch-expand-icon" aria-hidden="true">
+                <i class="fas fa-cloud"></i>
+              </div>
+              <h3 class="font-poppins">Cloud Hosting</h3>
+              <p>Flexible cloud infrastructure for websites that need scalable resources, dependable performance, and room to handle changing demands.</p>
             </div>
-            <div class="flex-1 ">
-              <h3 class="text-2xl font-bold text-white font-poppins mb-2">VPS Hosting</h3>
-              <p class="text-neutral-300 font-medium text-sm leading-relaxed">Get dedicated resources and
-                greater control with VPS hosting designed for websites, applications, and projects that
-                need more power.</p>
+            <span class="cch-expand-watermark" aria-hidden="true"><i class="fas fa-cloud"></i></span>
+          </a>
+
+          <!-- VPS Hosting -->
+          <a href="{{ route('hosting.vps') }}" class="cch-expand-card group">
+            <div class="cch-expand-top">
+              <span class="cch-expand-pill" aria-hidden="true">VPS Hosting</span>
+              <span class="cch-expand-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
             </div>
-          </div>
-        </a>
-
-        <!-- Reseller Hosting -->
-        <a href="{{ route('hosting.reseller') }}" class="bento-card group relative bg-purple-50/50">
-
-          <div class="p-6 flex flex-col gap-4 relative z-10">
-            <i class="fas fa-users-cog text-3xl text-purple-600 shrink-0"></i>
-            <div class="">
-              <h3 class="text-xl font-bold text-gray-900 font-poppins mb-2">Reseller Hosting</h3>
-              <p class="text-neutral-500 text-sm font-medium leading-relaxed">Launch your own hosting
-                business with reseller plans that let agencies, developers, and entrepreneurs manage
-                hosting for multiple clients.</p>
+            <div class="cch-expand-body">
+              <div class="cch-expand-icon" aria-hidden="true">
+                <i class="fas fa-hdd"></i>
+              </div>
+              <h3 class="font-poppins">VPS Hosting</h3>
+              <p>Get dedicated resources and greater control with VPS hosting designed for websites, applications, and projects that need more power.</p>
             </div>
-          </div>
-        </a>
+            <span class="cch-expand-watermark" aria-hidden="true"><i class="fas fa-hdd"></i></span>
+          </a>
+        </div>
 
-        <!-- Dedicated Servers (Wide) -->
-        <a href="{{ route('hosting.dedicated') }}"
-          class="bento-card col-span-1 md:col-span-2 lg:col-span-1 group relative bg-gradient-to-r from-orange-50 to-white">
-
-          <div class="p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 relative z-10">
-            <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center shrink-0">
-              <i class="fas fa-microchip text-orange-600 text-2xl"></i>
+        <div class="cch-expand-row" data-expand-row>
+          <!-- Reseller Hosting -->
+          <a href="{{ route('hosting.reseller') }}" class="cch-expand-card group">
+            <div class="cch-expand-top">
+              <span class="cch-expand-pill" aria-hidden="true">Reseller</span>
+              <span class="cch-expand-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
             </div>
-            <div class="flex-1 ">
-              <h3 class="text-2xl font-bold text-gray-900 font-poppins mb-2">Dedicated Servers</h3>
-              <p class="text-neutral-500 font-medium leading-relaxed">Get an entire physical server for
-                demanding workloads, high-traffic websites, and applications that require dedicated
-                computing resources.</p>
+            <div class="cch-expand-body">
+              <div class="cch-expand-icon" aria-hidden="true">
+                <i class="fas fa-users-cog"></i>
+              </div>
+              <h3 class="font-poppins">Reseller Hosting</h3>
+              <p>Launch your own hosting business with reseller plans that let agencies, developers, and entrepreneurs manage hosting for multiple clients.</p>
             </div>
-          </div>
-        </a>
+            <span class="cch-expand-watermark" aria-hidden="true"><i class="fas fa-users-cog"></i></span>
+          </a>
 
-        <!-- Domain Registration -->
-        <a href="{{ route('domain-name') }}"
-          class="bento-card col-span-1 md:col-span-2 lg:col-span-3 group relative bg-teal-50/30">
-
-          <div class="p-6 relative z-10">
-            <div class="">
-              <h3 class="text-2xl font-bold text-gray-900 font-poppins mb-2">Domain Registration</h3>
-              <p class="text-neutral-500 font-medium leading-relaxed">Find and register the right domain
-                name for your brand, website, or project and establish a memorable identity online.</p>
+          <!-- Dedicated Servers -->
+          <a href="{{ route('hosting.dedicated') }}" class="cch-expand-card is-active group">
+            <div class="cch-expand-top">
+              <span class="cch-expand-pill" aria-hidden="true">Dedicated</span>
+              <span class="cch-expand-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
             </div>
-          </div>
-        </a>
+            <div class="cch-expand-body">
+              <div class="cch-expand-icon" aria-hidden="true">
+                <i class="fas fa-microchip"></i>
+              </div>
+              <h3 class="font-poppins">Dedicated Servers</h3>
+              <p>Get an entire physical server for demanding workloads, high-traffic websites, and applications that require dedicated computing resources.</p>
+            </div>
+            <span class="cch-expand-watermark" aria-hidden="true"><i class="fas fa-microchip"></i></span>
+          </a>
+
+          <!-- Domain Registration -->
+          <a href="{{ route('domain-name') }}" class="cch-expand-card group">
+            <div class="cch-expand-top">
+              <span class="cch-expand-pill" aria-hidden="true">Domains</span>
+              <span class="cch-expand-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
+            </div>
+            <div class="cch-expand-body">
+              <div class="cch-expand-icon" aria-hidden="true">
+                <i class="fas fa-globe"></i>
+              </div>
+              <h3 class="font-poppins">Domain Registration</h3>
+              <p>Find and register the right domain name for your brand, website, or project and establish a memorable identity online.</p>
+            </div>
+            <span class="cch-expand-watermark" aria-hidden="true"><i class="fas fa-globe"></i></span>
+          </a>
+        </div>
       </div>
     </div>
   </section>

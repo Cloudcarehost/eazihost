@@ -217,33 +217,257 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
 .cch-public-content.cch-domain-page .page-domains-unique .cch-shared-faq details { border-top-color:#ffffff26 !important; }
 .cch-public-content.cch-domain-page .page-domains-unique .cch-shared-faq summary::after { border-color:#ffffff40; }
 
-/* Black Friday homepage hero on the same navy used by the Node.js hero. */
-.cch-public-content .home-black-friday {
-    background:#062b50 !important;
-    background-image:none !important;
+/* Christmas homepage hero on a warm white canvas with cranberry accents. */
+.cch-public-content .home-christmas {
+    background:#fffaf7 !important;
+    background-image:radial-gradient(ellipse at 82% 42%,rgba(190,24,48,.14) 0%,rgba(190,24,48,.06) 32%,transparent 66%),radial-gradient(circle at 4% 8%,rgba(22,101,52,.055) 0,transparent 22%),linear-gradient(120deg,#fffdfb 0%,#fff7f3 58%,#fff 100%) !important;
     overflow:hidden;
     isolation:isolate;
 }
-.cch-public-content .home-black-friday .hosting-hero-copy :is(h1,h2,.hero-price-container,.hero-price-container span) { color:#fff !important; }
-.cch-public-content .home-black-friday .hosting-hero-copy > p,
-.cch-public-content .home-black-friday .hosting-hero-copy .text-gray-500 { color:#d5e2ed !important; }
-.cch-public-content .home-black-friday .hosting-hero-copy h1 { background:#ffffff0c !important; border-color:#d9ad5c88 !important; box-shadow:none; }
-.home-black-friday .hosting-hero-copy h1 > span { background:#e8b95d !important; box-shadow:0 0 10px #e8b95d88; }
-.home-black-friday-highlight { width:max-content; max-width:100%; display:flex; align-items:center; gap:10px; margin:0 0 20px; padding:9px 13px; border:1px solid #f5bd4f70; border-radius:999px; background:linear-gradient(100deg,#f5bd4f1c,#f5bd4f08 70%); color:#ffe09a; font-size:10px; line-height:1.25; font-weight:800; letter-spacing:.12em; box-shadow:inset 0 0 18px #f5bd4f0c,0 6px 20px #020e1d30; }
-.home-black-friday-highlight__spark { color:#f5bd4f; font-size:15px; text-shadow:0 0 12px #f5bd4f; animation:black-friday-spark 2s ease-in-out infinite; }
-.home-black-friday-highlight__divider { height:13px; width:1px; background:#f5bd4f80; }
-.cch-public-content .home-black-friday .hosting-hero-actions .cch-btn { background:#0ea5e9 !important; border-color:#0ea5e9 !important; color:#fff !important; box-shadow:0 0 0 1px #ffffff20,0 8px 24px #0284c766,0 0 28px #0ea5e966; animation:black-friday-button-glow 2.8s ease-in-out infinite; }
-.cch-public-content .home-black-friday .hosting-hero-actions .cch-btn:hover { background:#0284c7 !important; border-color:#0284c7 !important; transform:translateY(-2px); box-shadow:0 10px 30px #0284c788,0 0 34px #0ea5e977; }
-.home-black-friday .home-hero-media { background:transparent; border:0; box-shadow:none; }
-.home-black-friday .home-hero-media > .absolute { display:none !important; }
-.home-black-friday .home-hero-img {
+.cch-public-content .home-christmas .hosting-hero-copy :is(h1,h2,.hero-price-container,.hero-price-container span) { color:#321217 !important; }
+.cch-public-content .home-christmas .hosting-hero-copy > p,
+.cch-public-content .home-christmas .hosting-hero-copy .text-gray-500 { color:#665456 !important; }
+.cch-public-content .home-christmas .hosting-hero-copy h1 { background:transparent !important; border:0 !important; box-shadow:none !important; }
+.home-christmas-eyebrow { border:1px solid #b91c3240; background:linear-gradient(100deg,#b91c3210,#1665340b 60%,#e8b95d18); color:#8f1928 !important; box-shadow:0 6px 20px #68101b0c; }
+.home-christmas-highlight { width:max-content; max-width:100%; display:flex; align-items:center; gap:10px; margin:0 0 20px; padding:9px 13px; border:1px solid #b91c3240; border-radius:999px; background:linear-gradient(100deg,#b91c3210,#1665340b 55%,#e8b95d18); color:#731725; font-size:10px; line-height:1.25; font-weight:800; letter-spacing:.12em; box-shadow:inset 0 0 18px #b91c3208,0 6px 20px #68101b0c; }
+.home-christmas-highlight__spark { color:#b91c32; font-size:15px; text-shadow:0 0 12px #b91c3244; animation:christmas-spark 2.4s ease-in-out infinite; }
+.home-christmas-highlight__divider { height:13px; width:1px; background:#b91c3260; }
+.cch-public-content .home-christmas .hosting-hero-actions .cch-btn { background:#b91c32 !important; border-color:#ef4444 !important; color:#fff !important; box-shadow:0 0 0 1px #ffffff20,0 8px 24px #991b1b88,0 0 28px #dc262666; animation:christmas-button-glow 2.8s ease-in-out infinite; }
+.cch-public-content .home-christmas .hosting-hero-actions .cch-btn { padding:.75rem 1.4rem; font-size:1rem; border-radius:.7rem; }
+.cch-public-content .home-christmas .hosting-hero-actions .cch-btn:hover { background:#991b2b !important; border-color:#f87171 !important; transform:translateY(-2px); box-shadow:0 10px 30px #991b1b99,0 0 34px #ef444477; }
+.home-christmas .home-hero-media { background:transparent; border:0; box-shadow:none; }
+.home-christmas .home-hero-media > .absolute { display:none !important; }
+.home-christmas .home-hero-img {
     border:0 !important;
     border-radius:0;
     box-shadow:none !important;
     animation:none;
+    -webkit-mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,#000 72%,transparent 100%);
+    mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,#000 72%,transparent 100%);
 }
-@keyframes black-friday-button-glow { 0%,100% { box-shadow:0 0 0 1px #ffffff20,0 8px 24px #0284c766,0 0 22px #0ea5e955; } 50% { box-shadow:0 0 0 2px #f5bd4f70,0 10px 30px #0284c788,0 0 34px #0ea5e988; } }
-@keyframes black-friday-spark { 0%,100% { opacity:.72; transform:scale(.9) rotate(0); } 50% { opacity:1; transform:scale(1.15) rotate(18deg); } }
-@media(max-width:767px) { .cch-public-content .home-black-friday { padding-top:20px; } }
-@media(max-width:480px) { .home-black-friday-highlight { gap:7px; padding:8px 10px; font-size:9px; letter-spacing:.08em; } }
-@media(prefers-reduced-motion:reduce) { .cch-public-content .home-black-friday .hosting-hero-actions .cch-btn,.home-black-friday-highlight__spark { animation:none; } }
+@keyframes christmas-button-glow { 0%,100% { box-shadow:0 0 0 1px #ffffff20,0 8px 24px #991b1b88,0 0 22px #dc262655; } 50% { box-shadow:0 0 0 2px #f5bd4f80,0 10px 30px #991b1b99,0 0 34px #ef444477; } }
+@keyframes christmas-spark { 0%,100% { opacity:.75; transform:scale(.92) rotate(0); } 50% { opacity:1; transform:scale(1.12) rotate(20deg); } }
+@media(max-width:767px) { .cch-public-content .home-christmas { padding-top:20px; } }
+@media(max-width:480px) { .home-christmas-highlight { gap:7px; padding:8px 10px; font-size:9px; letter-spacing:.08em; } }
+@media(prefers-reduced-motion:reduce) { .cch-public-content .home-christmas .hosting-hero-actions .cch-btn,.home-christmas-highlight__spark { animation:none; } }
+
+/* Hostinger-style horizontal expanding showcase cards with crawlable visible copy. */
+.cch-public-content .cch-expand-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.cch-public-content .cch-expand-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+.cch-public-content .cch-expand-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background-color: #091e3a;
+    background-image: linear-gradient(160deg, #0c274a 0%, #07172d 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 28px -12px rgba(7, 23, 45, 0.45);
+    color: #fff;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: flex-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.cch-public-content .cch-expand-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.22), transparent 52%);
+    opacity: 0.75;
+    transition: opacity 0.35s ease, background 0.35s ease;
+}
+.cch-public-content .cch-expand-card:focus-visible {
+    outline: 3px solid #f87171;
+    outline-offset: 2px;
+}
+.cch-public-content .cch-expand-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.cch-public-content .cch-expand-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.cch-public-content .cch-expand-arrow {
+    width: 2.125rem;
+    height: 2.125rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+.cch-public-content .cch-expand-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+.cch-public-content .cch-expand-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 1.125rem;
+    flex-shrink: 0;
+    transition: transform 0.35s ease, background-color 0.35s ease;
+}
+.cch-public-content .cch-expand-card h3 {
+    margin: 0;
+    color: #fff !important;
+    font-weight: 700;
+    line-height: 1.25 !important;
+}
+.cch-public-content .cch-expand-card p {
+    margin: 0;
+    color: #e2e8f0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.cch-public-content .cch-expand-watermark {
+    position: absolute;
+    right: -0.75rem;
+    bottom: -1rem;
+    z-index: 1;
+    pointer-events: none;
+    color: #fff;
+    opacity: 0.08;
+    font-size: 6.5rem;
+    line-height: 1;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cch-public-content .cch-expand-row:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active,
+.cch-public-content .cch-expand-row .cch-expand-card:hover,
+.cch-public-content .cch-expand-row .cch-expand-card:focus-visible {
+    background-color: #cf2334;
+    background-image: linear-gradient(135deg, #cf2334 0%, #b91c1c 100%);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 22px 46px -14px rgba(207, 35, 52, 0.55);
+    transform: translateY(-2px);
+}
+.cch-public-content .cch-expand-row:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active::before,
+.cch-public-content .cch-expand-row .cch-expand-card:hover::before,
+.cch-public-content .cch-expand-row .cch-expand-card:focus-visible::before {
+    background: radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.12), transparent 48%);
+    opacity: 1;
+}
+.cch-public-content .cch-expand-row:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active .cch-expand-arrow,
+.cch-public-content .cch-expand-row .cch-expand-card:hover .cch-expand-arrow,
+.cch-public-content .cch-expand-row .cch-expand-card:focus-visible .cch-expand-arrow {
+    background-color: rgba(0, 0, 0, 0.38);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translate(2px, -2px);
+}
+.cch-public-content .cch-expand-row:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active .cch-expand-icon,
+.cch-public-content .cch-expand-row .cch-expand-card:hover .cch-expand-icon,
+.cch-public-content .cch-expand-row .cch-expand-card:focus-visible .cch-expand-icon {
+    background-color: rgba(0, 0, 0, 0.35);
+    transform: scale(1.06);
+}
+.cch-public-content .cch-expand-row:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active .cch-expand-watermark,
+.cch-public-content .cch-expand-row .cch-expand-card:hover .cch-expand-watermark,
+.cch-public-content .cch-expand-row .cch-expand-card:focus-visible .cch-expand-watermark {
+    opacity: 0.18;
+    transform: scale(1.08) rotate(-5deg);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    .cch-public-content .cch-expand-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cch-public-content .cch-expand-row > .cch-expand-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+@media (min-width: 1024px) {
+    .cch-public-content .cch-expand-row {
+        display: flex;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    .cch-public-content .cch-expand-row.cch-expand-row--5 {
+        gap: 0.75rem;
+    }
+    .cch-public-content .cch-expand-card {
+        flex: 1 1 0%;
+        min-height: 315px;
+    }
+    .cch-public-content .cch-expand-row--5 .cch-expand-card {
+        min-height: 345px;
+        padding: 1.35rem;
+    }
+    .cch-public-content .cch-expand-row--5 .cch-expand-card h3 {
+        font-size: 1.1875rem !important;
+    }
+    .cch-public-content .cch-expand-row:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active,
+    .cch-public-content .cch-expand-row .cch-expand-card:hover,
+    .cch-public-content .cch-expand-row .cch-expand-card:focus-visible {
+        flex-grow: 2.25;
+    }
+    .cch-public-content .cch-expand-row--5:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active,
+    .cch-public-content .cch-expand-row--5 .cch-expand-card:hover,
+    .cch-public-content .cch-expand-row--5 .cch-expand-card:focus-visible {
+        flex-grow: 2.05;
+    }
+    .cch-public-content .cch-expand-row--5:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active h3,
+    .cch-public-content .cch-expand-row--5 .cch-expand-card:hover h3,
+    .cch-public-content .cch-expand-row--5 .cch-expand-card:focus-visible h3 {
+        font-size: 1.375rem !important;
+    }
+    .cch-public-content .cch-expand-row:not(:has(.cch-expand-card:hover)) .cch-expand-card.is-active p,
+    .cch-public-content .cch-expand-row .cch-expand-card:hover p,
+    .cch-public-content .cch-expand-row .cch-expand-card:focus-visible p {
+        font-size: 0.9375rem;
+        line-height: 1.65;
+        color: #fff;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cch-public-content .cch-expand-card,
+    .cch-public-content .cch-expand-card::before,
+    .cch-public-content .cch-expand-arrow,
+    .cch-public-content .cch-expand-icon,
+    .cch-public-content .cch-expand-watermark {
+        transition: none;
+    }
+}

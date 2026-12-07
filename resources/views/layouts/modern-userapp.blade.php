@@ -45,6 +45,7 @@
     <main class="cch-public-content {{ request()->routeIs('domain-name') ? 'cch-domain-page' : '' }}">{!! app(\App\Services\PublicPagePresentationService::class)->prepare((string) $slot) !!}</main>
     <link rel="stylesheet" href="{{ asset('css/public-page-consistency.css') }}?v={{ filemtime(public_path('css/public-page-consistency.css')) }}">
     <script src="{{ asset('js/public-page-contrast.js') }}?v=20261008-palette" defer></script>
+    <script src="{{ asset('js/expandable-showcase.js') }}?v={{ filemtime(public_path('js/expandable-showcase.js')) }}" defer></script>
 
     <link rel="stylesheet" href="{{ asset('css/shared-faq.css') }}?v=1">
     <script src="{{ asset('js/shared-faq.js') }}?v=1" defer></script>
