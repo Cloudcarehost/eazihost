@@ -220,7 +220,7 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
 /* Christmas homepage hero on a warm white canvas with cranberry accents. */
 .cch-public-content .home-christmas {
     background:#fffaf7 !important;
-    background-image:radial-gradient(ellipse at 82% 42%,rgba(190,24,48,.14) 0%,rgba(190,24,48,.06) 32%,transparent 66%),radial-gradient(circle at 4% 8%,rgba(22,101,52,.055) 0,transparent 22%),linear-gradient(120deg,#fffdfb 0%,#fff7f3 58%,#fff 100%) !important;
+    background-image:radial-gradient(circle at 4% 8%,rgba(22,101,52,.055) 0,transparent 22%),linear-gradient(120deg,#fffaf7 0%,#fffaf7 100%) !important;
     overflow:hidden;
     isolation:isolate;
 }
@@ -236,7 +236,7 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
 .cch-public-content .home-christmas .hosting-hero-actions .cch-btn { padding:.75rem 1.4rem; font-size:1rem; border-radius:.7rem; }
 .cch-public-content .home-christmas .hosting-hero-actions .cch-btn:hover { background:#991b2b !important; border-color:#f87171 !important; transform:translateY(-2px); box-shadow:0 10px 30px #991b1b99,0 0 34px #ef444477; }
 .home-christmas .home-hero-media { background:transparent; border:0; box-shadow:none; isolation:isolate; }
-.home-christmas .home-hero-media::before { content:""; position:absolute; z-index:0; inset:0; background:radial-gradient(ellipse at center,#fffaf7 0%,#fffaf7e8 50%,#fffaf7a8 70%,transparent 100%); pointer-events:none; }
+.home-christmas .home-hero-media::before { content:""; position:absolute; z-index:0; inset:5% 2%; border-radius:50%; background:radial-gradient(ellipse,#b91c320c 0%,#e8b95d0a 50%,transparent 76%); filter:blur(26px); pointer-events:none; }
 .home-christmas .home-hero-media > .absolute { display:none !important; }
 .home-christmas .home-hero-img {
     border:0 !important;
@@ -245,7 +245,8 @@ footer.site-brand-footer li:has(#email) > i { flex-shrink: 0; }
     animation:none;
     -webkit-mask-image:none;
     mask-image:none;
-    filter:none;
+    mix-blend-mode:multiply;
+    filter:drop-shadow(0 18px 28px rgba(91,25,25,.1));
 }
 @keyframes christmas-button-glow { 0%,100% { box-shadow:0 0 0 1px #ffffff20,0 8px 24px #991b1b88,0 0 22px #dc262655; } 50% { box-shadow:0 0 0 2px #f5bd4f80,0 10px 30px #991b1b99,0 0 34px #ef444477; } }
 @keyframes christmas-spark { 0%,100% { opacity:.75; transform:scale(.92) rotate(0); } 50% { opacity:1; transform:scale(1.12) rotate(20deg); } }

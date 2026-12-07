@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - staging     # auto deploy to staging on every push
+      - main        # auto deploy to production on every push
   workflow_dispatch:
     inputs:
       target:
@@ -39,7 +40,7 @@ jobs:
             echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Staging deploy finished OK"
 
   deploy-production:
-    if: github.event_name == 'workflow_dispatch' && inputs.target == 'production'
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
     runs-on: ubuntu-latest
     environment:
       name: production

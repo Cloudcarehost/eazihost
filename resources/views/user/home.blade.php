@@ -110,7 +110,7 @@
 
     .home-hero-media {
       width: 100%;
-      max-width: 22rem;
+      max-width: 28rem;
       margin-inline: auto;
     }
 
@@ -130,13 +130,13 @@
 
     @media (min-width: 640px) {
       .home-hero-media {
-        max-width: 32rem;
+        max-width: 38rem;
       }
     }
 
     @media (min-width: 768px) {
       .home-hero-media {
-        max-width: 38rem;
+        max-width: 44rem;
       }
     }
 
@@ -149,7 +149,7 @@
 
     @media (min-width: 1280px) {
       .home-hero-media {
-        max-width: 42rem;
+        max-width: 48rem;
         margin-left: auto;
       }
     }
