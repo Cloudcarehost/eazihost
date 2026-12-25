@@ -7,14 +7,15 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ \App\Support\CanonicalUrl::forRequest(request(), $meta['canonical'] ?? null) }}">
-    <title>@yield('title', 'Cloud Care Host')</title>
+    <title>@yield('title', 'EaziHost')</title>
     <meta name="description"
-        content="@yield('meta_description', 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.')">
-    <meta name="author" content="@yield('meta_author', 'Cloud Care Host')">
-    <meta name="title" content="@yield('meta_title', 'Cloud Care Host')">
+        content="@yield('meta_description', 'EaziHost provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with EaziHost.')">
+    <meta name="author" content="@yield('meta_author', 'EaziHost')">
+    <meta name="title" content="@yield('meta_title', 'EaziHost')">
     <!-- Favicon -->
     @include('partials.social-image')
-    <link rel="icon" href="{{ asset('images/fevicon new 1.png') }}?v={{ time() }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/eazihost-favicon.svg') }}?v={{ filemtime(public_path('images/eazihost-favicon.svg')) }}" type="image/svg+xml">
+    <link rel="alternate icon" href="{{ asset('images/eazihost-favicon.png') }}?v={{ filemtime(public_path('images/eazihost-favicon.png')) }}" type="image/png">
 
     <!-- Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -30,7 +31,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         /* ============================================
-           CloudCareHost Dark Theme Design System
+           EaziHost Dark Theme Design System
            ============================================ */
 
         :root {

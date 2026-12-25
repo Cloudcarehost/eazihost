@@ -18,7 +18,7 @@
                 <div>
                     <div
                         class="text-xl sm:text-2xl leading-none font-extrabold font-montserrat bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                        CloudCare
+                        Eazi
                     </div>
                     <div class="text-[10px] sm:text-sm tracking-widest text-gray-500 font-medium font-montserrat uppercase">
                         Host
@@ -211,7 +211,7 @@
                                 </div>
                                 <div>
                                     <div class="font-medium group-hover/item:text-indigo-400">About Us</div>
-                                    <div class="text-xs text-gray-500 mt-1">Learn about CloudCareHost</div>
+                                    <div class="text-xs text-gray-500 mt-1">Learn about EaziHost</div>
                                 </div>
                             </a>
                         </div>
@@ -423,7 +423,7 @@
                                 <i class="fas fa-info-circle text-indigo-500/60 mt-1 mr-3 w-4"></i>
                                 <div>
                                     <div>About Us</div>
-                                    <div class="text-xs text-gray-600 mt-0.5">Learn about CloudCareHost</div>
+                                    <div class="text-xs text-gray-600 mt-0.5">Learn about EaziHost</div>
                                 </div>
                             </a>
                         </li>

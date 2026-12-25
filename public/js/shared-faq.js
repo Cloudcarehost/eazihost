@@ -1,6 +1,7 @@
 // Normalize public FAQ content to the same native disclosure layout.
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.cch-public-content section').forEach(section => {
+        if (section.closest('.ho-page')) return;
         const heading = section.querySelector('h2');
         if (!heading || !/frequently asked|\bfaq\b/i.test(heading.textContent)) return;
         const entries = [];

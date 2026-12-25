@@ -2,7 +2,7 @@
     $articleUrl = \App\Support\CanonicalUrl::forRequest(request());
     $articleOrigin = rtrim(\App\Support\CanonicalUrl::forRequest(request(), '/'), '/');
     $articleImage = app(\App\Services\HeroImageService::class)->resolve(
-        '<section><img src="'.e($article->thumbnail ? asset($article->thumbnail) : asset('images/cloudcarehost-logo.jpeg')).'"></section>', request()
+        '<section><img src="'.e($article->thumbnail ? asset($article->thumbnail) : asset('images/eazihost-logo.png')).'"></section>', request()
     );
     $articleSchema = [
         '@context' => 'https://schema.org', '@type' => $articleType, '@id' => $articleUrl.'#article',
@@ -11,7 +11,7 @@
         'mainEntityOfPage' => ['@id' => $articleUrl.'#webpage'], 'inLanguage' => 'en-US',
         'image' => [$articleImage],
         'author' => ['@type' => optional($article->user)->name ? 'Person' : 'Organization',
-            'name' => optional($article->user)->name ?: 'CloudCareHost'],
+            'name' => optional($article->user)->name ?: 'EaziHost'],
         'publisher' => ['@id' => $articleOrigin.'/#organization'],
     ];
     if ($article->published_at) $articleSchema['datePublished'] = $article->published_at->toIso8601String();

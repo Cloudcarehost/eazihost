@@ -18,7 +18,21 @@ class NormalizeRequestUrl
     {
         // 1. Force the root URL to the request origin without /public.
         // This ensures route(), url(), asset(), and paginators never generate URLs with /public.
-        $host = $request->getSchemeAndHttpHost();
+        // Honor HTTPS forwarded by loopback reverse proxies/tunnels (e.g. cloudflared/ssh tunnels).
+        $scheme = $request->getScheme();
+        $httpHost = $request->getHttpHost();
+        $remoteAddr = (string) $request->server('REMOTE_ADDR');
+        $isHttpsTunnelHost = str_ends_with($httpHost, '.lhr.life')
+            || str_ends_with($httpHost, '.trycloudflare.com')
+            || str_ends_with($httpHost, '.serveousercontent.com')
+            || str_ends_with($httpHost, '.serveo.net')
+            || str_ends_with($httpHost, '.ngrok-free.app');
+        if (in_array($remoteAddr, ['127.0.0.1', '::1'], true)
+            && (strtolower((string) $request->header('X-Forwarded-Proto')) === 'https' || $isHttpsTunnelHost)) {
+            $scheme = 'https';
+            URL::forceScheme('https');
+        }
+        $host = $scheme . '://' . $httpHost;
         URL::forceRootUrl($host);
 
         // Only redirect idempotent GET and HEAD requests.

@@ -8,9 +8,9 @@
         @if($content->thumbnail)
             <img src="{{ asset($content->thumbnail) }}" alt="{{ $content->title }}" class="h-48 w-full object-cover" loading="lazy"
                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-            <div class="hidden flex h-48 items-end bg-gradient-to-br from-blue-700 via-sky-500 to-cyan-300 p-6" role="img" aria-label="{{ $content->title }} — article thumbnail unavailable"><span class="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-900">CloudCareHost</span></div>
+            <div class="hidden flex h-48 items-end bg-gradient-to-br from-[#262626] via-[#1e1e1e] to-[#0a0a0a] p-6" role="img" aria-label="{{ $content->title }} — article thumbnail unavailable"><span class="rounded-full bg-[#caf355] px-3 py-1 text-xs font-bold text-[#262626]">EaziHost</span></div>
         @else
-            <div class="flex h-48 items-end bg-gradient-to-br from-blue-700 via-sky-500 to-cyan-300 p-6"><span class="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-900">CloudCareHost</span></div>
+            <div class="flex h-48 items-end bg-gradient-to-br from-[#262626] via-[#1e1e1e] to-[#0a0a0a] p-6"><span class="rounded-full bg-[#caf355] px-3 py-1 text-xs font-bold text-[#262626]">EaziHost</span></div>
         @endif
     </a>
     <div class="flex flex-1 flex-col p-6">

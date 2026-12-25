@@ -1,130 +1,400 @@
-@php 
-$startingPrice = null; 
-$maxDiscount = 0; 
-$currencyPrefix = '$'; 
-foreach($data as $plan) { 
-    $price = null; 
-    $discount = 0; 
-    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { 
-        $price = $plan->usd_triennially / 36; 
-        $discount = $plan->usd_discounted_triennially ?? 0; 
-    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { 
-        $price = $plan->usd_biennially / 24; 
-        $discount = $plan->usd_discounted_biennially ?? 0; 
-    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { 
-        $price = $plan->usd_annually / 12; 
-        $discount = $plan->usd_discounted_annually ?? 0; 
-    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) { 
-        $price = $plan->usd_semiannually / 6; 
-        $discount = $plan->usd_discounted_semiannually ?? 0; 
-    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) { 
-        $price = $plan->usd_quarterly / 3; 
-        $discount = $plan->usd_discounted_quaterly ?? 0; 
-    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { 
-        $price = $plan->usd_monthly; 
-        $discount = 0; 
-    } 
-    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { 
-        $startingPrice = $price; 
-        $maxDiscount = $discount; 
-        $currencyPrefix = $plan->usd_prefix; 
-    } 
-} 
+@php
+$startingPrice = null;
+$originalStartingPrice = null;
+$maxDiscount = 0;
+$currencyPrefix = '$';
+foreach ($data as $plan) {
+    $price = null;
+    $discount = 0;
+    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
+        $price = $plan->usd_triennially / 36;
+        $discount = $plan->usd_discounted_triennially ?? 0;
+    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
+        $price = $plan->usd_biennially / 24;
+        $discount = $plan->usd_discounted_biennially ?? 0;
+    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
+        $price = $plan->usd_annually / 12;
+        $discount = $plan->usd_discounted_annually ?? 0;
+    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) {
+        $price = $plan->usd_semiannually / 6;
+        $discount = $plan->usd_discounted_semiannually ?? 0;
+    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) {
+        $price = $plan->usd_quarterly / 3;
+        $discount = $plan->usd_discounted_quaterly ?? 0;
+    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
+        $price = $plan->usd_monthly;
+        $discount = $plan->usd_discounted_monthly ?? 0;
+    }
+    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
+        $startingPrice = $price;
+        $originalStartingPrice = isset($plan->usd_monthly) && $plan->usd_monthly > $price ? (float) $plan->usd_monthly : null;
+        $maxDiscount = $discount;
+        $currencyPrefix = $plan->usd_prefix ?? '$';
+    }
+}
 @endphp
+
 <x-hosting-layout title="Node.js Hosting | Build, Deploy & Grow" description="Developer-friendly Node.js hosting with NVMe storage, npm support, SSL, flexible resources, and 24/7 technical assistance.">
 <!-- cch-page-presentation:v2 -->
 @section('title', 'Node.js Hosting | Deploy Faster, Build Without Limits')
-@section('meta_description', 'Launch Node.js apps with optimized hosting, npm support, flexible resources, free SSL and 24/7 support from CloudCareHost.')
+@section('meta_description', 'Launch Node.js apps with optimized hosting, npm support, flexible resources, free SSL and 24/7 support from EaziHost.')
 @section('meta_keywords', 'node.js hosting, node.js server hosting, scalable node hosting, deploy node apps')
-<link rel="stylesheet" href="{{ asset('css/nodejs-premium.css') }}?v=4">
-<div class="nj-page">
-  <section class="nj-hero" aria-labelledby="nodejs-title">
-    <div class="nj-wrap nj-hero-grid">
-      <div class="hosting-hero-copy text-left">
-        <span class="nj-kicker">Node.js hosting built for developers</span>
-        <h1 id="nodejs-title">Fast, Reliable <br><em>Node.js Hosting</em></h1>
-        <p class="nj-lead">Deploy and run Node.js apps, APIs, and real-time applications on a hosting environment built for speed, stability, and easy management.</p>
-        <div class="hosting-hero-actions nj-hero-actions justify-center"><a href="#plansData" class="nj-btn">Get Started <span aria-hidden="true">↗</span></a><a href="#nodejs-deploy" class="nj-btn nj-btn-outline">See how deployment works</a></div>
-        @if($startingPrice !== null)
-        <p class="nj-starting">Starting from <strong>{!! $currencyPrefix !!}{{ number_format($startingPrice, 2) }}</strong> /mo @if($maxDiscount > 0)<span class="nj-save">Save {{ (int) round($maxDiscount) }}%</span>@endif</p>
-        @endif
-      </div>
-      <div class="nj-hero-art">
-        <img src="{{ asset('images/nodejs-human-hero-v2.webp') }}" srcset="{{ asset('images/nodejs-human-hero-v2.webp') }} 800w, {{ asset('images/nodejs-human-hero-v2@2x.webp') }} 1600w" sizes="(min-width: 1920px) 680px, (min-width: 1024px) 580px, (min-width: 768px) 48vw, 92vw" width="1600" height="1200" alt="Developer working on a Node.js application at his laptop" loading="eager" fetchpriority="high" decoding="async">
-        <p class="nj-art-caption"><span>Node.js / npm / your next application</span><span>Built around your workflow.</span></p>
+
+<div class="ho-page bg-white text-[#262626]">
+
+  {{-- 1. HERO SECTION --}}
+  <section class="pt-6 pb-12 md:pt-10 lg:pt-[72px] md:pb-[64px] bg-white">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <div class="lg:col-span-6 flex flex-col items-start gap-5">
+          <span class="ho-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#262626]"></span>
+            Node.js Hosting Built for Developers
+          </span>
+
+          <h1 class="text-[#262626] m-0 font-medium text-[38px] sm:text-[46px] xl:text-[54px] leading-[1.18] tracking-[-0.015em]">
+            Fast, Reliable <span class="ho-ai-gradient-strong font-bold">Node.js Hosting</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#555555] leading-relaxed max-w-2xl">
+            Deploy server-side JavaScript apps, REST APIs, Express backends, and real-time services with selectable Node.js versions, npm support, SSH access, free SSL, and NVMe SSD speed.
+          </p>
+
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl text-sm font-medium text-[#262626]">
+            <li class="flex items-center gap-2.5 bg-[#f7f7f7] px-3.5 py-2.5 rounded-xl border border-[rgba(32,32,32,0.06)]">
+              <i class="fas fa-check-circle text-[#3e6b03]"></i>
+              <span>Multiple Node.js Versions</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-[#f7f7f7] px-3.5 py-2.5 rounded-xl border border-[rgba(32,32,32,0.06)]">
+              <i class="fas fa-check-circle text-[#3e6b03]"></i>
+              <span>npm, SSH &amp; Git Workflows</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-[#f7f7f7] px-3.5 py-2.5 rounded-xl border border-[rgba(32,32,32,0.06)]">
+              <i class="fas fa-check-circle text-[#3e6b03]"></i>
+              <span>NVMe SSD + Env Variables</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-[#f7f7f7] px-3.5 py-2.5 rounded-xl border border-[rgba(32,32,32,0.06)]">
+              <i class="fas fa-check-circle text-[#3e6b03]"></i>
+              <span>Free SSL &amp; 24/7 Support</span>
+            </li>
+          </ul>
+
+          @if($startingPrice !== null)
+          <div data-hosting-starting-price="true" class="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1">
+            <span class="text-sm font-medium text-[#555555]">Starting from</span>
+            @if($originalStartingPrice !== null)
+              <span class="text-sm text-[#757575] line-through">{!! $currencyPrefix !!}{{ number_format($originalStartingPrice, 2) }}</span>
+            @endif
+            <div class="hero-price-container flex items-baseline gap-0.5">
+              <span class="hero-currency text-2xl sm:text-3xl font-bold text-[#262626]">{!! $currencyPrefix !!}</span><span class="hero-price text-2xl sm:text-3xl font-bold text-[#262626]" data-starting-price-amount>{{ number_format($startingPrice, 2) }}</span><span class="text-sm font-medium text-[#555555]">/mo</span>
+            </div>
+            <div class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center gap-1" data-starting-price-saving>
+              Save <span class="hero-discount-percent">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
+            </div>
+          </div>
+          @endif
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#plansData" class="ho-btn-lime">View Node.js Plans</a>
+            <a href="#node-workbench" class="ho-btn-ghost">Explore Runtime Tools</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-[28px] bg-gradient-to-br from-[#f8faee] via-[#f7f7f7] to-[#eef5dc] border border-[rgba(32,32,32,0.06)] p-5 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.06)] overflow-hidden">
+            <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#caf355]/30 blur-3xl" aria-hidden="true"></div>
+
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div class="inline-flex items-center gap-2 bg-[#262626] text-white rounded-xl px-3.5 py-2 text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#caf355]"></span>
+                Production Node.js + npm Stack
+              </div>
+              <div class="inline-flex items-center gap-2 bg-white rounded-xl px-3 py-1.5 text-xs font-semibold text-[#262626] border border-[rgba(32,32,32,0.08)]">
+                <span class="w-2 h-2 rounded-full bg-[#23BA3A] ho-pulse-dot"></span>
+                99.9% Uptime SLA
+              </div>
+            </div>
+
+            <div class="relative z-10 overflow-hidden rounded-2xl bg-[#0a0a0a] border border-white/10">
+              <img src="{{ asset('images/nodejs-premium-hero.webp') }}"
+                   alt="Developer launching Node.js applications on EaziHost"
+                   class="w-full h-auto object-cover" loading="eager" decoding="async" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
-  <div class="nj-trust"><div class="nj-wrap"><ul class="nj-trust-list">
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Node.js & npm ready</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Fast NVMe storage</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>SSL protection included</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>24/7 technical support</li>
-  </ul></div></div>
-  <section class="nj-section nj-soft" id="plansData" aria-labelledby="nodejs-plans-title">
-    <div class="nj-wrap">
-      <div class="nj-section-head"><div><span class="nj-kicker">Find your foundation</span><h2 id="nodejs-plans-title" class="nj-title">Choose the Right Node.js Hosting Plan</h2></div><p class="nj-lead">Choose a Node.js hosting plan with the resources to power your application today and scale effortlessly tomorrow.</p></div>
-      <div id="plans" class="flex justify-center mb-8"><div class="billing-toggle-dark">@include('components.billing-cycle-buttons')</div></div>
+
+  {{-- 2. COMPACT TRUST STRIP --}}
+  <section class="bg-[#f7f7f7] border-y border-[rgba(32,32,32,0.06)] py-5">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm font-semibold text-[#262626]">
+        <div class="flex items-center justify-center gap-2.5 py-2"><i class="fab fa-node-js text-[#3e6b03]"></i><span>Version Switching</span></div>
+        <div class="flex items-center justify-center gap-2.5 py-2"><i class="fas fa-terminal text-[#3e6b03]"></i><span>npm &amp; SSH Ready</span></div>
+        <div class="flex items-center justify-center gap-2.5 py-2"><i class="fas fa-bolt text-[#3e6b03]"></i><span>NVMe SSD Storage</span></div>
+        <div class="flex items-center justify-center gap-2.5 py-2"><i class="fas fa-shield-alt text-[#3e6b03]"></i><span>Free SSL &amp; DDoS Guard</span></div>
+      </div>
+    </div>
+  </section>
+
+  {{-- 3. PLANS & PRICING SECTION --}}
+  <section id="plansData" class="ho-plans-section py-16 lg:py-24 bg-white">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="ho-kicker inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">Node.js Plans</span>
+        <h2 class="text-3xl md:text-4xl lg:text-[44px] font-medium text-[#262626] leading-tight mb-4">Choose the Right Node.js Hosting Plan</h2>
+        <p class="text-base sm:text-lg text-[#555555]">Pick resources sized for APIs, Express apps, SaaS prototypes, or full production backends.</p>
+      </div>
+
+      <div id="plans" class="flex justify-center mb-12">
+        <div class="billing-toggle-dark flex flex-wrap justify-center p-1.5 gap-1.5 max-w-full">
+          @include('components.billing-cycle-buttons')
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-@foreach($data as $plan)
-<div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
-    @if(!empty($plan->is_featured) && !empty($plan->badge_text))
-    <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-sky-500/30">{{ $plan->badge_text }}</span></div>
-    @endif
-    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
-    <div class="plan-price-row">
-        <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
-    </div>
-    <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
-    <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
-    <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
-    <ul class="text-left space-y-4 mb-8 flex-1">
-        @php
-            $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
-        @endphp
-        @if(is_array($features))
-            @foreach($features as $feature)
-            <li><i class="fas fa-check text-green-500 mr-2"></i> {{ $feature }}</li>
-            @endforeach
-        @endif
-    </ul>
-
-    <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="plan-select-link w-full clay-btn py-4 text-white">
-        Select Plan
-    </a>
-</div>
-@endforeach
+        @foreach($data as $plan)
+        <div class="plan-card flex flex-col relative h-full" data-plan="{{ $plan->slug2 ?? '' }}">
+          @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+          <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
+            <span class="text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md">{{ $plan->badge_text }}</span>
+          </div>
+          @endif
+          <h3 class="mb-2">{{ $plan->name }}</h3>
+          <div class="plan-price-row">
+            <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
+          </div>
+          <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
+          <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+          <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
+          <ul class="text-left space-y-3 mb-8 flex-1">
+            @php
+              $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
+            @endphp
+            @if(is_array($features))
+              @foreach($features as $feature)
+              <li class="flex items-start gap-2.5"><i class="fas fa-check mt-1 shrink-0"></i><span>{{ $feature }}</span></li>
+              @endforeach
+            @endif
+          </ul>
+          <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="plan-select-link w-full inline-flex items-center justify-center">Select Plan</a>
+        </div>
+        @endforeach
       </div>
-      <p class="plan-note">Prices shown are monthly equivalents for the selected billing period. Review each plan’s resources and renewal terms before ordering.</p>
     </div>
   </section>
-<section class="nj-section nj-content-section nj-definition" id="nj-content-0" aria-labelledby="nj-content-0-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Understand Node.js hosting</span><h2 class="nj-title" id="nj-content-0-title">What Is Node.js Hosting?</h2><p class="nj-lead">Node.js hosting is a web hosting environment optimized for running Node.js applications, including websites, APIs, and real-time apps. Unlike traditional hosting, it supports Node.js runtime requirements and server-side JavaScript.</p></div><div class="nj-request-flow" aria-label="Request travels from browser to Node.js runtime to application"><div class="nj-flow-browser"><span class="nj-window-dots" aria-hidden="true">● ● ●</span><span class="nj-flow-url">your-app.com</span><strong>Browser request</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></div><span class="nj-flow-connection" aria-hidden="true"></span><div class="nj-flow-runtime"><span class="nj-hex-mark" aria-hidden="true">JS</span><strong>Node.js runtime</strong><small>Server-side JavaScript</small></div><span class="nj-flow-connection" aria-hidden="true"></span><div class="nj-flow-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg><strong>Your application</strong><small>Websites · APIs · real-time</small></div></div></div></section>
-<section class="nj-section nj-content-section nj-benefits" id="nj-content-1" aria-labelledby="nj-content-1-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Built for your applications</span><h2 class="nj-title" id="nj-content-1-title">Why Choose Node.js Hosting for Your Applications?</h2><p class="nj-lead">Node.js gives developers the flexibility to build everything from lightweight APIs to data-driven platforms and real-time applications. The right hosting environment makes it easier to deploy those applications, manage their runtime, and keep them ready for users.</p></div><div class="nj-benefit-path"><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><div><h3>Run Node.js Applications in a Production Environment</h3><p>Move Node.js projects beyond local development and run them in a hosting environment built for live applications. Get the server environment needed to keep websites, APIs, and backend services accessible to users.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg></span><div><h3>Choose the Node.js Version Your Application Needs</h3><p>Different applications can depend on different Node.js releases. Version flexibility helps developers select the runtime their project requires and maintain compatibility with its frameworks, packages, and dependencies.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg></span><div><h3>Deploy npm-Based Applications Easily</h3><p>Node.js projects often rely on npm packages for essential functionality. A suitable hosting environment makes it easier to install dependencies, manage packages, and get npm-based applications ready for deployment.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span><div><h3>Host APIs and Backend Applications</h3><p>Node.js is well suited to backend development, from REST APIs and authentication services to application logic and database-driven systems. Host the backend services that power modern websites and applications from one environment.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Support Real-Time Applications</h3><p>Applications that depend on live communication need more than traditional request-and-response hosting. Node.js works well for real-time experiences such as chat platforms, notifications, collaboration tools, and live dashboards.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg></span><div><h3>Scale as Your Application Grows</h3><p>As an application attracts more users and handles more requests, its hosting needs can change. Starting with a plan that matches current requirements and moving to additional resources when needed helps keep growth manageable.</p></div></article></div></div></section>
-<section class="nj-section nj-content-section nj-toolkit" id="nj-content-2" aria-labelledby="nj-content-2-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Your Node.js toolkit</span><h2 class="nj-title" id="nj-content-2-title">Everything You Need for Node.js Hosting</h2><p class="nj-lead">From choosing the right runtime to managing application dependencies, CloudCareHost provides the essentials needed to deploy and manage Node.js applications with less friction.</p></div><div class="nj-tool-cabinet"><div class="nj-tool-column"><h3 class="nj-tool-label">Your runtime</h3><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><div><h3>Multiple Node.js Versions</h3><p>Choose the Node.js version your application requires for better compatibility with its frameworks, packages, and existing code.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg></span><div><h3>npm &amp; Package Management</h3><p>Install and manage the npm packages your application depends on, making it easier to set up projects and keep their dependencies organized.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg></span><div><h3>Application &amp; Process Management</h3><p>Manage your Node.js applications and their running processes from a practical hosting environment, making everyday administration easier.</p></div></article></div><div class="nj-tool-column"><h3 class="nj-tool-label">Your infrastructure</h3><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg></span><div><h3>High-Performance NVMe Storage</h3><p>NVMe storage helps applications access files and data quickly, creating a responsive foundation for Node.js projects and their supporting workloads.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span><div><h3>Powerful CPU &amp; RAM Resources</h3><p>Get the processing power and memory your application needs to handle its workloads smoothly, whether it is serving web requests, running APIs, or processing application logic.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><div><h3>Database Support</h3><p>Connect your Node.js applications with the databases they need to store, retrieve, and manage application data.</p></div></article></div><div class="nj-tool-column"><h3 class="nj-tool-label">Your peace of mind</h3><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>SSL Certificate Included</h3><p>Protect data exchanged between your application and its visitors with an included SSL certificate, while giving users a secure browsing experience.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg></span><div><h3>Developer-Friendly Environment</h3><p>Work in an environment designed around the needs of modern developers, with the tools and flexibility required to deploy and manage Node.js projects.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg></span><div><h3>24/7 Expert Support</h3><p>Get assistance whenever hosting-related questions or technical issues arise, so development does not have to stop when something needs attention.</p></div></article></div></div></div></section>
-<section class="nj-section nj-content-section nj-performance" id="nj-content-3" aria-labelledby="nj-content-3-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Performance that keeps up</span><h2 class="nj-title" id="nj-content-3-title">Built for Fast Node.js Application Performance</h2><p class="nj-lead">A Node.js application needs more than a compatible runtime. Its hosting infrastructure also plays a role in how quickly it can process requests, access data, and respond to users. CloudCareHost combines performance-focused resources to give applications a solid foundation for everyday workloads.</p></div><div class="nj-performance-stack"><article><span class="nj-performance-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><div><h3>High-Speed NVMe Storage</h3><p>Fast NVMe storage reduces the time applications spend accessing files and data, helping create a more responsive hosting environment.</p></div><span class="nj-performance-arrow" aria-hidden="true">↗</span></article><article><span class="nj-performance-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg></span><div><h3>Optimized Server Infrastructure</h3><p>Run applications on infrastructure configured to deliver consistent performance for modern Node.js workloads.</p></div><span class="nj-performance-arrow" aria-hidden="true">↗</span></article><article><span class="nj-performance-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg></span><div><h3>Dedicated CPU &amp; RAM Resources</h3><p>More predictable access to CPU and memory gives applications the resources they need to handle processing demands without relying solely on shared capacity.</p></div><span class="nj-performance-arrow" aria-hidden="true">↗</span></article><article><span class="nj-performance-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span><div><h3>Low-Latency Network Connectivity</h3><p>Efficient network connectivity helps requests travel between applications and users with less delay, which matters for APIs, interactive applications, and real-time experiences.</p></div><span class="nj-performance-arrow" aria-hidden="true">↗</span></article><article><span class="nj-performance-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Reliable Server Uptime</h3><p>Keep applications available for customers and users with infrastructure built around dependable server operation and consistent availability.</p></div><span class="nj-performance-arrow" aria-hidden="true">↗</span></article></div></div></section>
-<section class="nj-section nj-content-section nj-workspace" id="nj-content-4" aria-labelledby="nj-content-4-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">A developer-friendly workspace</span><h2 class="nj-title" id="nj-content-4-title">A Node.js Hosting Environment Built for Developers</h2><p class="nj-lead">A good Node.js hosting environment should make deployment feel straightforward, not like a server administration project. CloudCareHost provides the core environment developers need to move Node.js applications from development to production and keep them manageable after launch.</p></div><div class="nj-workbench"><div class="nj-workbench-top"><span class="nj-window-dots" aria-hidden="true">● ● ●</span><span>Application workspace</span><small>Developer essentials</small></div><div class="nj-workbench-body"><div class="nj-workbench-nav" role="tablist" aria-label="Developer features" aria-orientation="vertical"><button type="button" role="tab" id="nj-dev-tab-0" aria-controls="nj-dev-panel-0" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg><span>Node.js Runtime</span></button><button type="button" role="tab" id="nj-dev-tab-1" aria-controls="nj-dev-panel-1" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg><span>npm Package Management</span></button><button type="button" role="tab" id="nj-dev-tab-2" aria-controls="nj-dev-panel-2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg><span>Environment Variables</span></button><button type="button" role="tab" id="nj-dev-tab-3" aria-controls="nj-dev-panel-3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><span>SSH Access</span></button><button type="button" role="tab" id="nj-dev-tab-4" aria-controls="nj-dev-panel-4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg><span>Git &amp; Deployment</span></button><button type="button" role="tab" id="nj-dev-tab-5" aria-controls="nj-dev-panel-5" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg><span>Application Startup</span></button><button type="button" role="tab" id="nj-dev-tab-6" aria-controls="nj-dev-panel-6" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg><span>Process Management</span></button><button type="button" role="tab" id="nj-dev-tab-7" aria-controls="nj-dev-panel-7" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg><span>Port Configuration</span></button><button type="button" role="tab" id="nj-dev-tab-8" aria-controls="nj-dev-panel-8" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg><span>Database Connection</span></button><button type="button" role="tab" id="nj-dev-tab-9" aria-controls="nj-dev-panel-9" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><span>Logs &amp; Troubleshooting</span></button></div><div class="nj-workbench-panels"><div role="tabpanel" id="nj-dev-panel-0" aria-labelledby="nj-dev-tab-0" tabindex="0" ><span class="nj-workbench-file">Node.js Runtime</span><h3>Node.js Runtime</h3><p>Run applications using the Node.js runtime version required by the project, helping maintain compatibility with the application&#x27;s code and dependencies.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>node --version</code></div></div><div role="tabpanel" id="nj-dev-panel-1" aria-labelledby="nj-dev-tab-1" tabindex="0" hidden><span class="nj-workbench-file">npm Package Management</span><h3>npm Package Management</h3><p>Use npm to install, update, and manage the packages your application relies on.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>npm install</code></div></div><div role="tabpanel" id="nj-dev-panel-2" aria-labelledby="nj-dev-tab-2" tabindex="0" hidden><span class="nj-workbench-file">Environment Variables</span><h3>Environment Variables</h3><p>Configure application settings such as API keys, database credentials, and other environment-specific values without hard-coding them into the application.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>NODE_ENV=production</code></div></div><div role="tabpanel" id="nj-dev-panel-3" aria-labelledby="nj-dev-tab-3" tabindex="0" hidden><span class="nj-workbench-file">SSH Access</span><h3>SSH Access</h3><p>Access the hosting environment through SSH when available, giving developers a convenient way to perform command-line tasks and manage their applications.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>ssh user@your-server</code></div></div><div role="tabpanel" id="nj-dev-panel-4" aria-labelledby="nj-dev-tab-4" tabindex="0" hidden><span class="nj-workbench-file">Git &amp; Deployment</span><h3>Git &amp; Deployment</h3><p>Connect a Git-based workflow when supported to make application updates and deployments more organized and developer-friendly.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>git pull</code></div></div><div role="tabpanel" id="nj-dev-panel-5" aria-labelledby="nj-dev-tab-5" tabindex="0" hidden><span class="nj-workbench-file">Application Startup</span><h3>Application Startup</h3><p>Define the command your Node.js application uses to start, making it easier to get the project running after deployment or a restart.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>npm start</code></div></div><div role="tabpanel" id="nj-dev-panel-6" aria-labelledby="nj-dev-tab-6" tabindex="0" hidden><span class="nj-workbench-file">Process Management</span><h3>Process Management</h3><p>Manage running application processes so Node.js services can remain active and easier to maintain.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>Application processes</code></div></div><div role="tabpanel" id="nj-dev-panel-7" aria-labelledby="nj-dev-tab-7" tabindex="0" hidden><span class="nj-workbench-file">Port Configuration</span><h3>Port Configuration</h3><p>Configure the application environment around the port used by the Node.js application, helping requests reach the correct service.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>PORT=3000</code></div></div><div role="tabpanel" id="nj-dev-panel-8" aria-labelledby="nj-dev-tab-8" tabindex="0" hidden><span class="nj-workbench-file">Database Connection</span><h3>Database Connection</h3><p>Connect applications to their required database and provide the backend data access needed for dynamic websites, APIs, and web applications.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>Database connection settings</code></div></div><div role="tabpanel" id="nj-dev-panel-9" aria-labelledby="nj-dev-tab-9" tabindex="0" hidden><span class="nj-workbench-file">Logs &amp; Troubleshooting</span><h3>Logs &amp; Troubleshooting</h3><p>Review application and server logs to identify errors, investigate unexpected behavior, and troubleshoot issues more efficiently.</p><div class="nj-code-sample"><small>Illustrative workflow</small><code>Application logs</code></div></div></div></div></div></div></section>
-<section class="nj-section nj-content-section nj-launch" id="nodejs-deploy" aria-labelledby="nodejs-deploy-title"><div class="nj-wrap"><div class="nj-content-head"><h2 class="nj-title" id="nodejs-deploy-title">How to Deploy a Node.js Application</h2><p class="nj-lead">Deploying a Node.js application involves preparing the hosting environment, uploading the project, installing its dependencies, and configuring how the application should run. The exact steps can vary depending on the hosting setup, but the process generally follows these steps:</p></div><ol class="nj-launch-track"><li><span class="nj-launch-count" aria-hidden="true">01</span><h3>Choose a Node.js Hosting Plan</h3><p>Select a plan with enough CPU, RAM, storage, and other resources for the application&#x27;s current workload.</p></li><li><span class="nj-launch-count" aria-hidden="true">02</span><h3>Upload or Connect Your Application</h3><p>Upload the Node.js project to the hosting account or connect it through an available Git-based deployment method.</p></li><li><span class="nj-launch-count" aria-hidden="true">03</span><h3>Select the Required Node.js Version</h3><p>Choose the Node.js runtime version that matches the application&#x27;s requirements and dependencies.</p></li><li><span class="nj-launch-count" aria-hidden="true">04</span><h3>Install npm Dependencies</h3><p>Install the packages listed in the project&#x27;s package.json file so the application has everything it needs to run.</p></li><li><span class="nj-launch-count" aria-hidden="true">05</span><h3>Configure Environment Variables</h3><p>Add required configuration values such as database credentials, API keys, application settings, and other environment-specific variables.</p></li><li><span class="nj-launch-count" aria-hidden="true">06</span><h3>Set the Application Startup Command</h3><p>Specify the command used to start the application, such as the project&#x27;s configured npm start script.</p></li><li><span class="nj-launch-count" aria-hidden="true">07</span><h3>Connect Your Domain</h3><p>Point the desired domain or subdomain to the Node.js application so visitors can access it through a familiar web address.</p></li><li><span class="nj-launch-count" aria-hidden="true">08</span><h3>Test &amp; Launch Your Application</h3><p>Check the application, review the logs if needed, and verify that pages, APIs, database connections, and other essential functions work as expected before going live.</p></li></ol></div></section>
-<section class="nj-section nj-content-section nj-projects" id="nj-content-6" aria-labelledby="nj-content-6-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Built for your next project</span><h2 class="nj-title" id="nj-content-6-title">What Can You Host With Node.js Hosting?</h2><p class="nj-lead">Node.js is more than a runtime for building websites. Its event-driven architecture makes it a practical choice for applications that need responsive backends, API connectivity, live interactions, or frequent data exchange. With CloudCareHost, developers can host a wide range of Node.js-powered projects in one environment.</p></div><div class="nj-project-library"><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg><span aria-hidden="true">app.js</span></div><h3>Node.js Web Applications</h3><p>Build and host dynamic web applications that use JavaScript on both the frontend and backend. Node.js can handle application logic, user requests, database interactions, and other server-side tasks.</p></article><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg><span aria-hidden="true">/api</span></div><h3>REST APIs</h3><p>Create and host REST APIs that connect websites, mobile apps, dashboards, and other services. Node.js provides a flexible backend for applications that need to exchange data through API endpoints.</p></article><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg><span aria-hidden="true">express()</span></div><h3>Express.js Applications</h3><p>Run applications built with Express.js, one of the most widely used frameworks in the Node.js ecosystem. It provides a lightweight foundation for websites, APIs, and backend services.</p></article><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><span aria-hidden="true">events</span></div><h3>Real-Time Applications</h3><p>Power applications where information needs to move between users and the server with minimal delay. Node.js is well suited to chat applications, live notifications, collaborative tools, and real-time dashboards.</p></article><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg><span aria-hidden="true">SaaS</span></div><h3>SaaS Applications</h3><p>Host the backend infrastructure behind subscription-based software products. Node.js can handle APIs, authentication, business logic, database communication, and other services that SaaS platforms depend on.</p></article><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg><span aria-hidden="true">backend</span></div><h3>Backend Applications</h3><p>Run server-side applications responsible for authentication, data processing, business logic, integrations, and communication with databases or third-party services.</p></article><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg><span aria-hidden="true">dashboard</span></div><h3>Business Dashboards</h3><p>Build interactive dashboards that bring business data into one place. Node.js can power the backend services that collect, process, and deliver information to dashboard interfaces.</p></article><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg><span aria-hidden="true">commerce</span></div><h3>E-Commerce Backends</h3><p>Support the backend operations behind modern online stores, including APIs, product data, customer accounts, authentication, and connections between different services.</p></article><article><div class="nj-project-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg><span aria-hidden="true">services</span></div><h3>Microservices</h3><p>Deploy individual Node.js services that perform specific functions within a larger application architecture. This approach can make complex applications easier to develop, update, and maintain.</p></article></div></div></section>
-<section class="nj-section nj-content-section nj-people" id="nj-content-7" aria-labelledby="nj-content-7-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Hosting for your workflow</span><h2 class="nj-title" id="nj-content-7-title">Who Should Use Node.js Hosting?</h2><p class="nj-lead">Node.js hosting is a strong fit for anyone building applications that rely on server-side JavaScript, APIs, dynamic functionality, or real-time communication. It can support projects ranging from a developer&#x27;s first application to production systems used by growing businesses.</p></div><div class="nj-people-directory"><article><span class="nj-person-initial" aria-hidden="true">DEV</span><div><h3>Developers</h3><p>Deploy and manage JavaScript-based applications in a production environment.</p></div><span aria-hidden="true" class="nj-directory-arrow">↗</span></article><article><span class="nj-person-initial" aria-hidden="true">NEW</span><div><h3>Startups</h3><p>Launch new applications with an environment that can grow alongside the project.</p></div><span aria-hidden="true" class="nj-directory-arrow">↗</span></article><article><span class="nj-person-initial" aria-hidden="true">SaaS</span><div><h3>SaaS Businesses</h3><p>Run APIs, backend services, and application logic behind software products.</p></div><span aria-hidden="true" class="nj-directory-arrow">↗</span></article><article><span class="nj-person-initial" aria-hidden="true">TEAM</span><div><h3>Agencies</h3><p>Host and manage Node.js applications developed for multiple clients and projects.</p></div><span aria-hidden="true" class="nj-directory-arrow">↗</span></article><article><span class="nj-person-initial" aria-hidden="true">SHOP</span><div><h3>E-commerce Businesses</h3><p>Support dynamic backend systems, APIs, integrations, and customer-facing functionality.</p></div><span aria-hidden="true" class="nj-directory-arrow">↗</span></article><article><span class="nj-person-initial" aria-hidden="true">BIZ</span><div><h3>Businesses</h3><p>Run custom web applications built around specific operational or customer needs.</p></div><span aria-hidden="true" class="nj-directory-arrow">↗</span></article></div></div></section>
-<section class="nj-section nj-content-section nj-comparison" id="nj-content-8" aria-labelledby="nj-content-8-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Compare your hosting options</span><h2 class="nj-title" id="nj-content-8-title">Node.js Hosting vs Traditional Web Hosting</h2><p class="nj-lead">Node.js hosting provides an environment configured to run applications using the Node.js runtime, while traditional web hosting is often designed around common website technologies such as PHP. The right option depends on the technology behind the application and the level of control it requires.</p></div><div class="nj-table-scroll" tabindex="0" role="region" aria-label="Node.js Hosting vs Traditional Web Hosting"><table><thead><tr><th scope="col">Factor</th><th scope="col">Node.js Hosting</th><th scope="col">Traditional Web Hosting</th></tr></thead><tbody>
-<tr><th scope="row">Runtime</th><td>Built to support the Node.js runtime</td><td>Often configured primarily for technologies such as PHP</td></tr>
-<tr><th scope="row">Best Suited For</th><td>Node.js websites, APIs, backend services, and real-time applications</td><td>Websites and applications supported by the hosting environment</td></tr>
-<tr><th scope="row">Package Management</th><td>Supports npm and Node.js package dependencies</td><td>Package management depends on the supported technology stack</td></tr>
-<tr><th scope="row">Application Management</th><td>Includes an environment for deploying and running Node.js applications</td><td>Usually focused on website, files, databases, and supported application management</td></tr>
-<tr><th scope="row">Server-Side JavaScript</th><td>Supports JavaScript execution on the server through Node.js</td><td>Depends on whether the hosting environment supports Node.js</td></tr>
-<tr><th scope="row">Ideal Choice</th><td>Projects built with Node.js</td><td>Projects built with the hosting provider&#x27;s supported technologies</td></tr>
-</tbody></table></div><p class="nj-note">The simple difference: if an application requires Node.js to run on the server, the hosting environment must support Node.js. A traditional hosting plan can also support Node.js if the provider specifically includes the required runtime and application management capabilities.</p></div></section>
-<section class="nj-section nj-content-section nj-decision" id="nj-content-9" aria-labelledby="nj-content-9-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Find the right environment</span><h2 class="nj-title" id="nj-content-9-title">Node.js Hosting vs VPS Hosting: Which Should You Choose?</h2><p class="nj-lead">Node.js hosting and VPS hosting describe different aspects of hosting. Node.js hosting refers to an environment that supports Node.js applications, while VPS hosting provides a virtual server with greater control over the server environment. A VPS can be configured to run Node.js, so the two options are not mutually exclusive.</p></div><div class="nj-versus"><span class="nj-versus-mark" aria-hidden="true">or</span><article><h3>Choose Node.js Hosting If:</h3><ul><li>You need an environment that supports Node.js applications.</li><li>You prefer a simpler hosting setup with less server administration.</li><li>You want to focus on deploying and managing the application rather than configuring the entire server.</li><li>Your application&#x27;s resource and configuration requirements fit the hosting plan.</li></ul></article><article><h3>Choose VPS Hosting If:</h3><ul><li>You need root or administrator-level access to the server.</li><li>Your application requires custom server or operating system configurations.</li><li>You need control over installed software, services, networking, or security settings.</li><li>Your workload requires resources or configurations that standard hosting does not provide.</li><li>You have the technical knowledge or team required to manage a VPS.</li></ul></article></div><p class="nj-note">In short: choose Node.js hosting when you want a Node.js-ready environment with simpler management. Choose a VPS when you need deeper server-level control and customization. A VPS running Node.js can be the better fit when an application requires both Node.js and extensive server control.</p></div></section>
-<section class="nj-section nj-content-section nj-protection" id="nj-content-10" aria-labelledby="nj-content-10-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Security and reliability</span><h2 class="nj-title" id="nj-content-10-title">Secure Hosting for Node.js Applications</h2><p class="nj-lead">Security should be part of the hosting environment from the moment a Node.js application goes live. CloudCareHost provides a secure foundation for hosting applications, helping protect websites, application data, and connections between users and the server.</p></div><div class="nj-security-stack"><article><div class="nj-security-edge"><span>01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></div><div><h3>Free SSL Protection</h3><p>Secure data transmitted between visitors and your Node.js application with SSL protection. HTTPS also helps establish a safer and more trusted experience for users.</p></div></article><article><div class="nj-security-edge"><span>02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></div><div><h3>Server-Level Security</h3><p>Server infrastructure should be protected against common threats before they can affect hosted applications. Server-level security measures add an important layer of protection beyond application-level security.</p></div></article><article><div class="nj-security-edge"><span>03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></div><div><h3>Malware &amp; Threat Protection</h3><p>Security measures designed to detect and help prevent malicious activity can reduce the risk of threats affecting hosted applications and server resources.</p></div></article><article><div class="nj-security-edge"><span>04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></div><div><h3>Secure Application Environment</h3><p>Keep Node.js applications running within a controlled hosting environment designed to separate application workloads and reduce unnecessary exposure to the underlying infrastructure.</p></div></article><article><div class="nj-security-edge"><span>05</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></div><div><h3>Regular Infrastructure Monitoring</h3><p>Ongoing monitoring helps identify infrastructure issues and unusual activity, allowing potential problems to be addressed before they have a larger impact on application availability.</p></div></article></div></div></section>
-<section class="nj-section nj-content-section nj-availability" id="nj-content-11" aria-labelledby="nj-content-11-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Keep your business available</span><h2 class="nj-title" id="nj-content-11-title">Reliable Node.js Hosting for Business-Critical Applications</h2><p class="nj-lead">For applications that customers and teams depend on, consistent availability matters. CloudCareHost provides a hosting environment designed to support dependable Node.js application operation, backed by infrastructure monitoring and technical support.</p></div><div class="nj-reliability-ledger"><div class="nj-uptime-heading"><span class="nj-uptime-figure">99.9<small>%</small></span><div><h3>99.9% Uptime Target</h3><p>When backed by CloudCareHost&#x27;s actual service commitment, a 99.9% uptime target provides a clear benchmark for expected service availability. Always refer to the applicable SLA or terms for the exact uptime commitment and exclusions.</p></div></div><div class="nj-ledger-lines"><article><span class="nj-ledger-marker" aria-hidden="true"></span><h3>Infrastructure Monitoring</h3><p>Continuous infrastructure monitoring helps identify server and network issues so potential problems can be investigated and addressed promptly.</p></article><article><span class="nj-ledger-marker" aria-hidden="true"></span><h3>Server Reliability</h3><p>Reliable server infrastructure provides a stable foundation for Node.js applications, helping them remain available during normal day-to-day workloads.</p></article><article><span class="nj-ledger-marker" aria-hidden="true"></span><h3>Network Availability</h3><p>A dependable network connection is essential for keeping applications accessible to users, APIs, and connected services.</p></article><article><span class="nj-ledger-marker" aria-hidden="true"></span><h3>Technical Support</h3><p>When hosting or application-related issues arise, technical support gives customers a place to turn for assistance with their hosting environment.</p></article><article><span class="nj-ledger-marker" aria-hidden="true"></span><h3>Backup Options</h3><p>Where backup services are included with the selected CloudCareHost plan, they can provide an additional recovery option for application files and data. Backup availability, frequency, retention, and restoration terms depend on the specific plan.</p></article></div></div></div></section>
-<section class="nj-section nj-content-section nj-growth" id="nj-content-12" aria-labelledby="nj-content-12-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Room to grow</span><h2 class="nj-title" id="nj-content-12-title">Scale Your Node.js Application as It Grows</h2><p class="nj-lead">Your application&#x27;s resource needs can change as traffic, users, and workloads increase. CloudCareHost lets you choose a plan that fits your current requirements and upgrade when your application needs more resources.</p></div><div class="nj-growth-stair"><article><span class="nj-growth-stage">01</span><h3>Start With the Resources You Need</h3><p>Choose a plan that matches your application&#x27;s CPU, RAM, storage, and expected traffic. This gives your project a suitable foundation without paying for resources it does not currently require.</p><div class="nj-growth-riser" aria-hidden="true"></div></article><article><span class="nj-growth-stage">02</span><h3>Upgrade as Traffic Increases</h3><p>More visitors and application activity can increase CPU usage, memory consumption, database requests, and overall server load. Upgrade your hosting plan when your application needs additional capacity.</p><div class="nj-growth-riser" aria-hidden="true"></div></article><article><span class="nj-growth-stage">03</span><h3>Handle Growing Workloads</h3><p>As your application develops, it may serve more users, process more API requests, run additional background tasks, or handle larger amounts of data. Having access to additional resources helps support these changing workloads.</p><div class="nj-growth-riser" aria-hidden="true"></div></article><article><span class="nj-growth-stage">04</span><h3>Prepare for Sudden Traffic</h3><p>A successful campaign, product launch, seasonal demand, or unexpected attention can bring a sudden increase in visitors. The right hosting resources can help your Node.js application continue handling higher traffic without unnecessary disruption.</p><div class="nj-growth-riser" aria-hidden="true"></div></article></div></div></section>
-<section class="nj-section nj-content-section nj-transfer" id="nj-content-13" aria-labelledby="nj-content-13-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Move with confidence</span><h2 class="nj-title" id="nj-content-13-title">Move Your Node.js Application to CloudCareHost</h2><p class="nj-lead">Already running a Node.js application elsewhere? Move it to CloudCareHost without starting over. The migration process covers the key steps involved in transferring your application, configuring its new environment, and getting it ready to serve traffic.</p></div><div class="nj-migration-intro"><img src="{{ asset('images/wordpress-migration-enhanced-v2.webp') }}" alt="Website migration assistance" loading="lazy" width="768" height="512"><div><h3>Free Migration Assistance</h3><p>CloudCareHost can help eligible customers move their existing Node.js application to its hosting environment, making the transition simpler and reducing the technical work involved in changing providers.</p><h3>A Straightforward Migration Process</h3></div></div><ol class="nj-transfer-route"><li><span class="nj-transfer-stamp" aria-hidden="true">01</span><h3>Share Your Hosting Details</h3><p>Provide the information needed to access and understand your existing Node.js hosting environment.</p></li><li><span class="nj-transfer-stamp" aria-hidden="true">02</span><h3>Review Your Application</h3><p>The migration team checks the application&#x27;s files, database, dependencies, Node.js requirements, and relevant configuration.</p></li><li><span class="nj-transfer-stamp" aria-hidden="true">03</span><h3>Transfer Your Application</h3><p>Application files and supported database data are moved to the CloudCareHost server.</p></li><li><span class="nj-transfer-stamp" aria-hidden="true">04</span><h3>Configure the Node.js Environment</h3><p>We configure the required Node.js version, dependencies, environment variables, startup settings, and other application requirements.</p></li><li><span class="nj-transfer-stamp" aria-hidden="true">05</span><h3>Test Before Going Live</h3><p>Test the application to confirm its pages, APIs, database connections, and essential functionality work correctly in the new environment.</p></li><li><span class="nj-transfer-stamp" aria-hidden="true">06</span><h3>Switch Your Domain</h3><p>Once everything is ready, update the domain&#x27;s DNS records to point to CloudCareHost and complete the migration.</p></li></ol></div></section>
-<section class="nj-section nj-content-section nj-commitments" id="nj-content-14" aria-labelledby="nj-content-14-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Your hosting partner</span><h2 class="nj-title" id="nj-content-14-title">Why Choose CloudCareHost for Node.js Hosting?</h2><p class="nj-lead">CloudCareHost combines the resources, tools, and support needed to run Node.js applications without adding unnecessary hosting complexity.</p></div><div class="nj-brand-promise"><div class="nj-promise-seal" aria-hidden="true"><img src="{{ asset('images/cloudcarehost-logo.jpeg') }}" width="753" height="513" alt=""><span>Built around<br>your application</span></div><div class="nj-promise-list"><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><div><h3>Performance</h3><p>High-speed NVMe storage and capable CPU and RAM resources provide a strong foundation for responsive Node.js applications.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 8h.01M7 18h.01"/></svg></span><div><h3>Developer-Friendly Hosting</h3><p>Manage Node.js versions, npm packages, application settings, and deployment requirements from a practical hosting environment.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8"/></svg></span><div><h3>Flexible Resources</h3><p>Choose a plan that fits your current workload and upgrade when your application requires additional capacity.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span><div><h3>Security</h3><p>SSL protection and server-level security measures help create a safer environment for applications and user data.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Expert Support</h3><p>Get assistance with hosting-related questions and issues from a technical support team when help is needed.</p></div></article><article class=""><span class="nj-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg></span><div><h3>Reliable Infrastructure</h3><p>Dependable server and network infrastructure, combined with infrastructure monitoring, helps keep Node.js applications consistently accessible.</p></div></article></div></div></div></section>
 
-<section class="nj-section nj-content-section nj-selection" id="nj-content-15" aria-labelledby="nj-content-15-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Choose your foundation</span><h2 class="nj-title" id="nj-content-15-title">Which Node.js Hosting Plan Should You Choose?</h2><p class="nj-lead">The right Node.js hosting plan depends on your application&#x27;s traffic, resource usage, and technical requirements. Choose based on what the application needs today, with enough room to accommodate expected growth.</p></div><div class="nj-plan-ladder"><article><span class="nj-ladder-level" aria-hidden="true">Start</span><h3>For Personal Projects</h3><p>An entry-level Node.js hosting plan is usually sufficient for development projects, portfolios, testing environments, and applications with light traffic.</p><a href="#plansData">Compare Node.js plans <span aria-hidden="true">→</span></a></article><article><span class="nj-ladder-level" aria-hidden="true">Run</span><h3>For Business Applications</h3><p>Choose a plan with more CPU, RAM, and storage when the application serves regular users, handles database activity, or supports important business operations.</p><a href="#plansData">Compare Node.js plans <span aria-hidden="true">→</span></a></article><article><span class="nj-ladder-level" aria-hidden="true">Grow</span><h3>For Growing Applications</h3><p>A higher-resource plan is a better fit when traffic, API requests, database activity, or application workloads are increasing, and the current plan is approaching its resource limits.</p><a href="#plansData">Compare Node.js plans <span aria-hidden="true">→</span></a></article><article><span class="nj-ladder-level" aria-hidden="true">Customize</span><h3>For Resource-Intensive Applications</h3><p>Consider VPS hosting when the application requires dedicated virtualized resources, root access, custom server configurations, or greater control over the underlying environment.</p><a href="{{ route('hosting.vps') }}">Explore VPS hosting <span aria-hidden="true">→</span></a></article></div></div></section>
-<section class="nj-section nj-content-section nj-voices" id="nj-content-16" aria-labelledby="nj-content-16-title"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Customer experiences</span><h2 class="nj-title" id="nj-content-16-title">What Customers Say</h2></div><div class="nj-testimonial-reel" tabindex="0" role="region" aria-label="Customer testimonials — scroll to read more"><figure><blockquote>“I moved a small Node.js application to CloudCareHost and the setup was fairly straightforward. I mainly appreciate that I can manage the application without having to spend time dealing with server configuration.”</blockquote><figcaption>Daniel M., United Kingdom</figcaption></figure><figure><blockquote>“Our team needed a simple environment for a Node.js based internal application. The hosting has been stable so far, and support was helpful when we had a configuration question during setup.”</blockquote><figcaption>Priya S., India</figcaption></figure><figure><blockquote>“I was looking for something between basic web hosting and managing a VPS myself. CloudCareHost gave us the Node.js environment we needed without adding a lot of server administration to our workload.”</blockquote><figcaption>Michael R., United States</figcaption></figure><figure><blockquote>“We migrated an existing Node.js project and the process went smoothly. The application was tested before we switched the domain, which made the move much less stressful than I expected.”</blockquote><figcaption>Lucas T., Germany</figcaption></figure></div></div></section>
-<section class="nj-section nj-help-desk"><div class="nj-wrap"><div class="nj-content-head"><span class="nj-kicker">Answers to your questions</span><h2 class="nj-title" id="nj-content-17-title">Frequently Asked Questions</h2></div><div class="nj-faq nj-faq-columns"><details><summary>Why Do I Need Node.js Hosting?</summary><p>You need Node.js hosting when your website or application requires the Node.js runtime to execute JavaScript on the server. It provides an environment for running Node.js websites, APIs, backend services, real-time applications, and other server-side JavaScript projects.</p></details><details><summary>Can I Host a Node.js Application on Shared Hosting?</summary><p>Yes, a Node.js application can be hosted on shared hosting when the provider specifically supports Node.js and provides the required runtime and application management features. Not every shared hosting plan supports Node.js, so the hosting specifications should be checked before choosing a plan.</p></details><details><summary>Does Node.js Hosting Support npm?</summary><p>Yes, Node.js hosting can support npm, the standard package manager used with Node.js. npm allows developers to install and manage the packages and dependencies required by their applications.</p></details><details><summary>Can I Host Multiple Node.js Applications?</summary><p>Yes, multiple Node.js applications can be hosted on the same account when the hosting plan allows it and provides sufficient resources. The exact number depends on the provider&#x27;s application limits, CPU, RAM, storage, and other account restrictions.</p></details><details><summary>Is Node.js Hosting Suitable for Production Applications?</summary><p>Yes, Node.js hosting can be suitable for production applications when the hosting environment provides the resources, runtime support, security, reliability, and management features the application requires. The appropriate plan depends on the application&#x27;s traffic and workload.</p></details><details><summary>Is Node.js Hosting Better Than VPS Hosting?</summary><p>Neither is universally better. Node.js hosting is generally more convenient when you want a Node.js-ready environment with less server administration. A VPS is more suitable when you need root access, custom server configurations, or greater control over the underlying infrastructure.</p></details></div></div></section>
+  {{-- 4. DARK DEVELOPER WORKBENCH & RUNTIME FEATURES --}}
+  <section id="node-workbench" class="ho-dark-showcase py-16 lg:py-24">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px] space-y-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#262626] text-[#caf355] text-xs font-bold uppercase tracking-wider mb-4">Developer Environment</span>
+          <h2 class="text-3xl md:text-4xl lg:text-[44px] font-medium leading-tight mb-3">Everything You Need for Node.js Hosting</h2>
+          <p class="text-base text-neutral-300 leading-relaxed">What Is Node.js Hosting? It is an execution environment configured specifically to run persistent server-side JavaScript workloads cleanly.</p>
+        </div>
+        <a href="#plansData" class="ho-btn-lime shrink-0">Launch Node.js App</a>
+      </div>
+
+      <div class="nj-workbench bg-[#171717] border border-white/10 rounded-[28px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 flex flex-col gap-2" role="tablist" aria-label="Node.js stack capabilities">
+          @foreach([
+            ['nj-tab-1', 'nj-panel-1', 'Multiple Node.js Versions', true],
+            ['nj-tab-2', 'nj-panel-2', 'npm & Package Management', false],
+            ['nj-tab-3', 'nj-panel-3', 'Environment Variables & SSH', false],
+            ['nj-tab-4', 'nj-panel-4', 'Process & Uptime Monitoring', false]
+          ] as $tab)
+          <button type="button" id="{{ $tab[0] }}" role="tab" aria-selected="{{ $tab[3] ? 'true' : 'false' }}" aria-controls="{{ $tab[1] }}" tabindex="{{ $tab[3] ? '0' : '-1' }}" class="nj-tab-btn text-left px-5 py-3.5 rounded-2xl text-sm font-medium border border-white/10 {{ $tab[3] ? 'bg-[#caf355] text-[#262626] font-bold' : 'bg-[#222222] text-white hover:border-[#caf355]/40' }}">
+            {{ $tab[2] }}
+          </button>
+          @endforeach
+        </div>
+
+        <div class="lg:col-span-8 bg-[#0f0f0f] border border-white/10 rounded-2xl p-6 sm:p-8 font-mono text-xs sm:text-sm text-neutral-300">
+          <div id="nj-panel-1" role="tabpanel" aria-labelledby="nj-tab-1">
+            <div class="text-[#caf355] font-bold mb-2 font-sans text-lg">Choose the Node.js Version Your App Needs</div>
+            <p class="font-sans text-neutral-400 text-sm mb-4">Switch seamlessly across LTS and current Node.js runtimes per application without breaking older projects.</p>
+            <div class="bg-[#171717] rounded-xl p-4 space-y-1.5">
+              <div><span class="text-[#caf355]">$</span> node -v &amp;&amp; npm -v</div>
+              <div class="text-neutral-400">v22.x LTS · isolated application environment ready</div>
+            </div>
+          </div>
+          <div id="nj-panel-2" role="tabpanel" aria-labelledby="nj-tab-2" hidden>
+            <div class="text-[#caf355] font-bold mb-2 font-sans text-lg">Deploy npm-Based Applications Easily</div>
+            <p class="font-sans text-neutral-400 text-sm mb-4">Install Express, Fastify, NestJS, Next.js SSR, or custom package dependencies cleanly with npm.</p>
+            <div class="bg-[#171717] rounded-xl p-4 space-y-1.5">
+              <div><span class="text-[#caf355]">$</span> npm ci --omit=dev &amp;&amp; npm run build</div>
+              <div class="text-neutral-400">Dependencies installed cleanly on NVMe storage</div>
+            </div>
+          </div>
+          <div id="nj-panel-3" role="tabpanel" aria-labelledby="nj-tab-3" hidden>
+            <div class="text-[#caf355] font-bold mb-2 font-sans text-lg">SSH Access, Git &amp; Environment Variables</div>
+            <p class="font-sans text-neutral-400 text-sm mb-4">Keep API keys, database URLs, and runtime secrets securely inside environment variables.</p>
+            <div class="bg-[#171717] rounded-xl p-4 space-y-1.5">
+              <div><span class="text-[#caf355]">NODE_ENV</span>=production · <span class="text-[#caf355]">PORT</span>=3000</div>
+              <div class="text-neutral-400">Free SSL terminates automatically in front of your app</div>
+            </div>
+          </div>
+          <div id="nj-panel-4" role="tabpanel" aria-labelledby="nj-tab-4" hidden>
+            <div class="text-[#caf355] font-bold mb-2 font-sans text-lg">Built for Fast Production Applications</div>
+            <p class="font-sans text-neutral-400 text-sm mb-4">Dedicated CPU/RAM quotas, process restarts, NVMe storage, and 99.9% uptime monitoring keep APIs responsive.</p>
+            <div class="bg-[#171717] rounded-xl p-4 space-y-1.5">
+              <div><span class="text-[#caf355]">Status:</span> online · HTTP/2 + SSL active</div>
+              <div class="text-neutral-400">Ready for REST APIs, webhooks &amp; real-time sockets</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {{-- 5 Deployment Steps --}}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        @foreach([
+          ['01', 'Pick a Plan', 'Choose CPU, RAM & NVMe sized for your workload.'],
+          ['02', 'Connect Your Code', 'Upload app bundles or pull over Git / SSH.'],
+          ['03', 'Select Node Version', 'Pick the runtime release your app expects.'],
+          ['04', 'Install Dependencies', 'Run npm install and configure env variables.'],
+          ['05', 'Go Live with SSL', 'Launch publicly behind free HTTPS protection.']
+        ] as $step)
+        <div class="bg-[#171717] border border-white/10 rounded-2xl p-5">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#caf355] text-[#262626] text-xs font-bold mb-3">{{ $step[0] }}</span>
+          <h3 class="text-base font-medium mb-1">{{ $step[1] }}</h3>
+          <p class="text-xs text-neutral-400 leading-relaxed">{{ $step[2] }}</p>
+        </div>
+        @endforeach
+      </div>
+    </div>
+  </section>
+
+  {{-- 5. USE CASES + COMPARISON + MIGRATION --}}
+  <section class="py-16 lg:py-24 bg-[#f7f7f7]">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px] space-y-14">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        @foreach([
+          ['Node.js Web Apps & SSR', 'Serve Next.js, Nuxt, or custom SSR frontends quickly.'],
+          ['REST & GraphQL APIs', 'Power mobile apps and microservices with low latency.'],
+          ['Express.js Backends', 'Run modular Node.js services with clean routing and auth.'],
+          ['Real-Time & SaaS Apps', 'Handle live dashboards, webhooks, and SaaS traffic cleanly.']
+        ] as $uc)
+        <div class="bg-white rounded-3xl p-7 border border-[rgba(32,32,32,0.06)]">
+          <h3 class="text-lg font-bold text-[#262626] mb-2">{{ $uc[0] }}</h3>
+          <p class="text-sm text-[#555555] leading-relaxed">{{ $uc[1] }}</p>
+        </div>
+        @endforeach
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div class="bg-white rounded-[28px] p-8 sm:p-10 border border-[rgba(32,32,32,0.06)] flex flex-col justify-between">
+          <div>
+            <span class="ho-kicker inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">Node.js vs VPS</span>
+            <h3 class="text-2xl font-medium text-[#262626] mb-4">Which Hosting Model Fits Your App?</h3>
+            <div class="space-y-4 text-sm text-[#555555]">
+              <div class="bg-[#f7f7f7] rounded-2xl p-4"><strong class="text-[#262626] block mb-1">Choose Node.js Hosting if:</strong>You want a ready-to-deploy Node.js runtime, npm tooling, free SSL, and managed server maintenance.</div>
+              <div class="bg-[#f7f7f7] rounded-2xl p-4"><strong class="text-[#262626] block mb-1">Choose VPS Hosting if:</strong>You need full Linux root access, Docker orchestration, custom daemons, or dedicated kernel control.</div>
+            </div>
+          </div>
+          <a href="{{ route('hosting.vps') }}" class="ho-btn-ghost w-fit mt-6">Compare VPS Plans</a>
+        </div>
+
+        <div class="bg-white rounded-[28px] p-8 sm:p-10 border border-[rgba(32,32,32,0.06)] flex flex-col justify-between">
+          <div>
+            <span class="ho-kicker inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">Free Migration</span>
+            <h3 class="text-2xl font-medium text-[#262626] mb-3">Move Your Node.js Application to EaziHost</h3>
+            <p class="text-sm text-[#555555] leading-relaxed mb-5">Share your setup details and our engineers assist with transferring files, dependencies, databases, and environment settings cleanly.</p>
+            <img src="{{ asset('images/home/ho-bento-backups.jpg') }}" alt="Free Node.js app migration assistance" class="w-full max-w-[340px] mx-auto rounded-2xl mb-4 object-cover border border-[rgba(32,32,32,0.06)]" loading="lazy" />
+          </div>
+          <a href="{{ route('contact') }}" class="ho-btn-lime w-fit">Request Free Migration</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  {{-- 6. TWO-COLUMN HOSTONCE FAQ ACCORDION --}}
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-28">
+          <span class="ho-kicker inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">FAQ</span>
+          <h2 class="text-3xl md:text-4xl font-medium text-[#262626] leading-tight mb-4">Frequently Asked Questions</h2>
+          <p class="text-base text-[#555555] mb-6">Answers about Node.js versions, npm package support, multiple apps, and production scaling.</p>
+          <a href="{{ route('contact') }}" class="ho-btn-lime">Ask a Developer Question</a>
+        </div>
+
+        <div class="lg:col-span-8 space-y-3.5">
+          @foreach([
+            ['Why Do I Need Node.js Hosting?', 'You need Node.js hosting when your website or application requires the Node.js runtime to execute JavaScript on the server. It provides an environment for running Node.js websites, APIs, backend services, real-time applications, and other server-side JavaScript projects.'],
+            ['Can I Host a Node.js Application on Shared Hosting?', 'Yes, a Node.js application can be hosted on shared hosting when the provider specifically supports Node.js and provides the required runtime and application management features. Not every shared hosting plan supports Node.js, so the hosting specifications should be checked before choosing a plan.'],
+            ['Does Node.js Hosting Support npm?', 'Yes, Node.js hosting can support npm, the standard package manager used with Node.js. npm allows developers to install and manage the packages and dependencies required by their applications.'],
+            ['Can I Host Multiple Node.js Applications?', 'Yes, multiple Node.js applications can be hosted on the same account when the hosting plan allows it and provides sufficient resources. The exact number depends on the provider\'s application limits, CPU, RAM, storage, and other account restrictions.'],
+            ['Is Node.js Hosting Suitable for Production Applications?', 'Yes, Node.js hosting can be suitable for production applications when the hosting environment provides the resources, runtime support, security, reliability, and management features the application requires.'],
+            ['Is Node.js Hosting Better Than VPS Hosting?', 'Neither is universally better. Node.js hosting is generally more convenient when you want a Node.js-ready environment with less server administration. A VPS is more suitable when you need root access, custom server configurations, or greater control over the underlying infrastructure.']
+          ] as $faq)
+          <div class="bg-[#f7f7f7] rounded-2xl border border-[rgba(32,32,32,0.08)] overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left font-medium text-[#262626] flex justify-between items-center focus:outline-none hover:bg-white transition-colors">
+              <span class="pr-6 text-base">{{ $faq[0] }}</span>
+              <i class="fas fa-chevron-down text-xs text-[#262626] transition-transform duration-300 shrink-0"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-[#555555] leading-relaxed">
+              {{ $faq[1] }}
+            </div>
+          </div>
+          @endforeach
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- 7. LAUNCH CTA BANNER --}}
+  <section class="launch-cta" aria-labelledby="nodejs-launch-cta-heading">
+    <div class="launch-cta__colors" aria-hidden="true"></div>
+    <div class="launch-cta__inner">
+      <div class="launch-cta__copy">
+        <div class="launch-cta__badge">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#caf355]"></span>
+          <span>NODE.JS DEVELOPER PLATFORM</span>
+        </div>
+        <h2 id="nodejs-launch-cta-heading">Deploy Faster, Build Without Limits</h2>
+        <p class="launch-cta__subtitle">Multi-version Node.js support, npm, SSH, NVMe SSDs, and 24/7 developer-aware support.</p>
+      </div>
+      <div class="launch-cta__services">
+        <p>Pick a Node.js plan or explore full infrastructure options:</p>
+        <div class="launch-cta__links">
+          <div class="launch-cta__row">
+            <a href="#plansData"><span>Node.js Plans</span><span class="launch-cta__arrow">&rarr;</span></a>
+            <a href="{{ route('hosting.vps') }}"><span>VPS Hosting</span><span class="launch-cta__arrow">&rarr;</span></a>
+          </div>
+          <div class="launch-cta__row">
+            <a href="{{ route('hosting.dedicated') }}"><span>Dedicated Servers</span><span class="launch-cta__arrow">&rarr;</span></a>
+            <a href="{{ route('hosting.shared') }}"><span>Shared Hosting</span><span class="launch-cta__arrow">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
+
+@push('schema')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    { "@@type": "Question", "name": "Why Do I Need Node.js Hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "You need Node.js hosting when your website or application requires the Node.js runtime to execute JavaScript on the server. It provides an environment for running Node.js websites, APIs, backend services, real-time applications, and other server-side JavaScript projects." } },
+    { "@@type": "Question", "name": "Can I Host a Node.js Application on Shared Hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, a Node.js application can be hosted on shared hosting when the provider specifically supports Node.js and provides the required runtime and application management features." } },
+    { "@@type": "Question", "name": "Does Node.js Hosting Support npm?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, Node.js hosting supports npm so developers can install and manage application packages and dependencies." } },
+    { "@@type": "Question", "name": "Can I Host Multiple Node.js Applications?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, multiple Node.js applications can be hosted on the same account when the hosting plan allows it and provides sufficient CPU, RAM, and storage." } },
+    { "@@type": "Question", "name": "Is Node.js Hosting Suitable for Production Applications?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, Node.js hosting is suitable for production applications backed by reliable NVMe infrastructure, SSL protection, and 99.9% uptime." } },
+    { "@@type": "Question", "name": "Is Node.js Hosting Better Than VPS Hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "Node.js hosting is convenient when you want a managed Node.js environment without server administration; a VPS fits workloads needing full root access and custom configurations." } }
+  ]
+}
+</script>
+@endpush
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = Array.from(document.querySelectorAll('.nj-workbench [role="tab"]'));
@@ -133,7 +403,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const selected = item === tab;
             item.setAttribute('aria-selected', String(selected));
             item.tabIndex = selected ? 0 : -1;
-            document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+            item.classList.toggle('bg-[#caf355]', selected);
+            item.classList.toggle('text-[#262626]', selected);
+            item.classList.toggle('font-bold', selected);
+            item.classList.toggle('bg-[#222222]', !selected);
+            item.classList.toggle('text-white', !selected);
+            const panel = document.getElementById(item.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !selected;
         });
     }
     tabs.forEach((tab, index) => {
@@ -142,18 +418,28 @@ document.addEventListener('DOMContentLoaded', () => {
             let next;
             if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
             if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-            if (event.key === 'Home') next = 0;
-            if (event.key === 'End') next = tabs.length - 1;
             if (next !== undefined) { event.preventDefault(); selectTab(tabs[next]); tabs[next].focus(); }
         });
     });
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const page = document.querySelector('.nj-page');
-    const buttons = Array.from(page.querySelectorAll('.billing-btn'));
-    const cards = page.querySelectorAll('.plan-card');
+
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('i');
+            document.querySelectorAll('.faq-content').forEach(c => {
+                if (c !== content) c.classList.add('hidden');
+            });
+            document.querySelectorAll('.faq-toggle i').forEach(i => {
+                if (i !== icon) i.style.transform = 'rotate(0deg)';
+            });
+            content.classList.toggle('hidden');
+            if (icon) icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+    });
+
+    const buttons = Array.from(document.querySelectorAll('.billing-btn'));
+    const cards = document.querySelectorAll('.plan-card');
+
     function updateNodePrices(button) {
         const period = button.dataset.period;
         const months = Number(button.dataset.months) || ({monthly:1, quarterly:3, semiannually:6, annually:12, biennially:24, triennially:36}[period]) || 1;
@@ -166,83 +452,44 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         cards.forEach(card => {
             const price = card.querySelector('.plan-price');
+            if (!price) return;
             const total = card.querySelector('.plan-total');
             const original = card.querySelector('.original-price');
             const badge = card.querySelector('.discount-badge');
-            const amount = Number(price.dataset[period]);
-            const monthly = Number(price.dataset.monthly);
-            const offered = Number.isFinite(amount) && amount > 0;
-            price.textContent = offered ? `${price.dataset.curr}${(amount / months).toFixed(2)}` : 'N/A';
-            total.textContent = offered ? (months === 1 ? 'Billed monthly' : `Billed ${price.dataset.curr}${amount.toFixed(2)} every ${months} months`) : 'Not offered';
-            const saving = offered && months > 1 && monthly > 0 ? Math.round((1 - amount / (monthly * months)) * 100) : 0;
-            badge.classList.toggle('hidden', saving <= 0);
-            card.querySelector('.discount-percent').textContent = String(Math.max(0, saving));
-            original.textContent = saving > 0 ? `Originally ${price.dataset.curr}${(monthly * months).toFixed(2)}` : '';
+            const badgePct = card.querySelector('.discount-percent');
+            const monthlyPrice = parseFloat(price.dataset.monthly);
+            const periodPrice = parseFloat(price.dataset[period]);
+            const curr = price.dataset.curr || '$';
+
+            if (!periodPrice || isNaN(periodPrice)) {
+                price.textContent = 'N/A';
+                if (total) total.textContent = 'Not offered';
+                if (original) original.classList.add('hidden');
+                if (badge) badge.classList.add('hidden');
+                return;
+            }
+
+            const display = period === 'monthly' ? monthlyPrice : periodPrice / months;
+            price.textContent = curr + display.toFixed(2);
+            if (total) total.textContent = period === 'monthly' ? 'Billed monthly' : `Billed ${curr}${periodPrice.toFixed(2)} every ${months} months`;
+
+            const normalTotal = monthlyPrice * months;
+            const savings = normalTotal > 0 ? ((normalTotal - periodPrice) / normalTotal) * 100 : 0;
+            if (period !== 'monthly' && savings > 0.01) {
+                if (original) { original.textContent = `${curr}${normalTotal.toFixed(2)}`; original.classList.remove('hidden'); }
+                if (badgePct) badgePct.textContent = Math.round(savings);
+                if (badge) badge.classList.remove('hidden');
+            } else {
+                if (original) original.classList.add('hidden');
+                if (badge) badge.classList.add('hidden');
+            }
         });
     }
+
     buttons.forEach(button => button.addEventListener('click', () => updateNodePrices(button)));
-    const initial = buttons.find(button => button.dataset.defaultBillingCycle === 'true') || buttons[0];
-    if (initial) updateNodePrices(initial);
+    const defaultBtn = document.querySelector('[data-default-billing-cycle="true"]') || buttons[0];
+    if (defaultBtn) updateNodePrices(defaultBtn);
 });
 </script>
-@push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@@type": "Question",
-      "name": "Why Do I Need Node.js Hosting?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "You need Node.js hosting when your website or application requires the Node.js runtime to execute JavaScript on the server. It provides an environment for running Node.js websites, APIs, backend services, real-time applications, and other server-side JavaScript projects."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Can I Host a Node.js Application on Shared Hosting?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes, a Node.js application can be hosted on shared hosting when the provider specifically supports Node.js and provides the required runtime and application management features. Not every shared hosting plan supports Node.js, so the hosting specifications should be checked before choosing a plan."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Does Node.js Hosting Support npm?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes, Node.js hosting can support npm, the standard package manager used with Node.js. npm allows developers to install and manage the packages and dependencies required by their applications."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Can I Host Multiple Node.js Applications?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes, multiple Node.js applications can be hosted on the same account when the hosting plan allows it and provides sufficient resources. The exact number depends on the provider's application limits, CPU, RAM, storage, and other account restrictions."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Is Node.js Hosting Suitable for Production Applications?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes, Node.js hosting can be suitable for production applications when the hosting environment provides the resources, runtime support, security, reliability, and management features the application requires. The appropriate plan depends on the application's traffic and workload."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Is Node.js Hosting Better Than VPS Hosting?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Neither is universally better. Node.js hosting is generally more convenient when you want a Node.js-ready environment with less server administration. A VPS is more suitable when you need root access, custom server configurations, or greater control over the underlying infrastructure."
-      }
-    }
-  ]
-}
-</script>
-@endpush
-
 @include('hosting.partials.collection-plans')
 </x-hosting-layout>

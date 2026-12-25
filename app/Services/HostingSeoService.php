@@ -109,7 +109,7 @@ final class HostingSeoService
         $url = $this->pageUrl($request, $slug);
         $origin = $this->origin($url);
         $image = (new HeroImageService())->resolve($html, $request);
-        $organization = ['@type' => 'Organization', 'name' => 'CloudCareHost'];
+        $organization = ['@type' => 'Organization', 'name' => 'EaziHost'];
 
         // Replace old page scripts with one graph, preserving company details.
         foreach ($xpath->query('//script[@type="application/ld+json"]') as $script) {
@@ -123,12 +123,12 @@ final class HostingSeoService
         }
         $organization['@id'] = $origin.'/#organization';
         $organization['url'] = $origin.'/';
-        $organization['logo'] = $origin.'/images/cloudcarehost-logo.jpeg';
+        $organization['logo'] = $origin.'/images/eazihost-logo.png';
         $graph = [
             $organization,
             [
                 '@type' => 'WebSite', '@id' => $origin.'/#website',
-                'url' => $origin.'/', 'name' => 'CloudCareHost',
+                'url' => $origin.'/', 'name' => 'EaziHost',
                 'inLanguage' => 'en-US',
                 'publisher' => ['@id' => $organization['@id']],
             ],
@@ -195,8 +195,8 @@ final class HostingSeoService
         $head = '<link rel="canonical" href="'.e($url).'">'."\n";
         $head .= '<meta name="title" content="'.e($title).'">'."\n";
         foreach ([
-            'og:type' => 'website', 'og:site_name' => 'CloudCareHost',
-            'og:title' => $slug === 'shared-hosting' ? 'Shared hosting for growing sites | Cloudcarehost' : $title,
+            'og:type' => 'website', 'og:site_name' => 'EaziHost',
+            'og:title' => $slug === 'shared-hosting' ? 'Shared hosting for growing sites | EaziHost' : $title,
             'og:description' => $description, 'og:url' => $url, 'og:image' => $image,
             'twitter:card' => 'summary_large_image', 'twitter:title' => $title,
             'twitter:description' => $description, 'twitter:image' => $image,

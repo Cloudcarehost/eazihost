@@ -1,23 +1,480 @@
 <x-user-layout>
-<!-- cch-page-presentation:v2 --> @section('title', 'Buy a Domain Name | Find Your Perfect Web Address') @section('meta_description', 'Find the perfect domain for your brand, business or idea. Search, register & manage your domain with ease and make your mark online.') @section('meta_keywords', 'buy domain, domain registration, cheap domain names, best domain provider, register domain online, domain search tool, affordable domains, secure domain registration, domain with free dns') @section('meta_author', 'CloudCareHost') <section class="bg-white relative h-screen flex items-center justify-center" style="background-image: url('{{ asset('images/vectors/domain-bg.svg') }}')"> <!-- Overlay for readability --> <div class="absolute inset-0 bg-white/85"></div> <!-- Centered Content (shifted 40px up) --> <div class="relative z-10 text-center px-6 max-w-2xl animate__animated animate__fadeInDown transform -translate-y-35"> <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4"> Find Your Perfect Domain </h1> <p class="text-lg md:text-xl text-gray-700 mb-8"> Our pricing structure is transparent from the outset, with no hidden charges. </p> <!-- Search box --> <form id="domainSearchForm" class="flex flex-col sm:flex-row gap-0 rounded-lg overflow-hidden max-w-lg mx-auto" > <input type="text" id="domainInput" placeholder="Find your new domain (e.g. example.com)" class="input-dark flex-grow px-5 py-4 focus:outline-none border-none" style="background: transparent;"> <button type="submit" id="searchButton" class="btn-accent text-white px-6 py-4 font-medium transition-colors flex items-center justify-center"> <span id="buttonText">Search</span> <span id="buttonSpinner" class="hidden ml-2"> <i class="fas fa-circle-notch fa-spin"></i> </span> </button> </form> </div>
-</section>
-<!-- Results Section (initially hidden) --> <section id="resultsSection" class="bg-white py-12 hidden"> <div class="container mx-auto px-4 max-w-6xl"> <h2 class="text-2xl font-bold text-gray-900 mb-8">Domain Search Results</h2> <!-- Results Section header (place under the H2) --> <div class="flex items-center justify-center gap-4 mb-6"> <label for="currencySelect" class="text-sm text-gray-600 sr-only">Currency</label> <!-- Styled select --> <div class="relative"> <select id="currencySelect" aria-label="Choose currency" class="input-dark appearance-none w-44 pl-3 pr-10 py-2 rounded-full text-sm font-medium transition"> <!-- options filled by JS --> </select> <!-- custom chevron --> <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center"> <svg class="w-4 h-4 text-gray-600" viewBox="0 0 20 20" fill="none" aria-hidden="true"> <path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/> </svg> </div> </div> </div> <!-- Searched Domain Result --> <div id="searchedResult" class="mb-10"> <!-- Content will be populated by JavaScript --> </div> <!-- Suggestions Section --> <div id="suggestionsSection" class="mt-12"> <h3 class="text-xl font-semibold text-gray-700 mb-6 flex items-center"> <i class="fas fa-lightbulb text-primary mr-2"></i> Suggested Alternatives </h3> <div id="suggestionsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> <!-- Suggestions will be populated by JavaScript --> </div> <div id="suggestionsLoader" class="col-span-full text-center py-8 text-gray-600 hidden"> <i class="fas fa-circle-notch fa-spin text-2xl mb-3 text-primary"></i> <p>Loading suggestions...</p> </div> </div> </div> </section> <!-- Error Message (initially hidden) --> <div id="errorMessage" class="fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg hidden z-50 transition-opacity duration-300" style="background: rgba(127, 29, 29, 0.8); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5;"> <div class="flex items-center"> <i class="fas fa-exclamation-circle mr-2"></i> <span id="errorText"></span> <button id="closeError" class="ml-4 text-primary hover:text-red-100"> <i class="fas fa-times"></i> </button> </div> </div>
-<section class="bg-white py-20"> <div class="container mx-auto px-6"> <div class="grid grid-cols-1 md:grid-cols-3 gap-8"> @foreach ($tldPricing as $tld) @if (in_array($tld->tld, ['com', 'in', 'org'])) <div class="bg-white border border-gray-200 shadow-sm rounded-2xl overflow-hidden transition-transform transform hover:-translate-y-2 p-8 text-center"> <div class="w-20 h-20 mx-auto mb-5 flex items-center justify-center rounded-full text-gray-900 shadow-md"> <span class="text-2xl font-extrabold">.{{ $tld->tld }}</span> </div> <div class="text-3xl font-extrabold text-primary"> ${{ $tld->price }} </div> </div> @endif @endforeach </div> </div>
-</section> <section class="bg-white py-16"> <div class="container max-w-screen-xl mx-auto px-4 mt-12 text-center"> <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4 text-gray-900"> Why You Need the Perfect Domain Name </h2> <p class="text-gray-600 text-lg max-w-3xl mx-auto mb-12"> Your domain name is more than just a web address. </p> <div class="grid grid-cols-1 md:grid-cols-3 gap-8"> <!-- Feature 1 --> <div class="bg-white border border-gray-200 shadow-sm p-8 rounded-2xl transition hover:border-primary/30"> <h3 class="text-xl font-bold mb-3 text-gray-900">Build Trust & Credibility</h3> <p class="text-gray-600"> It is the foundation of your online identity and the first impression people have of your brand. Choosing the perfect domain name is essential because it builds trust and credibility, making your website appear professional and reliable in the eyes of visitors. A clean, memorable domain not only enhances your brand image but also helps improve your search engine visibility, giving you an advantage when people look for products or services online. </p> </div> <!-- Feature 2 --> <div class="bg-white border border-gray-200 shadow-sm p-8 rounded-2xl transition hover:border-primary/30"> <h3 class="text-xl font-bold mb-3 text-gray-900">Strengthen Brand Identity</h3> <p class="text-gray-600"> A strong domain name also strengthens your brand identity by making it easy for customers to remember, share, and return to your site. When your domain is simple and relevant, it improves the user experience, reduces typing errors, and ensures that your audience can find you without hassle. Beyond this, your domain is a long-term digital asset that grows in value as your business expands, making it an investment in your brand's future success. </p> </div> <!-- Feature 3 --> <div class="bg-white border border-gray-200 shadow-sm p-8 rounded-2xl transition hover:border-primary/30"> <h3 class="text-xl font-bold mb-3 text-gray-900">Secure Your Digital Future</h3> <p class="text-gray-600"> At CloudCareHost, we understand the importance of securing the right domain before someone else does. That's why we provide fast, affordable, and hassle-free domain registration so you can establish a powerful online presence and focus on growing your business with confidence. </p> </div> </div> </div> </section> <section class="bg-white relative flex items-center justify-center py-6" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(14, 165, 233, 0.15) 100%); border-top: 1px solid rgba(14, 165, 233, 0.2); border-bottom: 1px solid rgba(14, 165, 233, 0.2);"> <!-- Overlay for readability --> <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(14, 165, 233, 0.1) 0%, transparent 70%);"></div> <!-- Centered Content --> <div class="relative z-10 text-center px-6 max-w-4xl animate__animated animate__fadeInDown"> <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-snug"> Why Choose CloudCareHost Instant Domain Name Registration? </h1> <p class="text-xl md:text-2xl text-gray-600 leading-relaxed"> Quick, easy, and affordable domain registration with one-click setup, free DNS, privacy protection, and seamless hosting integration — all backed by 24/7 expert support. </p> </div> </section> <section class="bg-white py-20"> <div class="container max-w-screen-xl mx-auto px-4"> <!-- Quick Setup Section --> <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20"> <div> <h2 class="text-2xl md:text-3xl font-bold mb-4 text-gray-900">Secure Your Perfect Domain Instantly with CloudCareHost.</h2> <p class="text-gray-600 mb-6"> Your online journey starts with the right name—and at CloudCareHost, finding it is easier than ever. Simply search, choose, and register your perfect domain in seconds. With instant setup, affordable pricing, and powerful management tools, you can secure your digital identity without any delays. Start today and make your mark online instantly with CloudCareHost. </p> </div> <div class="flex justify-center"> <x-vector-illustration name="domain-setup" alt="Setup Illustration" class="max-w-full" /> </div> </div> <!-- Faster Website Section --> <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20"> <div class="flex justify-center order-1 md:order-none"> <x-vector-illustration name="domain-setup" alt="Speed Illustration" class="max-w-full" /> </div> <div> <h2 class="text-2xl md:text-3xl font-bold mb-4 text-gray-900">Easy & Secure Domain Transfer to CloudCareHost</h2> <p class="text-gray-600 mb-6"> Moving your domain has never been easier. At CloudCareHost, we make the transfer process simple, secure, and hassle-free. With just a few clicks, you can bring your domain to us and enjoy affordable renewals, free DNS management, and 24/7 expert support. Plus, every transfer comes with privacy protection and seamless integration with our hosting plans. Switch today and experience a smoother, faster, and more reliable way to manage your domain—all under one roof with CloudCareHost. </p> </div> </div> <!-- Quick Setup Section --> <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"> <div> <h2 class="text-2xl md:text-3xl font-bold mb-4 text-gray-900">Seamless Domain Management with CloudCareHost</h2> <p class="text-gray-600 mb-6"> Managing your domain should be simple—and with CloudCareHost, it is. Our intuitive control panel gives you full access to DNS settings, domain forwarding, renewals, and privacy tools in just a few clicks. No technical skills required—everything is designed for ease, speed, and security. With advanced features, affordable pricing, and 24/7 expert support, CloudCareHost makes domain management effortless, so you can focus on growing your online presence while we handle the rest. </p> </div> <div class="flex justify-center"> <x-vector-illustration name="domain-setup" alt="Setup Illustration" class="max-w-full" /> </div> </div> </div>
-</section> <section class="bg-white p-20 py-20"> <div class="max-w-3xl mx-auto px-4 rounded-xl p-8 py-12" > <h2 class="text-3xl font-bold font-poppins mb-8 text-center text-gray-900">Frequently Asked Questions</h2> <div class="space-y-4"> <!-- Q2 --> <div class="border-b border-gray-200/50 pb-4"> <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 faq-toggle" aria-expanded="false"> <span>How do I choose the best domain name for my website?</span> <i class="fas fa-chevron-down transition-transform text-gray-600"></i> </button> <div class="mt-2 text-gray-600 hidden faq-content"> <p> Pick a short, memorable name that reflects your brand and is easy to spell. Prefer a relevant keyword if possible and choose a familiar extension (like <code class="text-primary">.com</code>) unless a niche TLD fits your audience. </p> </div> </div> <!-- Q3 --> <div class="border-b border-gray-200/50 pb-4"> <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 faq-toggle" aria-expanded="false"> <span>What are domain extensions, and which one should I choose?</span> <i class="fas fa-chevron-down transition-transform text-gray-600"></i> </button> <div class="mt-2 text-gray-600 hidden faq-content"> <p> Extensions (TLDs) like <code class="text-primary">.com</code>, <code class="text-primary">.net</code>, or <code class="text-primary">.org</code> tell users what your site is about. For businesses and e-commerce, <code class="text-primary">.com</code> is usually best; choose niche TLDs only when they match your brand or audience. </p> </div> </div> <!-- Q4 --> <div class="border-b border-gray-200/50 pb-4"> <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 faq-toggle" aria-expanded="false"> <span>How do I register a domain with you?</span> <i class="fas fa-chevron-down transition-transform text-gray-600"></i> </button> <div class="mt-2 text-gray-600 hidden faq-content"> <p> Search for your desired name with our tool, pick an available result, and complete checkout. We handle the technical setup , your domain can be live in minutes. </p> </div> </div> <!-- Q5 --> <div class="border-b border-gray-200/50 pb-4"> <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 faq-toggle" aria-expanded="false"> <span>Can I transfer my existing domain to your platform?</span> <i class="fas fa-chevron-down transition-transform text-gray-600"></i> </button> <div class="mt-2 text-gray-600 hidden faq-content"> <p> Yes. Unlock the domain at your current registrar, get the auth code, then start the transfer here. We'll guide you through the steps and move DNS and management to our platform. </p> </div> </div> <!-- Q8 --> <div class="border-b border-gray-200/50 pb-4"> <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 faq-toggle" aria-expanded="false"> <span>What is WHOIS privacy, and why should I enable it?</span> <i class="fas fa-chevron-down transition-transform text-gray-600"></i> </button> <div class="mt-2 text-gray-600 hidden faq-content"> <p> WHOIS privacy hides your personal contact details from the public domain lookup, reducing spam and protecting your privacy , we recommend enabling it for most registrations. </p> </div> </div> <!-- Q11 --> <div class="border-b border-gray-200/50 pb-4"> <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 faq-toggle" aria-expanded="false"> <span>What happens if my domain expires?</span> <i class="fas fa-chevron-down transition-transform text-gray-600"></i> </button> <div class="mt-2 text-gray-600 hidden faq-content"> <p> Your site and email go offline, but you usually keep the name during a 30-day grace period. Renew before the grace period ends to avoid extra recovery fees or losing the domain. </p> </div> </div> <!-- Q12 --> <div class="border-b border-gray-200/50 pb-4"> <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 faq-toggle" aria-expanded="false"> <span>Can I change my domain name after registration?</span> <i class="fas fa-chevron-down transition-transform text-gray-600"></i> </button> <div class="mt-2 text-gray-600 hidden faq-content"> <p> Technically yes, but changing domains can hurt SEO and traffic. If you must change, use redirects and forwards so visitors and search engines are sent to the new address. </p> </div> </div> <!-- Q15 --> <div class="border-gray-200"> <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 faq-toggle" aria-expanded="false"> <span>What payment options do you accept for domain registration?</span> <i class="fas fa-chevron-down transition-transform text-gray-600"></i> </button> <div class="mt-2 text-gray-600 hidden faq-content"> <p> We accept major credit cards and PayPal, and offer flexible billing cycles (monthly, annual, multi-year) so you can choose what fits your budget. </p> </div> </div> </div> </div>
-</section>
+<!-- cch-page-presentation:v2 -->
+@section('title', 'Buy a Domain Name | Find Your Perfect Web Address')
+@section('meta_description', 'Find the perfect domain for your brand, business or idea. Search, register & manage your domain with ease and make your mark online.')
+@section('meta_keywords', 'buy domain, domain registration, cheap domain names, best domain provider, register domain online, domain search tool, affordable domains, secure domain registration, domain with free dns')
+@section('meta_author', 'EaziHost')
+
+<div class="ho-page bg-white text-[#262626]">
+
+  {{-- 1. HERO + DOMAIN SEARCH BAR --}}
+  <section class="pt-8 pb-12 md:pt-12 lg:pt-[72px] md:pb-[64px] bg-white">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="ho-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#262626]"></span>
+          Domain Name Registration
+        </span>
+
+        <h1 class="text-[#262626] m-0 font-medium text-[38px] sm:text-[48px] xl:text-[56px] leading-[1.18] tracking-[-0.015em] mb-5">
+          Find Your <span class="ho-ai-gradient-strong font-bold">Perfect Domain</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#555555] leading-relaxed max-w-2xl mx-auto mb-8">
+          Search, register, and manage your domain name with free DNS controls, transparent renewals, WHOIS privacy options, and 24/7 support.
+        </p>
+
+        {{-- HostOnce-styled Domain Search Box --}}
+        <div class="hosting-plan-prompt max-w-2xl mx-auto mb-8">
+          <div class="p-2">
+            <form id="domainSearchForm" class="flex flex-col sm:flex-row items-stretch gap-2">
+              <div class="flex items-center flex-1 px-3 bg-[#f7f7f7] rounded-xl">
+                <i class="fas fa-search text-[#757575] mr-3"></i>
+                <input type="text" id="domainInput" placeholder="Find your new domain (e.g. example.com)" class="w-full py-3.5 bg-transparent text-[#262626] placeholder-[#757575] text-sm sm:text-base focus:outline-none border-0" />
+              </div>
+              <button type="submit" id="searchButton" class="ho-btn-lime justify-center shrink-0 !rounded-xl !px-7">
+                <span id="buttonText">Search Domain</span>
+                <span id="buttonSpinner" class="hidden ml-2"><i class="fas fa-circle-notch fa-spin"></i></span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        {{-- Quick TLD Pricing Pills --}}
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          @foreach ($tldPricing as $tld)
+            @if (in_array($tld->tld, ['com', 'in', 'org']))
+            <div class="bg-[#f7f7f7] border border-[rgba(32,32,32,0.06)] rounded-2xl p-5 flex items-center justify-between hover:border-[#accc54] transition-colors">
+              <span class="text-2xl font-bold text-[#262626]">.{{ $tld->tld }}</span>
+              <span class="px-3 py-1 rounded-full bg-[#caf355] text-[#262626] font-bold text-sm">${{ $tld->price }}/yr</span>
+            </div>
+            @endif
+          @endforeach
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- 2. RESULTS SECTION (Initially Hidden) --}}
+  <section id="resultsSection" class="bg-[#f7f7f7] border-y border-[rgba(32,32,32,0.06)] py-12 hidden">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <h2 class="text-2xl md:text-3xl font-medium text-[#262626]">Domain Search Results</h2>
+        <div class="flex items-center gap-3">
+          <label for="currencySelect" class="text-sm text-[#555555] font-medium">Currency</label>
+          <div class="relative">
+            <select id="currencySelect" aria-label="Choose currency" class="appearance-none bg-white border border-[rgba(32,32,32,0.12)] text-[#262626] w-44 pl-4 pr-10 py-2 rounded-full text-sm font-medium focus:outline-none focus:border-[#262626]"></select>
+            <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+              <svg class="w-4 h-4 text-[#555555]" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="searchedResult" class="mb-10"></div>
+
+      <div id="suggestionsSection" class="mt-10">
+        <h3 class="text-xl font-medium text-[#262626] mb-6 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-[#caf355] text-[#262626] inline-flex items-center justify-center text-sm"><i class="fas fa-lightbulb"></i></span>
+          Suggested Alternatives
+        </h3>
+        <div id="suggestionsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="suggestionsLoader" class="col-span-full text-center py-8 text-[#555555] hidden">
+          <i class="fas fa-circle-notch fa-spin text-2xl mb-3 text-[#3e6b03]"></i>
+          <p class="text-sm font-medium">Loading suggestions...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- Error Toast --}}
+  <div id="errorMessage" class="fixed top-4 right-4 px-4 py-3 rounded-xl shadow-lg hidden z-50 bg-[#262626] border border-red-400 text-white">
+    <div class="flex items-center text-sm">
+      <i class="fas fa-exclamation-circle text-red-400 mr-2"></i>
+      <span id="errorText"></span>
+      <button id="closeError" type="button" class="ml-4 text-neutral-300 hover:text-white"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  {{-- 3. WHY YOU NEED THE PERFECT DOMAIN NAME (BENTO GRID) --}}
+  <section class="py-16 lg:py-24 bg-[#f7f7f7]">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="ho-kicker inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">Your Online Identity</span>
+        <h2 class="text-3xl md:text-4xl lg:text-[44px] font-medium text-[#262626] mb-3">Why You Need the Perfect Domain Name</h2>
+        <p class="text-base sm:text-lg text-[#555555]">Your domain name is more than just a web address—it is the first impression of your brand.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-8 border border-[rgba(32,32,32,0.06)]">
+          <div class="w-11 h-11 rounded-2xl bg-[#caf355] text-[#262626] flex items-center justify-center mb-5"><i class="fas fa-shield-alt"></i></div>
+          <h3 class="text-xl font-bold text-[#262626] mb-2">Build Trust &amp; Credibility</h3>
+          <p class="text-sm text-[#555555] leading-relaxed">A clean, memorable domain makes your website look professional and reliable in the eyes of visitors and helps build brand confidence online.</p>
+        </div>
+        <div class="ho-bento-blue p-8">
+          <div class="w-11 h-11 rounded-2xl bg-[#262626] text-[#caf355] flex items-center justify-center mb-5"><i class="fas fa-fingerprint"></i></div>
+          <h3 class="text-xl font-bold text-[#262626] mb-2">Strengthen Brand Identity</h3>
+          <p class="text-sm text-[#555555] leading-relaxed">Keep customers coming back effortlessly with a short, easy-to-spell name that matches your company and custom @yourdomain email.</p>
+        </div>
+        <div class="ho-bento-lime p-8">
+          <div class="w-11 h-11 rounded-2xl bg-[#caf355] text-[#262626] flex items-center justify-center mb-5"><i class="fas fa-chart-line"></i></div>
+          <h3 class="text-xl font-bold text-[#262626] mb-2">Secure Your Digital Future</h3>
+          <p class="text-sm text-[#555555] leading-relaxed">Protect your brand across key extensions early so your web presence grows seamlessly alongside your business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- 4. DARK SHOWCASE: INSTANT REGISTRATION, TRANSFER & MANAGEMENT --}}
+  <section class="ho-dark-showcase py-16 lg:py-24">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px] space-y-12">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#262626] text-[#caf355] text-xs font-bold uppercase tracking-wider mb-4">Complete Domain Control</span>
+        <h2 class="text-3xl md:text-4xl lg:text-[44px] font-medium leading-tight mb-3">Why Choose EaziHost Instant Domain Registration?</h2>
+        <p class="text-base text-neutral-300">Fast activation, clear renewals, full DNS tools, domain lock security, and friction-free transfers.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-[#171717] border border-white/10 rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-2xl bg-[#262626] text-[#caf355] flex items-center justify-center mb-5"><i class="fas fa-bolt"></i></div>
+          <h3 class="text-xl font-medium mb-2">Secure Your Domain Instantly</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">Real-time availability lookup paired with instant registration and DNS provisioning in minutes.</p>
+        </div>
+        <div class="bg-[#171717] border border-white/10 rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-2xl bg-[#262626] text-[#caf355] flex items-center justify-center mb-5"><i class="fas fa-exchange-alt"></i></div>
+          <h3 class="text-xl font-medium mb-2">Easy &amp; Secure Domain Transfer</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">Unlock at your current registrar, enter the authorization code, and consolidate renewals with 24/7 assistance.</p>
+        </div>
+        <div class="bg-[#171717] border border-white/10 rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-2xl bg-[#262626] text-[#caf355] flex items-center justify-center mb-5"><i class="fas fa-sliders-h"></i></div>
+          <h3 class="text-xl font-medium mb-2">Seamless DNS Management</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">Edit A, CNAME, MX, and TXT records, update nameservers, manage renewals, and configure registrar lock cleanly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- 5. TWO-COLUMN HOSTONCE FAQ ACCORDION --}}
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-28">
+          <span class="ho-kicker inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">FAQ</span>
+          <h2 class="text-3xl md:text-4xl font-medium text-[#262626] leading-tight mb-4">Frequently Asked Questions</h2>
+          <p class="text-base text-[#555555] mb-6">Answers about domain extensions, WHOIS privacy, transfers, and registration.</p>
+          <a href="{{ route('contact') }}" class="ho-btn-lime">Need Transfer Help?</a>
+        </div>
+
+        <div class="lg:col-span-8 space-y-3.5">
+          @foreach([
+            ['How do I choose the best domain name for my website?', 'Pick a short, memorable name that reflects your brand and is easy to spell. Prefer a relevant keyword if possible and choose a familiar extension like .com unless a niche TLD fits your audience.'],
+            ['What are domain extensions, and which one should I choose?', 'Extensions (TLDs) like .com, .net, or .org tell users what your site is about. For businesses and ecommerce, .com is usually best; choose country or niche TLDs like .in when matching your local audience.'],
+            ['How do I register a domain with you?', 'Search for your desired name with our tool above, pick an available result, and complete checkout. Your domain and DNS tools become active right away.'],
+            ['Can I transfer my existing domain to your platform?', 'Yes. Unlock the domain at your current registrar, get the authorization (EPP) code, and initiate the transfer. We guide you through moving DNS smoothly.'],
+            ['What is WHOIS privacy, and why should I enable it?', 'WHOIS privacy hides your personal contact details from public WHOIS lookups, reducing spam and protecting privacy.'],
+            ['What happens if my domain expires?', 'Your site and email go offline, though most domains enter a 30-day grace period where you can renew before redemption fees apply.'],
+            ['What payment options do you accept for domain registration?', 'We accept major cards and supported online payment options across flexible multi-year registration terms.']
+          ] as $faq)
+          <div class="bg-[#f7f7f7] rounded-2xl border border-[rgba(32,32,32,0.08)] overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left font-medium text-[#262626] flex justify-between items-center focus:outline-none hover:bg-white transition-colors" aria-expanded="false">
+              <span class="pr-6 text-base">{{ $faq[0] }}</span>
+              <i class="fas fa-chevron-down text-xs text-[#262626] transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-[#555555] leading-relaxed">
+              {{ $faq[1] }}
+            </div>
+          </div>
+          @endforeach
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- 6. LAUNCH CTA BANNER --}}
+  <section class="launch-cta" aria-labelledby="domain-launch-cta-heading">
+    <div class="launch-cta__colors" aria-hidden="true"></div>
+    <div class="launch-cta__inner">
+      <div class="launch-cta__copy">
+        <div class="launch-cta__badge">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#caf355]"></span>
+          <span>COMPLETE YOUR LAUNCH</span>
+        </div>
+        <h2 id="domain-launch-cta-heading">Pair Your Domain with Fast Hosting</h2>
+        <p class="launch-cta__subtitle">Connect your new domain seamlessly to Shared, WordPress, WooCommerce, or VPS hosting in one click.</p>
+      </div>
+      <div class="launch-cta__services">
+        <div class="launch-cta__links">
+          <div class="launch-cta__row">
+            <a href="{{ route('hosting.shared') }}"><span>Shared Hosting</span><span class="launch-cta__arrow">&rarr;</span></a>
+            <a href="{{ route('hosting.wordpress') }}"><span>WordPress Hosting</span><span class="launch-cta__arrow">&rarr;</span></a>
+          </div>
+          <div class="launch-cta__row">
+            <a href="{{ route('hosting.vps') }}"><span>VPS Hosting</span><span class="launch-cta__arrow">&rarr;</span></a>
+            <a href="{{ route('ssl') }}"><span>SSL Certificates</span><span class="launch-cta__arrow">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
 @push('schema')
 <script type="application/ld+json">
-{ "@@context": "https://schema.org", "@@type": "Product", "name": "Domain Registration", "brand": { "@@type": "Brand", "name": "CloudCareHost" }, "description": "Register domains instantly with CloudCareHost. Free DNS, WHOIS privacy options, and 24/7 support.", "url": "{{ url()->current() }}", "category": "Domain services", "offers": { "@@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "1.00", "offerCount": "{{ count($tldPricing) }}" }
+{
+  "@@context": "https://schema.org",
+  "@@type": "Product",
+  "name": "Domain Registration",
+  "brand": { "@@type": "Brand", "name": "EaziHost" },
+  "description": "Register domains instantly with EaziHost. Free DNS, WHOIS privacy options, and 24/7 support.",
+  "url": "{{ url()->current() }}",
+  "category": "Domain services",
+  "offers": {
+    "@@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "1.00",
+    "offerCount": "{{ count($tldPricing) }}"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    { "@@type": "Question", "name": "How do I choose the best domain name?", "acceptedAnswer": { "@@type": "Answer", "text": "Choose a short, memorable name that represents your brand. Use common extensions such as .com where possible." } },
+    { "@@type": "Question", "name": "How do I register a domain?", "acceptedAnswer": { "@@type": "Answer", "text": "Search for your domain using our tool, select an available option, and complete checkout. Setup is instant." } },
+    { "@@type": "Question", "name": "Can I transfer my domain to EaziHost?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, you can transfer your domain by unlocking it and providing the authorization code from your current registrar." } },
+    { "@@type": "Question", "name": "What is WHOIS privacy?", "acceptedAnswer": { "@@type": "Answer", "text": "WHOIS privacy hides your personal contact information from public domain lookup to reduce spam and protect privacy." } }
+  ]
 }
 </script>
 @endpush
-@push('schema')
-<script type="application/ld+json">
-{ "@@context": "https://schema.org", "@@type": "FAQPage", "mainEntity": [ { "@@type": "Question", "name": "How do I choose the best domain name?", "acceptedAnswer": { "@@type": "Answer", "text": "Choose a short, memorable name that represents your brand. Use common extensions such as .com where possible." } }, { "@@type": "Question", "name": "How do I register a domain?", "acceptedAnswer": { "@@type": "Answer", "text": "Search for your domain using our tool, select an available option, and complete checkout. Setup is instant." } }, { "@@type": "Question", "name": "Can I transfer my domain to CloudCareHost?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes, you can transfer your domain by unlocking it and providing the authorization code from your current registrar." } }, { "@@type": "Question", "name": "What is WHOIS privacy?", "acceptedAnswer": { "@@type": "Answer", "text": "WHOIS privacy hides your personal contact information from public domain lookup to reduce spam and protect privacy." } } ]
-}
-</script>
-@endpush </x-user-layout>
+
 <script>
-document.addEventListener('DOMContentLoaded', function () { // ---------- FAQ toggle ---------- const faqToggles = document.querySelectorAll('.faq-toggle'); faqToggles.forEach(toggle => { toggle.addEventListener('click', function () { const content = this.parentElement.querySelector('.faq-content'); const icon = this.querySelector('i'); if (content) content.classList.toggle('hidden'); if (icon) icon.classList.toggle('rotate-180'); }); }); // ---------- DOM refs ---------- const searchForm = document.getElementById('domainSearchForm'); const domainInput = document.getElementById('domainInput'); const resultsSection = document.getElementById('resultsSection'); const searchedResult = document.getElementById('searchedResult'); const suggestionsContainer = document.getElementById('suggestionsContainer'); const searchButton = document.getElementById('searchButton'); const buttonText = document.getElementById('buttonText'); const buttonSpinner = document.getElementById('buttonSpinner'); const errorMessage = document.getElementById('errorMessage'); const errorText = document.getElementById('errorText'); const closeError = document.getElementById('closeError'); const suggestionsLoader = document.getElementById('suggestionsLoader'); const currencySelect = document.getElementById('currencySelect'); if (closeError) closeError.addEventListener('click', () => errorMessage && errorMessage.classList.add('hidden')); // ---------- helper: get CSRF token ---------- function getCsrf() { const tokenMeta = document.querySelector('meta[name="csrf-token"]'); return tokenMeta ? tokenMeta.getAttribute('content') : ''; } // ---------- currency state ---------- // currencyData: { base: 'USD', list: [...], map: { 'USD': {...} } } let currencyData = { base: 'USD', list: [], map: {} }; let activeCurrency = 'USD'; // format money safely function formatMoney(n, decimals = 2) { const num = Number(n); if (!isFinite(num)) return '—'; return num.toFixed(decimals); } // ---------- initialize currency dropdown from server payload ---------- function initCurrencyDropdown(currencyPayload) { if (!currencyPayload || !currencyPayload.list) return; currencyData.base = currencyPayload.base || 'USD'; currencyData.list = currencyPayload.list; currencyData.map = {}; currencyPayload.list.forEach(c => { currencyData.map[c.code] = c; }); // default currency activeCurrency = currencyData.base; if (!currencySelect) return; currencySelect.innerHTML = ''; currencyPayload.list.forEach(c => { const opt = document.createElement('option'); opt.value = c.code; opt.textContent = c.code + (c.prefix ? ' (' + c.prefix.trim() + ')' : ''); if (c.code === activeCurrency) opt.selected = true; currencySelect.appendChild(opt); }); currencySelect.addEventListener('change', function () { activeCurrency = this.value; updateDisplayedPrices(); }); } // ---------- convert & update prices on page ---------- // convert from base currency -> activeCurrency using multiplier = targetRate / baseRate function updateDisplayedPrices() { const cards = document.querySelectorAll('.domain-card'); const baseCurrency = currencyData.base; const target = currencyData.map[activeCurrency]; if (!target || !baseCurrency) return; const baseRate = Number(currencyData.map[baseCurrency]?.rate ?? 1); const targetRate = Number(target.rate ?? 1); const multiplier = baseRate > 0 ? (targetRate / baseRate) : 1; cards.forEach(card => { const basePriceAttr = card.getAttribute('data-base-price'); const priceNode = card.querySelector('.domain-price'); if (!priceNode) return; if (!basePriceAttr) { priceNode.textContent = 'Price not available'; return; } const basePrice = parseFloat(basePriceAttr); if (!isFinite(basePrice)) { priceNode.textContent = 'Price not available'; return; } const converted = basePrice * multiplier; const formatted = formatMoney(converted, 2); const prefix = target.prefix ?? ''; const suffix = target.suffix ?? ''; priceNode.textContent = `${prefix}${formatted}${suffix}`; }); } // ---------- safe guard: form exists ---------- if (!searchForm) { console.warn('domainSearchForm not found — search disabled'); return; } // ensure suggestionsLoader is present inside results area if needed // (we expect suggestionsLoader to be outside suggestionsContainer, as in your markup) // ---------- Submit handler ---------- searchForm.addEventListener('submit', async function (e) { e.preventDefault(); // stop native submit/refresh const domain = (domainInput && domainInput.value) ? domainInput.value.trim() : ''; if (!domain) return; // show main loader on button if (searchButton) searchButton.disabled = true; if (buttonText) buttonText.classList.add('hidden'); if (buttonSpinner) buttonSpinner.classList.remove('hidden'); try { const resp = await fetch("{{ route('domain.search') }}", { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': getCsrf() }, body: JSON.stringify({ domain }) }); const contentType = resp.headers.get('content-type') || ''; if (!resp.ok) { let errText = await resp.text(); try { const j = JSON.parse(errText); errText = j.message || JSON.stringify(j); } catch(_) {} throw new Error(`API Error ${resp.status}: ${errText}`); } let data; if (contentType.includes('application/json')) { data = await resp.json(); } else { const text = await resp.text(); console.log('Non-json response (maybe dd() output):', text); throw new Error('Unexpected non-JSON response — check server (see console).'); } if (!data.ok) throw new Error(data.message || 'Unknown API error'); // Clear previous suggestions area but preserve loader node if (suggestionsContainer) { suggestionsContainer.innerHTML = ''; } // If currency payload present, init dropdown if (data.currency) { initCurrencyDropdown(data.currency); } // render & kick off suggestion fetching displayResults(data); } catch (err) { console.error(err); if (errorText) errorText.textContent = err.message || 'Unexpected error'; if (errorMessage) { errorMessage.classList.remove('hidden'); setTimeout(() => errorMessage.classList.add('hidden'), 6000); } } finally { if (searchButton) searchButton.disabled = false; if (buttonText) buttonText.classList.remove('hidden'); if (buttonSpinner) buttonSpinner.classList.add('hidden'); } }); // ---------- Display results (searched + suggestions) ---------- function displayResults(data) { if (resultsSection) resultsSection.classList.remove('hidden'); // Display searched domain if (data.searched && searchedResult) { displayDomainCard(data.searched, 'searchedResult', true); } // Clear suggestions area (again) and append loader node after clear if loader exists outside if (suggestionsContainer) suggestionsContainer.innerHTML = ''; if (suggestionsLoader && suggestionsLoader.parentElement) { // If loader is visually outside suggestionsContainer, ensure it's visible in its place (nothing to reattach) // If loader was inside suggestionsContainer earlier, you can append it: if (!suggestionsLoader.parentElement.isSameNode(suggestionsContainer)) { // loader is outside, leave it } else { // loader is inside container — re-append to preserve DOM order suggestionsContainer.appendChild(suggestionsLoader); } } // If server returned immediate suggestions array, render them if (Array.isArray(data.suggestions) && data.suggestions.length > 0) { if (suggestionsLoader) suggestionsLoader.classList.add('hidden'); data.suggestions.forEach(suggestion => displayDomainCard(suggestion, 'suggestionsContainer', false)); updateDisplayedPrices(); } else if (data.suggestion_token && data.base) { // show suggestions loader and fetch sequentially if (suggestionsLoader) suggestionsLoader.classList.remove('hidden'); fetchAndAppendSuggestions(data.suggestion_token, data.base) .finally(() => { if (suggestionsLoader) suggestionsLoader.classList.add('hidden'); }); } else { if (suggestionsContainer) suggestionsContainer.innerHTML = ` <div class="col-span-full text-center py-8 text-gray-500"> <i class="fas fa-info-circle text-3xl mb-3"></i> <p>No suggestions available at this time.</p> </div> `; if (suggestionsLoader) suggestionsLoader.classList.add('hidden'); } // scroll if (resultsSection) resultsSection.scrollIntoView({ behavior: 'smooth' }); } // ---------- Render single domain card (stores base price for client conversion) ---------- function displayDomainCard(domainData, containerId, isSearched) { const container = document.getElementById(containerId); if (!container) return; const statusClass = domainData.status === 'available' ? 'available' : 'unavailable'; const statusText = domainData.status === 'available' ? 'Available' : 'Unavailable'; // read base price value sent by server (assumed numeric string or number) const basePrice = (domainData.price !== undefined && domainData.price !== null) ? Number(domainData.price) : null; const card = document.createElement('div'); card.className = isSearched ? 'domain-card rounded-xl p-6 border-t-4 border-primary' : 'domain-card suggestion-card rounded-lg p-5'; // Apply dark card styles inline card.style.cssText = 'background: #ffffff; border: 1px solid rgba(55, 65, 81, 0.5); border-radius: 0.75rem;'; if (isSearched) { card.style.borderTop = '4px solid #0ea5e9'; } if (basePrice !== null && isFinite(basePrice)) { card.setAttribute('data-base-price', String(basePrice)); } // initial price text uses base currency (may be updated by updateDisplayedPrices) const initialPrefix = (currencyData.map[currencyData.base]?.prefix ?? ''); const initialSuffix = (currencyData.map[currencyData.base]?.suffix ?? ''); const initialPriceText = (basePrice !== null && isFinite(basePrice)) ? `${initialPrefix}${formatMoney(basePrice,2)}${initialSuffix}` : 'Price not available'; card.innerHTML = ` <div class="flex justify-between items-start mb-4"> <h3 class="text-xl font-bold text-gray-900 break-all">${domainData.domain}</h3> <span class="status-badge px-3 py-1 rounded-full text-sm font-semibold ${statusClass}"> ${statusText} </span> </div> <div class="mb-4"> <p class="text-gray-600 mb-1">Registration</p> <p class="text-2xl font-bold text-gray-900 domain-price">${initialPriceText}</p> </div> ${isSearched ? ` <div class="mb-4 p-3 rounded-lg" style="background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.2);"> <p class="text-primary text-sm"> <i class="fas fa-info-circle mr-1"></i> This domain is ${domainData.status === 'available' ? 'available for registration' : 'already registered'}. </p> </div> ` : ''} <div class="mt-4"> ${domainData.status === 'available' ? `<a href="https://clients.cloudcarehost.com/cart.php?a=add&domain=register&query=${domainData.domain}&period=1"> <button class="add-to-cart-btn btn-accent text-white w-full py-2 px-4 rounded-lg font-medium transition-colors"> <i class="fas fa-cart-plus mr-2"></i> Buy Now </button> </a>` : `<div class="flex flex-col sm:flex-row gap-2"> </div>`} </div> `; if (isSearched) { container.innerHTML = ''; container.appendChild(card); } else { container.appendChild(card); } // update displayed price immediately to activeCurrency updateDisplayedPrices(); } // ---------- fetch suggestions one-by-one and append; convert prices client-side ---------- async function fetchAndAppendSuggestions(token, base) { if (!token || !base) return; const nextUrl = "{{ route('domain.suggestions.next') }}"; const csrf = getCsrf(); while (true) { try { const r = await fetch(nextUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf }, body: JSON.stringify({ token, base }) }); if (!r.ok) { console.error('Suggestion fetch failed', r.status); break; } const j = await r.json(); if (!j.ok) { console.error('Suggestion API returned error', j); break; } if (j.done) break; if (j.suggestion) { displayDomainCard(j.suggestion, 'suggestionsContainer', false); } // optional tiny delay for smoother UX (uncomment if you want) // await new Promise(res => setTimeout(res, 80)); } catch (err) { console.error('Error fetching suggestion:', err); break; } } } }); // end DOMContentLoaded
-</script> <style> .domain-card { transition: all 0.3s ease; background: #ffffff; border: 1px solid rgba(55, 65, 81, 0.5); } .domain-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); border-color: rgba(14, 165, 233, 0.3); } .available { color: #10b981; } .unavailable { color: #ef4444; } .suggestion-card { border-left: 4px solid #0ea5e9; } .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; } @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } } .btn-loading { position: relative; color: transparent !important; } .btn-loading::after { content: ''; position: absolute; width: 20px; height: 20px; top: 50%; left: 50%; margin: -10px 0 0 -10px; border: 3px solid rgba(255, 255, 255, 0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; } @keyframes spin { to { transform: rotate(360deg); } } </style> 
+document.addEventListener('DOMContentLoaded', function () {
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+        toggle.addEventListener('click', function () {
+            const content = this.parentElement.querySelector('.faq-content');
+            const icon = this.querySelector('i');
+            if (content) content.classList.toggle('hidden');
+            if (icon) icon.classList.toggle('rotate-180');
+        });
+    });
+
+    const searchForm = document.getElementById('domainSearchForm');
+    const domainInput = document.getElementById('domainInput');
+    const resultsSection = document.getElementById('resultsSection');
+    const searchedResult = document.getElementById('searchedResult');
+    const suggestionsContainer = document.getElementById('suggestionsContainer');
+    const searchButton = document.getElementById('searchButton');
+    const buttonText = document.getElementById('buttonText');
+    const buttonSpinner = document.getElementById('buttonSpinner');
+    const errorMessage = document.getElementById('errorMessage');
+    const errorText = document.getElementById('errorText');
+    const closeError = document.getElementById('closeError');
+    const suggestionsLoader = document.getElementById('suggestionsLoader');
+    const currencySelect = document.getElementById('currencySelect');
+
+    if (closeError) closeError.addEventListener('click', () => errorMessage && errorMessage.classList.add('hidden'));
+
+    function getCsrf() {
+        const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+        return tokenMeta ? tokenMeta.getAttribute('content') : '';
+    }
+
+    let currencyData = { base: 'USD', list: [], map: {} };
+    let activeCurrency = 'USD';
+
+    function formatMoney(n, decimals = 2) {
+        const num = Number(n);
+        if (!isFinite(num)) return '—';
+        return num.toFixed(decimals);
+    }
+
+    function initCurrencyDropdown(currencyPayload) {
+        if (!currencyPayload || !currencyPayload.list) return;
+        currencyData.base = currencyPayload.base || 'USD';
+        currencyData.list = currencyPayload.list;
+        currencyData.map = {};
+        currencyPayload.list.forEach(c => { currencyData.map[c.code] = c; });
+        activeCurrency = currencyData.base;
+        if (!currencySelect) return;
+        currencySelect.innerHTML = '';
+        currencyPayload.list.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.code;
+            opt.textContent = c.code + (c.prefix ? ' (' + c.prefix.trim() + ')' : '');
+            if (c.code === activeCurrency) opt.selected = true;
+            currencySelect.appendChild(opt);
+        });
+        currencySelect.addEventListener('change', function () {
+            activeCurrency = this.value;
+            updateDisplayedPrices();
+        });
+    }
+
+    function updateDisplayedPrices() {
+        const cards = document.querySelectorAll('.domain-card');
+        const baseCurrency = currencyData.base;
+        const target = currencyData.map[activeCurrency];
+        if (!target || !baseCurrency) return;
+        const baseRate = Number(currencyData.map[baseCurrency]?.rate ?? 1);
+        const targetRate = Number(target.rate ?? 1);
+        const multiplier = baseRate > 0 ? (targetRate / baseRate) : 1;
+
+        cards.forEach(card => {
+            const basePriceAttr = card.getAttribute('data-base-price');
+            const priceNode = card.querySelector('.domain-price');
+            if (!priceNode) return;
+            if (!basePriceAttr) { priceNode.textContent = 'Price not available'; return; }
+            const basePrice = parseFloat(basePriceAttr);
+            if (!isFinite(basePrice)) { priceNode.textContent = 'Price not available'; return; }
+            const converted = basePrice * multiplier;
+            const formatted = formatMoney(converted, 2);
+            const prefix = target.prefix ?? '';
+            const suffix = target.suffix ?? '';
+            priceNode.textContent = `${prefix}${formatted}${suffix}`;
+        });
+    }
+
+    if (!searchForm) return;
+
+    searchForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const domain = (domainInput && domainInput.value) ? domainInput.value.trim() : '';
+        if (!domain) return;
+
+        if (searchButton) searchButton.disabled = true;
+        if (buttonText) buttonText.classList.add('hidden');
+        if (buttonSpinner) buttonSpinner.classList.remove('hidden');
+
+        try {
+            const resp = await fetch("{{ route('domain.search') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': getCsrf()
+                },
+                body: JSON.stringify({ domain })
+            });
+            const contentType = resp.headers.get('content-type') || '';
+            if (!resp.ok) {
+                let errText = await resp.text();
+                try { const j = JSON.parse(errText); errText = j.message || JSON.stringify(j); } catch (_) {}
+                throw new Error(`API Error ${resp.status}: ${errText}`);
+            }
+            if (!contentType.includes('application/json')) {
+                throw new Error('Unexpected non-JSON response — check server.');
+            }
+            const data = await resp.json();
+            if (!data.ok) throw new Error(data.message || 'Unknown API error');
+            if (suggestionsContainer) suggestionsContainer.innerHTML = '';
+            if (data.currency) initCurrencyDropdown(data.currency);
+            displayResults(data);
+        } catch (err) {
+            console.error(err);
+            if (errorText) errorText.textContent = err.message || 'Unexpected error';
+            if (errorMessage) {
+                errorMessage.classList.remove('hidden');
+                setTimeout(() => errorMessage.classList.add('hidden'), 6000);
+            }
+        } finally {
+            if (searchButton) searchButton.disabled = false;
+            if (buttonText) buttonText.classList.remove('hidden');
+            if (buttonSpinner) buttonSpinner.classList.add('hidden');
+        }
+    });
+
+    function displayResults(data) {
+        if (resultsSection) resultsSection.classList.remove('hidden');
+        if (data.searched && searchedResult) displayDomainCard(data.searched, 'searchedResult', true);
+        if (suggestionsContainer) suggestionsContainer.innerHTML = '';
+
+        if (Array.isArray(data.suggestions) && data.suggestions.length > 0) {
+            if (suggestionsLoader) suggestionsLoader.classList.add('hidden');
+            data.suggestions.forEach(suggestion => displayDomainCard(suggestion, 'suggestionsContainer', false));
+            updateDisplayedPrices();
+        } else if (data.suggestion_token && data.base) {
+            if (suggestionsLoader) suggestionsLoader.classList.remove('hidden');
+            fetchAndAppendSuggestions(data.suggestion_token, data.base)
+                .finally(() => { if (suggestionsLoader) suggestionsLoader.classList.add('hidden'); });
+        } else {
+            if (suggestionsContainer) {
+                suggestionsContainer.innerHTML = `<div class="col-span-full text-center py-8 text-[#555555]"><i class="fas fa-info-circle text-2xl mb-2"></i><p>No suggestions available at this time.</p></div>`;
+            }
+            if (suggestionsLoader) suggestionsLoader.classList.add('hidden');
+        }
+        if (resultsSection) resultsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function displayDomainCard(domainData, containerId, isSearched) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const isAvailable = domainData.status === 'available';
+        const statusText = isAvailable ? 'Available' : 'Unavailable';
+        const basePrice = (domainData.price !== undefined && domainData.price !== null) ? Number(domainData.price) : null;
+
+        const card = document.createElement('div');
+        card.className = isSearched
+            ? 'domain-card bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#accc54] shadow-sm'
+            : 'domain-card suggestion-card bg-white rounded-2xl p-6 border border-[rgba(32,32,32,0.08)] shadow-sm';
+
+        if (basePrice !== null && isFinite(basePrice)) {
+            card.setAttribute('data-base-price', String(basePrice));
+        }
+
+        const initialPrefix = (currencyData.map[currencyData.base]?.prefix ?? '');
+        const initialSuffix = (currencyData.map[currencyData.base]?.suffix ?? '');
+        const initialPriceText = (basePrice !== null && isFinite(basePrice)) ? `${initialPrefix}${formatMoney(basePrice, 2)}${initialSuffix}` : 'Price not available';
+
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-3 mb-4">
+            <h3 class="text-xl font-bold text-[#262626] break-all">${domainData.domain}</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${isAvailable ? 'bg-[#caf355] text-[#262626]' : 'bg-red-50 text-red-700'} shrink-0">${statusText}</span>
+          </div>
+          <div class="mb-4">
+            <p class="text-xs text-[#757575] uppercase tracking-wider font-semibold mb-1">Registration</p>
+            <p class="text-2xl font-bold text-[#262626] domain-price">${initialPriceText}</p>
+          </div>
+          ${isSearched ? `<div class="mb-4 p-3 rounded-xl bg-[#f7f7f7] text-[#262626] text-sm"><i class="fas fa-info-circle text-[#3e6b03] mr-1.5"></i> This domain is ${isAvailable ? 'available for registration' : 'already registered'}.</div>` : ''}
+          <div>
+            ${isAvailable ? `<a href="https://clients.cloudcarehost.com/cart.php?a=add&domain=register&query=${encodeURIComponent(domainData.domain)}&period=1" class="ho-btn-lime w-full justify-center"><i class="fas fa-cart-plus mr-2"></i> Buy Now</a>` : ''}
+          </div>
+        `;
+
+        if (isSearched) {
+            container.innerHTML = '';
+            container.appendChild(card);
+        } else {
+            container.appendChild(card);
+        }
+        updateDisplayedPrices();
+    }
+
+    async function fetchAndAppendSuggestions(token, base) {
+        if (!token || !base) return;
+        const nextUrl = "{{ route('domain.suggestions.next') }}";
+        const csrf = getCsrf();
+        while (true) {
+            try {
+                const r = await fetch(nextUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                    body: JSON.stringify({ token, base })
+                });
+                if (!r.ok) break;
+                const j = await r.json();
+                if (!j.ok || j.done) break;
+                if (j.suggestion) displayDomainCard(j.suggestion, 'suggestionsContainer', false);
+            } catch (err) {
+                console.error('Error fetching suggestion:', err);
+                break;
+            }
+        }
+    }
+});
+</script>
+</x-user-layout>

@@ -7,10 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
-        $pageTitle = $meta['title'] ?? 'Cloud Care Host';
-        $pageDescription = $meta['description'] ?? 'Cloud Care Host provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with Cloud Care Host.';
+        $pageTitle = $meta['title'] ?? 'EaziHost';
+        $pageDescription = $meta['description'] ?? 'EaziHost provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with EaziHost.';
         $pageCanonical = \App\Support\CanonicalUrl::forRequest(request(), $meta['canonical'] ?? null);
-        $pageImage = $meta['image'] ?? asset('images/cloudcarehost-logo.jpeg');
+        $pageImage = $meta['image'] ?? asset('images/eazihost-logo.png');
         $pageType = $meta['type'] ?? 'website';
         $socialTitle = ($meta['og_title'] ?? null) ?: $pageTitle;
         $socialDescription = ($meta['og_description'] ?? null) ?: $pageDescription;
@@ -18,13 +18,15 @@
     <link rel="canonical" href="{{ $pageCanonical }}">
     @include('partials.social-image')
 
-    <title>@yield('title', 'CloudCareHost')</title>
+    <title>@yield('title', 'EaziHost')</title>
     <meta name="description"
-        content="@yield('meta_description', 'CloudCareHost provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with CloudCareHost.')">
-    <meta name="author" content="@yield('meta_author', 'CloudCareHost')">
-    <meta name="title" content="@yield('meta_title', 'CloudCareHost')">
+        content="@yield('meta_description', 'EaziHost provides fast, secure, and affordable web hosting services with free SSL, 99.9% uptime guarantee, and easy domain registration. Start your online journey today with EaziHost.')">
+    <meta name="author" content="@yield('meta_author', 'EaziHost')">
+    <meta name="title" content="@yield('meta_title', 'EaziHost')">
 
-    <link rel="icon" href="{{ asset('images/fevicon new 1.png') }}?v={{ time() }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/eazihost-favicon.svg') }}?v={{ filemtime(public_path('images/eazihost-favicon.svg')) }}" type="image/svg+xml">
+    <link rel="alternate icon" href="{{ asset('images/eazihost-favicon.png') }}?v={{ filemtime(public_path('images/eazihost-favicon.png')) }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ asset('images/eazihost-favicon.png') }}?v={{ filemtime(public_path('images/eazihost-favicon.png')) }}">
 
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -38,17 +40,18 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="font-sans antialiased bg-white text-gray-900">
+<body class="font-sans antialiased bg-white text-[#262626]">
     @include('user.partials.top-bar')
     @include('user.partials.navigation')
 
     <main class="cch-public-content {{ request()->routeIs('domain-name') ? 'cch-domain-page' : '' }}">{!! app(\App\Services\PublicPagePresentationService::class)->prepare((string) $slot) !!}</main>
     <link rel="stylesheet" href="{{ asset('css/public-page-consistency.css') }}?v={{ filemtime(public_path('css/public-page-consistency.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/hostonce-theme.css') }}?v={{ filemtime(public_path('css/hostonce-theme.css')) }}">
     <script src="{{ asset('js/public-page-contrast.js') }}?v=20261008-palette" defer></script>
     <script src="{{ asset('js/expandable-showcase.js') }}?v={{ filemtime(public_path('js/expandable-showcase.js')) }}" defer></script>
 
-    <link rel="stylesheet" href="{{ asset('css/shared-faq.css') }}?v=1">
-    <script src="{{ asset('js/shared-faq.js') }}?v=1" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/shared-faq.css') }}?v={{ filemtime(public_path('css/shared-faq.css')) }}">
+    <script src="{{ asset('js/shared-faq.js') }}?v={{ filemtime(public_path('js/shared-faq.js')) }}" defer></script>
 
     @include('user.partials.footer')
 

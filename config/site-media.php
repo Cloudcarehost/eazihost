@@ -70,7 +70,7 @@ return [
             'label' => 'VPS Hosting Hero Image',
             'description' => 'Main illustration displayed in the VPS Hosting hero section.',
             'fallback_path' => 'images/cloudcarehost-vps-hero.webp',
-            'default_alt' => 'CloudCareHost managed VPS hosting illustration',
+            'default_alt' => 'EaziHost managed VPS hosting illustration',
             'page_url' => '/vps-hosting',
             'anchor' => 'hero',
             'recommended_width' => 1600,
@@ -199,13 +199,13 @@ return [
         'homepage.support.agent' => [
             'page_label' => 'Homepage', 'section_label' => 'Support', 'label' => 'Support Agent Image',
             'description' => 'Small support-agent image displayed in the support card.', 'fallback_path' => 'images/vectors/support-agent.svg',
-            'default_alt' => 'CloudCareHost support agent', 'page_url' => '/', 'anchor' => 'support',
+            'default_alt' => 'EaziHost support agent', 'page_url' => '/', 'anchor' => 'support',
             'recommended_width' => 256, 'recommended_height' => 256, 'sort_order' => 122,
         ],
         'about-us.company.primary' => [
             'page_label' => 'About Us', 'section_label' => 'Who We Are', 'label' => 'Who We Are Image',
             'description' => 'Company technology illustration displayed in the Who We Are section.', 'fallback_path' => 'images/cloudcarehost-vps-hero.webp',
-            'default_alt' => 'CloudCareHost technology and infrastructure', 'page_url' => '/about-us', 'anchor' => 'who-we-are',
+            'default_alt' => 'EaziHost technology and infrastructure', 'page_url' => '/about-us', 'anchor' => 'who-we-are',
             'recommended_width' => 1600, 'recommended_height' => 1067, 'sort_order' => 300,
         ],
         'ai-website-builder.ecommerce.primary' => [

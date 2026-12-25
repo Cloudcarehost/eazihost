@@ -163,7 +163,7 @@ class HostingController extends Controller
         $heroImage = $this->siteMedia->resolve(
             'homepage.hero.primary',
             'images/vectors/homepage-hero.svg',
-            'CloudCareHost live hosting performance dashboard'
+            'EaziHost live hosting performance dashboard'
         );
 
         $blogs = DB::table('blogs')

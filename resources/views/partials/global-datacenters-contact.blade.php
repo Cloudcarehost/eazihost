@@ -13,7 +13,7 @@
 </div>
 </div>
 <div class="md:w-1/2 lg:w-2/5 flex justify-center">
-<img src="{{ asset('images/cloudcarehost-global-data-centers-map.svg') }}" alt="CloudCareHost data centers in New York, London, Mumbai, and Singapore" title="CloudCareHost Global Data Centers" loading="lazy" decoding="async" width="1000" height="600" class="w-full max-w-[707px] h-auto">
+<img src="{{ asset('images/cloudcarehost-global-data-centers-map.svg') }}" alt="EaziHost data centers in New York, London, Mumbai, and Singapore" title="EaziHost Global Data Centers" loading="lazy" decoding="async" width="1000" height="600" class="w-full max-w-[707px] h-auto">
 </div>
 </div>
 @endif
@@ -58,9 +58,9 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 2 2-6a8.5 8.5 0 1 1 18-4.5Z"/><path d="M8 11h8m-8 4h5"/></svg>
                 24/7 Live Chat
             </button>
-            <a class="cch-contact-email" href="mailto:sales@cloudcarehost.com">
+            <a class="cch-contact-email" href="mailto:sales@eazihost.com">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-                sales@cloudcarehost.com
+                sales@eazihost.com
             </a>
         </div>
     </div>

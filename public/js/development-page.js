@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const title = document.getElementById('modalTitle');
     const emailButton = document.getElementById('openEmailBtn');
     const copyButton = document.getElementById('copyEmailBtn');
-    const email = 'info@cloudcarehost.com';
+    const email = 'info@eazihost.com';
     let opener;
     const titles = { website: 'Website Quote Request', 'mobile-app': 'Mobile App Quote Request', enterprise: 'Enterprise Software Quote Request', custom: 'Custom Project Quote' };
     modal.setAttribute('role', 'dialog');
@@ -39,11 +39,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     emailButton.addEventListener('click', () => {
         const subject = encodeURIComponent(title.textContent);
-        const body = encodeURIComponent('Hi CloudCareHost,\n\nI would like a quote for my project.\nProject type:\nBrief description:\nContact details:\n\nThanks');
+        const body = encodeURIComponent('Hi EaziHost,\n\nI would like a quote for my project.\nProject type:\nBrief description:\nContact details:\n\nThanks');
         window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
     });
     copyButton.addEventListener('click', async () => {
         try { await navigator.clipboard.writeText(email); copyButton.textContent = 'Copied!'; }
-        catch { copyButton.textContent = 'Copy info@cloudcarehost.com'; }
+        catch { copyButton.textContent = 'Copy info@eazihost.com'; }
     });
 });

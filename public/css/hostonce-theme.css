@@ -1,0 +1,1119 @@
+/* =============================================================================
+   HOSTONCE-INSPIRED DESIGN SYSTEM FOR CLOUDCAREHOST
+   Clean white surfaces (#fff), deep charcoal ink (#262626), dark showcase
+   bands (#0a0a0a), electric lime accents (#caf355), and Satoshi typography.
+   ============================================================================= */
+
+:root {
+  --colors-neutral-25: #ffffff;
+  --colors-neutral-50: #f7f7f7;
+  --colors-neutral-100: #ededed;
+  --colors-neutral-200: #d9d9d9;
+  --colors-neutral-300: #c4c4c4;
+  --colors-neutral-400: #9d9d9d;
+  --colors-neutral-500: #757575;
+  --colors-neutral-600: #555555;
+  --colors-neutral-700: #434343;
+  --colors-neutral-800: #262626;
+  --colors-neutral-900: #131313;
+  --colors-neutral-950: #0b0b0b;
+
+  --primary-400: #caf355;
+  --brand-logo-green: #b5e44e;
+  --colors-primary-25: #f9fcf5;
+  --colors-primary-100: #e5f0c9;
+  --colors-primary-400: #accc54;
+  --colors-primary-500: #9cb751;
+  --colors-primary-700: #77a020;
+  --colors-primary-900: #3e6b03;
+  --colors-secondary-500: #9dc332;
+  --colors-secondary-600: #8db32a;
+  --colors-secondary-700: #77a020;
+  --colors-secondary-900: #1a2617;
+
+  --colors-translucent-dark-2: rgba(32, 32, 32, 0.02);
+  --colors-translucent-dark-4: rgba(32, 32, 32, 0.04);
+  --colors-translucent-dark-8: rgba(32, 32, 32, 0.08);
+  --colors-translucent-dark-16: rgba(32, 32, 32, 0.16);
+  --colors-translucent-dark-72: rgba(32, 32, 32, 0.72);
+  --colors-translucent-light-4: rgba(255, 255, 255, 0.04);
+  --colors-translucent-light-8: rgba(255, 255, 255, 0.08);
+  --colors-translucent-light-16: rgba(255, 255, 255, 0.16);
+  --colors-translucent-light-24: rgba(255, 255, 255, 0.24);
+  --colors-translucent-light-72: rgba(255, 255, 255, 0.72);
+  --colors-translucent-light-92: rgba(255, 255, 255, 0.92);
+
+  /* Align master tokens with HostOnce palette */
+  --color-primary: #caf355;
+  --color-primary-hover: #b8e340;
+  --primitive-sky-50: #f9fcf5;
+  --primitive-sky-100: #e5f0c9;
+  --primitive-sky-500: #77a020;
+  --primitive-sky-600: #3e6b03;
+  --font-family-base: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Global typography alignment to Satoshi */
+body,
+.site-header,
+footer,
+.cch-public-content,
+.cch-public-content :where(div, section, article, aside, nav, form, h1, h2, h3, h4, h5, h6, p, li, a, label, button, input, select, textarea, span, strong, em, td, th, summary) {
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.cch-public-content :is(pre, code, kbd, samp) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Clean HostOnce header styling */
+.ho-header {
+  background: #ffffff;
+}
+
+.ho-nav-shell {
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 1px rgba(32, 32, 32, 0.05), 0 8px 30px rgba(0, 0, 0, 0.03);
+}
+
+.ho-header .nav-link,
+.ho-header .nav-link-btn {
+  color: #262626;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.625rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ho-header .nav-link:hover,
+.ho-header .nav-link-btn:hover,
+.ho-header .nav-item.group:hover > .nav-link,
+.ho-header .nav-item.group:hover > .nav-link-btn {
+  color: #3e6b03;
+  background-color: rgba(202, 243, 85, 0.18);
+}
+
+.ho-header .nav-dropdown {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(32, 32, 32, 0.08);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem;
+}
+
+.ho-header .nav-dropdown-item {
+  border-radius: 0.875rem;
+}
+
+.ho-header .nav-dropdown-item:hover {
+  background-color: #f7f7f7;
+  color: #262626;
+}
+
+.ho-header .nav-dropdown-item i {
+  color: #77a020 !important;
+}
+
+/* White Editorial Footer matching HostOnce */
+footer.ho-footer {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #555555 !important;
+  border-top: 1px solid rgba(32, 32, 32, 0.08) !important;
+}
+
+footer.ho-footer :is(p, li, div, span) {
+  color: #555555 !important;
+}
+
+footer.ho-footer :is(h2, h3, h4, .text-gray-900) {
+  color: #262626 !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.74 !important;
+  border-color: transparent !important;
+}
+
+footer.ho-footer :is(a, a span, .text-gray-500, .text-gray-600, .text-gray-700) {
+  color: #262626 !important;
+}
+
+footer.ho-footer a:hover,
+footer.ho-footer a:hover span {
+  color: #3e6b03 !important;
+}
+
+footer.ho-footer a[aria-label]:hover {
+  color: #262626 !important;
+}
+
+footer.ho-footer i.fas {
+  color: #3e6b03 !important;
+}
+
+footer.ho-footer i.fab {
+  color: #434343 !important;
+}
+
+footer.ho-footer .ho-footer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem !important;
+  line-height: 1.35 !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+footer.ho-footer .ho-footer-link:hover {
+  color: #3e6b03 !important;
+  transform: translateX(2px);
+}
+
+footer.ho-footer .ho-footer-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 0;
+  background: #77a020;
+  transition: width 0.28s ease;
+}
+
+footer.ho-footer .ho-footer-link:hover::after {
+  width: 100%;
+}
+
+/* =============================================================================
+   HOSTONCE THEME OVERRIDES (Homepage & All Subpages inside .ho-page)
+   Matches HostOnce CSS tokens:
+   --heading-h1: 56px (500), --heading-h2: 48px (500), --heading-h4: 24px (500)
+   --body-regular: 16px (400 / 175%), --body-small: 14px, --section-py-lg: 6rem (96px)
+   ============================================================================= */
+.cch-public-content .ho-page {
+  background-color: #ffffff;
+  color: #262626;
+  font-size: 16px;
+  line-height: 1.75;
+  --page-heading-gap: 28px;
+  --page-detail-gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .cch-public-content .ho-page {
+    --page-heading-gap: 36px;
+    --page-detail-gap: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cch-public-content .ho-page {
+    --page-heading-gap: 44px;
+    --page-detail-gap: 48px;
+  }
+}
+
+/* Sections on homepage whose inner container holds padding keep outer section at 0 vertical padding */
+.cch-public-content .ho-page section.cch-page-hero:is(.ho-bg-white, .ho-bg-dark):not([class*="py-"]):not([class*="pt-"]):not([class*="pb-"]),
+.cch-public-content .ho-page section.cch-page-section:is(.ho-bg-white, .ho-bg-dark):not([class*="py-"]):not([class*="pt-"]):not([class*="pb-"]) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Subpage Hero Sections (.cch-page-hero with py/pt/pb classes or .dev-hero) */
+.cch-public-content .ho-page section.cch-page-hero:is([class*="pt-"], [class*="py-"], .dev-hero) {
+  padding-top: 32px !important;
+  padding-bottom: 48px !important;
+}
+
+@media (min-width: 768px) {
+  .cch-public-content .ho-page section.cch-page-hero:is([class*="pt-"], [class*="py-"], .dev-hero) {
+    padding-top: 44px !important;
+    padding-bottom: 56px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cch-public-content .ho-page section.cch-page-hero:is([class*="pt-"], [class*="py-"], .dev-hero) {
+    padding-top: 56px !important;
+    padding-bottom: 72px !important;
+  }
+}
+
+/* Compact Trust Strips */
+.cch-public-content .ho-page section.cch-page-section.py-5 {
+  padding-top: 18px !important;
+  padding-bottom: 18px !important;
+}
+
+/* Standard Subpage & Direct-Padded Content Sections matching HostOnce (--section-py: 5rem / --section-py-lg: 6rem) */
+.cch-public-content .ho-page section.cch-page-section:is([class*="py-"], .ho-plans-section, .ho-dark-showcase, .ho-bg-tint, .cch-policy-page):not(.py-5):not(.launch-cta) {
+  padding-top: 56px !important;
+  padding-bottom: 56px !important;
+}
+
+@media (min-width: 768px) {
+  .cch-public-content .ho-page section.cch-page-section:is([class*="py-"], .ho-plans-section, .ho-dark-showcase, .ho-bg-tint, .cch-policy-page):not(.py-5):not(.launch-cta) {
+    padding-top: 72px !important;
+    padding-bottom: 72px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cch-public-content .ho-page section.cch-page-section:is([class*="py-"], .ho-plans-section, .ho-dark-showcase, .ho-bg-tint, .cch-policy-page):not(.py-5):not(.launch-cta) {
+    padding-top: 96px !important;
+    padding-bottom: 96px !important;
+  }
+}
+
+/* Policy nested sections keep compact article spacing */
+.cch-public-content .ho-page .cch-policy-page .prose > section {
+  padding-top: 0 !important;
+  padding-bottom: 24px !important;
+  margin-top: 32px !important;
+}
+
+/* Restore authentic section backgrounds inside .ho-page */
+.cch-public-content .ho-page section.bg-white,
+.cch-public-content .ho-page section.ho-bg-white {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+.cch-public-content .ho-page section.ho-bg-tint {
+  background-color: rgba(32, 32, 32, 0.02) !important;
+  background-image: none !important;
+}
+
+.cch-public-content .ho-page section[class*="bg-[#f7f7f7]"],
+.cch-public-content .ho-page section.bg-slate-50,
+.cch-public-content .ho-page .ho-plans-section section#plans,
+.cch-public-content .ho-page section.ho-plans-section[class*="bg-[#f7f7f7]"] {
+  background-color: #f7f7f7 !important;
+  background-image: none !important;
+}
+
+.cch-public-content .ho-page section.ho-bg-dark,
+.cch-public-content .ho-page section.ho-dark-showcase {
+  background-color: #0a0a0a !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+.cch-public-content .ho-page section.launch-cta {
+  background: #1e1e1e !important;
+  color: #ffffff !important;
+}
+
+/* =============================================================================
+   HOSTONCE TYPOGRAPHY SCALE (H1 56px, H2 48px, H3 24px, H4 18px, Body 16px)
+   Replaces public-page-consistency.css !important Poppins rules cleanly
+   ============================================================================= */
+.cch-public-content .ho-page h1:not(.inline-flex) {
+  font-size: 36px !important;
+  line-height: 1.22 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 768px) {
+  .cch-public-content .ho-page h1:not(.inline-flex) {
+    font-size: 46px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cch-public-content .ho-page h1:not(.inline-flex) {
+    font-size: 56px !important;
+    line-height: 1.22 !important;
+  }
+}
+
+.cch-public-content .ho-page h2 {
+  font-size: 28px !important;
+  line-height: 1.26 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .cch-public-content .ho-page h2 {
+    font-size: 36px !important;
+    line-height: 1.26 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cch-public-content .ho-page h2 {
+    font-size: clamp(36px, 3vw, 48px) !important;
+    line-height: 1.26 !important;
+  }
+}
+
+.cch-public-content .ho-page h3:not(.text-sm):not(.text-base):not(.text-lg):not(.text-xl):not(.cch-expand-card h3) {
+  font-size: 20px !important;
+  line-height: 1.34 !important;
+  font-weight: 500 !important;
+}
+
+@media (min-width: 768px) {
+  .cch-public-content .ho-page h3:not(.text-sm):not(.text-base):not(.text-lg):not(.text-xl):not(.cch-expand-card h3) {
+    font-size: 24px !important;
+    line-height: 1.34 !important;
+  }
+}
+
+.cch-public-content .ho-page h3.text-base {
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+}
+
+.cch-public-content .ho-page h3.text-lg {
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+}
+
+.cch-public-content .ho-page h3.text-xl {
+  font-size: 20px !important;
+  line-height: 1.35 !important;
+}
+
+.cch-public-content .ho-page h4 {
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+}
+
+.cch-public-content .ho-page h4.text-sm {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+
+.cch-public-content .ho-page h4.text-base {
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+}
+
+.cch-public-content .ho-page :is(h5, h6) {
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  font-weight: 600 !important;
+}
+
+/* Normal Body Copy (16px / 175% like HostOnce --body-regular) with proportional variants */
+.cch-public-content .ho-page :is(p, li):not(.text-sm):not(.text-xs):not(.text-lg):not(.text-xl):not([class*="text-[1"]):not(.cch-expand-card p) {
+  font-size: 16px !important;
+  line-height: 1.75 !important;
+}
+
+.cch-public-content .ho-page :is(p, li).text-lg {
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+}
+
+@media (min-width: 768px) {
+  .cch-public-content .ho-page :is(p, li).text-lg {
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+  }
+}
+
+.cch-public-content .ho-page :is(p, li).text-xl {
+  font-size: 18px !important;
+  line-height: 1.65 !important;
+}
+
+@media (min-width: 768px) {
+  .cch-public-content .ho-page :is(p, li).text-xl {
+    font-size: 20px !important;
+    line-height: 1.65 !important;
+  }
+}
+
+.cch-public-content .ho-page :is(p, li).text-sm {
+  font-size: 14px !important;
+  line-height: 1.74 !important;
+}
+
+.cch-public-content .ho-page :is(p, li).text-xs {
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+
+/* HostOnce signature gradients & buttons */
+.ho-btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #caf355 !important;
+  color: #262626 !important;
+  font-weight: 700 !important;
+  border-radius: 1rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ho-btn-lime:hover {
+  background-color: #bce83f !important;
+  color: #0a2703 !important;
+  transform: scale(1.02);
+}
+
+.ho-btn-lime * {
+  color: #262626 !important;
+}
+
+.ho-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #f7f7f7 !important;
+  color: #262626 !important;
+  font-weight: 700 !important;
+  border-radius: 1rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ho-btn-ghost:hover {
+  background-color: #ededed !important;
+  transform: scale(1.02);
+}
+
+/* Prompt box gradient border matching HostOnce */
+.hosting-plan-prompt {
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(90deg, #ffcdcd, #9dc332) !important;
+}
+
+.hosting-plan-prompt > div {
+  border: 0;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.home-project-field {
+  background: rgba(247, 247, 247, 0.55);
+}
+
+.home-project-field textarea,
+.home-project-field textarea:focus {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  resize: none;
+}
+
+/* Hero AI accent gradient text */
+.ho-ai-gradient {
+  background: linear-gradient(90deg, #88b50c 11.34%, #7bbd26 29.67%, #6fc238 32.96%, #33be46 54.6%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ho-ai-gradient-strong {
+  background: linear-gradient(128deg, #24b93b 0%, #089f1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* HostOnce Section Kicker Pill */
+.ho-kicker {
+  background: #caf355 !important;
+  color: #262626 !important;
+}
+
+.ho-kicker * {
+  color: #262626 !important;
+}
+
+/* Hosting Plans Grid restyled to HostOnce Card Language (Homepage & Subpages) */
+.cch-public-content .ho-page section#plans-section.ho-plans-section[class*="bg-[#f7f7f7]"],
+.cch-public-content .ho-page .ho-plans-section[class*="bg-[#f7f7f7]"] #plans,
+.cch-public-content .ho-page .ho-plans-section.ho-bg-tint #plansData,
+.cch-public-content .ho-page section#plans-section.ho-plans-section[class*="bg-[#f7f7f7]"] #plansData {
+  background-color: #f7f7f7 !important;
+}
+
+.cch-public-content .ho-page #plans:not(.ho-bg-tint):not([class*="bg-[#f7f7f7]"]),
+.cch-public-content .ho-page .ho-plans-section:not([class*="bg-[#f7f7f7]"]):not(.ho-bg-tint) {
+  background-color: #ffffff !important;
+}
+
+.cch-public-content .ho-page .ho-plans-section[class*="bg-[#f7f7f7]"] #plans {
+  background-color: #f7f7f7 !important;
+}
+
+.ho-page #plans .billing-toggle-dark,
+.ho-page .ho-plans-section .billing-toggle-dark {
+  background: #f7f7f7 !important;
+  border: 1px solid rgba(32, 32, 32, 0.08) !important;
+  border-radius: 9999px !important;
+  padding: 0.375rem !important;
+  box-shadow: none !important;
+}
+
+.ho-page #plans .billing-btn,
+.ho-page .ho-plans-section .billing-btn,
+.ho-page .ho-plans-section .clay-billing-btn {
+  border-radius: 9999px !important;
+  color: #555555 !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.ho-page #plans .billing-btn.bg-primary-hover,
+.ho-page #plans .billing-btn.active,
+.ho-page .ho-plans-section .billing-btn.bg-primary-hover,
+.ho-page .ho-plans-section .billing-btn.active,
+.ho-page .ho-plans-section .clay-billing-btn.bg-primary-hover,
+.ho-page .ho-plans-section .clay-billing-btn.active {
+  background: #262626 !important;
+  color: #ffffff !important;
+  border-color: #262626 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+}
+
+.ho-page #plans .billing-btn.bg-primary-hover .billing-save-label:not(.is-blank),
+.ho-page #plans .billing-btn.active .billing-save-label:not(.is-blank),
+.ho-page .ho-plans-section .billing-btn.bg-primary-hover .billing-save-label:not(.is-blank),
+.ho-page .ho-plans-section .billing-btn.active .billing-save-label:not(.is-blank),
+.ho-page .ho-plans-section .clay-billing-btn.bg-primary-hover .billing-save-label:not(.is-blank),
+.ho-page .ho-plans-section .clay-billing-btn.active .billing-save-label:not(.is-blank) {
+  color: #caf355 !important;
+}
+
+.ho-page #plans .billing-save-label:not(.is-blank),
+.ho-page .ho-plans-section .billing-save-label:not(.is-blank) {
+  color: #3e6b03 !important;
+  font-weight: 700;
+  font-size: 0.75rem;
+  margin-left: 0.35rem;
+}
+
+.ho-page #homepage-plan-grid .plan-card,
+.ho-page .ho-plans-section .plan-card,
+.ho-page .ai-plan-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(32, 32, 32, 0.08) !important;
+  border-radius: 1.5rem !important;
+  padding: 2rem !important;
+  text-align: left !important;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.04) !important;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease !important;
+}
+
+.ho-page #homepage-plan-grid .plan-card:hover,
+.ho-page .ho-plans-section .plan-card:hover,
+.ho-page .ai-plan-card:hover {
+  border-color: #accc54 !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.09) !important;
+  transform: translateY(-3px);
+}
+
+.ho-page .ai-plan-card .ai-plan-price,
+.ho-page .ai-plan-card .text-\[\#0EA5E9\] {
+  color: #262626 !important;
+}
+
+.ho-page .ai-plan-card .ai-plan-badge {
+  background-color: #262626 !important;
+  color: #caf355 !important;
+}
+
+.ho-page .ai-plan-card .ai-plan-checkout,
+.ho-page .ai-plan-card .clay-btn {
+  background: #caf355 !important;
+  color: #262626 !important;
+  border-radius: 1rem !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.ho-page .ho-plans-section tr.plan-row {
+  background: #ffffff !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.ho-page .ho-plans-section tr.plan-row:hover {
+  background: #f9fcf5 !important;
+}
+
+.ho-page #homepage-plan-grid .plan-card h3,
+.ho-page .ho-plans-section .plan-card h3,
+.ho-page .ho-plans-section .plan-row h3 {
+  font-size: 1.375rem !important;
+  font-weight: 500 !important;
+  color: #262626 !important;
+}
+
+.ho-page #homepage-plan-grid .plan-price-row,
+.ho-page .ho-plans-section .plan-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.ho-page #homepage-plan-grid .plan-price,
+.ho-page .ho-plans-section .plan-price {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: #262626 !important;
+}
+
+.ho-page #homepage-plan-grid .plan-price-suffix,
+.ho-page .ho-plans-section .plan-price-suffix {
+  font-size: 0.875rem !important;
+  color: #555555 !important;
+}
+
+.ho-page #homepage-plan-grid .discount-badge,
+.ho-page .ho-plans-section .discount-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0.5rem 0 0.25rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.5rem;
+  background-color: #caf355 !important;
+  color: #262626 !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+}
+
+.ho-page #homepage-plan-grid .discount-badge.hidden,
+.ho-page .ho-plans-section .discount-badge.hidden {
+  display: none !important;
+}
+
+.ho-page #homepage-plan-grid .discount-badge *,
+.ho-page .ho-plans-section .discount-badge * {
+  color: #262626 !important;
+}
+
+.ho-page #homepage-plan-grid .plan-total,
+.ho-page .ho-plans-section .plan-total {
+  font-size: 0.8125rem !important;
+  color: #555555 !important;
+  margin-top: 0.25rem;
+}
+
+.ho-page #homepage-plan-grid .original-price,
+.ho-page .ho-plans-section .original-price {
+  font-size: 0.8125rem !important;
+  color: #757575 !important;
+  text-decoration: line-through;
+  min-height: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.ho-page #homepage-plan-grid .plan-card ul,
+.ho-page .ho-plans-section .plan-card ul,
+.ho-page .ho-plans-section .plan-row ul {
+  font-size: 0.875rem !important;
+  color: #434343 !important;
+}
+
+.ho-page #homepage-plan-grid .plan-card ul li i,
+.ho-page .ho-plans-section .plan-card ul li i,
+.ho-page .ho-plans-section .plan-row ul li i {
+  color: #77a020 !important;
+}
+
+.ho-page #homepage-plan-grid .plan-card .plan-select-link,
+.ho-page #homepage-plan-grid .plan-card .clay-btn,
+.ho-page .ho-plans-section .plan-card .plan-select-link,
+.ho-page .ho-plans-section .plan-card .clay-btn,
+.ho-page .ho-plans-section .plan-card > a,
+.ho-page .ho-plans-section .plan-row .plan-select-link,
+.ho-page .ho-plans-section .plan-row .clay-btn {
+  background: #caf355 !important;
+  color: #262626 !important;
+  border: 0 !important;
+  border-radius: 1rem !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  padding: 0.9rem 1.25rem !important;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.ho-page #homepage-plan-grid .plan-card .plan-select-link:hover,
+.ho-page #homepage-plan-grid .plan-card .clay-btn:hover,
+.ho-page .ho-plans-section .plan-card .plan-select-link:hover,
+.ho-page .ho-plans-section .plan-card .clay-btn:hover,
+.ho-page .ho-plans-section .plan-card > a:hover,
+.ho-page .ho-plans-section .plan-row .plan-select-link:hover,
+.ho-page .ho-plans-section .plan-row .clay-btn:hover {
+  background: #bce83f !important;
+  color: #0a2703 !important;
+  box-shadow: 0 8px 24px rgba(172, 204, 84, 0.35) !important;
+}
+
+.ho-page #homepage-plan-grid .plan-card > .absolute.top-0 span,
+.ho-page .ho-plans-section .plan-card > .absolute.top-0 span {
+  background-color: #262626 !important;
+  color: #caf355 !important;
+}
+
+/* Subpage Bento & Dark Showcase Utilities */
+.ho-bento-blue {
+  background-color: rgba(231, 239, 255, 0.5);
+  border: 1px solid rgba(32, 32, 32, 0.06);
+  border-radius: 1.5rem;
+}
+
+.ho-bento-neutral {
+  background-color: #f7f7f7;
+  border: 1px solid rgba(32, 32, 32, 0.06);
+  border-radius: 1.5rem;
+}
+
+.ho-bento-lime {
+  background-color: #f9fcf5;
+  border: 1px solid rgba(172, 204, 84, 0.24);
+  border-radius: 1.5rem;
+}
+
+.ho-dark-showcase {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+}
+
+.ho-page .ho-dark-showcase h2:not([class*="text-[#caf355]"]),
+.ho-page .ho-dark-showcase h3:not([class*="text-[#caf355]"]),
+.ho-page .ho-dark-showcase h4:not([class*="text-[#caf355]"]) {
+  color: #ffffff !important;
+}
+
+.ho-page .ho-dark-showcase p:not([class*="text-neutral-"]):not([class*="text-[#"]):not(.text-white),
+.ho-page .ho-dark-showcase li:not([class*="text-neutral-"]):not([class*="text-[#"]):not(.text-white) {
+  color: #d4d4d4 !important;
+}
+
+.ho-page .ho-dark-showcase :is(.bg-white, [class*="bg-[#f7f7f7]"], [class*="bg-[#f9fcf5]"]) h2,
+.ho-page .ho-dark-showcase :is(.bg-white, [class*="bg-[#f7f7f7]"], [class*="bg-[#f9fcf5]"]) h3,
+.ho-page .ho-dark-showcase :is(.bg-white, [class*="bg-[#f7f7f7]"], [class*="bg-[#f9fcf5]"]) h4,
+.ho-page .ho-dark-showcase :is(.bg-white, [class*="bg-[#f7f7f7]"], [class*="bg-[#f9fcf5]"]) strong {
+  color: #262626 !important;
+}
+
+.ho-page .ho-dark-showcase :is(.bg-white, [class*="bg-[#f7f7f7]"], [class*="bg-[#f9fcf5]"]) :is(p, li) {
+  color: #555555 !important;
+}
+
+/* HostOnce Hero price discount badge override */
+.ho-page .hero-discount-badge {
+  background-color: #caf355 !important;
+  color: #262626 !important;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+}
+
+.ho-page .hero-discount-badge * {
+  color: #262626 !important;
+}
+
+/* HostOnce Launch CTA Section (Section 12) */
+.launch-cta {
+  isolation: isolate;
+  color: #ffffff;
+  background: #1e1e1e !important;
+  width: 100%;
+  padding: 120px max(24px, 50% - 800px) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.launch-cta__colors {
+  pointer-events: none;
+  z-index: -1;
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(ellipse 48% 55% at 22% 28%, rgba(202, 243, 85, 0.24), transparent 65%),
+    radial-gradient(ellipse 45% 55% at 78% 72%, rgba(36, 185, 59, 0.2), transparent 65%),
+    radial-gradient(ellipse 40% 50% at 50% 10%, rgba(172, 204, 84, 0.14), transparent 60%);
+}
+
+.launch-cta__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 64px;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.launch-cta__copy {
+  width: 680px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.launch-cta__badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.75;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.launch-cta h2 {
+  color: #ffffff !important;
+  margin: 0;
+  font-size: 48px !important;
+  font-weight: 500 !important;
+  line-height: 1.26 !important;
+}
+
+.launch-cta__subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.launch-cta__services {
+  flex: none;
+  max-width: 100%;
+}
+
+.launch-cta__services > p {
+  color: #fafafa;
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.launch-cta__links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.launch-cta__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.launch-cta__links a {
+  color: #ffffff;
+  background: #2d2d2d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  display: flex;
+  flex: 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.75;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.launch-cta__links a:hover {
+  background: #3b3b3b;
+  border-color: rgba(202, 243, 85, 0.45);
+  transform: translateY(-1px);
+}
+
+.launch-cta__arrow {
+  color: #aaaaaa;
+  flex: none;
+}
+
+@media (max-width: 1199px) {
+  .launch-cta {
+    padding-block: 80px !important;
+  }
+  .launch-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 599px) {
+  .launch-cta {
+    padding-block: 56px !important;
+  }
+  .launch-cta h2 {
+    font-size: 32px !important;
+  }
+  .launch-cta__links,
+  .launch-cta__row {
+    gap: 12px;
+  }
+  .launch-cta__links a {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+}
+
+/* Dotted rotating globe subtle animation */
+@keyframes ho-globe-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.ho-globe-orbit {
+  animation: ho-globe-spin 42s linear infinite;
+}
+
+@keyframes ho-pulse-dot {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.ho-pulse-dot {
+  animation: ho-pulse-dot 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ho-globe-orbit,
+  .ho-pulse-dot {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* HostOnce consistency overrides for Policy, Development & Resource pages */
+.ho-page .text-primary {
+  color: #3e6b03 !important;
+}
+
+.ho-page .bg-primary {
+  background-color: #caf355 !important;
+  color: #262626 !important;
+}
+
+.ho-page .cch-policy-page aside > div {
+  background: #f7f7f7 !important;
+  border: 1px solid rgba(32, 32, 32, 0.08) !important;
+  border-radius: 1.5rem !important;
+}
+
+.ho-page .cch-policy-page a:hover {
+  color: #262626 !important;
+}
+
+.ho-page .dev-page .btn-accent,
+.ho-page .dev-page a.btn-accent,
+.ho-page .dev-page button[type="submit"] {
+  background: #caf355 !important;
+  color: #262626 !important;
+  border: 0 !important;
+  border-radius: 1rem !important;
+  font-weight: 700 !important;
+}
+
+.ho-page .dev-page .btn-accent:hover,
+.ho-page .dev-page a.btn-accent:hover,
+.ho-page .dev-page button[type="submit"]:hover {
+  background: #bce83f !important;
+  color: #0a2703 !important;
+}
+
+.ho-page .dev-page .dev-eyebrow {
+  background: #caf355 !important;
+  border-color: transparent !important;
+  color: #262626 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.75rem !important;
+}
+
+.ho-page .dev-page .dev-hero-points li::before,
+.ho-page .dev-page .dev-service-item summary::after {
+  color: #3e6b03 !important;
+}
+
+.ho-page .dev-page .dev-secondary {
+  background: #f7f7f7 !important;
+  color: #262626 !important;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1rem;
+}
+
+.ho-page .dev-page .dev-secondary:hover {
+  background: #ededed !important;
+}
+
+.ho-page .dev-page .dev-service-card,
+.ho-page .dev-page .dev-price-card {
+  border-color: rgba(32, 32, 32, 0.08) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03) !important;
+}
+
+.ho-page .dev-page .dev-price-icon {
+  background: #caf355 !important;
+  color: #262626 !important;
+  border-radius: 1rem !important;
+}
+
+.ho-page .dev-page .dev-price-summary > strong,
+.ho-page .dev-page .dev-price-list dd {
+  color: #262626 !important;
+}
+
+.ho-page .dev-page .dev-price-cta {
+  background: #caf355 !important;
+  border-color: transparent !important;
+  color: #262626 !important;
+  border-radius: 1rem !important;
+  font-weight: 700 !important;
+}
+
+.ho-page .dev-page .dev-price-cta:hover {
+  background: #bce83f !important;
+  color: #0a2703 !important;
+}
+
+.ho-page .dev-page a:focus-visible,
+.ho-page .dev-page button:focus-visible,
+.ho-page .dev-page .dev-service-item summary:focus-visible {
+  outline-color: #77a020 !important;
+}

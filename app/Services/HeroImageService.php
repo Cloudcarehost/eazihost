@@ -36,7 +36,7 @@ final class HeroImageService
                 }
             }
         }
-        $source = $source ?: ($fallback ?: '/images/cloudcarehost-logo.jpeg');
+        $source = $source ?: ($fallback ?: '/images/eazihost-logo.png');
         $origin = rtrim(CanonicalUrl::forRequest($request, '/'), '/');
         if (str_starts_with($source, '//')) {
             return 'https:'.$source;

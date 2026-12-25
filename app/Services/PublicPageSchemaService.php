@@ -20,8 +20,8 @@ final class PublicPageSchemaService
         return ['@context' => 'https://schema.org', '@graph' => [
             [
                 '@type' => 'Organization', '@id' => $origin.'/#organization',
-                'name' => 'CloudCareHost', 'url' => $origin.'/',
-                'logo' => $origin.'/images/cloudcarehost-logo.jpeg',
+                'name' => 'EaziHost', 'url' => $origin.'/',
+                'logo' => $origin.'/images/eazihost-logo.png',
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Plot No H 16, MIDC Rd, Near Ambad Gaon',
                     'addressLocality' => 'Nashik', 'addressRegion' => 'Maharashtra', 'postalCode' => '422010', 'addressCountry' => 'IN'],
                 'contactPoint' => ['@type' => 'ContactPoint', 'telephone' => '+91 8788217891',
@@ -31,7 +31,7 @@ final class PublicPageSchemaService
             ],
             [
                 '@type' => 'WebSite', '@id' => $origin.'/#website', 'url' => $origin.'/',
-                'name' => 'CloudCareHost', 'inLanguage' => 'en-US', 'publisher' => ['@id' => $origin.'/#organization'],
+                'name' => 'EaziHost', 'inLanguage' => 'en-US', 'publisher' => ['@id' => $origin.'/#organization'],
             ],
             [
                 '@type' => $type, '@id' => $url.'#webpage', 'url' => $url,

@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'CloudCareHost'),
+    'name' => env('APP_NAME', 'EaziHost'),
 
     /*
     |--------------------------------------------------------------------------

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 36" fill="none" role="img" aria-label="eazihost">
+  <defs>
+    <linearGradient id="ehLimeLogo" x1="3" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d2f763"/>
+      <stop offset="100%" stop-color="#b4e639"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="1" width="34" height="34" rx="9.5" fill="url(#ehLimeLogo)"/>
+  <path d="M5.3 10H14.6V13.1H8.7V16.4H13.4L12.5 19.4H8.7V22.9H14.6V26H5.3V10Z" fill="#0a0a0a"/>
+  <path d="M17 10H20.4V17.7C22 16.1 23.8 15.4 25.3 15.4V10H28.7V26H25.3V18.7C23.6 18.8 21.9 19.7 20.4 21.6V26H17V10Z" fill="#0a0a0a"/>
+
+  <text x="43" y="27" font-family="'Satoshi', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="27.5" font-weight="600" letter-spacing="-0.035em" fill="#0a0a0a">eazihost</text>
+</svg>

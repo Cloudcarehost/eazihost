@@ -1,8 +1,8 @@
 <x-hosting-layout>
     <!-- cch-page-presentation:v2 -->
-    @section('title', 'CloudCareHost: Scalable Cloud & SSD Web Hosting')
-    @section('meta_title', 'CloudCareHost: Scalable Cloud & SSD Web Hosting')
-    @section('meta_description', "Scale your website with CloudCareHost's optimized servers. Get daily backups, free SSL, and 24/7 support across all hosting plans starting at $2.99/mo.")
+    @section('title', 'EaziHost: Scalable Cloud & SSD Web Hosting')
+    @section('meta_title', 'EaziHost: Scalable Cloud & SSD Web Hosting')
+    @section('meta_description', "Scale your website with EaziHost's optimized servers. Get daily backups, free SSL, and 24/7 support across all hosting plans starting at $2.99/mo.")
 
     <section class="hosting-overview-hero relative isolate overflow-hidden bg-[#062b50] px-4 py-14 text-white sm:py-20 lg:py-24">
         <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_20%,rgba(14,165,233,.22),transparent_42%),radial-gradient(ellipse_at_10%_100%,rgba(14,165,233,.12),transparent_45%)]"></div>
@@ -34,7 +34,7 @@
                 <div class="rounded-[1.75rem] border border-white/15 bg-slate-950/30 p-5 shadow-2xl shadow-slate-950/25 backdrop-blur sm:p-7">
                     <div class="flex items-center justify-between border-b border-white/10 pb-5">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-[.15em] text-sky-200/70">CloudCareHost platform</p>
+                            <p class="text-xs font-semibold uppercase tracking-[.15em] text-sky-200/70">EaziHost platform</p>
                             <p class="mt-1 text-lg font-bold text-white">Ready for your next launch</p>
                         </div>
                         <span class="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1.5 text-xs font-semibold text-emerald-200"><span class="h-2 w-2 rounded-full bg-emerald-300"></span>Protected</span>

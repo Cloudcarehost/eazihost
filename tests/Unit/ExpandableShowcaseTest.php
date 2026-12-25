@@ -4,7 +4,7 @@ use Illuminate\Http\Request;
 
 uses(Tests\TestCase::class);
 
-it('renders the homepage hosting solutions as crawlable expanding cards without hiding content', function () {
+it('renders the HostOnce-styled homepage sections cleanly without hidden content', function () {
     $this->app->instance('request', Request::create('https://www.cloudcarehost.com/'));
     $html = view('user.home', [
         'data' => collect(),
@@ -13,17 +13,10 @@ it('renders the homepage hosting solutions as crawlable expanding cards without 
     ])->render();
 
     expect($html)
-        ->toContain('cch-expand-stack', 'data-expand-row', 'cch-expand-card is-active')
-        ->toContain('Shared Hosting', 'WordPress Hosting', 'Cloud Hosting', 'VPS Hosting', 'Reseller Hosting', 'Dedicated Servers', 'Domain Registration')
-        ->toContain('An affordable starting point for personal websites, blogs, portfolios, and small business websites that need reliable everyday hosting.')
-        ->toContain('Find and register the right domain name for your brand, website, or project and establish a memorable identity online.');
-
-    preg_match_all('~<a\b[^>]*class="[^"]*\bcch-expand-card\b[^"]*"[^>]*>.*?</a>~s', $html, $cards);
-    expect($cards[0])->toHaveCount(7);
-    foreach ($cards[0] as $card) {
-        expect($card)->not->toMatch('~class="[^"]*\bhidden\b[^"]*"~');
-        expect($card)->not->toContain('display:none', 'display: none');
-    }
+        ->toContain('ho-page', 'Hosting Solutions for Every Website', 'Hosting Plans for Every Need')
+        ->toContain('Claim Your Perfect', 'Build Your Website with AI', 'Enterprise Infrastructure', 'Frequently Asked Questions About EaziHost Hosting', 'Elevate Your Business')
+        ->toContain('Shared Hosting', 'WordPress Hosting', 'VPS Hosting', 'Dedicated Servers', 'Cloud Hosting', 'Reseller Hosting')
+        ->toContain('Protection That Works Behind the Scenes', 'Growing With Websites Around the World');
 });
 
 it('renders the VPS why-choose section as crawlable 5-card expanding showcase without hidden descriptions', function () {

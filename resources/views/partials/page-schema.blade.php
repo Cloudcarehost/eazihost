@@ -2,8 +2,8 @@
     $schemaImage = app(\App\Services\HeroImageService::class)->resolve((string) $slot, request(), $meta['image'] ?? null);
     $pageSchema = app(\App\Services\PublicPageSchemaService::class)->graph(
         request(),
-        $meta['title'] ?? $__env->yieldContent('title', 'CloudCareHost'),
-        $meta['description'] ?? $__env->yieldContent('meta_description', 'CloudCareHost provides hosting and domain services.'),
+        $meta['title'] ?? $__env->yieldContent('title', 'EaziHost'),
+        $meta['description'] ?? $__env->yieldContent('meta_description', 'EaziHost provides hosting and domain services.'),
         $schemaImage,
         $meta['canonical'] ?? null
     );

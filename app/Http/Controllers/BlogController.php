@@ -474,11 +474,11 @@ class BlogController extends Controller
         [$articleContent, $tableOfContents] = $outline->build($blog->content);
 
         $seo = [
-            'title' => $blog->meta_title ?: $blog->title.' | CloudCareHost Blog',
+            'title' => $blog->meta_title ?: $blog->title.' | EaziHost Blog',
             'description' => $blog->meta_description ?: ($blog->excerpt ?: Str::limit(strip_tags($blog->content), 155)),
             'canonical' => \App\Support\CanonicalUrl::forRequest(request(), $blog->canonical_url),
-            'image' => $blog->og_image ?: ($blog->thumbnail ? asset($blog->thumbnail) : asset('images/cloudcarehost-logo.jpeg')),
-            'type' => 'article', 'author' => optional($blog->user)->name ?: 'CloudCareHost',
+            'image' => $blog->og_image ?: ($blog->thumbnail ? asset($blog->thumbnail) : asset('images/eazihost-logo.png')),
+            'type' => 'article', 'author' => optional($blog->user)->name ?: 'EaziHost',
             'og_title' => $blog->og_title,
             'og_description' => $blog->og_description,
         ];

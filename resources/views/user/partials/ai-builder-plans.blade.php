@@ -1,4 +1,4 @@
-<section id="plans" class="py-24 relative z-10">
+<section id="plans" class="ho-plans-section ho-bg-tint bg-[#f7f7f7] py-16 lg:py-24 relative z-10">
     <div class="max-w-6xl mx-auto px-4 text-center">
         <h2 class="text-4xl font-black text-gray-900 mb-6">Choose Your Plan</h2>
         <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">Compare available AI Website Builder plans and choose the resources that fit your website.</p>
@@ -37,13 +37,13 @@
                         $price = $code ? ($plan['final_prices'][$code] ?? $plan['prices'][$code] ?? null) : null;
                         $months = max(1, (int) ($selectedCycle?->months ?? 1));
                     @endphp
-                    <article class="ai-plan-card clay-card p-10 flex flex-col relative" data-plan-id="{{ $plan['id'] }}" style="border-width:2px; border-color:#0EA5E9;">
+                    <article class="ai-plan-card clay-card p-10 flex flex-col relative" data-plan-id="{{ $plan['id'] }}">
                         @if($plan['is_featured'] && $plan['badge_text'])
-                            <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="ai-plan-badge bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan['badge_text'] }}</span></div>
+                            <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center"><span class="ai-plan-badge bg-[#262626] text-[#caf355] text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan['badge_text'] }}</span></div>
                         @endif
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan['name'] }}</h3>
+                        <h3 class="text-2xl font-bold text-[#262626] mb-2">{{ $plan['name'] }}</h3>
                         @if($price !== null)
-                            <div class="text-4xl font-black text-[#0EA5E9] mb-3"><span class="ai-plan-price">{{ $symbol }}{{ number_format($price / $months, 2) }}</span><span class="text-sm font-medium">/mo</span></div>
+                            <div class="text-4xl font-black text-[#262626] mb-3"><span class="ai-plan-price">{{ $symbol }}{{ number_format($price / $months, 2) }}</span><span class="text-sm font-medium">/mo</span></div>
                             <p class="ai-plan-total text-sm mb-6">{{ $symbol }}{{ number_format($price, 2) }} billed every {{ $months }} {{ $months === 1 ? 'month' : 'months' }}</p>
                         @else
                             <p class="mb-6">Unavailable for this billing period</p>

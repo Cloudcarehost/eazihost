@@ -82,7 +82,7 @@
                     <li><a href="{{route('about-us')}}"
                             class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
                             <span class="w-1 h-1 bg-indigo-500/50 rounded-full mr-2 group-hover:mr-3 group-hover:bg-indigo-400 transition-all"></span>
-                            About CloudCareHost
+                            About EaziHost
                         </a></li>
                     <li><a href="{{route('articles')}}"
                             class="text-gray-400 hover:text-indigo-400 transition-colors flex items-center group text-sm">
@@ -125,7 +125,7 @@
                     <li class="flex items-start">
                         <i class="fas fa-envelope text-indigo-400/70 mt-1 mr-3 w-4 text-sm"></i>
                         <span id="email"
-                            class="hover:text-indigo-400 cursor-pointer text-gray-300 text-sm transition-colors">support@cloudcarehost.com</span>
+                            class="hover:text-indigo-400 cursor-pointer text-gray-300 text-sm transition-colors">support@eazihost.com</span>
                     </li>
                 </ul>
 
@@ -144,7 +144,7 @@
                     // Email click → open default mail client
                     if (emailElement) {
                         emailElement.addEventListener('click', () => {
-                            window.location.href = 'mailto:support@cloudcarehost.com';
+                            window.location.href = 'mailto:support@eazihost.com';
                         });
                     }
                 </script>
@@ -176,7 +176,7 @@
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                 <!-- Copyright -->
                 <div class="text-gray-500 text-sm text-center md:text-left">
-                    &copy; {{ date('Y') }} Cloud Care Host. All Rights Reserved.
+                    &copy; {{ date('Y') }} EaziHost. All Rights Reserved.
                 </div>
 
                 <!-- Legal Links -->

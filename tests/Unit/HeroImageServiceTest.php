@@ -10,7 +10,7 @@ it('selects the hero image without using navigation or later section images', fu
     ['<nav><img src="/logo.png"></nav><section><img src="/hero.webp"></section><section><img src="/other.png"></section>', '/hero.webp'],
     ['<section style="background-image: url(\'/background.svg\')"><h1>Domain</h1></section>', '/background.svg'],
     ['<header class="article-hero"><img src="/article.webp"></header><section><img src="/other.png"></section>', '/article.webp'],
-    ['<section><h1>Policy</h1></section><section><img src="/other.png"></section>', '/images/cloudcarehost-logo.jpeg'],
+    ['<section><h1>Policy</h1></section><section><img src="/other.png"></section>', '/images/eazihost-logo.png'],
 ]);
 
 it('uses the serving domain for absolute internal hero images', function () {

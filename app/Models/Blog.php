@@ -276,5 +276,66 @@ class Blog extends Model
         return 'Draft';
     }
 
+    /**
+     * Normalize legacy CloudCareHost brand text to EaziHost on public display.
+     */
+    private function normalizePublicBrand(?string $value): ?string
+    {
+        if ($value === null || $value === '' || request()->is('admin*', 'blogs*', 'dashboard*')) {
+            return $value;
+        }
 
+        $stashed = [];
+        $protected = preg_replace_callback(
+            '~https?://(?:clients\.cloudcarehost\.com|(?:www\.)?(?:instagram|facebook|linkedin)\.com)[^\s"\'<>]*|(?:images/|/images/)[A-Za-z0-9_./-]*~i',
+            function (array $m) use (&$stashed): string {
+                $stashed[] = $m[0];
+
+                return '__EH_HOLD_'.(count($stashed) - 1).'__';
+            },
+            $value
+        );
+
+        $normalized = preg_replace(
+            ['~\bCLOUD\s*CARE\s*HOST\b~', '~\bcloud\s*care\s*host\b~i', '~\bcloudcarehost\.com\b~i'],
+            ['EAZIHOST', 'EaziHost', 'eazihost.com'],
+            $protected ?? $value
+        );
+
+        foreach ($stashed as $index => $original) {
+            $normalized = str_replace('__EH_HOLD_'.$index.'__', $original, (string) $normalized);
+        }
+
+        return $normalized;
+    }
+
+    public function getTitleAttribute(?string $value): ?string
+    {
+        return $this->normalizePublicBrand($value);
+    }
+
+    public function getExcerptAttribute(?string $value): ?string
+    {
+        return $this->normalizePublicBrand($value);
+    }
+
+    public function getContentAttribute(?string $value): ?string
+    {
+        return $this->normalizePublicBrand($value);
+    }
+
+    public function getQuickAnswerAttribute(?string $value): ?string
+    {
+        return $this->normalizePublicBrand($value);
+    }
+
+    public function getMetaTitleAttribute(?string $value): ?string
+    {
+        return $this->normalizePublicBrand($value);
+    }
+
+    public function getMetaDescriptionAttribute(?string $value): ?string
+    {
+        return $this->normalizePublicBrand($value);
+    }
 }

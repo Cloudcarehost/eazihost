@@ -48,7 +48,7 @@
 <div class="border border-gray-200 p-4 rounded-xl hover:border-primary/30 transition-colors"><i class="fas fa-arrow-up text-primary mb-2 block text-xl"></i> Resource upgrades whenever required</div>
 </div>
 <div class="mt-8">
-<a href="mailto:support@cloudcarehost.com" class="text-primary font-bold hover:text-primary transition-colors bg-primary/10 px-6 py-3 rounded-full border border-gray-200 border-primary/20">Contact us for custom setup <i class="fas fa-arrow-right ml-1"></i></a>
+<a href="mailto:support@eazihost.com" class="text-primary font-bold hover:text-primary transition-colors bg-primary/10 px-6 py-3 rounded-full border border-gray-200 border-primary/20">Contact us for custom setup <i class="fas fa-arrow-right ml-1"></i></a>
 </div>
 </div>
 </div>

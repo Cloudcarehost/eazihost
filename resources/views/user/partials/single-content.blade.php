@@ -3,7 +3,7 @@
     $listingRoute = $isGuide ? 'knowledge-base' : 'blog';
     $listingLabel = $isGuide ? 'Knowledge Base' : 'Blog';
     $slotPrefix = $isGuide ? 'kb' : 'blog';
-    $authorName = $content->user?->name ?: 'CloudCareHost Team';
+    $authorName = $content->user?->name ?: 'EaziHost Team';
     $shareUrl = rawurlencode($seo['canonical']);
 @endphp
 <link rel="stylesheet" href="{{ asset('css/article-layout.css') }}?v=20261004">
@@ -54,7 +54,7 @@
         @if($content->thumbnail)
             <figure class="article-featured-image">
                 <img src="{{ asset($content->thumbnail) }}" alt="{{ $content->title }}" fetchpriority="high" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                <div class="article-image-fallback" hidden><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>CloudCareHost {{ $listingLabel }}</span><p>{{ $content->title }}</p></div>
+                <div class="article-image-fallback" hidden><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>EaziHost {{ $listingLabel }}</span><p>{{ $content->title }}</p></div>
             </figure>
         @endif
     </header>
@@ -64,7 +64,7 @@
                 @include('user.partials.content-toc')
                 <div class="article-sidebar-extra">
                     <x-content-promotion :slot-key="$slotPrefix.'_sidebar'" :content="$content" />
-                    <div class="article-support-card"><span>CloudCareHost</span><h2>{{ $isGuide ? 'Need a hand?' : 'Hosting that grows with you' }}</h2><p>{{ $isGuide ? 'Our support team is here to help with your hosting, website or domain.' : 'Fast, secure hosting with a team ready to help at every step.' }}</p><a href="{{ $isGuide ? route('contact') : route('hosting.shared') }}">{{ $isGuide ? 'Contact support' : 'Explore hosting' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+                    <div class="article-support-card"><span>EaziHost</span><h2>{{ $isGuide ? 'Need a hand?' : 'Hosting that grows with you' }}</h2><p>{{ $isGuide ? 'Our support team is here to help with your hosting, website or domain.' : 'Fast, secure hosting with a team ready to help at every step.' }}</p><a href="{{ $isGuide ? route('contact') : route('hosting.shared') }}">{{ $isGuide ? 'Contact support' : 'Explore hosting' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
                 </div>
             </div>
         </aside>
@@ -83,7 +83,7 @@
                     @foreach($content->tags as $tag)<a href="{{ route($listingRoute, $isGuide ? ['search' => $tag->name] : ['tag' => $tag->slug]) }}">#{{ $tag->name }}</a>@endforeach
                 </div>
             @endif
-            <section id="article-author" class="article-author-card"><span class="article-author-initial" aria-hidden="true">{{ Str::upper(Str::substr($authorName, 0, 1)) }}</span><div><p class="article-eyebrow">About the author</p><h2>{{ $authorName }}</h2><p>{{ $content->user?->bio ?: 'The CloudCareHost team shares practical guides to help you build, manage and grow your website with confidence.' }}</p></div></section>
+            <section id="article-author" class="article-author-card"><span class="article-author-initial" aria-hidden="true">{{ Str::upper(Str::substr($authorName, 0, 1)) }}</span><div><p class="article-eyebrow">About the author</p><h2>{{ $authorName }}</h2><p>{{ $content->user?->bio ?: 'The EaziHost team shares practical guides to help you build, manage and grow your website with confidence.' }}</p></div></section>
             <section class="article-feedback"><div><h2>Was this {{ $isGuide ? 'guide' : 'article' }} helpful?</h2><p>Your feedback helps us make our content better.</p></div><div class="article-feedback-buttons"><button type="button" data-feedback="1"><i class="fa-regular fa-thumbs-up" aria-hidden="true"></i> Yes</button><button type="button" data-feedback="0"><i class="fa-regular fa-thumbs-down" aria-hidden="true"></i> No</button></div><p data-feedback-message role="status" hidden></p></section>
         </article>
     </div>

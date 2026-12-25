@@ -1,211 +1,235 @@
-<header class="site-header bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-    <div class="w-full max-w-[1360px] mx-auto px-4 xl:px-6">
-        <nav class="flex items-center justify-between gap-4 py-1.5 md:py-2 min-h-[72px]">
+<header data-theme="light" class="site-header ho-header w-full top-0 left-0 z-[100] sticky bg-white">
+    {{-- HostOnce-style dark top announcement bar --}}
+    <div data-v2-announcement="true" class="w-full bg-[#262626] border-b border-white/10 min-h-[41px] text-white" role="region" aria-label="Site announcement">
+        <div class="max-w-[1920px] mx-auto flex items-center justify-center lg:justify-between px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px] py-2">
+            <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-white" aria-hidden="true">
+                    <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path>
+                    <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                </svg>
+                <span class="font-medium text-center lg:text-start text-white text-xs lg:text-sm leading-[1.74]">Explore our hosting plans and current offers</span>
+            </div>
+            <div class="hidden lg:flex items-center gap-4 text-xs text-white/75">
+                <a href="{{ route('user.home') }}#plans" class="text-[#caf355] font-semibold hover:underline">See current deals &rarr;</a>
+            </div>
+        </div>
+    </div>
 
-            {{-- Logo --}}
-            <a href="{{ url('/') }}" class="flex items-center justify-center shrink-0 ml-4 md:ml-8 xl:ml-16">
-                <img src="{{ asset('images/cloudcarehost-logo.jpeg') }}" alt="CloudCareHost Logo"
-                    class="h-14 md:h-[64px] w-auto object-contain transform hover:scale-105 transition-transform duration-300 relative -top-2.5">
+    {{-- Floating rounded-3xl navigation shell --}}
+    <div class="w-full max-w-[1920px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px] py-3 lg:pt-4 lg:pb-3">
+        <nav class="ho-nav-shell w-full flex items-center gap-5 xl:gap-10 justify-between lg:justify-start px-4 py-3 lg:px-8 lg:py-4">
+
+            {{-- Brand Logo --}}
+            <a href="{{ url('/') }}" aria-label="EaziHost home" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
+                <img src="{{ asset('images/eazihost-logo.svg') }}" alt="EaziHost"
+                    class="h-8 lg:h-9 w-auto object-contain">
             </a>
 
-            {{-- Desktop menu --}}
-            <ul class="hidden xl:flex flex-1 items-center justify-center gap-1 xl:gap-2 mx-4">
-                <li class="relative nav-item">
-                    <a href="{{ route('domain-name') }}" class="nav-link">Domain</a>
+            {{-- Desktop Menu --}}
+            <ul class="hidden lg:flex items-center gap-3 xl:gap-6 m-0 p-0 list-none">
+                <li class="relative nav-item group flex items-center">
+                    <button type="button" class="nav-link nav-link-btn">
+                        <span>Domain</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ml-1" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="{{ route('domain-name') }}" class="nav-dropdown-item">
+                            <i class="fas fa-globe mt-1"></i>
+                            <span><strong>Domain Registration</strong><small>Find &amp; register your perfect domain</small></span>
+                        </a>
+                        <a href="{{ route('ssl') }}" class="nav-dropdown-item">
+                            <i class="fas fa-shield-alt mt-1"></i>
+                            <span><strong>SSL Certificates</strong><small>Automated HTTPS protection for your site</small></span>
+                        </a>
+                        <a href="{{ route('website-migration') }}" class="nav-dropdown-item">
+                            <i class="fas fa-exchange-alt mt-1"></i>
+                            <span><strong>Free Website Migration</strong><small>Seamless transfer handled by experts</small></span>
+                        </a>
+                    </div>
                 </li>
 
-                <li class="relative nav-item group">
+                <li class="relative nav-item group flex items-center">
                     <button type="button" class="nav-link nav-link-btn">
-                        Cloud Hosting
-                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
+                        <span>Hosting</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ml-1" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
                     </button>
                     <div class="nav-dropdown">
                         <a href="{{ route('hosting.shared') }}" class="nav-dropdown-item">
-                            <i class="fas fa-server text-primary"></i>
-                            <span><strong>Shared Hosting</strong><small>Perfect for small websites and
-                                    blogs</small></span>
+                            <i class="fas fa-server mt-1"></i>
+                            <span><strong>Shared Hosting</strong><small>Fast, reliable hosting for everyday sites</small></span>
                         </a>
                         <a href="{{ route('hosting.wordpress') }}" class="nav-dropdown-item">
-                            <i class="fab fa-wordpress text-primary"></i>
-                            <span><strong>WordPress Hosting</strong><small>Optimized for WordPress
-                                    performance</small></span>
+                            <i class="fab fa-wordpress mt-1"></i>
+                            <span><strong>WordPress Hosting</strong><small>Managed performance for WordPress sites</small></span>
                         </a>
                         <a href="{{ route('hosting.vps') }}" class="nav-dropdown-item">
-                            <i class="fas fa-cloud text-primary"></i>
-                            <span><strong>VPS Hosting</strong><small>Dedicated resources for growing
-                                    sites</small></span>
+                            <i class="fas fa-cloud mt-1"></i>
+                            <span><strong>VPS Hosting</strong><small>Isolated resources for growing projects</small></span>
                         </a>
                         <a href="{{ route('hosting.dedicated') }}" class="nav-dropdown-item">
-                            <i class="fas fa-tachometer-alt text-primary"></i>
-                            <span><strong>Dedicated Hosting</strong><small>Full server control for high
-                                    traffic</small></span>
+                            <i class="fas fa-microchip mt-1"></i>
+                            <span><strong>Dedicated Hosting</strong><small>Maximum control &amp; bare-metal speed</small></span>
+                        </a>
+                        <a href="{{ route('hosting.woocommerce') }}" class="nav-dropdown-item">
+                            <i class="fab fa-wordpress-simple mt-1"></i>
+                            <span><strong>WooCommerce Hosting</strong><small>Built for high-converting online stores</small></span>
                         </a>
                         <a href="{{ route('hosting.nodejs') }}" class="nav-dropdown-item">
-                            <i class="fas fa-code text-primary"></i>
-                            <span><strong>Node.js Hosting</strong><small>Blazing fast &
-                                    developer-friendly</small></span>
-                        </a>
-                    </div>
-                </li>
-
-                <li class="relative nav-item group">
-                    <button type="button" class="nav-link nav-link-btn">
-                        Business
-                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
-                    </button>
-                    <div class="nav-dropdown">
-                        <a href="{{ route('hosting.woocommerce') }}" class="nav-dropdown-item">
-                            <i class="fab fa-wordpress-simple text-primary"></i>
-                            <span><strong>WooCommerce Hosting</strong><small>Optimized for online stores</small></span>
+                            <i class="fas fa-code mt-1"></i>
+                            <span><strong>Node.js Hosting</strong><small>Modern developer-ready runtime</small></span>
                         </a>
                         <a href="{{ route('hosting.reseller') }}" class="nav-dropdown-item">
-                            <i class="fas fa-users text-primary"></i>
-                            <span><strong>Reseller Hosting</strong><small>Start your own hosting business</small></span>
+                            <i class="fas fa-users mt-1"></i>
+                            <span><strong>Reseller Hosting</strong><small>Launch and manage client hosting</small></span>
                         </a>
                     </div>
                 </li>
 
-                <li class="relative nav-item flex items-center">
-                    <a href="{{ route('ai-builder') }}"
-                        class="nav-link font-bold text-gray-900 group-hover:text-primary transition-all flex items-center gap-1.5">
-                        <i class="fas fa-magic text-[#0EA5E9]"></i>
-                        AI Builder
-                        <span
-                            class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#0EA5E9] rounded-full shadow-sm ml-1">New</span>
-                    </a>
-                </li>
-
-                <li class="relative nav-item">
-                    <a href="{{ route('development') }}" class="nav-link">Development</a>
-                </li>
-
-                <li class="relative nav-item group">
+                <li class="relative nav-item group flex items-center">
                     <button type="button" class="nav-link nav-link-btn">
-                        Help
-                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
+                        <span>AI Services</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ml-1" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
                     </button>
                     <div class="nav-dropdown">
-                        <a href="{{ route('knowledge-base') }}" class="nav-dropdown-item">
-                            <i class="fas fa-book text-primary"></i>
-                            <span><strong>Knowledgebase</strong><small>Guides, tutorials and FAQs</small></span>
+                        <a href="{{ route('ai-builder') }}" class="nav-dropdown-item">
+                            <i class="fas fa-magic mt-1"></i>
+                            <span><strong>AI Website Builder</strong><small>Build your website in minutes with AI</small></span>
                         </a>
-                        <a href="{{ route('contact') }}" class="nav-dropdown-item">
-                            <i class="fas fa-headset text-primary"></i>
-                            <span><strong>Contact Us</strong><small>24/7 expert support</small></span>
+                        <a href="{{ route('development') }}" class="nav-dropdown-item">
+                            <i class="fas fa-laptop-code mt-1"></i>
+                            <span><strong>Custom Development</strong><small>Tailored web engineering &amp; setups</small></span>
                         </a>
-                        <a href="{{ route('blog') }}" class="nav-dropdown-item">
-                            <i class="fas fa-newspaper text-primary"></i>
-                            <span><strong>Blog</strong><small>Latest news and tips</small></span>
+                        <a href="{{ route('backups-security') }}" class="nav-dropdown-item">
+                            <i class="fas fa-lock mt-1"></i>
+                            <span><strong>Backups &amp; Security</strong><small>Proactive monitoring and daily backups</small></span>
                         </a>
                     </div>
                 </li>
             </ul>
 
-            {{-- Desktop actions --}}
-            <div class="hidden xl:flex items-center gap-3 shrink-0 mr-4 md:mr-8 xl:mr-16">
+            {{-- Desktop Right Actions --}}
+            <div class="hidden lg:flex items-center gap-2.5 ms-auto shrink-0">
+                <div class="relative nav-item group flex items-center">
+                    <button type="button" class="nav-link nav-link-btn">
+                        <span>Support</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ml-1" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </button>
+                    <div class="nav-dropdown right-0 left-auto">
+                        <a href="{{ route('knowledge-base') }}" class="nav-dropdown-item">
+                            <i class="fas fa-book mt-1"></i>
+                            <span><strong>Knowledge Base</strong><small>Guides, tutorials and FAQs</small></span>
+                        </a>
+                        <a href="{{ route('blog') }}" class="nav-dropdown-item">
+                            <i class="fas fa-newspaper mt-1"></i>
+                            <span><strong>Blog</strong><small>Latest insights and hosting tips</small></span>
+                        </a>
+                        <a href="{{ route('contact') }}" class="nav-dropdown-item">
+                            <i class="fas fa-headset mt-1"></i>
+                            <span><strong>Contact Us</strong><small>24/7 expert human support</small></span>
+                        </a>
+                        <a href="{{ route('about-us') }}" class="nav-dropdown-item">
+                            <i class="fas fa-building mt-1"></i>
+                            <span><strong>About Us</strong><small>Meet the EaziHost team</small></span>
+                        </a>
+                    </div>
+                </div>
+
                 <div class="relative nav-item group">
-                    <button type="button" class="nav-link nav-link-btn px-2">
+                    <button type="button" class="nav-link nav-link-btn px-2.5 text-sm">
                         <span id="current-currency-symbol">$</span>
                         <span class="ml-1" id="current-currency-code">USD</span>
-                        <i class="fas fa-chevron-down ml-1 text-[10px] opacity-60"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 ml-1 opacity-60" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
                     </button>
                     <div class="nav-dropdown nav-dropdown-sm right-0 left-auto">
                         <div class="py-1 max-h-60 overflow-y-auto" id="currency-dropdown"></div>
                     </div>
                 </div>
+
+                <a href="{{ route('ai-builder') }}"
+                    class="min-h-[42px] font-bold text-sm xl:text-base leading-[1.11] flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl cursor-pointer transition-transform duration-200 hover:scale-105 bg-[#2020200a] text-[#262626] whitespace-nowrap">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M15.6539 7.51188C16.1154 7.57843 16.1154 8.42156 15.6539 8.48811C10.6462 9.21071 9.21071 10.6462 8.48811 15.6539C8.42156 16.1154 7.57843 16.1154 7.51188 15.6539C6.78928 10.6462 5.35371 9.21071 0.346119 8.48811C-0.115373 8.42156 -0.115373 7.57843 0.346119 7.51188C5.35371 6.78928 6.78928 5.35371 7.51188 0.346119C7.57843 -0.115373 8.42156 -0.115373 8.48811 0.346119C9.21071 5.35371 10.6462 6.78928 15.6539 7.51188Z" fill="#23BA3A"/>
+                    </svg>
+                    <span>AI Builder</span>
+                </a>
+
                 <a href="https://clients.cloudcarehost.com/login"
-                    class="cch-btn whitespace-nowrap px-4 py-2 text-sm rounded-md">Client Area</a>
+                    class="min-h-[42px] font-bold text-sm xl:text-base leading-[1.11] flex items-center justify-center gap-1 py-2.5 px-4 rounded-xl cursor-pointer transition-transform duration-200 hover:scale-105 bg-[#262626] text-white whitespace-nowrap">
+                    Account Login
+                </a>
             </div>
 
-            {{-- Mobile toggle --}}
-            <button type="button" class="xl:hidden flex flex-col gap-1.5 p-2" id="mobileMenuButton"
+            {{-- Mobile Toggle --}}
+            <button type="button" class="lg:hidden flex flex-col gap-1.5 p-2 text-[#262626]" id="mobileMenuButton"
                 aria-label="Open menu">
-                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
-                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
-                <span class="w-6 h-0.5 bg-gray-900 transition-all rounded-full"></span>
+                <span class="w-6 h-0.5 bg-[#262626] transition-all rounded-full"></span>
+                <span class="w-6 h-0.5 bg-[#262626] transition-all rounded-full"></span>
+                <span class="w-6 h-0.5 bg-[#262626] transition-all rounded-full"></span>
             </button>
         </nav>
     </div>
 
     {{-- Mobile menu --}}
-    <div class="xl:hidden fixed left-[-100%] top-[72px] w-full bg-white border-t border-gray-200 shadow-lg transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-72px)]"
+    <div class="lg:hidden fixed left-[-100%] top-[108px] w-full bg-white border-t border-gray-200 shadow-xl transition-all duration-300 z-40 py-5 overflow-y-auto max-h-[calc(100vh-108px)]"
         id="mobileMenu">
-        <div class="container mx-auto px-4">
+        <div class="container mx-auto px-5">
             <ul class="flex flex-col gap-1">
                 <li class="border-b border-gray-100">
                     <a href="{{ route('domain-name') }}"
-                        class="block py-3 text-gray-800 font-medium hover:text-primary">Domain</a>
+                        class="block py-3 text-[#262626] font-medium hover:text-[#3e6b03]">Domain</a>
                 </li>
                 <li class="border-b border-gray-100">
                     <button type="button"
-                        class="w-full flex justify-between items-center py-3 text-gray-800 font-medium"
+                        class="w-full flex justify-between items-center py-3 text-[#262626] font-medium"
                         onclick="toggleMobileDropdown('hosting-dropdown')">
-                        <span>Cloud Hosting</span>
+                        <span>Hosting</span>
                         <i class="fas fa-chevron-down text-xs transition-transform" id="hosting-chevron"></i>
                     </button>
                     <ul class="pl-4 pb-2 hidden" id="hosting-dropdown">
-                        <li><a href="{{ route('hosting.shared') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">Shared Hosting</a></li>
-                        <li><a href="{{ route('hosting.wordpress') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">WordPress Hosting</a></li>
-                        <li><a href="{{ route('hosting.vps') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">VPS Hosting</a></li>
-                        <li><a href="{{ route('hosting.dedicated') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">Dedicated Hosting</a></li>
-                        <li><a href="{{ route('hosting.nodejs') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">Node.js Hosting</a></li>
+                        <li><a href="{{ route('hosting.shared') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Shared Hosting</a></li>
+                        <li><a href="{{ route('hosting.wordpress') }}" class="block py-2 text-[#555555] hover:text-[#262626]">WordPress Hosting</a></li>
+                        <li><a href="{{ route('hosting.vps') }}" class="block py-2 text-[#555555] hover:text-[#262626]">VPS Hosting</a></li>
+                        <li><a href="{{ route('hosting.dedicated') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Dedicated Hosting</a></li>
+                        <li><a href="{{ route('hosting.woocommerce') }}" class="block py-2 text-[#555555] hover:text-[#262626]">WooCommerce Hosting</a></li>
+                        <li><a href="{{ route('hosting.nodejs') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Node.js Hosting</a></li>
+                        <li><a href="{{ route('hosting.reseller') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Reseller Hosting</a></li>
                     </ul>
                 </li>
                 <li class="border-b border-gray-100">
                     <button type="button"
-                        class="w-full flex justify-between items-center py-3 text-gray-800 font-medium"
+                        class="w-full flex justify-between items-center py-3 text-[#262626] font-medium"
                         onclick="toggleMobileDropdown('business-dropdown')">
-                        <span>Business</span>
+                        <span>AI Services</span>
                         <i class="fas fa-chevron-down text-xs transition-transform" id="business-chevron"></i>
                     </button>
                     <ul class="pl-4 pb-2 hidden" id="business-dropdown">
-                        <li><a href="{{ route('hosting.woocommerce') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">WooCommerce Hosting</a></li>
-                        <li><a href="{{ route('hosting.reseller') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">Reseller Hosting</a></li>
+                        <li><a href="{{ route('ai-builder') }}" class="block py-2 text-[#555555] hover:text-[#262626]">AI Website Builder</a></li>
+                        <li><a href="{{ route('development') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Development</a></li>
+                        <li><a href="{{ route('backups-security') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Backups &amp; Security</a></li>
                     </ul>
                 </li>
                 <li class="border-b border-gray-100">
-                    <a href="{{ route('ai-builder') }}"
-                        class="flex items-center gap-2 py-3 text-gray-900 font-bold hover:text-[#0EA5E9]">
-                        <i class="fas fa-magic text-[#0EA5E9]"></i>
-                        <span>AI Builder</span>
-                        <span
-                            class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#0EA5E9] rounded-full shadow-sm">New</span>
-                    </a>
-                </li>
-                <li class="border-b border-gray-100">
-                    <a href="{{ route('development') }}"
-                        class="block py-3 text-gray-800 font-medium hover:text-primary">Development</a>
-                </li>
-                <li class="border-b border-gray-100">
                     <button type="button"
-                        class="w-full flex justify-between items-center py-3 text-gray-800 font-medium"
+                        class="w-full flex justify-between items-center py-3 text-[#262626] font-medium"
                         onclick="toggleMobileDropdown('help-dropdown')">
-                        <span>Help</span>
+                        <span>Support</span>
                         <i class="fas fa-chevron-down text-xs transition-transform" id="help-chevron"></i>
                     </button>
                     <ul class="pl-4 pb-2 hidden" id="help-dropdown">
-                        <li><a href="{{ route('knowledge-base') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">Knowledgebase</a></li>
-                        <li><a href="{{ route('contact') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">Contact Us</a></li>
-                        <li><a href="{{ route('blog') }}"
-                                class="block py-2 text-gray-600 hover:text-primary">Blog</a></li>
+                        <li><a href="{{ route('knowledge-base') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Knowledge Base</a></li>
+                        <li><a href="{{ route('blog') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Blog</a></li>
+                        <li><a href="{{ route('contact') }}" class="block py-2 text-[#555555] hover:text-[#262626]">Contact Us</a></li>
                     </ul>
                 </li>
             </ul>
 
-            <div class="mt-6 pt-6 border-t border-gray-100">
-                <p class="text-sm font-bold text-gray-800 mb-2">Currency</p>
-                <div class="flex flex-col gap-2 mb-4" id="mobile-currency-dropdown"></div>
+            <div class="mt-6 pt-5 border-t border-gray-100 flex flex-col gap-3">
+                <p class="text-sm font-bold text-[#262626]">Currency</p>
+                <div class="flex flex-col gap-2 mb-2" id="mobile-currency-dropdown"></div>
+                <a href="{{ route('ai-builder') }}"
+                    class="block text-center bg-[#caf355] text-[#262626] px-4 py-3 rounded-xl font-bold">AI Builder</a>
                 <a href="https://clients.cloudcarehost.com/login"
-                    class="block text-center cch-btn px-4 py-3 rounded-lg font-bold">Client Area</a>
+                    class="block text-center bg-[#262626] text-white px-4 py-3 rounded-xl font-bold">Account Login</a>
             </div>
         </div>
     </div>
@@ -214,7 +238,7 @@
 <script>
     /*
      * ============================================================
-     * CLOUDCAREHOST CURRENCY
+     * EAZIHOST CURRENCY
      * ============================================================
      *
      * FRONTEND CHANGE:

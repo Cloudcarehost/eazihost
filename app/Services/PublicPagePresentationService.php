@@ -6,6 +6,7 @@ class PublicPagePresentationService
 {
     public function prepare(string $html): string
     {
+        $html = $this->normalizePublicBrand($html);
         $depth = 0;
         $heroSeen = str_contains($html, 'article-hero');
         $inHero = false;
@@ -49,5 +50,34 @@ class PublicPagePresentationService
                 fn (array $attr) => ' class='.$attr[1].$attr[2].' '.$class.$attr[1], $tag, 1);
         }
         return substr($tag, 0, -1).' class="'.$class.'">';
+    }
+
+    /**
+     * Normalize any remaining rendered brand copy inside <main> while leaving scripts, URLs, and asset paths intact.
+     */
+    private function normalizePublicBrand(string $html): string
+    {
+        $stashed = [];
+        $protected = preg_replace_callback(
+            '~<(script|style)\b[^>]*>.*?</\1\s*>|\b(?:href|src|action)\s*=\s*([\'"]).*?\2|https?://(?:clients\.cloudcarehost\.com|(?:www\.)?(?:instagram|facebook|linkedin)\.com)[^\s"\'<>]*|(?:/?images/|why-choose-)[^\s"\'<>]*~is',
+            function (array $m) use (&$stashed): string {
+                $stashed[] = $m[0];
+
+                return '__EH_MAIN_HOLD_'.(count($stashed) - 1).'__';
+            },
+            $html
+        );
+
+        $normalized = preg_replace(
+            ['~\bCLOUD\s*CARE\s*HOST\b~', '~\bcloud\s*care\s*host\b~i', '~\bcloudcarehost\.com\b~i'],
+            ['EAZIHOST', 'EaziHost', 'eazihost.com'],
+            $protected ?? $html
+        );
+
+        foreach ($stashed as $index => $original) {
+            $normalized = str_replace('__EH_MAIN_HOLD_'.$index.'__', $original, (string) $normalized);
+        }
+
+        return (string) $normalized;
     }
 }

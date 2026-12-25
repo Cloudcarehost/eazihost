@@ -1,852 +1,444 @@
-@php 
-$startingPrice = null; 
-$maxDiscount = 0; 
-$currencyPrefix = '$'; 
-foreach($data as $plan) { 
-    $price = null; 
-    $discount = 0; 
-    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) { 
-        $price = $plan->usd_triennially / 36; 
-        $discount = $plan->usd_discounted_triennially ?? 0; 
-    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) { 
-        $price = $plan->usd_biennially / 24; 
-        $discount = $plan->usd_discounted_biennially ?? 0; 
-    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) { 
-        $price = $plan->usd_annually / 12; 
-        $discount = $plan->usd_discounted_annually ?? 0; 
-    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) { 
-        $price = $plan->usd_semiannually / 6; 
-        $discount = $plan->usd_discounted_semiannually ?? 0; 
-    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) { 
-        $price = $plan->usd_quarterly / 3; 
-        $discount = $plan->usd_discounted_quaterly ?? 0; 
-    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) { 
-        $price = $plan->usd_monthly; 
-        $discount = 0; 
-    } 
-    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) { 
-        $startingPrice = $price; 
-        $maxDiscount = $discount; 
-        $currencyPrefix = $plan->usd_prefix; 
-    } 
-} 
+@php
+$startingPrice = null;
+$originalStartingPrice = null;
+$maxDiscount = 0;
+$currencyPrefix = '$';
+foreach ($data as $plan) {
+    $price = null;
+    $discount = 0;
+    if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
+        $price = $plan->usd_triennially / 36;
+        $discount = $plan->usd_discounted_triennially ?? 0;
+    } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
+        $price = $plan->usd_biennially / 24;
+        $discount = $plan->usd_discounted_biennially ?? 0;
+    } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
+        $price = $plan->usd_annually / 12;
+        $discount = $plan->usd_discounted_annually ?? 0;
+    } elseif (isset($plan->usd_semiannually) && $plan->usd_semiannually > 0) {
+        $price = $plan->usd_semiannually / 6;
+        $discount = $plan->usd_discounted_semiannually ?? 0;
+    } elseif (isset($plan->usd_quarterly) && $plan->usd_quarterly > 0) {
+        $price = $plan->usd_quarterly / 3;
+        $discount = $plan->usd_discounted_quaterly ?? 0;
+    } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
+        $price = $plan->usd_monthly;
+        $discount = $plan->usd_discounted_monthly ?? 0;
+    }
+    if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
+        $startingPrice = $price;
+        $originalStartingPrice = isset($plan->usd_monthly) && $plan->usd_monthly > $price ? (float) $plan->usd_monthly : null;
+        $maxDiscount = $discount;
+        $currencyPrefix = $plan->usd_prefix ?? '$';
+    }
+}
 @endphp
 
-<x-hosting-layout title="Start Your Own Web Hosting Business with Reseller Hosting" description="Launch a white-label hosting business with WHM, cPanel, scalable resources, and CloudCareHost infrastructure behind your brand.">
+<x-hosting-layout title="Start Your Own Web Hosting Business with Reseller Hosting" description="Launch a white-label hosting business with WHM, cPanel, scalable resources, and EaziHost infrastructure behind your brand.">
 <!-- cch-page-presentation:v2 -->
 @section('title', 'Reseller Hosting | Launch Your Own Hosting Business')
 @section('meta_description', 'Start your own hosting business with powerful reseller hosting. Sell hosting under your brand, manage clients with ease & grow recurring revenue.')
-@section('meta_keywords', 'reseller hosting, white label reseller hosting, start hosting business, WHM cPanel reseller, sell web hosting, CloudCareHost reseller')
-@section('meta_author', 'CloudCareHost')
+@section('meta_keywords', 'reseller hosting, white label reseller hosting, start hosting business, WHM cPanel reseller, sell web hosting, EaziHost reseller')
+@section('meta_author', 'EaziHost')
 
-<link rel="stylesheet" href="{{ asset('css/service-page-spacing.css') }}?v=20261004">
-<style>
-    html { scroll-behavior: smooth; }
-    .rs-page { background: #ffffff; }
-    .rs-page > section:not(.rs-hero) {
-        background: #ffffff !important;
-        border: 0 !important;
-        box-shadow: none !important;
-    }
-    .rs-spine { position: relative; }
-    .rs-spine::before {
-        content: '';
-        position: absolute;
-        left: 1.15rem;
-        top: 0.5rem;
-        bottom: 0.5rem;
-        width: 2px;
-        background: linear-gradient(to bottom, #0ea5e9, #bae6fd);
-    }
-    @media (min-width: 768px) {
-        .rs-spine::before { left: 50%; transform: translateX(-1px); }
-    }
-    .rs-step-num {
-        width: 2.35rem;
-        height: 2.35rem;
-        border-radius: 999px;
-        background: #0ea5e9;
-        color: #fff;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        z-index: 1;
-        box-shadow: 0 0 0 6px #fff;
-        flex-shrink: 0;
-    }
-    .rs-growth {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-    }
-    @media (min-width: 768px) {
-        .rs-growth { flex-direction: row; align-items: stretch; }
-        .rs-growth-item { flex: 1; }
-        .rs-growth-item:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: 50%;
-            width: 100%;
-            height: 3px;
-            background: #bae6fd;
-            z-index: 0;
-        }
-    }
-    .discount-badge.hidden { display: none !important; }
-.reseller-brand-preview { display:flex; flex-direction:column; min-width:0; background:#062b50 !important; }
-.reseller-brand-art { flex:1; display:flex; align-items:center; justify-content:center; padding:12px 0 28px; }
-.reseller-brand-art img { display:block; width:100%; height:auto; max-height:380px; object-fit:contain; }
-.reseller-brand-preview .space-y-3 > div { gap:16px; }
-.reseller-brand-preview .space-y-3 > div > span:last-child { text-align:right; }
-@media(max-width:639px) { .reseller-brand-preview { padding:24px; } .reseller-brand-art img { max-height:280px; } .reseller-brand-preview .space-y-3 > div { flex-wrap:wrap; gap:4px 12px; } }
-.reseller-definition-intro { max-width:860px; margin:0 auto 44px; text-align:center; }
-.reseller-definition-eyebrow { display:none; }
-.reseller-definition-heading h2 { max-width:760px; margin:0 auto 22px; text-wrap:balance; }
-.reseller-definition-copy { max-width:760px; margin-inline:auto; }
-.reseller-definition-copy p { font-size:16px; line-height:1.8; margin:0; }
-.reseller-definition-copy p + p { margin-top:14px; }
-@media(max-width:767px) { .reseller-definition-intro { margin-bottom:32px; } .reseller-definition-copy p { font-size:15px; } }
-.reseller-whm-card { position:relative; }
-.reseller-whm-art { position:absolute; left:28px; right:28px; bottom:20px; }
-.reseller-whm-art[hidden] { display:none; }
-.reseller-whm-art img { display:block; width:100%; height:100%; object-fit:contain; }
-.reseller-server-heading { max-width:820px; margin-inline:auto; text-wrap:balance; }
-.reseller-server-description { max-width:960px; line-height:1.8; }
-</style>
+<div class="ho-page bg-white text-[#262626]">
 
-@php
-    $startingPrice = null;
-    $maxDiscount = 0;
-    $currencyPrefix = '$';
-    foreach($data as $plan) {
-        $price = null;
-        $discount = 0;
-        if (isset($plan->usd_triennially) && $plan->usd_triennially > 0) {
-            $price = $plan->usd_triennially / 36;
-            $discount = $plan->usd_discounted_triennially ?? 0;
-        } elseif (isset($plan->usd_biennially) && $plan->usd_biennially > 0) {
-            $price = $plan->usd_biennially / 24;
-            $discount = $plan->usd_discounted_biennially ?? 0;
-        } elseif (isset($plan->usd_annually) && $plan->usd_annually > 0) {
-            $price = $plan->usd_annually / 12;
-            $discount = $plan->usd_discounted_annually ?? 0;
-        } elseif (isset($plan->usd_monthly) && $plan->usd_monthly > 0) {
-            $price = $plan->usd_monthly;
-            $discount = 0;
-        }
-        if ($price !== null && ($startingPrice === null || $price < $startingPrice)) {
-            $startingPrice = $price;
-            $maxDiscount = $discount;
-            $currencyPrefix = $plan->usd_prefix;
-        }
-    }
-@endphp
+  {{-- 1. HERO SECTION --}}
+  <section class="pt-6 pb-12 md:pt-10 lg:pt-[72px] md:pb-[64px] bg-white">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-{{-- 1. HERO — branded storefront mock, not a standard two-column vector --}}
-<div class="rs-page cch-spacing-page">
-<section class="rs-hero bg-hero-gradient relative border-b border-sky-100">
-    <div class="container max-w-screen-xl mx-auto px-4 py-10 md:py-12 lg:py-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="hosting-hero-copy lg:col-span-6 text-left">
-                <h1 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-100 text-sm font-semibold text-primary mb-6 shadow-sm"><span class="w-2 h-2 bg-primary rounded-full shrink-0"></span> White-Label Reseller Hosting</h1> <h2 class="text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold font-poppins text-gray-900 leading-[1.15] mb-5">
-                    Build Your Hosting Business with Reseller Hosting
-                </h2>
-                <p class="text-lg text-gray-600 mb-8 max-w-xl mx-0 leading-relaxed">
-                    Build and grow your own hosting brand with reliable reseller hosting from CloudCareHost. Get the resources, control, and hosting infrastructure you need to offer professional web hosting plans to your customers under your own brand.
-                </p>
-                @if($startingPrice !== null)
-                <div class="mb-8">
-                    <span class="text-gray-500 uppercase tracking-wider text-xs font-bold block mb-1">Starting From</span>
-                    <div class="text-4xl font-extrabold text-gray-900 font-poppins">
-                        <div class="hosting-hero-price flex items-center justify-start flex-wrap gap-3">
-                            <div class="hero-price-container">
-                                <span class="hero-currency">{!! $currencyPrefix !!}</span><span class="hero-price">{{ number_format($startingPrice, 2) }}</span><span class="text-lg text-gray-500 font-normal">/mo</span>
-                            </div>
-                            <div class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
-                                Save <span class="hero-discount-percent ml-1">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endif
-                <div class="hosting-hero-actions flex justify-center mb-8">
-                    <a href="#plansData" class="cch-btn">Start Reselling</a>
-                </div>
-            </div>
+        <div class="lg:col-span-6 flex flex-col items-start gap-5">
+          <span class="ho-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#262626]"></span>
+            White-Label Reseller Hosting
+          </span>
 
-            <div class="lg:col-span-6">
-                <img id="hero" src="{{ asset('images/cloudcarehost-reseller-hosting-whm-hero.webp') }}"
-                    alt="Hosting business owner with a WHM dashboard for client accounts, white-label packages, DNS, and security"
-                    width="1448" height="1086"
-                    class="w-full max-w-[540px] h-auto object-contain mx-auto"
-                    loading="eager" fetchpriority="high" decoding="async" />
-            </div>
-        </div>
-    </div>
-</section>
+          <h1 class="text-[#262626] m-0 font-medium text-[38px] sm:text-[46px] xl:text-[54px] leading-[1.18] tracking-[-0.015em]">
+            Build Your <span class="ho-ai-gradient-strong font-bold">Hosting Business</span> with Reseller Hosting
+          </h1>
 
-{{-- 2. TRUST STRIP --}}
-<section class="hosting-trust-strip">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="hosting-trust-box">
-            <div class="hosting-trust-grid">
-                <div class="hosting-trust-item"><i class="fas fa-cogs"></i><span>WHM + cPanel included</span></div>
-                <div class="hosting-trust-item"><i class="fas fa-tag"></i><span>100% white-label branding</span></div>
-                <div class="hosting-trust-item"><i class="fas fa-server"></i><span>99.9% uptime target</span></div>
-                <div class="hosting-trust-item"><i class="fas fa-globe"></i><span>Private name servers</span></div>
-                <div class="hosting-trust-item"><i class="fas fa-headset"></i><span>24/7 human support</span></div>
-            </div>
-        </div>
-    </div>
-</section>
+          <p class="text-base sm:text-lg text-[#555555] leading-relaxed max-w-2xl">
+            Sell hosting under your own brand with WHM &amp; cPanel, custom pricing packages, private nameservers, and dependable EaziHost infrastructure managing the hardware behind the scenes.
+          </p>
 
-{{-- 3. PLANS --}}
-<section id="plansData" class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-            <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Choose the Right Reseller Hosting Plan for Your Business</h2>
-            <p class="text-gray-600 text-lg">Flexible reseller hosting plans with the resources, performance, and control you need to build and grow your hosting business.</p>
-        </div>
-        <div class="flex justify-center mb-10">
-            <div class="billing-toggle-dark flex flex-wrap justify-center rounded-2xl p-1.5 gap-1.5 max-w-full">
-                @include('components.billing-cycle-buttons')
-            </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            @foreach($data as $plan)
-            <div class="plan-card flex flex-col relative h-full bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-gray-100" data-plan="{{ $plan->slug2 ?? '' }}" style="background-color: #ffffff !important;">
-                @if(!empty($plan->is_featured) && !empty($plan->badge_text))
-                <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
-                    <span class="bg-[#0EA5E9] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">{{ $plan->badge_text }}</span>
-                </div>
-                @endif
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ $plan->name }}</h3>
-                <div class="plan-price-row">
-                    <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
-                </div>
-                <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
-                <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
-                <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
-                <ul class="text-left space-y-4 mb-8 flex-1">
-                    @php $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : []; @endphp
-                    @if(is_array($features))
-                        @foreach($features as $feature)
-                        <li><i class="fas fa-check text-green-500 mr-2"></i> {{ $feature }}</li>
-                        @endforeach
-                    @endif
-                </ul>
-                <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="w-full clay-btn py-4 text-white">Select Plan</a>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- 4. WHAT IS RESELLER HOSTING — vertical process spine --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="reseller-definition-intro">
-            <div class="reseller-definition-heading">
-                <span class="reseller-definition-eyebrow">Your hosting business, explained</span>
-                <h2>What Is Reseller Hosting, and How Does It Work?</h2>
-            </div>
-            <div class="reseller-definition-copy">
-                <p>Reseller hosting lets you buy hosting resources from a provider and sell them to your own customers under your brand. Create your hosting packages, manage separate customer accounts, and set pricing that fits your business.</p>
-                <p>CloudCareHost manages the hosting infrastructure while you handle your brand and customer relationships. It’s a practical way for web designers, developers, agencies, and entrepreneurs to add hosting to their services.</p>
-            </div>
-        </div>
-        @php
-            $flow = [
-                ['title' => 'Get Your Reseller Resources', 'desc' => 'Choose a reseller hosting plan with the storage, bandwidth, and other resources that fit your business requirements.'],
-                ['title' => 'Create Your Hosting Packages', 'desc' => 'Divide your available resources into hosting plans based on the needs of your customers. You can create different packages for websites of different sizes and requirements.'],
-                ['title' => 'Set Up Customer Accounts', 'desc' => 'Create individual hosting accounts for your customers and manage their resources separately from your reseller control panel.'],
-                ['title' => 'Sell Under Your Brand', 'desc' => 'Present your hosting services using your own business name, pricing, and customer experience. Your customers can purchase hosting as a service from your brand.'],
-                ['title' => 'Grow Your Hosting Business', 'desc' => 'As your customer base grows, you can manage more accounts and expand your hosting offerings according to your business needs.'],
-            ];
-        @endphp
-        <ol class="max-w-2xl mx-auto relative pl-14 md:pl-16">
-            <span class="absolute left-[1.15rem] top-3 bottom-0 w-0.5 bg-gradient-to-b from-sky-500 to-sky-100" aria-hidden="true"></span>
-            @foreach($flow as $i => $item)
-            <li class="relative pb-10 last:pb-0">
-                <span class="rs-step-num absolute scale-[0.85] md:scale-100 -left-[3.7rem] md:-left-16 top-0">{{ $i + 1 }}</span>
-                <p class="font-bold text-gray-900 text-lg md:text-xl">{{ $item['title'] }}</p>
-                <p class="text-gray-600 mt-2">{{ $item['desc'] }}</p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl text-sm font-medium text-[#262626]">
+            <li class="flex items-center gap-2.5 bg-[#f7f7f7] px-3.5 py-2.5 rounded-xl border border-[rgba(32,32,32,0.06)]">
+              <i class="fas fa-check-circle text-[#3e6b03]"></i>
+              <span>100% White-Label Brand</span>
             </li>
-            @endforeach
-        </ol>
-    </div>
-</section>
+            <li class="flex items-center gap-2.5 bg-[#f7f7f7] px-3.5 py-2.5 rounded-xl border border-[rgba(32,32,32,0.06)]">
+              <i class="fas fa-check-circle text-[#3e6b03]"></i>
+              <span>WHM + Client cPanel</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-[#f7f7f7] px-3.5 py-2.5 rounded-xl border border-[rgba(32,32,32,0.06)]">
+              <i class="fas fa-check-circle text-[#3e6b03]"></i>
+              <span>Free SSL &amp; Daily Backups</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-[#f7f7f7] px-3.5 py-2.5 rounded-xl border border-[rgba(32,32,32,0.06)]">
+              <i class="fas fa-check-circle text-[#3e6b03]"></i>
+              <span>24/7 Infrastructure Support</span>
+            </li>
+          </ul>
 
-{{-- 5. WHY CHOOSE — numbered manifesto rows, not a 6-card grid --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-12 max-w-3xl">Build a Hosting Business Without Managing Servers</h2>
-        <div class="divide-y divide-sky-100 bg-white rounded-3xl border border-sky-100 overflow-hidden">
-            @foreach([
-                ['01', 'Start Without Infrastructure Investment', 'Use ready-to-deploy hosting infrastructure instead of building your own server environment. You can start offering hosting services with the resources included in your reseller plan.'],
-                ['02', 'Create Your Own Hosting Brand', 'Present hosting as a natural part of your business. Build your packages around your brand name, service experience, and the customers you serve.'],
-                ['03', 'Set Your Own Hosting Prices', 'Create packages and pricing that suit your business model. You have the flexibility to decide how you structure your hosting services and what you offer in each plan.'],
-                ['04', 'Manage Multiple Clients from One Platform', 'Keep your customer hosting accounts organized from a central reseller environment. Create, manage, and maintain separate hosting accounts as your client base grows.'],
-                ['05', 'Scale as Your Business Grows', 'Start with a plan that matches your current requirements and expand your hosting resources as your business gains more customers and websites.'],
-                ['06', 'Focus on Customers, Not Server Hardware', 'Spend more time building customer relationships, improving your services, and growing your business while the hosting infrastructure is managed by your hosting provider.'],
-            ] as $row)
-            <div class="grid grid-cols-12 gap-4 px-6 md:px-10 py-7 items-start hover:bg-sky-50/50 transition-colors">
-                <span class="col-span-12 md:col-span-1 font-black text-sky-400 text-2xl leading-none mb-2 md:mb-0">{{ $row[0] }}</span>
-                <div class="col-span-12 md:col-span-11 md:grid md:grid-cols-5 md:gap-8">
-                    <h3 class="md:col-span-2 font-bold text-gray-900 text-lg mb-2 md:mb-0">{{ $row[1] }}</h3>
-                    <p class="md:col-span-3 text-gray-600">{{ $row[2] }}</p>
-                </div>
+          @if($startingPrice !== null)
+          <div data-hosting-starting-price="true" class="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1">
+            <span class="text-sm font-medium text-[#555555]">Starting from</span>
+            @if($originalStartingPrice !== null)
+              <span class="text-sm text-[#757575] line-through">{!! $currencyPrefix !!}{{ number_format($originalStartingPrice, 2) }}</span>
+            @endif
+            <div class="hero-price-container flex items-baseline gap-0.5">
+              <span class="hero-currency text-2xl sm:text-3xl font-bold text-[#262626]">{!! $currencyPrefix !!}</span><span class="hero-price text-2xl sm:text-3xl font-bold text-[#262626]" data-starting-price-amount>{{ number_format($startingPrice, 2) }}</span><span class="text-sm font-medium text-[#555555]">/mo</span>
             </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+            <div class="hero-discount-badge {{ $maxDiscount > 0 ? '' : 'hidden' }} inline-flex items-center gap-1" data-starting-price-saving>
+              Save <span class="hero-discount-percent">{{ $maxDiscount > 0 ? round($maxDiscount) : 0 }}</span>%
+            </div>
+          </div>
+          @endif
 
-{{-- 6. WHITE-LABEL — brand kit + comparison table --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 max-w-3xl">Build Your Own Hosting Brand with White-Label Reseller Hosting</h2>
-        <p class="text-gray-600 text-lg mb-12 max-w-2xl">Clients see your company, not ours. That is the difference between referring traffic and running a hosting line of business.</p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-            <div>
-                <h3 class="text-xl font-bold text-gray-900 mb-6">What White Label Can Help You Control</h3>
-                <ul class="space-y-4">
-                    @foreach([
-                        ['Your hosting packages', 'Create plans based on the resources and services your customers need.'],
-                        ['Your service pricing', 'Set pricing that fits your business model and target market.'],
-                        ['Your client relationships', 'Communicate directly with customers and manage their hosting services as part of your business.'],
-                        ['Your hosting brand', 'Build recognition around your own business name instead of presenting another hosting company as the service provider.'],
-                        ['Your business identity', 'Give your hosting services a consistent look and experience that matches your existing brand.'],
-                        ['Private name servers', 'Use private name servers to create a more branded hosting experience for your customers.']
-                    ] as $item)
-                    <li class="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
-                        <span class="w-1.5 h-full min-h-[30px] bg-sky-500 rounded-full shrink-0"></span>
-                        <div>
-                            <span class="font-bold text-gray-900 block mb-1">{{ $item[0] }}</span>
-                            <span class="text-sm text-gray-600 leading-relaxed">{{ $item[1] }}</span>
-                        </div>
-                    </li>
-                    @endforeach
-                </ul>
-            </div>
-            <div class="reseller-brand-preview rounded-3xl bg-slate-900 text-white p-8">
-                <p class="text-[11px] uppercase tracking-[0.2em] text-sky-300 mb-3">Brand preview</p>
-                <p class="text-2xl font-extrabold mb-2">Northline Hosting</p>
-                <p class="text-slate-400 text-sm mb-6">ns1.northlinehosting.com · ns2.northlinehosting.com</p>
-                <div class="reseller-brand-art">
-                    <img src="{{ asset('images/reseller-brand-preview.webp') }}"
-                         srcset="{{ asset('images/reseller-brand-preview.webp') }} 720w, {{ asset('images/reseller-brand-preview@2x.webp') }} 1440w"
-                         sizes="(min-width: 1024px) 520px, (min-width: 640px) 680px, 90vw"
-                         width="1440" height="1079" loading="lazy" decoding="async"
-                         alt="Illustration of a branded hosting dashboard, mobile client portal, invoice, and cloud servers">
-                </div>
-                <div class="space-y-3 text-sm">
-                    <div class="flex justify-between border-b border-white/10 pb-2"><span>Invoice from</span><span class="font-semibold">Northline, not CloudCareHost</span></div>
-                    <div class="flex justify-between border-b border-white/10 pb-2"><span>Support channel</span><span class="font-semibold">Your team first</span></div>
-                    <div class="flex justify-between"><span>Client dashboard</span><span class="font-semibold">Your brand experience</span></div>
-                </div>
-            </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#plansData" class="ho-btn-lime">View Reseller Plans</a>
+            <a href="#white-label" class="ho-btn-ghost">How White-Label Works</a>
+          </div>
         </div>
 
-        <h3 class="text-xl font-bold text-gray-900 mb-4">Traditional Affiliate Model vs White-Label Reseller Hosting</h3>
-        <p class="text-gray-600 mb-6 max-w-3xl">The two models serve different business goals. An affiliate model is primarily designed for referring customers to another hosting provider, while white-label reseller hosting gives you greater control over the hosting service you offer.</p>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-            <table class="w-full text-left text-sm min-w-[640px]">
-                <thead>
-                    <tr class="bg-slate-50">
-                        <th class="px-5 py-4 font-bold text-gray-500 w-1/2">Traditional Affiliate Model</th>
-                        <th class="px-5 py-4 font-bold text-sky-700 bg-sky-50 w-1/2">White-Label Reseller Hosting</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @foreach([
-                        ['Refer customers to another hosting provider.', 'Sell hosting as part of your own business'],
-                        ['Earn through referral commissions.', 'Set your own hosting prices'],
-                        ['Customers purchase directly from the provider', 'You manage the customer relationship.'],
-                        ['The provider owns the customer-facing service', 'Build your own hosting service experience.'],
-                        ['Limited control over branding', 'Present hosting under your own brand'],
-                        ['Focus on generating referrals', 'Build a recurring hosting service']
-                    ] as $row)
-                    <tr>
-                        <td class="px-5 py-4 text-gray-500">{{ $row[0] }}</td>
-                        <td class="px-5 py-4 text-gray-900 font-medium bg-sky-50/40">{{ $row[1] }}</td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
+        <div class="lg:col-span-6">
+          <div class="relative rounded-[28px] bg-gradient-to-br from-[#f8faee] via-[#f7f7f7] to-[#eef5dc] border border-[rgba(32,32,32,0.06)] p-5 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.06)] overflow-hidden">
+            <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#caf355]/30 blur-3xl" aria-hidden="true"></div>
+
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div class="inline-flex items-center gap-2 bg-[#262626] text-white rounded-xl px-3.5 py-2 text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#caf355]"></span>
+                WHM Multi-Account Console
+              </div>
+              <div class="inline-flex items-center gap-2 bg-white rounded-xl px-3 py-1.5 text-xs font-semibold text-[#262626] border border-[rgba(32,32,32,0.08)]">
+                <span class="w-2 h-2 rounded-full bg-[#23BA3A] ho-pulse-dot"></span>
+                Custom Branding Ready
+              </div>
+            </div>
+
+            <div class="relative z-10 bg-white/90 rounded-2xl p-2 sm:p-3 border border-[rgba(32,32,32,0.06)]">
+              <img src="{{ asset('images/home/eh-hero-laptop-light.jpg') }}"
+                   alt="EaziHost white-label WHM reseller hosting platform"
+                   class="w-full h-auto rounded-xl object-cover" loading="eager" decoding="async" fetchpriority="high" />
+            </div>
+          </div>
         </div>
+
+      </div>
     </div>
-</section>
+  </section>
 
-{{-- 7. WHM + CPANEL — dual console mock --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-12 text-center">Manage Your Reseller Hosting Business with cPanel &amp; WHM</h2>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="reseller-whm-card bg-white rounded-3xl border border-slate-200 overflow-hidden">
-                <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
-                    <span class="font-mono text-sm">WHM · Reseller</span>
-                    <span class="text-[10px] uppercase tracking-widest text-sky-300">Admin</span>
-                </div>
-                <div class="p-7">
-                    <h3 class="text-lg font-bold text-gray-900 mb-4">WHM for Reseller Management</h3>
-                    <p class="text-sm text-gray-500 mb-5">Use WHM to:</p>
-                    <ul class="space-y-3 text-gray-700">
-                        @foreach([
-                            ['Create client accounts', 'Set up separate hosting accounts for each customer.'],
-                            ['Create hosting packages', 'Build packages with defined storage, bandwidth, and account resources.'],
-                            ['Allocate resources', 'Assign resources according to the requirements of each hosting package.'],
-                            ['Manage account access', 'Manage individual customer accounts and their hosting services from WHM.'],
-                            ['Monitor account usage', 'Keep track of resource usage across the accounts you manage.'],
-                            ['Manage hosting services', 'Maintain your reseller environment through a centralized management interface.']
-                        ] as $item)
-                        <li class="flex gap-3 items-start">
-                            <span class="font-mono text-sky-500 text-xs mt-1 shrink-0">WHM&gt;</span>
-                            <div>
-                                <span class="font-bold block text-gray-800">{{ $item[0] }}</span>
-                                <span class="text-xs text-gray-500">{{ $item[1] }}</span>
-                            </div>
-                        </li>
-                        @endforeach
-                    </ul>
-                    <div class="reseller-whm-art" hidden>
-                        <img src="{{ asset('images/reseller-whm-management.webp') }}" alt="Illustrated reseller dashboard with customer accounts and resource usage" loading="lazy" decoding="async">
-                    </div>
+  {{-- 2. COMPACT TRUST STRIP --}}
+  <section class="bg-[#f7f7f7] border-y border-[rgba(32,32,32,0.06)] py-5">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm font-semibold text-[#262626]">
+        <div class="flex items-center justify-center gap-2.5 py-2"><i class="fas fa-tag text-[#3e6b03]"></i><span>White-Label Control</span></div>
+        <div class="flex items-center justify-center gap-2.5 py-2"><i class="fas fa-users-cog text-[#3e6b03]"></i><span>Isolated cPanel Accounts</span></div>
+        <div class="flex items-center justify-center gap-2.5 py-2"><i class="fas fa-bolt text-[#3e6b03]"></i><span>NVMe SSD Infrastructure</span></div>
+        <div class="flex items-center justify-center gap-2.5 py-2"><i class="fas fa-headset text-[#3e6b03]"></i><span>24/7 Partner Support</span></div>
+      </div>
+    </div>
+  </section>
 
-                </div>
-            </div>
-            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
-                <div class="bg-sky-600 text-white px-5 py-3 flex items-center justify-between">
-                    <span class="font-mono text-sm">cPanel · Client</span>
-                    <span class="text-[10px] uppercase tracking-widest text-sky-100">End user</span>
-                </div>
-                <div class="p-7">
-                    <h3 class="text-lg font-bold text-gray-900 mb-4">cPanel for Your Clients</h3>
-                    <p class="text-sm text-gray-500 mb-5">They can manage:</p>
-                    <div class="grid grid-cols-2 gap-3">
-                        @foreach([
-                            ['Files', 'Upload, organize, and manage website files.'],
-                            ['Domains', 'Add and manage domains and related hosting settings.'],
-                            ['Email Accounts', 'Create professional email addresses and manage mail settings.'],
-                            ['Databases', 'Create and manage databases required by their websites and applications.'],
-                            ['SSL', 'Manage SSL certificates and website security settings.'],
-                            ['Backups', 'Access available backup and restoration tools for their hosting account.'],
-                            ['Applications', 'Manage supported website applications and hosting configurations.']
-                        ] as $item)
-                        <div class="rounded-xl bg-sky-50 border border-sky-100 p-3">
-                            <h4 class="text-sm font-bold text-gray-900 mb-1">{{ $item[0] }}</h4>
-                            <p class="text-xs text-gray-500 leading-snug">{{ $item[1] }}</p>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
+  {{-- 3. PLANS & PRICING SECTION --}}
+  <section id="plansData" class="ho-plans-section py-16 lg:py-24 bg-white">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="ho-kicker inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">Reseller Hosting Plans</span>
+        <h2 class="text-3xl md:text-4xl lg:text-[44px] font-medium text-[#262626] leading-tight mb-4">Choose the Right Reseller Hosting Plan for Your Business</h2>
+        <p class="text-base sm:text-lg text-[#555555]">Create custom hosting packages, isolate client websites cleanly, and scale resources as your client roster grows.</p>
+      </div>
+
+      <div id="plans" class="flex justify-center mb-12">
+        <div class="billing-toggle-dark flex flex-wrap justify-center p-1.5 gap-1.5 max-w-full">
+          @include('components.billing-cycle-buttons')
         </div>
-    </div>
-</section>
+      </div>
 
-{{-- 8. PERFORMANCE — infrastructure stack --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Reliable Hosting Infrastructure for Your Customers</h2>
-        <p class="text-gray-600 text-lg mb-10 max-w-3xl">Your customers expect their websites to load smoothly and remain accessible throughout the day. CloudCareHost Reseller Hosting is built on reliable hosting infrastructure designed to deliver the performance and resources your hosting business needs.</p>
-        <div class="max-w-3xl mx-auto space-y-3">
-            @foreach([
-                ['Fast Storage Technology', 'High-speed storage helps websites access files and data efficiently, supporting faster website response times and smoother hosting performance.'],
-                ['High-Performance Server Infrastructure', 'Reliable server resources provide a strong foundation for hosting multiple customer websites and applications from your reseller environment.'],
-                ['Advanced Caching', 'Caching technology helps serve frequently requested website content more efficiently, contributing to faster page delivery and a smoother visitor experience.'],
-                ['Scalable Resources', 'Choose a reseller hosting plan that matches your current business requirements and move to greater resources as your customer portfolio expands.'],
-                ['Global Data Centers', 'Strategically located data centers help you select a hosting environment closer to your target customers, supporting better regional connectivity and website performance.'],
-            ] as $i => $layer)
-            <div class="flex items-center gap-5 rounded-2xl border border-sky-100 bg-gradient-to-r from-sky-50 to-white px-6 py-5" style="margin-left: {{ $i * 12 }}px">
-                <span class="text-sky-400 font-black text-sm w-8">L{{ $i + 1 }}</span>
-                <div>
-                    <h3 class="font-bold text-gray-900">{{ $layer[0] }}</h3>
-                    <p class="text-sm text-gray-600">{{ $layer[1] }}</p>
-                </div>
-            </div>
-            @endforeach
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        @foreach($data as $plan)
+        <div class="plan-card flex flex-col relative h-full" data-plan="{{ $plan->slug2 ?? '' }}">
+          @if(!empty($plan->is_featured) && !empty($plan->badge_text))
+          <div class="absolute top-0 inset-x-0 -translate-y-1/2 flex justify-center">
+            <span class="text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md">{{ $plan->badge_text }}</span>
+          </div>
+          @endif
+          <h3 class="mb-2">{{ $plan->name }}</h3>
+          <div class="plan-price-row">
+            <span class="plan-price" data-monthly="{{ $plan->usd_monthly ?? 0 }}" data-quarterly="{{ $plan->usd_quarterly ?? '' }}" data-semiannually="{{ $plan->usd_semiannually ?? '' }}" data-annually="{{ $plan->usd_annually ?? 0 }}" data-biennially="{{ $plan->usd_biennially ?? 0 }}" data-triennially="{{ $plan->usd_triennially ?? 0 }}" data-curr="{!! $plan->usd_prefix ?? '$' !!}">{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_monthly ?? 0 }}</span><span class="plan-price-suffix">/mo</span>
+          </div>
+          <div class="discount-badge hidden">Save <span class="discount-percent">{{ (int) round($plan->usd_discounted_annually ?? 0) }}</span>%</div>
+          <p class="plan-total" data-monthly="Billed monthly" data-annually="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_annually ?? 0 }} billed yearly" data-biennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_biennially ?? 0 }} billed every 2 years" data-triennially="{!! $plan->usd_prefix ?? '$' !!}{{ $plan->usd_triennially ?? 0 }} billed every 3 years">Billed monthly</p>
+          <div class="original-price" data-monthly="" data-annually="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 12, 2) : 0; @endphp" data-biennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 24, 2) : 0; @endphp" data-triennially="Originally {!! $plan->usd_prefix ?? '$' !!}@php echo isset($plan->usd_monthly) ? number_format($plan->usd_monthly * 36, 2) : 0; @endphp"></div>
+          <ul class="text-left space-y-3 mb-8 flex-1">
+            @php
+              $features = isset($plan->features_json) && !empty($plan->features_json) ? json_decode($plan->features_json, true) : [];
+            @endphp
+            @if(is_array($features))
+              @foreach($features as $feature)
+              <li class="flex items-start gap-2.5"><i class="fas fa-check mt-1 shrink-0"></i><span>{{ $feature }}</span></li>
+              @endforeach
+            @endif
+          </ul>
+          <a href="{{ $plan->product_url ?? '#' }}{{ $plan->url_curr_id ?? '' }}" class="plan-select-link w-full inline-flex items-center justify-center">Select Plan</a>
         </div>
+        @endforeach
+      </div>
     </div>
-</section>
+  </section>
 
-{{-- 9. SECURITY — concentric rings, not 6 cards --}}
-<section class="bg-white text-slate-900 py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins mb-4">Keep Your Customers’ Websites Protected</h2>
-        <p class="text-slate-600 text-lg mb-12 max-w-3xl">A dependable hosting business starts with a secure foundation. CloudCareHost Reseller Hosting includes essential security and reliability features that help safeguard customer websites, hosting accounts, and data while supporting a stable hosting environment.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
-            @foreach([
-                ['Free SSL Certificates', 'Help your customers secure website connections with SSL certificates, providing encrypted communication between their websites and visitors.'],
-                ['Malware Protection', 'Security tools help identify and protect hosting environments against common malware threats, helping you maintain a cleaner hosting environment for your customers.'],
-                ['Web Application Firewall', 'Add an extra layer of protection for websites by filtering potentially harmful web traffic before it reaches supported applications.'],
-                ['DDoS Protection', 'Protection against distributed denial-of-service attacks helps keep hosting infrastructure available when websites receive unwanted traffic.'],
-                ['Regular Backups', 'Maintain backup copies of website data so customers have a practical recovery option when they need to restore their hosting content.'],
-                ['Server Monitoring', 'Continuous infrastructure monitoring helps identify server-level issues and supports the reliable operation of your reseller hosting environment.'],
-            ] as $item)
-            <div class="border-l-2 border-sky-400 pl-5">
-                <h3 class="font-bold text-lg mb-2">{{ $item[0] }}</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">{{ $item[1] }}</p>
+  {{-- 4. WHITE-LABEL & WHM/CPANEL BENTO GRID --}}
+  <section id="white-label" class="py-16 lg:py-24 bg-[#f7f7f7]">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px] space-y-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="ho-kicker inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">White-Label Hosting</span>
+        <h2 class="text-3xl md:text-4xl lg:text-[44px] font-medium text-[#262626] leading-tight mb-4">Build Your Own Hosting Brand Without Managing Servers</h2>
+        <p class="text-base sm:text-lg text-[#555555]">You set the pricing, create packages, and manage customer relationships while EaziHost operates the server infrastructure.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="ho-bento-blue p-8 lg:p-10 flex flex-col justify-between gap-6">
+          <div>
+            <h3 class="text-2xl font-medium text-[#262626] mb-3">What White-Label Helps You Control</h3>
+            <p class="text-sm text-[#555555] leading-relaxed mb-5">Sell recurring hosting packages under your agency or studio name with private nameservers and tailored account quotas.</p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm font-semibold text-[#262626]">
+              <div class="bg-white rounded-xl p-3"><i class="fas fa-check text-[#3e6b03] mr-1.5"></i>Custom Packages &amp; Pricing</div>
+              <div class="bg-white rounded-xl p-3"><i class="fas fa-check text-[#3e6b03] mr-1.5"></i>Private Nameservers</div>
+              <div class="bg-white rounded-xl p-3"><i class="fas fa-check text-[#3e6b03] mr-1.5"></i>Client Branded Panels</div>
+              <div class="bg-white rounded-xl p-3"><i class="fas fa-check text-[#3e6b03] mr-1.5"></i>Recurring Agency Revenue</div>
             </div>
-            @endforeach
+          </div>
+          <img src="{{ asset('images/home/eh-cloud-studio-light.jpg') }}" alt="White-label reseller resource allocation" class="w-full rounded-2xl object-cover border border-[rgba(32,32,32,0.06)]" loading="lazy" />
         </div>
-    </div>
-</section>
 
-{{-- 10. GROWTH JOURNEY --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-5 text-center">Start Small. Add Customers. Scale Your Hosting Business.</h2>
-        <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto text-lg">Your hosting business can grow at its own pace. Start with the resources that match your current customer base, add new accounts as demand increases, and upgrade your hosting infrastructure when your business reaches the next stage.</p>
-        <div class="relative flex flex-col md:flex-row md:items-start gap-6 md:gap-0">
-            @foreach([
-                ['10 Clients', 'Set up your first customer accounts and establish your hosting services under your own brand.'],
-                ['50 Clients', 'Manage a growing customer base with organized hosting packages and centralized account management.'],
-                ['100+ Clients', 'Expand your service portfolio as more businesses and website owners choose your hosting plans.'],
-                ['Growing Agency', 'Add hosting to your web design, development, digital marketing, or maintenance services and create a broader offering for your clients.'],
-                ['Larger Hosting Infrastructure', 'Move to higher resources and larger reseller plans as your customer portfolio and hosting requirements continue to grow.']
-            ] as $i => $item)
-            <div class="flex-1 relative text-center px-2">
-                @if(!$loop->last)
-                <div class="hidden md:block absolute top-5 left-1/2 right-0 h-0.5 bg-sky-200"></div>
-                @endif
-                <div class="relative z-10 mx-auto w-10 h-10 rounded-full bg-sky-500 text-white font-bold flex items-center justify-center mb-3">{{ $i + 1 }}</div>
-                <p class="font-bold text-gray-900 mb-1">{{ $item[0] }}</p>
-                <p class="text-xs text-gray-500">{{ $item[1] }}</p>
-            </div>
-            @endforeach
+        <div class="bg-white rounded-3xl p-8 lg:p-10 border border-[rgba(32,32,32,0.06)] flex flex-col justify-between gap-6">
+          <div>
+            <h3 class="text-2xl font-medium text-[#262626] mb-3">Manage Clients Smoothly with WHM &amp; cPanel</h3>
+            <p class="text-sm text-[#555555] leading-relaxed mb-5">Provision new customer accounts, suspend/unsuspend accounts, set resource limits in WHM, and hand every client their own intuitive cPanel.</p>
+          </div>
+          <img src="{{ asset('images/home/eh-builder-audio-dark.jpg') }}" alt="WHM client account management dashboard" class="w-full rounded-2xl object-cover border border-[rgba(32,32,32,0.06)]" loading="lazy" />
         </div>
+      </div>
     </div>
-</section>
+  </section>
 
-{{-- 11. WHO SHOULD USE — constellation of roles --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 text-center">Who Should Use Reseller Hosting?</h2>
-        <p class="text-gray-600 text-center max-w-3xl mx-auto mb-10 text-lg">Reseller hosting is a practical choice for businesses and professionals who want to offer web hosting as part of their services. It is especially useful when you manage websites for multiple customers and want hosting, website services, and client management under one business.</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            @foreach([
-                ['Web Designers', 'Offer hosting alongside website design and give clients a convenient place to host their new websites.'],
-                ['Web Development Agencies', 'Add hosting to your development services and manage multiple client websites through a centralized reseller environment.'],
-                ['Freelancers', 'Create an additional service offering by providing hosting to website clients without setting up your own server infrastructure.'],
-                ['Digital Marketing Agencies', 'Bundle hosting with SEO, website management, advertising, and other digital services to create a more complete client offering.'],
-                ['Entrepreneurs', 'Launch a hosting business under your own brand with reseller resources and the tools needed to manage customer accounts.'],
-                ['IT Consultants', 'Provide hosting as part of your IT and website services while managing customer accounts from a single reseller platform.']
-            ] as $role)
-            <div class="bg-white rounded-2xl border border-sky-100 p-6 shadow-sm">
-                <h3 class="font-bold text-gray-900 text-lg mb-2">{{ $role[0] }}</h3>
-                <p class="text-sm text-gray-600">{{ $role[1] }}</p>
-            </div>
-            @endforeach
+  {{-- 5. DARK SHOWCASE: 5 STEPS + WHO SHOULD USE RESELLER --}}
+  <section class="ho-dark-showcase py-16 lg:py-24">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px] space-y-14">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#262626] text-[#caf355] text-xs font-bold uppercase tracking-wider mb-4">Launch Roadmap</span>
+        <h2 class="text-3xl md:text-4xl lg:text-[44px] font-medium leading-tight mb-3">Start Your Hosting Business in 5 Simple Steps</h2>
+        <p class="text-base text-neutral-300">Zero hardware investment or datacenter contracts required.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        @foreach([
+          ['01', 'Pick Your Plan', 'Select storage, bandwidth, and account allocation.'],
+          ['02', 'Configure Branding', 'Set private nameservers and business identity.'],
+          ['03', 'Create Packages', 'Define custom tiers and pricing inside WHM.'],
+          ['04', 'Onboard Clients', 'Spin up isolated cPanel accounts in seconds.'],
+          ['05', 'Scale Revenue', 'Upgrade reseller capacity seamlessly anytime.']
+        ] as $step)
+        <div class="bg-[#171717] border border-white/10 rounded-3xl p-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#caf355] text-[#262626] text-xs font-bold mb-4">{{ $step[0] }}</span>
+          <h3 class="text-lg font-medium mb-2">{{ $step[1] }}</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">{{ $step[2] }}</p>
         </div>
-    </div>
-</section>
+        @endforeach
+      </div>
 
-{{-- 12. COMPARISON TABLE --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 text-center">Which Hosting Solution Is Right for You?</h2>
-        <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto text-lg">The right hosting solution depends on what you are hosting and how you plan to manage it. Shared hosting is designed for individual websites, reseller hosting is built for businesses managing hosting accounts for customers, and VPS hosting provides dedicated virtual server resources with greater control.</p>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-            <table class="w-full text-sm text-left min-w-[800px]">
-                <thead>
-                    <tr class="bg-slate-900 text-white">
-                        <th class="px-4 py-4 font-semibold">Feature</th>
-                        <th class="px-4 py-4 font-semibold bg-sky-600">Reseller Hosting</th>
-                        <th class="px-4 py-4 font-semibold">Shared Hosting</th>
-                        <th class="px-4 py-4 font-semibold">VPS Hosting</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @foreach([
-                        ['Primary Use', 'Sell and manage hosting for multiple customers', 'Host your own website', 'Host websites and applications with dedicated virtual resources'],
-                        ['Best For', 'Agencies, freelancers, entrepreneurs, and hosting businesses', 'Personal websites, blogs, and small business websites', 'Growing websites, applications, and resource-intensive projects'],
-                        ['Customer Accounts', 'Create and manage multiple client accounts', 'Typically designed for your own website account', 'Create and manage websites within your VPS environment'],
-                        ['Branding', 'Build hosting services under your own brand', 'Provider-branded hosting service', 'Your own server environment and applications'],
-                        ['Management', 'WHM with cPanel accounts', 'cPanel or provider control panel', 'VPS control panel or server administration tools'],
-                        ['Resource Allocation', 'Allocate resources across customer hosting packages', 'Resources shared within the hosting environment', 'Dedicated virtual CPU, RAM, and storage allocations'],
-                        ['Server Control', 'Reseller-level management', 'Limited server-level control', 'Greater server-level control and configuration flexibility'],
-                        ['Scalability', 'Expand resources as your customer base grows', 'Suitable for smaller hosting requirements', 'Scale VPS resources based on application needs'],
-                        ['Ideal Business Model', 'Recurring hosting services for multiple customers', 'Hosting your own website', 'Managing your own server environment and applications']
-                    ] as $row)
-                    <tr>
-                        <td class="px-4 py-4 font-bold text-gray-900">{{ $row[0] }}</td>
-                        <td class="px-4 py-4 text-gray-900 font-medium bg-sky-50">{{ $row[1] }}</td>
-                        <td class="px-4 py-4 text-gray-600">{{ $row[2] }}</td>
-                        <td class="px-4 py-4 text-gray-600">{{ $row[3] }}</td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        @foreach([
+          ['Web Agencies', 'Bundle hosting cleanly with design, maintenance, and SEO retainers.'],
+          ['Freelance Developers', 'Host every client project on separate, isolated cPanel accounts.'],
+          ['Hosting Startups', 'Enter the web hosting market under your brand without managing bare metal.'],
+          ['Consultants & IT Teams', 'Centralize multi-site client billing and access controls in WHM.']
+        ] as $who)
+        <div class="bg-[#151515] border border-white/10 rounded-2xl p-6">
+          <h4 class="text-base font-medium text-white mb-1.5">{{ $who[0] }}</h4>
+          <p class="text-sm text-neutral-400 leading-relaxed">{{ $who[1] }}</p>
         </div>
-        <p class="text-center text-sm text-gray-500 mt-6 max-w-4xl mx-auto">In simple terms: Choose shared hosting when you need hosting for your own website, reseller hosting when you want to provide hosting to your customers, and VPS hosting when you need greater control and dedicated virtual resources for your own websites or applications.</p>
+        @endforeach
+      </div>
     </div>
-</section>
+  </section>
 
-{{-- 13. RESELLER VS OWN SERVER — two ledgers --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4 text-center reseller-server-heading">Why Use Reseller Hosting Instead of Managing Your Own Servers?</h2>
-        <p class="text-center text-gray-600 mb-10 mx-auto text-lg reseller-server-description">Launching a hosting business is easier when the infrastructure is already in place. With CloudCareHost Reseller Hosting, you can build your hosting brand, create your own plans, and manage customer accounts without taking on the full responsibility of running a server environment.<br><br>Instead of investing your time and budget into server infrastructure, you can put your attention where it matters most: attracting customers, delivering great service, and growing your business.</p>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-slate-200">
-            <div class="bg-white p-8 md:p-10">
-                <p class="text-[11px] font-bold uppercase tracking-widest text-sky-600 mb-5">Reseller Hosting Gives You</p>
-                <ul class="space-y-5">
-                    @foreach([
-                        ['A Cost-Efficient Starting Point', 'Begin your hosting business with a reseller plan and the resources you need to serve your first customers.'],
-                        ['Ready Hosting Infrastructure', 'Use an established hosting environment without setting up and maintaining physical server hardware yourself.'],
-                        ['Quick Business Setup', 'Create your hosting packages, configure customer accounts, and start offering hosting services through a ready-to-use management platform.'],
-                        ['Centralized Management', 'Manage your hosting packages, customer accounts, and allocated resources through WHM from one convenient interface.'],
-                        ['Simple Day-to-Day Management', 'Use WHM and cPanel to handle reseller and customer-level hosting tasks without building a server management system from scratch.'],
-                        ['Infrastructure Backed by Your Provider', 'Your hosting provider takes care of the underlying infrastructure, giving you more time to focus on your customers and business.']
-                    ] as $item)
-                    <li class="flex gap-3 items-start text-gray-800">
-                        <i class="fas fa-plus text-sky-500 mt-1 shrink-0"></i>
-                        <div>
-                            <span class="font-bold block">{{ $item[0] }}</span>
-                            <span class="text-sm text-gray-600 mt-1 block">{{ $item[1] }}</span>
-                        </div>
-                    </li>
-                    @endforeach
-                </ul>
-            </div>
-            <div class="bg-slate-900 text-white p-8 md:p-10">
-                <p class="text-[11px] font-bold uppercase tracking-widest text-sky-300 mb-5">Running Your Own Server Means Managing</p>
-                <ul class="space-y-5 text-slate-200">
-                    @foreach([
-                        ['Server Infrastructure', 'Plan, configure, maintain, and manage your own hosting environment and its supporting systems.'],
-                        ['Server Configuration', 'Handle operating systems, software, networking, services, and other technical configurations.'],
-                        ['Security & Updates', 'Maintain server security, apply system updates, manage access, and keep hosting services properly configured.'],
-                        ['Performance Monitoring', 'Monitor server resources, services, performance, and availability to maintain a dependable hosting environment.'],
-                        ['Infrastructure Expenses', 'Budget for hardware or cloud infrastructure, software, networking, storage, backups, and ongoing administration.'],
-                        ['Technical Administration', 'Handle system-level tasks that require knowledge of Linux, networking, security, virtualization, and server administration.']
-                    ] as $item)
-                    <li class="flex gap-3 items-start">
-                        <i class="fas fa-minus text-slate-500 mt-1 shrink-0"></i>
-                        <div>
-                            <span class="font-bold block">{{ $item[0] }}</span>
-                            <span class="text-sm text-slate-400 mt-1 block">{{ $item[1] }}</span>
-                        </div>
-                    </li>
-                    @endforeach
-                </ul>
-            </div>
+  {{-- 6. MIGRATION + SUPPORT + COMPARISON --}}
+  <section class="py-16 lg:py-24 bg-[#f7f7f7]">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px] grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="bg-white rounded-[28px] p-8 sm:p-10 border border-[rgba(32,32,32,0.06)] flex flex-col justify-between">
+        <div>
+          <span class="ho-kicker inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">Smooth Onboarding</span>
+          <h3 class="text-2xl sm:text-3xl font-medium text-[#262626] mb-3">Migrate Existing Client Accounts</h3>
+          <p class="text-sm sm:text-base text-[#555555] leading-relaxed mb-6">Moving multiple cPanel client websites from another host? Our team helps plan and transfer accounts safely with minimal disruption.</p>
+          <img src="{{ asset('images/home/ho-bento-backups.jpg') }}" alt="Reseller account migration support" class="w-full max-w-[360px] mx-auto rounded-2xl mb-6 object-cover border border-[rgba(32,32,32,0.06)]" loading="lazy" />
         </div>
-        <p class="text-center text-gray-500 mt-8 max-w-2xl mx-auto">For most new hosting businesses, reseller hosting offers a practical way to enter the market while keeping the focus on customers and growth.</p>
-    </div>
-</section>
+        <a href="{{ route('contact') }}" class="ho-btn-lime w-fit">Plan Reseller Migration</a>
+      </div>
 
-{{-- 14. 5 STEPS — staircase --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 mb-4">Start Your Hosting Business in 5 Simple Steps</h2>
-        <p class="text-gray-600 mb-12 max-w-3xl text-lg">Turn your hosting idea into a service your customers can buy. CloudCareHost gives you the hosting foundation and management tools, while you shape the brand, packages, pricing, and customer experience.</p>
-        <div class="space-y-4">
-            @foreach([
-                ['01', 'Choose Your Reseller Hosting Plan', 'Start with a plan that matches your business goals. Consider the number of websites you want to host, required storage, bandwidth, and the resources you expect your customers to use.'],
-                ['02', 'Create Your Hosting Brand', 'Give your hosting service its own identity. Choose your business name, establish your brand presentation, and decide how you want customers to experience your hosting service.'],
-                ['03', 'Build Your Hosting Packages', 'Create packages around different customer requirements. Define the resources and features included in each plan, then set pricing that fits your business model.'],
-                ['04', 'Add & Manage Customer Accounts', 'Create individual hosting accounts for your customers through WHM. Assign the right package to each account and manage your customer hosting environment from one central platform.'],
-                ['05', 'Grow Your Hosting Business', 'Start bringing customers to your hosting service and build long-term relationships. As your customer base expands, increase your hosting resources and introduce packages that support your growing business.'],
-            ] as $i => $step)
-            <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 rounded-2xl border border-slate-100 bg-slate-50 px-6 py-5" style="margin-left: min({{ $i * 2 }}rem, 6rem)">
-                <span class="text-sky-500 font-black uppercase tracking-wider text-sm w-20 shrink-0">{{ $step[0] }}</span>
-                <h3 class="font-bold text-gray-900 text-lg md:w-72 shrink-0">{{ $step[1] }}</h3>
-                <p class="text-gray-600">{{ $step[2] }}</p>
-            </div>
-            @endforeach
+      <div class="bg-white rounded-[28px] p-8 sm:p-10 border border-[rgba(32,32,32,0.06)] flex flex-col justify-between">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#262626] text-[#caf355] text-xs font-bold uppercase tracking-wider mb-4">24/7 Partner Support</span>
+          <h3 class="text-2xl sm:text-3xl font-medium text-[#262626] mb-3">Support When You Are the Host</h3>
+          <p class="text-sm sm:text-base text-[#555555] leading-relaxed mb-6">We maintain uptime, security hardening, hardware, and server infrastructure 24/7 while keeping your brand front and center.</p>
+          <img src="{{ asset('images/home/ho-support-portrait.jpg') }}" alt="EaziHost reseller partner support team" class="w-full max-w-[340px] h-56 mx-auto rounded-2xl mb-6 object-cover object-top" loading="lazy" />
         </div>
-    </div>
-</section>
-
-{{-- 15. WHY CLOUDCAREHOST — editorial list --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div class="lg:col-span-4">
-                <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 sticky top-28">Why Resellers Choose CloudCareHost</h2>
-            </div>
-            <div class="lg:col-span-8 space-y-8">
-                <p class="text-gray-600 mb-8 text-lg">Your hosting business needs more than server space. CloudCareHost gives you the infrastructure, tools, and support to create a hosting service that fits your brand and grows with your customer base.</p>
-                @foreach([
-                    ['Performance You Can Sell', 'Give your customers a hosting experience built around responsive performance, fast storage, and reliable infrastructure. Offer hosting plans that are ready for the websites and applications your customers rely on.'],
-                    ['Infrastructure We Manage', 'CloudCareHost takes care of the underlying hosting infrastructure, so you can spend more time managing your services, serving customers, and building your business.'],
-                    ['Built to Scale', 'Start with the resources your business needs today and expand as your customer base grows. Our reseller hosting plans give you room to develop your hosting services over time.'],
-                    ['Security-First Hosting', 'Keep customer websites within a hosting environment supported by essential security features, including SSL, malware protection, firewall protection, DDoS protection, backups, and server monitoring.'],
-                    ['Human Support', 'Get assistance from a real support team when you need help with your hosting environment. Our team is here to support your hosting operations and help you keep your customer services running smoothly.'],
-                    ['Transparent Service', 'Know what you are getting from your hosting plan. Clear resources, straightforward features, and an easy-to-understand hosting environment help you build your services with confidence.'],
-                    ['Global Growth Potential', 'Build a hosting brand that can serve customers beyond your local market. With reliable infrastructure and scalable resources, you can develop your hosting business around customers in different regions.'],
-                ] as $item)
-                <div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">{{ $item[0] }}</h3>
-                    <p class="text-gray-600 leading-relaxed">{{ $item[1] }}</p>
-                </div>
-                @endforeach
-            </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="{{ route('contact') }}" class="ho-btn-lime">Contact Team</a>
+          <a href="{{ route('knowledge-base') }}" class="ho-btn-ghost">Knowledge Base</a>
         </div>
+      </div>
     </div>
-</section>
+  </section>
 
-{{-- 16. MIGRATION --}}
-@include('partials.free-website-migration')
-
-@include('partials.global-datacenters-contact')
-
-{{-- 18. TESTIMONIALS --}}
-@include('partials.customer-testimonials')
-
-{{-- 19 + 20. SUPPORT + CONTACT --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="container max-w-screen-xl mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-                <h2 class="text-3xl font-extrabold font-poppins text-gray-900 mb-4">Support When You Are the Host</h2>
-                <p class="text-gray-600 mb-6">You stay the first contact for your customers. When the issue is platform-level, CloudCareHost is available around the clock so you are not debugging hardware alone.</p>
-                <ul class="space-y-2 text-gray-700">
-                    <li>Live chat for urgent account and server questions</li>
-                    <li>Guides for WHM, DNS, and common client requests</li>
-                    <li>Migration assistance for eligible accounts</li>
-                </ul>
-            </div>
+  {{-- 7. TWO-COLUMN HOSTONCE FAQ ACCORDION --}}
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 2xl:px-[160px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-28">
+          <span class="ho-kicker inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">FAQ</span>
+          <h2 class="text-3xl md:text-4xl font-medium text-[#262626] leading-tight mb-4">Frequently Asked Questions</h2>
+          <p class="text-base text-[#555555] mb-6">Answers about white-label branding, WHM/cPanel management, upgrades, and reseller migrations.</p>
+          <a href="{{ route('contact') }}" class="ho-btn-lime">Speak With Sales</a>
         </div>
-    </div>
-</section>
 
-{{-- 21. FAQ --}}
-<section class="bg-white py-16 lg:py-20">
-    <div class="max-w-3xl mx-auto px-4">
-        <h2 class="text-3xl font-extrabold font-poppins text-gray-900 mb-10 text-center">Frequently Asked Questions</h2>
-        <div class="space-y-3">
-            @foreach([
-                ['What is reseller hosting?', 'Reseller hosting lets you purchase hosting resources from a hosting provider and sell them to your own customers under your brand. You can create hosting packages, manage client accounts, and set your own pricing.'],
-                ['Can I start my own hosting business with reseller hosting?', 'Yes. Reseller hosting provides the hosting infrastructure and management tools you need to start offering web hosting services without building your own server infrastructure.'],
-                ['Can I sell hosting under my own brand?', 'Yes. With white-label reseller hosting, you can offer hosting under your own business name and create your own packages, pricing, and customer experience.'],
-                ['Do I need technical knowledge to use reseller hosting?', 'Basic hosting knowledge is helpful, but you do not need advanced server administration skills. WHM helps you manage reseller functions, while cPanel gives your customers an easy way to manage their individual hosting accounts.'],
-                ['What is the difference between reseller hosting and shared hosting?', 'Shared hosting is generally designed for hosting your own website, while reseller hosting is designed for managing and selling multiple hosting accounts to customers under your business.'],
-                ['Can I create multiple hosting accounts?', 'Yes. Reseller hosting allows you to create separate hosting accounts for your customers and assign them to the hosting packages you have configured.'],
-                ['Can I upgrade my reseller hosting plan?', 'Yes. You can upgrade your reseller hosting plan when your business requires additional storage, bandwidth, accounts, or other resources. The available upgrade options depend on your hosting provider.'],
-                ['Is reseller hosting suitable for web agencies?', 'Yes. Reseller hosting is well suited to web agencies that manage multiple client websites and want to include hosting as part of their website design, development, maintenance, or digital services.'],
-                ['Can I migrate from another reseller hosting provider?', 'Yes. You can migrate eligible websites and hosting accounts from another provider to CloudCareHost. Our migration team can review your existing setup and help plan the transfer.'],
-                ['How do I make money with reseller hosting?', 'You make money by purchasing reseller hosting resources and creating your own hosting packages at prices that support your business model. You can sell hosting directly to customers or bundle it with services such as web design, development, maintenance, and digital marketing.']
-            ] as $faq)
-            <div class="border border-slate-200 rounded-xl overflow-hidden">
-                <button type="button" class="faq-toggle w-full text-left px-5 py-4 font-bold text-gray-900 bg-slate-50 hover:bg-sky-50 flex justify-between items-center gap-4">
-                    <span>{{ $faq[0] }}</span>
-                    <i class="fas fa-plus text-sky-500 shrink-0"></i>
-                </button>
-                <div class="faq-content hidden px-5 py-4 text-gray-600 text-sm leading-relaxed border-t border-slate-100">{{ $faq[1] }}</div>
+        <div class="lg:col-span-8 space-y-3.5">
+          @foreach([
+            ['What is reseller hosting?', 'Reseller hosting lets you purchase hosting resources from a hosting provider and sell them to your own customers under your brand. You can create hosting packages, manage client accounts, and set your own pricing.'],
+            ['Can I start my own hosting business with reseller hosting?', 'Yes. Reseller hosting provides the hosting infrastructure and management tools you need to start offering web hosting services without building your own server infrastructure.'],
+            ['Can I sell hosting under my own brand?', 'Yes. With white-label reseller hosting, you can offer hosting under your own business name and create your own packages, pricing, and customer experience.'],
+            ['Do I need technical knowledge to use reseller hosting?', 'Basic hosting knowledge is helpful, but you do not need advanced server administration skills. WHM helps you manage reseller functions, while cPanel gives your customers an easy way to manage their individual hosting accounts.'],
+            ['What is the difference between reseller hosting and shared hosting?', 'Shared hosting is generally designed for hosting your own website, while reseller hosting is designed for managing and selling multiple hosting accounts to customers under your business.'],
+            ['Can I create multiple hosting accounts?', 'Yes. Reseller hosting allows you to create separate hosting accounts for your customers and assign them to the hosting packages you have configured.'],
+            ['Can I upgrade my reseller hosting plan?', 'Yes. You can upgrade your reseller hosting plan when your business requires additional storage, bandwidth, accounts, or other resources. The available upgrade options depend on your hosting provider.'],
+            ['Is reseller hosting suitable for web agencies?', 'Yes. Reseller hosting is well suited to web agencies that manage multiple client websites and want to include hosting as part of their website design, development, maintenance, or digital services.'],
+            ['Can I migrate from another reseller hosting provider?', 'Yes. You can migrate eligible websites and hosting accounts from another provider to EaziHost. Our migration team can review your existing setup and help plan the transfer.'],
+            ['How do I make money with reseller hosting?', 'You make money by purchasing reseller hosting resources and creating your own hosting packages at prices that support your business model. You can sell hosting directly to customers or bundle it with services such as web design, development, maintenance, and digital marketing.']
+          ] as $faq)
+          <div class="bg-[#f7f7f7] rounded-2xl border border-[rgba(32,32,32,0.08)] overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left font-medium text-[#262626] flex justify-between items-center focus:outline-none hover:bg-white transition-colors">
+              <span class="pr-6 text-base">{{ $faq[0] }}</span>
+              <i class="fas fa-plus text-xs text-[#262626] transition-transform duration-300 shrink-0"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-[#555555] leading-relaxed">
+              {{ $faq[1] }}
             </div>
-            @endforeach
+          </div>
+          @endforeach
         </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<script>
-(function () {
-    function initResellerPage() {
-        const billingButtons = document.querySelectorAll('.billing-btn');
-        const defaultPeriod = document.querySelector('[data-default-billing-cycle="true"]')?.dataset.period
-            || billingButtons[0]?.dataset.period;
+  {{-- 8. LAUNCH CTA BANNER --}}
+  <section class="launch-cta" aria-labelledby="reseller-launch-cta-heading">
+    <div class="launch-cta__colors" aria-hidden="true"></div>
+    <div class="launch-cta__inner">
+      <div class="launch-cta__copy">
+        <div class="launch-cta__badge">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#caf355]"></span>
+          <span>WHITE-LABEL PARTNER PLATFORM</span>
+        </div>
+        <h2 id="reseller-launch-cta-heading">Launch Your Hosting Brand with EaziHost</h2>
+        <p class="launch-cta__subtitle">WHM control, isolated client cPanel accounts, and 24/7 engineering support under your brand.</p>
+      </div>
+      <div class="launch-cta__services">
+        <p>Start with Reseller Hosting or scale with dedicated infrastructure:</p>
+        <div class="launch-cta__links">
+          <div class="launch-cta__row">
+            <a href="#plansData"><span>Reseller Plans</span><span class="launch-cta__arrow">&rarr;</span></a>
+            <a href="{{ route('hosting.shared') }}"><span>Shared Hosting</span><span class="launch-cta__arrow">&rarr;</span></a>
+          </div>
+          <div class="launch-cta__row">
+            <a href="{{ route('hosting.vps') }}"><span>VPS Hosting</span><span class="launch-cta__arrow">&rarr;</span></a>
+            <a href="{{ route('hosting.dedicated') }}"><span>Dedicated Servers</span><span class="launch-cta__arrow">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        function updatePrices(period) {
-            billingButtons.forEach(btn => {
-                if (btn.dataset.period === period) {
-                    btn.classList.remove('bg-transparent', 'text-slate-600', 'text-gray-600');
-                    btn.classList.add('bg-primary-hover', 'text-white');
-                } else {
-                    btn.classList.remove('bg-[#0EA5E9]', 'bg-sky-500', 'bg-primary-hover', 'text-white');
-                    btn.classList.add('bg-transparent', 'text-gray-600');
-                }
-            });
-
-            document.querySelectorAll('.plan-card').forEach(card => {
-                const priceElement = card.querySelector('.plan-price');
-                const totalElement = card.querySelector('.plan-total');
-                const originalPriceElement = card.querySelector('.original-price');
-                const discountBadge = card.querySelector('.discount-badge');
-                if (!priceElement || !totalElement || !originalPriceElement || !discountBadge) return;
-
-                const curr = priceElement.dataset.curr;
-                const monthlyPrice = parseFloat(priceElement.dataset.monthly) || 0;
-                let periodPrice = parseFloat(priceElement.dataset[period]);
-                if (isNaN(periodPrice)) periodPrice = monthlyPrice;
-
-                const activeButton = Array.from(billingButtons)
-                    .find(button => button.dataset.period === period);
-                const months = Number(activeButton?.dataset.months) || 1;
-
-                priceElement.textContent = `${curr}${(periodPrice / months).toFixed(2)}`;
-                if (totalElement.dataset[period]) totalElement.textContent = totalElement.dataset[period];
-                originalPriceElement.textContent = originalPriceElement.dataset[period] || '';
-
-                if (period === 'monthly') {
-                    discountBadge.classList.add('hidden');
-                } else {
-                    const fullPrice = monthlyPrice * months;
-                    const discountPercent = fullPrice > 0 ? Math.round((1 - (periodPrice / fullPrice)) * 100) : 0;
-                    const el = card.querySelector('.discount-percent');
-                    if (el) el.textContent = discountPercent;
-                    discountBadge.classList.toggle('hidden', discountPercent <= 0);
-                }
-            });
-        }
-
-        billingButtons.forEach(button => {
-            button.addEventListener('click', function () { updatePrices(this.dataset.period); });
-        });
-        if (defaultPeriod) updatePrices(defaultPeriod);
-
-        document.querySelectorAll('.faq-toggle').forEach(toggle => {
-            toggle.addEventListener('click', function () {
-                const content = this.nextElementSibling;
-                const icon = this.querySelector('i');
-                content.classList.toggle('hidden');
-                icon.classList.toggle('fa-plus');
-                icon.classList.toggle('fa-minus');
-            });
-        });
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initResellerPage);
-    } else {
-        initResellerPage();
-    }
-})();
-</script>
-
-@push('schema')
-<script type="application/ld+json">
-{ "@@context": "https://schema.org", "@@type": "Product", "name": "Reseller Hosting", "description": "White-label reseller hosting with WHM, cPanel, and CloudCareHost infrastructure.", "url": "{{ url()->current() }}", "image": "{{ asset('images/vectors/reseller-hosting.svg') }}", "brand": { "@@type": "Brand", "name": "CloudCareHost" }, "sku": "CCH-RESELLER", "category": "Web Hosting", "offers": [ @foreach($data as $plan) { "@@type": "Offer", "name": "{{ $plan->name }}", "priceCurrency": "USD", "price": "{{ $plan->usd_monthly }}", "availability": "https://schema.org/InStock", "url": "{{ $plan->product_url }}" }@if(!$loop->last),@endif @endforeach ] }
-</script>
-@endpush
-@push('schema')
-<script type="application/ld+json">
-{ "@@context": "https://schema.org", "@@type": "FAQPage", "mainEntity": [ { "@@type": "Question", "name": "What is reseller hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "Reseller hosting lets you buy a pool of hosting resources and split it into separate accounts that you sell under your own brand." } }, { "@@type": "Question", "name": "Can I sell hosting under my own brand?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. White-label reseller hosting is built so clients see your packages, pricing, nameservers, and support." } }, { "@@type": "Question", "name": "Do I need technical knowledge to use reseller hosting?", "acceptedAnswer": { "@@type": "Answer", "text": "You should be comfortable with domains and cPanel-level tasks. You do not need to administer physical servers." } }, { "@@type": "Question", "name": "What is WHM?", "acceptedAnswer": { "@@type": "Answer", "text": "WHM is the reseller control panel used to create packages, add accounts, and allocate resources." } }, { "@@type": "Question", "name": "Can I migrate from another reseller hosting provider?", "acceptedAnswer": { "@@type": "Answer", "text": "Often yes. Share your current setup with the CloudCareHost migration team to review eligible accounts." } } ] }
-</script>
-@endpush
-@include('hosting.partials.collection-plans')
 </div>
-</x-hosting-layout>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const card = document.querySelector('.reseller-whm-card');
-    if (!card) return;
-    const art = card.querySelector('.reseller-whm-art');
-    const list = card.querySelector('ul');
-    const fit = () => {
-        const room = card.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom - 44;
-        art.hidden = room < 70;
-        art.style.height = Math.max(0, Math.min(room, 200)) + 'px';
-    };
-    new ResizeObserver(fit).observe(card);
-    window.addEventListener('resize', fit, {passive:true});
-    document.fonts.ready.then(fit);
-    fit();
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('i');
+            document.querySelectorAll('.faq-content').forEach(c => {
+                if (c !== content) c.classList.add('hidden');
+            });
+            document.querySelectorAll('.faq-toggle i').forEach(i => {
+                if (i !== icon) { i.classList.remove('fa-minus', 'rotate-180'); i.classList.add('fa-plus'); }
+            });
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                if (icon) { icon.classList.remove('fa-plus'); icon.classList.add('fa-minus', 'rotate-180'); }
+            } else {
+                content.classList.add('hidden');
+                if (icon) { icon.classList.remove('fa-minus', 'rotate-180'); icon.classList.add('fa-plus'); }
+            }
+        });
+    });
+
+    const billingButtons = document.querySelectorAll('.billing-btn');
+    const planCards = document.querySelectorAll('.plan-card');
+
+    function updatePrices(period) {
+        billingButtons.forEach(btn => {
+            const active = btn.dataset.period === period;
+            btn.setAttribute('aria-pressed', String(active));
+            btn.classList.toggle('bg-primary-hover', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('text-gray-600', !active);
+        });
+
+        planCards.forEach(card => {
+            const priceEl = card.querySelector('.plan-price');
+            if (!priceEl) return;
+            const monthlyPrice = parseFloat(priceEl.dataset.monthly);
+            const periodPriceStr = priceEl.dataset[period];
+            const descEl = card.querySelector('.plan-total');
+            const origEl = card.querySelector('.original-price');
+            const discountBadge = card.querySelector('.discount-badge');
+            const discountVal = card.querySelector('.discount-percent');
+
+            if (!periodPriceStr || periodPriceStr === '' || periodPriceStr === '0') {
+                priceEl.textContent = 'N/A';
+                if (descEl) descEl.textContent = 'Not offered';
+                if (origEl) origEl.classList.add('hidden');
+                if (discountBadge) discountBadge.classList.add('hidden');
+                return;
+            }
+
+            const periodPrice = parseFloat(periodPriceStr);
+            const curr = priceEl.dataset.curr || '$';
+            const activeButton = Array.from(billingButtons).find(b => b.dataset.period === period);
+            const months = period === 'monthly' ? 1 : (Number(activeButton?.dataset.months) || 1);
+            const displayPrice = period === 'monthly' ? monthlyPrice : periodPrice / months;
+
+            priceEl.textContent = curr + displayPrice.toFixed(2);
+            if (descEl) descEl.textContent = period === 'monthly' ? 'Billed monthly' : `Billed ${curr}${periodPrice.toFixed(2)} every ${months} months`;
+
+            const normalTotal = monthlyPrice * months;
+            const savings = normalTotal > 0 ? ((normalTotal - periodPrice) / normalTotal) * 100 : 0;
+            if (period !== 'monthly' && savings > 0.01) {
+                if (origEl) { origEl.textContent = `${curr}${normalTotal.toFixed(2)}`; origEl.classList.remove('hidden'); }
+                if (discountVal) discountVal.textContent = Math.round(savings);
+                if (discountBadge) discountBadge.classList.remove('hidden');
+            } else {
+                if (origEl) origEl.classList.add('hidden');
+                if (discountBadge) discountBadge.classList.add('hidden');
+            }
+        });
+    }
+
+    billingButtons.forEach(btn => btn.addEventListener('click', () => updatePrices(btn.dataset.period)));
+    const defaultBtn = document.querySelector('[data-default-billing-cycle="true"]') || billingButtons[0];
+    if (defaultBtn) updatePrices(defaultBtn.dataset.period);
 });
 </script>
+@include('hosting.partials.collection-plans')
+</x-hosting-layout>

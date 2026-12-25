@@ -38,6 +38,7 @@
    cache.set(el,bg);return bg;
   }
   document.querySelectorAll('.cch-public-content *, .site-header *, footer *').forEach(el => {
+   if (el.closest('.ho-page, .ho-header, .ho-footer')) return;
    if (![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) return;
    if (el.matches('script,style,i,[class*="fa-"],pre,code,kbd,samp')||el.closest('pre,code,svg')) return;
    if (originals.has(el)) {el.classList.add('cch-contrast-adjusted');const o=originals.get(el);if(o.value)el.style.setProperty('color',o.value,o.priority);else el.style.removeProperty('color');}

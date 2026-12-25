@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ehLimeFav" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d2f763"/>
+      <stop offset="100%" stop-color="#b4e639"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="18" fill="url(#ehLimeFav)"/>
+  <!-- Modern geometric E with chamfered terminal cuts -->
+  <path d="M10 17H27.5V22.8H16.4V29.1H25.2L23.5 34.7H16.4V41.2H27.5V47H10V17Z" fill="#0a0a0a"/>
+  <!-- Modern H with HostOnce-inspired swooping crossbar -->
+  <path d="M32 17H38.4V31.5C41.5 28.4 44.8 27.1 47.6 27.1V17H54V47H47.6V33.3C44.5 33.4 41.3 35.1 38.4 38.8V47H32V17Z" fill="#0a0a0a"/>
+</svg>

@@ -122,11 +122,11 @@ class KBController extends Controller
         [$articleContent, $tableOfContents] = $outline->build($kb->content);
 
         $seo = [
-            'title' => $kb->meta_title ?: $kb->title.' | CloudCareHost Knowledge Base',
+            'title' => $kb->meta_title ?: $kb->title.' | EaziHost Knowledge Base',
             'description' => $kb->meta_description ?: ($kb->excerpt ?: Str::limit(strip_tags($kb->content), 155)),
             'canonical' => \App\Support\CanonicalUrl::forRequest(request(), $kb->canonical_url),
-            'image' => $kb->og_image ?: ($kb->thumbnail ? asset($kb->thumbnail) : asset('images/cloudcarehost-logo.jpeg')),
-            'type' => 'article', 'author' => optional($kb->user)->name ?: 'CloudCareHost',
+            'image' => $kb->og_image ?: ($kb->thumbnail ? asset($kb->thumbnail) : asset('images/eazihost-logo.png')),
+            'type' => 'article', 'author' => optional($kb->user)->name ?: 'EaziHost',
             'og_title' => $kb->og_title,
             'og_description' => $kb->og_description,
         ];

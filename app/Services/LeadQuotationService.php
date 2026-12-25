@@ -46,7 +46,7 @@ class LeadQuotationService
         if (! in_array($quote->status, ['draft', 'sent'], true)) throw ValidationException::withMessages(['quotation' => 'This quotation cannot be sent in its current status.']);
         $url = url('/quotes/'.$quote->public_token);
         $body = '<p>Hello '.e($quote->lead->name).',</p><p>Your quotation <strong>'.e($quote->quote_number).'</strong> is ready.</p><p><a href="'.e($url).'">View your quotation</a></p>';
-        $this->messages->queue($quote->lead, $user, ['channel' => 'email', 'subject' => 'Your CloudCareHost quotation '.$quote->quote_number, 'body' => $body]);
+        $this->messages->queue($quote->lead, $user, ['channel' => 'email', 'subject' => 'Your EaziHost quotation '.$quote->quote_number, 'body' => $body]);
         $quote->update(['status' => 'sent', 'issued_at' => $quote->issued_at ?? now(), 'sent_at' => now(), 'updated_by' => $user->id]);
         $this->event($quote, $user, 'sent', 'Quotation email queued.', ['url' => $url]);
         return $quote->fresh();
